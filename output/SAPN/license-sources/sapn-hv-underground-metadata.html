@@ -1,0 +1,235 @@
+
+
+<!DOCTYPE html>
+
+<html>
+<head><meta charset="utf-8" /><title>
+	Location Metadata System - Location SA - Public
+</title><meta http-equiv="X-UA-Compatible" content="IE=edge" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+        <script src="~/Scripts/jquery-1.11.0.min.js" type="text/javascript"></script>
+        <script src="~/Scripts/lms.js" type="text/javascript"></script>
+        <script src="~/Scripts/moment.min.js" type="text/javascript"></script>
+
+
+        <link href="../Content/bootstrap.css" rel="stylesheet" type="text/css" /><link href="../Content/bootstrap-theme.min.css" rel="stylesheet" type="text/css" /><link href="../Content/lms.css" rel="stylesheet" type="text/css" />
+    
+
+        <!--[if lt IE 9]>  
+        <script src="~/Scripts/html5shiv.js"></script>
+        <script src="~/Scripts/respond.min.js"></script>
+        <![endif]-->
+    
+</head>
+<body>
+    <form method="post" action="ReportMetadata.aspx" id="frmLMS" role="form">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUJMTQ1OTk5NjE1DxYCHhNWYWxpZGF0ZVJlcXVlc3RNb2RlAgEWAmYPZBYCAgMPZBYEZg8PFgIeC05hdmlnYXRlVXJsBR5odHRwOi8vd3d3LmxvY2F0aW9uLnNhLmdvdi5hdS9kFgJmDw8WBB4ISW1hZ2VVcmwFJ34vSW1hZ2VzL2xvY2F0aW9uIHNhIDIgY29sb3VyX3NtYWxsLnBuZx4NQWx0ZXJuYXRlVGV4dAULTG9jYXRpb24gU0FkZAIBD2QWCAIBDw8WAh4EVGV4dAVGU3ViLVRyYW5zbWlzc2lvbiAmIEhpZ2ggVm9sdGFnZSBVbmRlcmdyb3VuZCBDYWJsZXMgKFNBIFBvd2VyIE5ldHdvcmtzKWRkAgMPPCsAEQIBEBYAFgAWAAwUKwAAZAIFDw8WAh4HVmlzaWJsZWdkFg4CAQ88KwAKAQAPFgQeC18hRGF0YUJvdW5kZx4LXyFJdGVtQ291bnQCAWQWAmYPZBYGZg8PFgIfBWhkZAIBD2QWAmYPZBYCZg8VAwQxOTQzRlN1Yi1UcmFuc21pc3Npb24gJiBIaWdoIFZvbHRhZ2UgVW5kZXJncm91bmQgQ2FibGVzIChTQSBQb3dlciBOZXR3b3JrcyloRGF0YSBBdXRob3JpdHk6IFNBIFBvd2VyIE5ldHdvcmtzPEJSIC8+RGF0YSBQcm92aWRlcjogRGVwYXJ0bWVudCBvZiBQcmltYXJ5IEluZHVzdHJpZXMgYW5kIFJlZ2lvbnM8QlIgLz5kAgIPDxYCHwVoZGQCAw88KwAKAQAPFgQfBmcfBwIBZBYCZg9kFgZmDw8WAh8FaGRkAgEPZBYCZg9kFgJmDxUC4gZFbGVjdHJpY2l0eSBpcyB0cmFuc3BvcnRlZCB0aHJvdWdob3V0IFNvdXRoIEF1c3RyYWxpYSB0byBlbmQgdXNlcnMgYWNyb3NzIHR3byBuZXR3b3JrIHR5cGVzOiBUcmFuc21pc3Npb24gYW5kIERpc3RyaWJ1dGlvbi4NClRoaXMgbGF5ZXIgcmVwcmVzZW50cyB0aGUgU3ViLVRyYW5zbWlzc2lvbiAmIEhpZ2ggVm9sdGFnZSBVbmRlcmdyb3VuZCBDYWJsZSBkaXN0cmlidXRpb24gbmV0d29yayB3aGljaCB0cmFuc3BvcnRzIGVsZWN0cmljaXR5IHRocm91Z2ggcG93ZXJsaW5lcyBhbmQgc3Vic3RhdGlvbnMgdG8gaG9tZXMgYW5kIGJ1c2luZXNzZXMgYWNyb3NzIFNvdXRoIEF1c3RyYWxpYS4gU291dGggQXVzdHJhbGlhJ3MgZGlzdHJpYnV0aW9uIG5ldHdvcmsgaXMgb3duZWQgYW5kIG9wZXJhdGVkIGJ5IDxhIGhyZWY9Imh0dHA6Ly93d3cuc2Fwb3dlcm5ldHdvcmtzLmNvbS5hdS9jZW50cmljL2hvbWUuanNwIj5TQSBQb3dlciBOZXR3b3JrczwvYT4uDQpUaGlzIG5ldHdvcmsgZGVsaXZlcnMgZWxlY3RyaWNpdHkgZnJvbSB0aGUgdHJhbnNtaXNzaW9uIG5ldHdvcmsgYW5kIGRpcmVjdGx5LWNvbm5lY3RlZCBnZW5lcmF0b3JzIChwcmltYXJpbHkgcmVuZXdhYmxlKSB0byBhcm91bmQgODUwLDAwMCByZXNpZGVudGlhbCBhbmQgYnVzaW5lc3MgY3VzdG9tZXJzLCBvcGVyYXRpbmcgYXQgdm9sdGFnZXMgb2YgNy42LCAxMSwgMTksIDMzLCA2NiBhbmQgMTMyIGtpbG92b2x0cyAoNyw2MDAsIDExLDAwMCwgMTksMDAwLCAzMywwMDAsIDY2LDAwMCBhbmQgMTMyLDAwMCB2b2x0cykuIEl0IGhhcyBhIHJvdXRlIGxlbmd0aCBvZiBhcm91bmQgODgsMDAwIGtpbG9tZXRyZXMsIHdoaWNoIGluY2x1ZGVzIDQwMCB6b25lIHN1YnN0YXRpb25zLq4BVGhlIGRhdGFzZXQgY2FuIGJlIHVzZWQgZm9yIGVsZWN0cmljaXR5IG5ldHdvcmsgY2FwYWNpdHkgcGxhbm5pbmcgYW5kIGluZHVzdHJ5IGRldmVsb3BtZW50IGFzIHdlbGwgYXMgYSBndWlkZSB0byBTQSBQb3dlciBOZXR3b3JrcycgZWxlY3RyaWNpdHkgY2FwYWJpbGl0eSBpbiBTb3V0aCBBdXN0cmFsaWEuZAICDw8WAh8FaGRkAgUPPCsACgEADxYEHwZnHwcCAWQWAmYPZBYGZg8PFgIfBWhkZAIBD2QWAmYPZBYCZg8VA9sBVGhpcyBkYXRhc2V0IGNvbnRhaW5zIGxvY2F0aW9ucyBvZiB1bmRlcmdyb3VuZCBlbGVjdHJpY2l0eSBkaXN0cmlidXRpb24gY2FibGVzLCB3aXRoIGluZm9ybWF0aW9uIG9uIG9wZXJhdGluZyB2b2x0YWdlIGluIGtpbG92b2x0cyAoa1YpLiBEaXN0cmlidXRpb24gdm9sdGFnZXMgdmFyeSBkZXBlbmRpbmcgb24gY3VzdG9tZXIgbmVlZCwgZXF1aXBtZW50IGFuZCBhdmFpbGFiaWxpdHkuKURhdGEgc291cmNlZCBmcm9tIGZpZWxkIGNhcHR1cmUgYW5kIG1hcHMuIERlcGVuZGFudCBvbiBzcGF0aWFsIGRhdGEgc291cmNlZAICDw8WAh8FaGRkAgcPPCsACgEADxYEHwZnHwcCAWQWAmYPZBYGZg8PFgIfBWhkZAIBD2QWAmYPZBYCZg8VBQ9Tb3V0aCBBdXN0cmFsaWEDMTI5Bi0zOC4yNQMxNDEDLTI2ZAICDw8WAh8FaGRkAgkPPCsACgEADxYEHwZnHwcCAWQWAmYPZBYGZg8PFgIfBWhkZAIBD2QWAmYPZBYEZg8VBAowMS8wNi8yMDExB0NVUlJFTlQGV2Vla2x5N0RhdGEgaXMgc291cmNlZCBmcm9tIFNBIFBvd2VyIE5ldHdvcmtzIHZpYSBMb2NhdGlvbiBTQS5kAgIPFQIAFkNDIEJZICAgIChBdHRyaWJ1dGlvbilkAgIPDxYCHwVoZGQCDQ88KwARAwAPFgQfBmcfBwIDZAEQFgAWABYADBQrAAAWAmYPZBYIAgEPZBYKZg8PFgIfBAUNUHJpbWFyeSBUYWJsZWRkAgEPDxYCHwQFB1ZPTFRBR0VkZAICDw8WAh8EBQYmbmJzcDtkZAIDDw8WAh8EBQlDaGFyYWN0ZXJkZAIEDw8WAh8EBW1PcGVyYXRpbmcgdm9sdGFnZSBpbiBraWxvdm9sdHMgKGtWKS4gVmFsaWQgb3BlcnRhaW5nIHZvbHRhZ2UgdmFsdWVzIGFyZTogNy42a1YsIDExa1YsIDE5a1YsIDMza1YsIDY2a1YsIDEzMmtWZGQCAg9kFgpmDw8WAh8EBQ1QcmltYXJ5IFRhYmxlZGQCAQ8PFgIfBAUHRzNFX0ZJRGRkAgIPDxYCHwQFBiZuYnNwO2RkAgMPDxYCHwQFDExvbmcgSW50ZWdlcmRkAgQPDxYCHwQFIFNBUE4gY2FibGUgaWRlbnRpZmljYXRpb24gbnVtYmVyZGQCAw9kFgpmDw8WAh8EBQ1QcmltYXJ5IFRhYmxlZGQCAQ8PFgIfBAUJRkVFREVSX0lEZGQCAg8PFgIfBAUGJm5ic3A7ZGQCAw8PFgIfBAUJQ2hhcmFjdGVyZGQCBA8PFgIfBAUcRmVlZGVyIGlkZW50aWZpY2F0aW9uIG51bWJlcmRkAgQPDxYCHwVoZGQCDw88KwAKAQAPFgQfBmcfBwIBZBYCZg9kFgZmDw8WAh8FaGRkAgEPZBYCZg9kFgJmDxUFEVNBIFBvd2VyIE5ldHdvcmtzF0wzLCAxIEFuemFjIEhpZ2h3YXk8QlI+B0tFU1dJQ0sFIDUwMzUjYW5kcmV3LmpvbGx5QHNhcG93ZXJuZXR3b3Jrcy5jb20uYXVkAgIPDxYCHwVoZGQCBw8PFgIfBWhkFhoCAQ88KwAKAGQCAw88KwAKAGQCBQ88KwAKAGQCBw88KwAKAGQCCQ88KwAKAGQCCw88KwAKAGQCDw88KwARAgEQFgAWABYADBQrAABkAhMPPCsAEQIBEBYAFgAWAAwUKwAAZAIVDzwrAAoAZAIXDzwrAAoAZAIZDzwrAAoAZAIdDzwrABECARAWABYAFgAMFCsAAGQCHw88KwAKAGQYFQUaY3RsMDAkTWFpbkNvbnRlbnQkZnZFeHRlbnQPZ2QFG2N0bDAwJE1haW5Db250ZW50JGZ2Q29udGFjdA8UKwAHZGRkZGQWAAIBZAUbY3RsMDAkTWFpbkNvbnRlbnQkZnZRdWFsaXR5DxQrAAdkZGRkZBYAAgFkBSRjdGwwMCRNYWluQ29udGVudCRmdlJlbGF0ZWRQcm9kdWN0czIPZ2QFH2N0bDAwJE1haW5Db250ZW50JGd2RGF0YXNldExpc3QPZ2QFHWN0bDAwJE1haW5Db250ZW50JGZ2R2VvRXh0ZW50DxQrAAdkZGRkZBYAAgFkBRpjdGwwMCRNYWluQ29udGVudCRndlRhYmxlcw9nZAUfY3RsMDAkTWFpbkNvbnRlbnQkZnZEZXNjcmlwdGlvbg8UKwAHZGRkZGQWAAIBZAUmY3RsMDAkTWFpbkNvbnRlbnQkZnZKb2ludERhdGFBdXRob3JpdHkPZ2QFGmN0bDAwJE1haW5Db250ZW50JGd2RmllbGRzD2dkBRxjdGwwMCRNYWluQ29udGVudCRmdkNpdGF0aW9uDxQrAAdkZGRkZBYAAgFkBSBjdGwwMCRNYWluQ29udGVudCRmdkRlc2NyaXB0aW9uMg9nZAUhY3RsMDAkTWFpbkNvbnRlbnQkZnZEYXRhQXV0aG9yaXR5D2dkBRtjdGwwMCRNYWluQ29udGVudCRmdkRhdGFzZXQPZ2QFHmN0bDAwJE1haW5Db250ZW50JGd2QXR0cmlidXRlcw88KwAMAQgCAWQFG2N0bDAwJE1haW5Db250ZW50JGd2RGF0Tm90ZQ9nZAUjY3RsMDAkTWFpbkNvbnRlbnQkZnZSZWxhdGVkUHJvZHVjdHMPZ2QFIWN0bDAwJE1haW5Db250ZW50JGZ2RGF0YXNldFN0YXR1cw8UKwAHZGRkZGQWAAIBZAUaY3RsMDAkTWFpbkNvbnRlbnQkZnZTdGF0dXMPZ2QFJWN0bDAwJE1haW5Db250ZW50JGZ2U2VjdXJpdHlMaWNlbnNpbmcPZ2QFIGN0bDAwJE1haW5Db250ZW50JGZ2RGF0YVByb3ZpZGVyD2dkXu37mjME90s7XcwXTuYVT+9q3GY=" />
+</div>
+
+                    <header>
+                <div class="container">
+                    
+                    <div class="row">
+                        <div id="dpti-lms-head-container" class="small col-sm-12">
+                            <div id="logo">
+                                <a id="linkLogoURL" href="http://www.location.sa.gov.au/"><img id="imgReportLogo" src="../Images/location%20sa%202%20colour_small.png" alt="Location SA" /></a>
+                                    </div>
+
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="container">        
+               
+
+    <h3><span id="MainContent_lblDatasetName">Sub-Transmission & High Voltage Underground Cables (SA Power Networks)</span></h3>
+
+    <div>
+
+</div>
+
+    <div id="MainContent_pnlPublic">
+	
+
+        <table cellspacing="0" id="MainContent_fvCitation" style="border-collapse:collapse;">
+		<tr>
+			<td colspan="2">
+
+                <table>
+                    <tr>
+                        <td class="columnlabel">Dataset Number</td><td class="datatext">1943</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Dataset Title</td><td class="datatext">Sub-Transmission & High Voltage Underground Cables (SA Power Networks)</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Custodian</td><td class="datatext">Data Authority: SA Power Networks<BR />Data Provider: Department of Primary Industries and Regions<BR /></td>
+                    </tr>
+                </table>
+            </td>
+		</tr>
+	</table>
+
+
+
+        <table cellspacing="0" id="MainContent_fvDescription" style="border-collapse:collapse;">
+		<tr>
+			<td colspan="2">
+                <h4 class="divider">Description</h4>
+                <table> 
+                    <tr>
+                        <td class="columnlabel">Description</td><td class="datatext">Electricity is transported throughout South Australia to end users across two network types: Transmission and Distribution.
+This layer represents the Sub-Transmission & High Voltage Underground Cable distribution network which transports electricity through powerlines and substations to homes and businesses across South Australia. South Australia's distribution network is owned and operated by <a href="http://www.sapowernetworks.com.au/centric/home.jsp">SA Power Networks</a>.
+This network delivers electricity from the transmission network and directly-connected generators (primarily renewable) to around 850,000 residential and business customers, operating at voltages of 7.6, 11, 19, 33, 66 and 132 kilovolts (7,600, 11,000, 19,000, 33,000, 66,000 and 132,000 volts). It has a route length of around 88,000 kilometres, which includes 400 zone substations.</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Usage</td><td class="datatext">The dataset can be used for electricity network capacity planning and industry development as well as a guide to SA Power Networks' electricity capability in South Australia.</td>
+                    </tr>
+                </table>
+            </td>
+		</tr>
+	</table>
+
+        <table cellspacing="0" id="MainContent_fvQuality" style="border-collapse:collapse;">
+		<tr>
+			<td colspan="2">
+                <h4 class="divider">Data Quality</h4>
+                <table>
+                    <tr>
+                        <td class="columnlabel">Lineage</td><td class="datatext">This dataset contains locations of underground electricity distribution cables, with information on operating voltage in kilovolts (kV). Distribution voltages vary depending on customer need, equipment and availability.</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Completeness</td><td class="datatext">Data sourced from field capture and maps.</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Positional Accuracy</td><td class="datatext">Dependant on spatial data source</td>
+                    </tr>
+
+                </table>
+            </td>
+		</tr>
+	</table>
+
+        <table cellspacing="0" id="MainContent_fvGeoExtent" style="border-collapse:collapse;">
+		<tr>
+			<td colspan="2">
+                <h4 class="divider">Geographic Extent</h4>
+                <table>
+                    <tr>
+                        <td class="columnlabel">Extent Name</td><td class="datatext">South Australia</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Min Easting or Longitude</td><td class="datatext">129</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Min Northing or Latitude</td><td class="datatext">-38.25</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Max Easting or Longitude</td><td class="datatext">141</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Max Northing or Latitude</td><td class="datatext">-26</td>
+                    </tr>
+                </table>
+            </td>
+		</tr>
+	</table>
+
+        <table cellspacing="0" id="MainContent_fvDatasetStatus" style="border-collapse:collapse;">
+		<tr>
+			<td colspan="2">
+                <h4 class="divider">Dataset Status</h4>
+                <table>
+                    <tr>
+                        <td class="columnlabel">Initially Acquired</td><td class="datatext">01/06/2011</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Last Updated</td><td class="datatext">CURRENT</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Update Frequency</td><td class="datatext">Weekly</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Maintenance Method</td><td class="datatext">Data is sourced from SA Power Networks via Location SA.</td>
+                    </tr>
+
+                    <tr>
+                        <td id="MainContent_fvDatasetStatus_Td2" class="columnlabel"></td>
+			<td class="datatext"></td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">AusGOAL</td><td class="datatext">CC BY    (Attribution)</td>
+                    </tr>
+                </table>
+            </td>
+		</tr>
+	</table>
+    
+        <h4 id="MainContent_lblAttHeader" class="divider">Attributes</h4>
+
+        <div>
+		<table class="table table-striped" cellspacing="0" rules="all" border="1" id="MainContent_gvAttributes" style="border-collapse:collapse;">
+			<tr>
+				<th scope="col">Table</th><th scope="col">Name</th><th scope="col">Field Alias</th><th scope="col">Data Type</th><th scope="col">Description</th>
+			</tr><tr>
+				<td>Primary Table</td><td>VOLTAGE</td><td>&nbsp;</td><td>Character</td><td>Operating voltage in kilovolts (kV). Valid opertaing voltage values are: 7.6kV, 11kV, 19kV, 33kV, 66kV, 132kV</td>
+			</tr><tr>
+				<td>Primary Table</td><td>G3E_FID</td><td>&nbsp;</td><td>Long Integer</td><td>SAPN cable identification number</td>
+			</tr><tr>
+				<td>Primary Table</td><td>FEEDER_ID</td><td>&nbsp;</td><td>Character</td><td>Feeder identification number</td>
+			</tr>
+		</table>
+	</div>
+
+        <table cellspacing="0" id="MainContent_fvContact" style="border-collapse:collapse;">
+		<tr>
+			<td colspan="2">
+                <h4 class="divider">Contact Information</h4>
+                <table>
+                    <tr>
+                        <td class="columnlabel">Organisation</td><td class="datatext">SA Power Networks</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Postal Address</td><td class="datatext">L3, 1 Anzac Highway<BR> <BR/> KESWICK  <BR/>  5035</td>
+                    </tr>
+                    <tr>
+                        <td class="columnlabel">Email</td><td class="datatext">andrew.jolly@sapowernetworks.com.au</td>
+                    </tr>
+                </table>
+            </td>
+		</tr>
+	</table>
+
+    
+</div>
+
+    
+
+
+            </div>
+             <footer>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div>&nbsp;</div>
+                          <p>This Metadata document has been delivered by the Location Metadata System (LMS) developed by Location SA.</p>
+                          <p>Retrieved on: Wednesday, 7 October 2026 </p>
+                          <p>Metadata URL: <a href="http://lms.dit.sa.gov.au/LMSReports/ReportMetadata.aspx?p_no=1943&pu=y">http://lms.dit.sa.gov.au/LMSReports/ReportMetadata.aspx?p_no=1943&pu=y </a></p>
+                          <p>This metadata report is licensed under a <a href="http://creativecommons.org/licenses/by/3.0/au/deed.en" title="Creative Commons License information">Creative Commons Attribution 3.0 Australia Licence</a>  
+                           <img id="ccLogo" src="../Images/icon_commons.png" alt="Creative Commons Licence" />
+								<p>Copyright in this information remains with the Crown in right of the State of South Australia and its licensors including but not limited to the Commonwealth of Australia. Information is not represented to be accurate, current, complete or suitable for any purpose, at the time of its supply and may have changed since the date of supply. No responsibility is accepted for any reliance placed by any person in the use of this information.<br />
+                                   <br />&copy; Copyright 2026 Location SA </p>
+                         </div>
+                    </div>
+                </div>
+            </footer>
+        
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="B1F011A1" />
+</div></form>
+        <script src="Scripts/bootstrap.min.js" type="text/javascript"></script>
+</body>
+</html>

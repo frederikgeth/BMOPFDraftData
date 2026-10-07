@@ -1,0 +1,277 @@
+{
+  "changes": "These are adapted electrical studies: source geometry was noded/split and assembled, with inferred transformers/conductors/phases/MEN and synthetic or fitted aggregate/proxy demand. The shortlist copies remain byte-identical; no source endorsement is implied.",
+  "checked_date": "2026-10-07",
+  "legal_code_links": {
+    "CC-BY-3.0-AU": {
+      "deed": "https://creativecommons.org/licenses/by/3.0/au/",
+      "legal_code": "https://creativecommons.org/licenses/by/3.0/au/legalcode"
+    },
+    "CC-BY-4.0": {
+      "deed": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+    },
+    "CC-BY-SA-4.0": {
+      "deed": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en"
+    }
+  },
+  "models": [
+    {
+      "address_proxy_source": true,
+      "file": "golden-grove--p95-proxy-load-transfer.bmopf.json",
+      "geometry_acquired_utc": [
+        "2026-09-24T06:06:57Z",
+        "2026-09-24T06:07:18Z",
+        "2026-09-24T06:07:27Z",
+        "2026-09-24T06:12:16Z",
+        "2026-09-24T06:12:41Z",
+        "2026-09-24T06:12:45Z",
+        "2026-09-24T06:12:49Z",
+        "2026-09-24T06:12:52Z"
+      ],
+      "geometry_acquisition_manifest": {
+        "bytes": 10391,
+        "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_golden_grove_source_context_2026-09-24/manifest.json",
+        "sha256": "662bbf7fc8e9afa72f80b5cffd6980fcfa7685c41ee964f4132772d97b008ac8"
+      },
+      "model_sha256": "250fab83a7eca226cb4d62d0f1c79e086d40870fe456485db8269acbd178516a",
+      "network": "Golden Grove",
+      "source_layers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_service": "https://agsplus.geodata.sa.gov.au/arcgis/rest/services/Infrastructure_Utilities/MapServer",
+      "telemetry_notice_included": true
+    },
+    {
+      "address_proxy_source": true,
+      "file": "norwood--p95-lv-proxy-transfer.bmopf.json",
+      "geometry_acquired_utc": [
+        "2026-09-25T06:18:53Z",
+        "2026-09-25T06:22:04Z",
+        "2026-09-25T06:22:31Z",
+        "2026-09-25T06:22:59Z",
+        "2026-09-25T06:23:08Z",
+        "2026-09-25T06:23:12Z",
+        "2026-09-25T06:23:17Z",
+        "2026-09-25T06:23:21Z",
+        "2026-09-25T06:23:25Z"
+      ],
+      "geometry_acquisition_manifest": {
+        "bytes": 11565,
+        "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_norwood_source_context_2026-09-25/manifest.json",
+        "sha256": "f726850f4d759728eb0a1a1972c63b7503b3d00e9e0f6b437c85ed1e85aa1faf"
+      },
+      "model_sha256": "1acb0d2fff7053c0a3449e3a927624d86bff37a4c349adf6967c75673bef5f14",
+      "network": "Norwood",
+      "source_layers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_service": "https://agsplus.geodata.sa.gov.au/arcgis/rest/services/Infrastructure_Utilities/MapServer",
+      "telemetry_notice_included": true
+    },
+    {
+      "address_proxy_source": false,
+      "file": "campbelltown--synthetic-20pct.bmopf.json",
+      "geometry_acquired_utc": [
+        "2026-09-22T13:59:59Z",
+        "2026-09-22T14:02:48Z",
+        "2026-09-22T14:03:19Z",
+        "2026-09-22T14:04:33Z",
+        "2026-09-22T14:04:43Z"
+      ],
+      "geometry_acquisition_manifest": {
+        "bytes": 6648,
+        "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_campbelltown_source_context_2026-09-22/manifest.json",
+        "sha256": "d5efa369d8dc94aa3597e9813f911d020636abef06ec075d313c5dc645d1f9b0"
+      },
+      "model_sha256": "a0d6c3c648fdfefd9471fe8fbcfabad9373b9c35de25bb99189385d998f33ad5",
+      "network": "Campbelltown",
+      "source_layers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_service": "https://agsplus.geodata.sa.gov.au/arcgis/rest/services/Infrastructure_Utilities/MapServer",
+      "telemetry_notice_included": true
+    },
+    {
+      "address_proxy_source": false,
+      "file": "hackham--equal-territory-p95-state-01.bmopf.json",
+      "geometry_acquired_utc": [
+        "2026-10-05T08:04:42Z",
+        "2026-10-05T08:04:47Z",
+        "2026-10-05T08:04:48Z",
+        "2026-10-05T08:04:52Z"
+      ],
+      "geometry_acquisition_manifest": {
+        "bytes": 6414,
+        "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_hackham_source_context_2026-10-05/manifest.json",
+        "sha256": "87ef91592e56d489220ab29c5eced28d446d81f76e0120dc49e883b98fb02372"
+      },
+      "model_sha256": "924361b4c385e96ba496197d919d60b5af64b25ad6d413360eb5f3b67748a272",
+      "network": "Hackham",
+      "source_layers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_service": "https://agsplus.geodata.sa.gov.au/arcgis/rest/services/Infrastructure_Utilities/MapServer",
+      "telemetry_notice_included": true
+    },
+    {
+      "address_proxy_source": false,
+      "file": "harrow--equal-territory-p95-state-01.bmopf.json",
+      "geometry_acquired_utc": [
+        "2026-10-05T03:08:58Z",
+        "2026-10-05T03:09:05Z",
+        "2026-10-05T03:09:06Z",
+        "2026-10-05T03:10:15Z"
+      ],
+      "geometry_acquisition_manifest": {
+        "bytes": 6434,
+        "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_harrow_source_context_2026-10-05/manifest.json",
+        "sha256": "c40621ca19db9cdc46e228fd7b1f18a3a47c7ae399f8b2d966ec8d7394904928"
+      },
+      "model_sha256": "dcba4042158923842f368ab7fc25c1cf4dc93f3958f45258cb584da1249147cf",
+      "network": "Harrow",
+      "source_layers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_service": "https://agsplus.geodata.sa.gov.au/arcgis/rest/services/Infrastructure_Utilities/MapServer",
+      "telemetry_notice_included": true
+    }
+  ],
+  "national_address_points": {
+    "applies_to": [
+      "Golden Grove",
+      "Norwood"
+    ],
+    "attribution": "Incorporates or developed using G-NAF \u00a9 Geoscape Australia licensed by the Commonwealth of Australia under the Open Geo-coded National Address File (G-NAF) End User Licence Agreement.",
+    "eula": "license-sources/GNAF-End-User-Licence.pdf",
+    "licence": "CC-BY-4.0 plus the published G-NAF end-user terms/mail-use restriction",
+    "notice": "NATIONAL-ADDRESS-POINTS-TERMS.txt",
+    "publisher": "Geoscience Australia / Digital Atlas of Australia",
+    "service": "https://services-ap1.arcgis.com/ypkPEy1AmwPKGNNv/arcgis/rest/services/national_address_points/FeatureServer",
+    "source_item": "https://www.arcgis.com/home/item.html?id=41473f0c760842a38cb3bcf6a3f91935"
+  },
+  "not_an_unconditional_bundle_relicense": true,
+  "project_authored_contributions": {
+    "attribution": "Energex Network Model contributors",
+    "license": "CC-BY-SA-4.0",
+    "notice": "PROJECT-LICENSE-DATA.md",
+    "scope": "Only rights held by project contributors; upstream rights/terms remain in force."
+  },
+  "redistribution_scope": "Keep all notices together. The project licence grants no rights beyond those held by contributors; source conditions are not overridden. The notices do not assert complete third-party clearance.",
+  "saved_source_files": [
+    {
+      "bytes": 235236,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/GNAF-End-User-Licence.pdf",
+      "sha256": "25d83084297928d5e1187e2aa8a31d6292db668405752208b0dc8bb275d3a95c"
+    },
+    {
+      "bytes": 1708,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/gnaf-eula-resource.json",
+      "sha256": "3d5ce889d2854448b080ea24a43d2c4ec77a2be1cd3fe4e167426e9873f7d666"
+    },
+    {
+      "bytes": 2330,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/location-sa-copyright.html",
+      "sha256": "95d3afb48ee84efc2f14c093e0b57ba6fe91990abad059a11b8e886d3f3d68c7"
+    },
+    {
+      "bytes": 113,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/location-sa-infrastructure-item.json",
+      "sha256": "65915fb331b297e9907690d5a715a75062b6dc04c3bae84bfdae5fc17e705d5c"
+    },
+    {
+      "bytes": 17261,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/location-sa-sapn-network-metadata.html",
+      "sha256": "7cf03d817f7addce3159cd043287c5bf3057470b9ee37f783a1fdbdf809769c9"
+    },
+    {
+      "bytes": 18005,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/national-address-points-item.json",
+      "sha256": "bec54a6445a819e3d9bd1928d07dfd5f09156fe0ce34f448d7b8acbe93b3de8d"
+    },
+    {
+      "bytes": 1426,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/retrieval-additional.json",
+      "sha256": "2cb063fa6aa2ac605b6efdaf82c35af8e46beb5099b39ada21675cea280502e2"
+    },
+    {
+      "bytes": 912,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/retrieval-final.json",
+      "sha256": "e7fae84cb7d913a03059eef08aed1c1584603847106df121e7a5e260e9728c1f"
+    },
+    {
+      "bytes": 687,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/retrieval.json",
+      "sha256": "24c7b67f14d01c7c3351669f5133b38d941b0db7a5ddc7e5ab59973a1b62ec6e"
+    },
+    {
+      "bytes": 168278,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/sapn-annual-network-plans-terms.html",
+      "sha256": "d2fe7e3f20602a7a658accb009aa4d511e797085f0caffb3598c262fa3c7499e"
+    },
+    {
+      "bytes": 16774,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/sapn-hv-overhead-metadata.html",
+      "sha256": "110fe890c10434bf419925517914277fcfbbd33c2d6d7c622e7b72650885c4e8"
+    },
+    {
+      "bytes": 16815,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/sapn-hv-underground-metadata.html",
+      "sha256": "a265c79b66402f7d41312d44a242275ac25a64bf42813d6bce8ededc64d0fffa"
+    },
+    {
+      "bytes": 16213,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/sapn-substations-metadata-1944.html",
+      "sha256": "072b401644f7f7207b48a184870064107c5dedf4235173cfd2411602e4366e14"
+    },
+    {
+      "bytes": 15780,
+      "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-large-model-shortlist-2026-10-07/license-sources/sapn-substations-metadata.html",
+      "sha256": "76eb3cc48a52106039aaed77a82748133e72f28d9a2092a8980ad1941690883a"
+    }
+  ],
+  "schema": "energex-network-model/sapn-shortlist-license-information/v1",
+  "upstream_geometry": {
+    "checked_metadata_urls": [
+      "https://location.sa.gov.au/LMS/Reports/ReportMetadata.aspx?p_no=1913&pu=y",
+      "https://location.sa.gov.au/LMS/Reports/ReportMetadata.aspx?p_no=1942&pu=y",
+      "https://location.sa.gov.au/LMS/Reports/ReportMetadata.aspx?p_no=1943&pu=y",
+      "https://location.sa.gov.au/LMS/Reports/ReportMetadata.aspx?p_no=1944&pu=y",
+      "https://location.sa.gov.au/lms/Reports/ReportMetadata.aspx?p_no=2017&pu=y"
+    ],
+    "custodian": "SA Power Networks",
+    "dataset_version_status": "The checked dataset metadata states CC BY without a version. General viewer website copyright declares CC BY 4.0; metadata reports separately declare CC BY 3.0 AU. Do not substitute the metadata-document footer for a dataset-specific version.",
+    "provider": "Department of Primary Industries and Regions / Government of South Australia, Location SA",
+    "published_classification": "CC BY (Attribution)",
+    "remaining_specificity": "Separate low-voltage layer-specific licence/version notices were not located; source-layer metadata has empty copyrightText. General network and website notices are preserved without inventing a more specific grant.",
+    "website_copyright": "https://location.sa.gov.au/viewer/copyright.html"
+  },
+  "upstream_telemetry": {
+    "dataset": "2024\u20132025 Zone substation data",
+    "dataset_url": "https://www.sapowernetworks.com.au/data/324688/2024-2025-zone-substation-data/",
+    "notice": "SAPN-TELEMETRY-TERMS.txt",
+    "publisher": "SA Power Networks",
+    "terms_status": "Publisher conditions; not identified as Creative Commons data. Disclaimer and conditions must accompany third-party supply. Selling the data requires prior written consent. No determination that model derivatives are exempt from those conditions.",
+    "terms_url": "https://www.sapowernetworks.com.au/industry/annual-network-plans/"
+  }
+}
