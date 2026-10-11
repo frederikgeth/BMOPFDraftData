@@ -116,3 +116,13 @@ See [the workflow README](../../scripts/Texas7k/README.md) for dependency setup,
 source verification, and the separate Tellegen browser-import check.
 
 `artifact_manifest.json` pins SHA-256 hashes and sizes of the distributed pilot artifacts.
+
+## Separate feeder cases
+
+[The six feeder extractions](feeders/README.md) provide individual BMOPF JSON
+files with all bus coordinates, frozen parent taps, compressed reference
+voltages and per-case OpenDSS/Tellegen comparisons. The feeder heads and five
+shared interfaces use fixed parent phase voltages, preserving this operating
+point after upstream station equipment is removed. Every parent load is retained
+in exactly one case. These cases do not model upstream voltage changes under
+new loading or controls; use the parent for that response.

@@ -111,3 +111,12 @@ Omit `--opendss-snapshot` to summarize Tellegen alone; this omits the independen
 OpenDSS loading check and its transformer normal ratings. The 0.95/1.05 pu
 screening thresholds are descriptive, not case constraints. The pilot has
 voltage and loading violations and is not a curated OPF benchmark.
+
+## Extract the six pilot feeders
+
+`extract_feeders.py` creates six standalone BMOPF JSON cases while preserving
+the validated parent's operating point, coordinates and fixed taps. It verifies
+source/artifact hashes, partitions every parent load once, retains shared
+interface buses, and validates each result with fresh OpenDSS and native Tellegen
+solves. See [the feeder package](../../output/Texas7kPilot/feeders/README.md) for
+commands, per-case inventories, boundary assumptions and validation evidence.

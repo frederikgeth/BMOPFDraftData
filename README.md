@@ -161,6 +161,11 @@ OpenDSS source and hashes are in [`test/data/Texas7k/`](test/data/Texas7k/).
 [`scripts/Texas7k/`](scripts/Texas7k/) contains the bounded Python adapter around
 the PowerIO CLI, OpenDSS control solve, and native Tellegen validation, under MIT.
 This is a separate workflow from the Julia pipeline described above.
+The [six separately extracted feeders](output/Texas7kPilot/feeders/README.md) retain
+coordinates and the parent operating point, with fixed voltages at feeder heads
+and shared interfaces. All six converge in Tellegen and agree with fresh
+OpenDSS feeder solves within 1.524e-6 pu.
+
 
 The electrical model passes the pinned BMOPF 0.2.0 proposal schema; direct bus
 coordinate fields are separately checked extensions. All 38,218 original voltage

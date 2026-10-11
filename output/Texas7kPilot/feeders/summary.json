@@ -1,0 +1,168 @@
+{
+  "scope": "Six feeder extractions from the fixed pilot snapshot",
+  "feeders": [
+    {
+      "feeder": "p1uhs0_1247--p1udt1566",
+      "boundary_bus": "p1udt1566-p1uhs0_1247x",
+      "boundary_sources": 2,
+      "buses": 6004,
+      "lines": 4610,
+      "loads": 4276,
+      "transformer_legs": 2065,
+      "converged": true,
+      "compared_nodes": 10305,
+      "max_voltage_difference_pu": 1.5231268779849041e-06,
+      "max_without_antifloat_pu": 1.1196204775009188e-08,
+      "source_import_mw": 25.89453629877966,
+      "source_import_mvar": 10.079047783140878
+    },
+    {
+      "feeder": "p1uhs0_1247--p1udt1746",
+      "boundary_bus": "p1udt1746-p1uhs0_1247x",
+      "boundary_sources": 3,
+      "buses": 3014,
+      "lines": 2293,
+      "loads": 1879,
+      "transformer_legs": 1037,
+      "converged": true,
+      "compared_nodes": 5433,
+      "max_voltage_difference_pu": 2.6229960334369326e-07,
+      "max_without_antifloat_pu": 5.108249935592381e-09,
+      "source_import_mw": 18.525752321068584,
+      "source_import_mvar": 8.619615027812321
+    },
+    {
+      "feeder": "p1uhs0_1247--p1udt1878",
+      "boundary_bus": "p1udt1878-p1uhs0_1247x",
+      "boundary_sources": 2,
+      "buses": 2118,
+      "lines": 1501,
+      "loads": 1180,
+      "transformer_legs": 890,
+      "converged": true,
+      "compared_nodes": 3851,
+      "max_voltage_difference_pu": 1.3490939879735285e-07,
+      "max_without_antifloat_pu": 3.547733834836467e-09,
+      "source_import_mw": 12.562262561804815,
+      "source_import_mvar": 4.169716721152644
+    },
+    {
+      "feeder": "p1uhs0_1247--p1udt2580",
+      "boundary_bus": "p1udt2580-p1uhs0_1247x",
+      "boundary_sources": 4,
+      "buses": 4986,
+      "lines": 3803,
+      "loads": 3439,
+      "transformer_legs": 1753,
+      "converged": true,
+      "compared_nodes": 8453,
+      "max_voltage_difference_pu": 3.3400110099227487e-07,
+      "max_without_antifloat_pu": 1.6658493957277393e-09,
+      "source_import_mw": 20.46923851370719,
+      "source_import_mvar": 6.333998579675988
+    },
+    {
+      "feeder": "p1uhs0_1247--p1udt3807",
+      "boundary_bus": "p1udt3807-p1uhs0_1247x",
+      "boundary_sources": 2,
+      "buses": 2872,
+      "lines": 2266,
+      "loads": 2364,
+      "transformer_legs": 902,
+      "converged": true,
+      "compared_nodes": 4997,
+      "max_voltage_difference_pu": 1.5807525813774646e-07,
+      "max_without_antifloat_pu": 3.5986181890561486e-09,
+      "source_import_mw": 11.881329628904492,
+      "source_import_mvar": 4.186804064142803
+    },
+    {
+      "feeder": "p1uhs0_1247--p1udt64",
+      "boundary_bus": "p1udt64-p1uhs0_1247x",
+      "boundary_sources": 3,
+      "buses": 3060,
+      "lines": 2314,
+      "loads": 2161,
+      "transformer_legs": 1107,
+      "converged": true,
+      "compared_nodes": 5101,
+      "max_voltage_difference_pu": 6.250136909010078e-07,
+      "max_without_antifloat_pu": 2.9136298065188573e-09,
+      "source_import_mw": 12.656272406759102,
+      "source_import_mvar": 4.615498007065738
+    }
+  ],
+  "all_converged": true,
+  "all_parent_loads_partitioned_once": true,
+  "shared_interface_buses": {
+    "p1udt3627": [
+      "p1uhs0_1247--p1udt1566",
+      "p1uhs0_1247--p1udt1746"
+    ],
+    "p1udt4753": [
+      "p1uhs0_1247--p1udt1746",
+      "p1uhs0_1247--p1udt1878"
+    ],
+    "p1udt2013": [
+      "p1uhs0_1247--p1udt2580",
+      "p1uhs0_1247--p1udt64"
+    ],
+    "p1udt2141": [
+      "p1uhs0_1247--p1udt2580",
+      "p1uhs0_1247--p1udt64"
+    ],
+    "p1udt4366": [
+      "p1uhs0_1247--p1udt2580",
+      "p1uhs0_1247--p1udt3807"
+    ]
+  },
+  "excluded_upstream_lines": [
+    "__source_impedance",
+    "sb9_p1uhs0_1247_155",
+    "sb9_p1uhs0_1247_185",
+    "sb9_p1uhs0_1247_186",
+    "sb9_p1uhs0_1247_269",
+    "sb9_p1uhs0_1247_270",
+    "sb9_p1uhs0_1247_272",
+    "sb9_p1uhs0_1247_273",
+    "sb9_p1uhs0_1247_275",
+    "sb9_p1uhs0_1247_276",
+    "sb9_p1uhs0_1247_278",
+    "sb9_p1uhs0_1247_279",
+    "sb9_p1uhs0_1247_281",
+    "sb9_p1uhs0_1247_282",
+    "sb9_p1uhs0_1247_284",
+    "sb9_p1uhs0_1247_285",
+    "sb9_p1uhs0_1247_293",
+    "sb9_p1uhs0_1247_294",
+    "sb9_p1uhs0_1247_295",
+    "sb9_p1uhs0_1247_296",
+    "sb9_p1uhs0_1247_297",
+    "sb9_p1uhs0_1247_298",
+    "sb9_p1uhs0_1247_407",
+    "sb9_p1uhs0_1247_409",
+    "sb9_p1uhs0_1247_410",
+    "sb9_p1uhs0_1247_411",
+    "sb9_p1uhs0_1247_412",
+    "sb9_p1uhs0_1247_413",
+    "sb9_p1uhs0_1247_414",
+    "sb9_p1uhs0_1247_415",
+    "sb9_p1uhs0_1247_416",
+    "sb9_p1uhs0_1247_417",
+    "sb9_p1uhs0_1247_418",
+    "sb9_p1uhs0_1247_419",
+    "sb9_p1uhs0_1247_420"
+  ],
+  "excluded_upstream_transformers": [
+    "sb9_p1uhs0_1247_trans_263",
+    "sb9_p1uhs0_1247_trans_264"
+  ],
+  "parent_sha256": "9d6ed48d0734522bc69a62e98f2d5bfc8c79a25f872ac998b7b8b769504c01b5",
+  "schema_sha256": "74d6c6de3637d52e42a26c4cb0584f51df70d69f360b236cf5e23afaf7669462",
+  "tellegen_binary_sha256": "a697ee38c9f2adfe69e0d108b37cb041ae935f7eb5580c5ef215787f094aa0e1",
+  "python_dependencies": {
+    "OpenDSSDirect.py": "0.9.4",
+    "jsonschema": "4.26.0",
+    "numpy": "2.5.3"
+  }
+}
