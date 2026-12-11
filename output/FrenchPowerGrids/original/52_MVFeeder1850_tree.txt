@@ -2,14 +2,14 @@
 
 52_R.YON (SRC)
 └── 52_MVLV040387
-    ├── [52_MVLV040387_Transformer: Dyn11 20.0kV/400V]── → Section 1: 52_MVLV040387_Transformer  (5 buses, 8 loads)
+    ├── [52_MVLV040387_Transformer: Dyn11 20.0kV/400V (52_MVLV040387→52_MVLV040387_LV)]── → Section 1: 52_MVLV040387_Transformer  (5 buses, 8 loads)
     └── 52_MVLV104849
         ├── 52_MVLV052668 (L5,L6)
         │   └── 52_MVLV100163
         │       ├── 52_MVLV052613 (L3,L4)
         │       │   └── 52_MVLV020448 (L1,L2)
-        │       └── [52_MVLV100163_Transformer: Dyn11 20.0kV/400V]── → Section 3: 52_MVLV100163_Transformer  (11 buses, 20 loads)
-        └── [52_MVLV104849_Transformer: Dyn11 20.0kV/400V]── → Section 2: 52_MVLV104849_Transformer  (21 buses, 40 loads)
+        │       └── [52_MVLV100163_Transformer: Dyn11 20.0kV/400V (52_MVLV100163→52_MVLV100163_LV)]── → Section 3: 52_MVLV100163_Transformer  (11 buses, 20 loads)
+        └── [52_MVLV104849_Transformer: Dyn11 20.0kV/400V (52_MVLV104849→52_MVLV104849_LV)]── → Section 2: 52_MVLV104849_Transformer  (21 buses, 40 loads)
 
 Loads (6 total):
   L1 = 52_MVLV020448_consumption 800.66 kW  DELTA  terminals: 1,2,3
@@ -20,7 +20,7 @@ Loads (6 total):
   L6 = 52_MVLV052668_production    0.0 kW  DELTA  terminals: 1,2,3
 
 ────────────────────────────────────────────────────────────
-# Section 1: 52_MVLV040387_Transformer  (52_MVLV040387_Transformer: Dyn11 20.0kV/400V,  5 buses)
+# Section 1: 52_MVLV040387_Transformer  (52_MVLV040387_Transformer: Dyn11 20.0kV/400V (52_MVLV040387→52_MVLV040387_LV),  5 buses)
 
 52_MVLV040387_LV
 ├── 52_LVBus964450 (L1,L2)
@@ -39,7 +39,7 @@ Loads (8 total):
   L8 = 52_LVBus964454_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 2: 52_MVLV104849_Transformer  (52_MVLV104849_Transformer: Dyn11 20.0kV/400V,  21 buses)
+# Section 2: 52_MVLV104849_Transformer  (52_MVLV104849_Transformer: Dyn11 20.0kV/400V (52_MVLV104849→52_MVLV104849_LV),  21 buses)
 
 52_MVLV104849_LV
 ├── 52_LVBus964471 (L1,L2)
@@ -106,7 +106,7 @@ Loads (40 total):
   L40 = 52_LVBus964496_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 3: 52_MVLV100163_Transformer  (52_MVLV100163_Transformer: Dyn11 20.0kV/400V,  11 buses)
+# Section 3: 52_MVLV100163_Transformer  (52_MVLV100163_Transformer: Dyn11 20.0kV/400V (52_MVLV100163→52_MVLV100163_LV),  11 buses)
 
 52_MVLV100163_LV
 ├── 52_LVBus964456 (L3,L4)

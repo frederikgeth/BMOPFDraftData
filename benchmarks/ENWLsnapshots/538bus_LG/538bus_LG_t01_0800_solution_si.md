@@ -1,12 +1,45 @@
 # BMOPF Solution Profile: Unnamed Network
 
-**Generated:** 2026-07-04 11:46:36  
+**Generated:** 2026-12-12 07:16:17  
 **Status:** `LOCALLY_SOLVED`  
-**Objective:** 166155.5678  
-**Solve time:** 0.743 s  
-**Findings:** 0 errors · 302 warnings · 2 info  
+**Objective:** 166.1556  
+**Solve time:** 0.25 s  
+**Findings:** 0 errors · 302 warnings · 304 info  
 
 ---
+
+## Verdict
+
+**checks passed.** Primal feasibility: all assessed checks pass; objective: passed; optimality evidence: local screens; case binding: matched. 2152 of 2152 terminal balances assessed; 4296 of 4296 line end currents assessed; 609 of 609 device coil powers assessed.
+
+Solver's claim: `LOCALLY_SOLVED`, primal status `FEASIBLE_POINT`.
+
+| Check | Outcome | Rows assessed | Worst location | Residual | Tolerance |
+|-------|---------|---------------|----------------|---------:|----------:|
+| declared bounds and ratings | passed |  |  |  |  |
+| source and ground references | passed |  |  |  |  |
+| result consistency | passed |  |  |  |  |
+| load setpoints and models | passed |  |  |  |  |
+| aggregate power balance | passed |  |  |  |  |
+| dc network | not applicable |  |  |  |  |
+| terminal kcl | passed | 2152 of 2152 | bus '3337' terminal 'a' | 5.48e-10 A | 1.57 A |
+| ideal connections | not applicable |  |  |  |  |
+| open switches | not applicable |  |  |  |  |
+| line end currents | passed | 4296 of 4296 | line 'line4998' conductor 'a' (fr end) | 5.25e-12 A | 0.0317 A |
+| device power | passed | 609 of 609 | load 'load109' coil 'b' | 0.0 VA | 1.0 VA |
+| objective value | passed |  | objective | 0.0 objective units | 0.000166 objective units |
+
+- *dc network*: the case has nothing for this check
+- *ideal connections*: the case has no ideal connections
+- *open switches*: the case has no open switch conductors
+
+Optimality evidence: local screens.
+Case binding: matched.
+
+**Not assessed:** reported_transformer_winding_currents, independent_loss_reconstruction, complete_limit_coverage, stationarity, global_optimality  
+**Not applicable:** dc_network, ideal_connections, open_switches  
+
+No entry here is a certificate: each check holds at the tolerances of `results[:verdict]["tolerances"]`, and the candidate is not proved feasible.
 
 ## 1. Solution Summary
 
@@ -587,626 +620,1229 @@ Per-unit magnitudes are relative to each zone's own voltage base; volts are not 
 
 | Metric | Value |
 |--------|-------|
-| Variables | 10424 |
-| Equality constraints | 10122 |
-| Inequality constraints | 1208 |
-| Degrees of freedom | 302 |
-| Active (binding) constraints | 604 |
-| Genuine OPF (something binds) | true |
-| Strictly complementary | true |
-| Weakly-active (degenerate) | 0 |
-| Barrier iterations | 40 |
-| Solve time (s) | 0.7429189682006836 |
-| Max shadow price (SI) | 139000.0 |
+| Variables | 11028 |
+| Equality constraints | 11028 |
+| Inequality constraints | 1812 |
+| Variables minus equalities (count proxy) | 0 |
+| Active (binding) constraints | 0 |
+| Any assessed inequality binds | false |
+| Strict complementarity screen | true |
+| Weakly active inequalities | 0 |
+| Barrier iterations | 13 |
+| Solve time (s) | 0.24955010414123535 |
 
 ## 6. All Findings
 
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_261`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_261`  
-  IBR 'pv_261' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_261' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_92`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_92`  
   IBR 'pv_92' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_31`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_31`  
-  IBR 'pv_31' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_31' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_263`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_263`  
   IBR 'pv_263' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_262`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_262`  
-  IBR 'pv_262' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_262' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_11`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_11`  
-  IBR 'pv_11' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_11' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_54`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_54`  
   IBR 'pv_54' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_163`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_163`  
   IBR 'pv_163' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_227`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_227`  
   IBR 'pv_227' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_58`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_58`  
-  IBR 'pv_58' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_58' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_75`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_75`  
-  IBR 'pv_75' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_75' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_14`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_14`  
-  IBR 'pv_14' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_14' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_214`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_214`  
   IBR 'pv_214' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_197`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_197`  
   IBR 'pv_197' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_156`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_156`  
-  IBR 'pv_156' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_156' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_48`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_48`  
   IBR 'pv_48' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_225`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_225`  
   IBR 'pv_225' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_168`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_168`  
   IBR 'pv_168' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_300`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_300`  
   IBR 'pv_300' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_94`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_94`  
   IBR 'pv_94' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_2`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_2`  
   IBR 'pv_2' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_18`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_18`  
   IBR 'pv_18' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_144`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_144`  
-  IBR 'pv_144' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_144' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_281`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_281`  
-  IBR 'pv_281' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_281' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_153`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_153`  
   IBR 'pv_153' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_167`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_167`  
   IBR 'pv_167' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_178`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_178`  
   IBR 'pv_178' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_69`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_69`  
-  IBR 'pv_69' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_69' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_34`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_34`  
   IBR 'pv_34' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_172`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_172`  
-  IBR 'pv_172' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_172' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_224`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_224`  
   IBR 'pv_224' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_298`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_298`  
-  IBR 'pv_298' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_298' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_191`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_191`  
-  IBR 'pv_191' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_191' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_134`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_134`  
   IBR 'pv_134' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_175`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_175`  
-  IBR 'pv_175' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_175' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_26`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_26`  
   IBR 'pv_26' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_129`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_129`  
   IBR 'pv_129' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_269`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_269`  
   IBR 'pv_269' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_295`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_295`  
   IBR 'pv_295' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_265`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_265`  
   IBR 'pv_265' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_245`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_245`  
   IBR 'pv_245' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_56`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_56`  
   IBR 'pv_56' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_154`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_154`  
   IBR 'pv_154' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_122`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_122`  
   IBR 'pv_122' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_181`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_181`  
-  IBR 'pv_181' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_181' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_81`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_81`  
   IBR 'pv_81' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_101`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_101`  
   IBR 'pv_101' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_208`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_208`  
-  IBR 'pv_208' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_208' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_192`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_192`  
   IBR 'pv_192' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_89`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_89`  
   IBR 'pv_89' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_80`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_80`  
   IBR 'pv_80' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_36`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_36`  
   IBR 'pv_36' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_118`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_118`  
-  IBR 'pv_118' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_118' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_23`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_23`  
   IBR 'pv_23' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_232`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_232`  
   IBR 'pv_232' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_201`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_201`  
   IBR 'pv_201' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_287`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_287`  
-  IBR 'pv_287' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_287' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_164`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_164`  
   IBR 'pv_164' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_60`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_60`  
   IBR 'pv_60' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_133`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_133`  
-  IBR 'pv_133' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_133' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_138`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_138`  
-  IBR 'pv_138' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_138' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_187`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_187`  
   IBR 'pv_187' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_155`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_155`  
-  IBR 'pv_155' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_155' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_236`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_236`  
-  IBR 'pv_236' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_236' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_47`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_47`  
-  IBR 'pv_47' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_47' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_270`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_270`  
   IBR 'pv_270' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_251`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_251`  
   IBR 'pv_251' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_248`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_248`  
   IBR 'pv_248' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_24`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_24`  
   IBR 'pv_24' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_15`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_15`  
   IBR 'pv_15' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_250`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_250`  
-  IBR 'pv_250' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_250' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_190`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_190`  
-  IBR 'pv_190' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_190' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_220`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_220`  
   IBR 'pv_220' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_271`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_271`  
   IBR 'pv_271' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_198`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_198`  
-  IBR 'pv_198' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_198' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_73`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_73`  
   IBR 'pv_73' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_162`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_162`  
   IBR 'pv_162' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_43`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_43`  
   IBR 'pv_43' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_126`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_126`  
-  IBR 'pv_126' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_126' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_194`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_194`  
   IBR 'pv_194' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_77`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_77`  
   IBR 'pv_77' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_240`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_240`  
   IBR 'pv_240' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_196`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_196`  
-  IBR 'pv_196' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_196' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_286`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_286`  
   IBR 'pv_286' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_294`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_294`  
   IBR 'pv_294' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_93`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_93`  
-  IBR 'pv_93' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_93' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_87`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_87`  
   IBR 'pv_87' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_102`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_102`  
-  IBR 'pv_102' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_102' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_128`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_128`  
   IBR 'pv_128' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_241`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_241`  
-  IBR 'pv_241' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_241' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_59`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_59`  
   IBR 'pv_59' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_189`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_189`  
-  IBR 'pv_189' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_189' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_200`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_200`  
   IBR 'pv_200' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_165`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_165`  
   IBR 'pv_165' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_30`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_30`  
   IBR 'pv_30' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_176`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_176`  
-  IBR 'pv_176' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_176' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_218`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_218`  
   IBR 'pv_218' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_130`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_130`  
-  IBR 'pv_130' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_130' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_212`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_212`  
   IBR 'pv_212' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_96`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_96`  
-  IBR 'pv_96' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_96' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_117`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_117`  
-  IBR 'pv_117' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_117' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_38`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_38`  
   IBR 'pv_38' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_111`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_111`  
   IBR 'pv_111' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_51`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_51`  
-  IBR 'pv_51' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_51' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_254`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_254`  
   IBR 'pv_254' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_239`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_239`  
   IBR 'pv_239' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_27`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_27`  
-  IBR 'pv_27' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_27' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_292`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_292`  
   IBR 'pv_292' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_33`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_33`  
-  IBR 'pv_33' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_33' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_78`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_78`  
   IBR 'pv_78' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_32`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_32`  
   IBR 'pv_32' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_7`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_7`  
-  IBR 'pv_7' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_7' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_21`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_21`  
   IBR 'pv_21' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_210`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_210`  
   IBR 'pv_210' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_207`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_207`  
   IBR 'pv_207' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_115`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_115`  
   IBR 'pv_115' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_79`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_79`  
-  IBR 'pv_79' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_79' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_109`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_109`  
-  IBR 'pv_109' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_109' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_195`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_195`  
   IBR 'pv_195' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_297`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_297`  
   IBR 'pv_297' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_99`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_99`  
   IBR 'pv_99' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_204`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_204`  
   IBR 'pv_204' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_289`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_289`  
-  IBR 'pv_289' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_289' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_10`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_10`  
   IBR 'pv_10' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_40`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_40`  
-  IBR 'pv_40' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_40' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_125`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_125`  
-  IBR 'pv_125' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_125' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_222`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_222`  
-  IBR 'pv_222' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_222' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_104`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_104`  
-  IBR 'pv_104' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_104' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_70`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_70`  
   IBR 'pv_70' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_237`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_237`  
-  IBR 'pv_237' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_237' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_282`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_282`  
-  IBR 'pv_282' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_282' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_256`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_256`  
   IBR 'pv_256' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_61`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_61`  
-  IBR 'pv_61' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_61' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_49`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_49`  
-  IBR 'pv_49' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_49' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_285`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_285`  
   IBR 'pv_285' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_53`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_53`  
   IBR 'pv_53' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_231`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_231`  
-  IBR 'pv_231' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_231' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_90`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_90`  
-  IBR 'pv_90' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_90' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_17`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_17`  
-  IBR 'pv_17' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_17' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_64`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_64`  
-  IBR 'pv_64' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_64' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_103`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_103`  
   IBR 'pv_103' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_91`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_91`  
   IBR 'pv_91' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_259`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_259`  
-  IBR 'pv_259' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_259' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_66`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_66`  
-  IBR 'pv_66' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_66' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_108`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_108`  
   IBR 'pv_108' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_152`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_152`  
   IBR 'pv_152' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_119`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_119`  
   IBR 'pv_119' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_157`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_157`  
   IBR 'pv_157' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_302`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_302`  
   IBR 'pv_302' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_29`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_29`  
   IBR 'pv_29' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_199`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_199`  
-  IBR 'pv_199' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_199' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_266`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_266`  
   IBR 'pv_266' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_228`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_228`  
-  IBR 'pv_228' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_228' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_143`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_143`  
   IBR 'pv_143' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_3`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_3`  
-  IBR 'pv_3' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_3' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_160`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_160`  
   IBR 'pv_160' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_272`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_272`  
-  IBR 'pv_272' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_272' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_137`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_137`  
   IBR 'pv_137' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_233`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_233`  
-  IBR 'pv_233' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_233' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_107`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_107`  
   IBR 'pv_107' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_65`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_65`  
-  IBR 'pv_65' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_65' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_4`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_4`  
   IBR 'pv_4' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_291`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_291`  
-  IBR 'pv_291' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_291' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_123`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_123`  
   IBR 'pv_123' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_290`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_290`  
   IBR 'pv_290' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_301`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_301`  
   IBR 'pv_301' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_113`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_113`  
-  IBR 'pv_113' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_113' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_229`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_229`  
-  IBR 'pv_229' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_229' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_235`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_235`  
-  IBR 'pv_235' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_235' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_55`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_55`  
-  IBR 'pv_55' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_55' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_284`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_284`  
   IBR 'pv_284' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_268`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_268`  
-  IBR 'pv_268' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_268' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_57`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_57`  
   IBR 'pv_57' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_183`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_183`  
   IBR 'pv_183' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_68`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_68`  
   IBR 'pv_68' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_213`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_213`  
   IBR 'pv_213' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_62`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_62`  
-  IBR 'pv_62' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_62' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_252`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_252`  
-  IBR 'pv_252' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_252' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_170`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_170`  
   IBR 'pv_170' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_112`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_112`  
   IBR 'pv_112' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_88`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_88`  
   IBR 'pv_88' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_139`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_139`  
   IBR 'pv_139' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_149`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_149`  
   IBR 'pv_149' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_136`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_136`  
-  IBR 'pv_136' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_136' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_140`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_140`  
-  IBR 'pv_140' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_140' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_41`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_41`  
-  IBR 'pv_41' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_41' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_12`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_12`  
   IBR 'pv_12' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_193`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_193`  
-  IBR 'pv_193' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_193' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_85`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_85`  
   IBR 'pv_85' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_188`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_188`  
   IBR 'pv_188' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_203`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_203`  
   IBR 'pv_203' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_257`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_257`  
   IBR 'pv_257' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_264`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_264`  
   IBR 'pv_264' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_83`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_83`  
-  IBR 'pv_83' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_83' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_243`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_243`  
   IBR 'pv_243' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_253`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_253`  
   IBR 'pv_253' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_74`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_74`  
   IBR 'pv_74' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_1`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_1`  
-  IBR 'pv_1' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_1' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_249`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_249`  
-  IBR 'pv_249' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_249' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_127`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_127`  
   IBR 'pv_127' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_110`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_110`  
   IBR 'pv_110' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_158`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_158`  
   IBR 'pv_158' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_16`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_16`  
-  IBR 'pv_16' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_16' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_267`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_267`  
-  IBR 'pv_267' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_267' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_9`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_9`  
   IBR 'pv_9' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_45`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_45`  
   IBR 'pv_45' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_226`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_226`  
-  IBR 'pv_226' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_226' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_121`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_121`  
-  IBR 'pv_121' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_121' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_8`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_8`  
   IBR 'pv_8' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_185`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_185`  
   IBR 'pv_185' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_177`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_177`  
   IBR 'pv_177' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_97`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_97`  
   IBR 'pv_97' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_296`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_296`  
-  IBR 'pv_296' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_296' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_169`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_169`  
   IBR 'pv_169' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_209`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_209`  
   IBR 'pv_209' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_20`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_20`  
   IBR 'pv_20' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_95`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_95`  
   IBR 'pv_95' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_205`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_205`  
   IBR 'pv_205' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_288`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_288`  
   IBR 'pv_288' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_146`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_146`  
-  IBR 'pv_146' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_146' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_19`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_19`  
-  IBR 'pv_19' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_19' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_186`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_186`  
   IBR 'pv_186' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_82`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_82`  
   IBR 'pv_82' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_124`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_124`  
-  IBR 'pv_124' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_124' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_132`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_132`  
   IBR 'pv_132' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_67`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_67`  
-  IBR 'pv_67' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_67' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_142`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_142`  
   IBR 'pv_142' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_63`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_63`  
   IBR 'pv_63' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_145`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_145`  
   IBR 'pv_145' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_216`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_216`  
-  IBR 'pv_216' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_216' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_223`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_223`  
   IBR 'pv_223' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_244`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_244`  
   IBR 'pv_244' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_151`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_151`  
   IBR 'pv_151' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_141`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_141`  
   IBR 'pv_141' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_279`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_279`  
-  IBR 'pv_279' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_279' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_179`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_179`  
-  IBR 'pv_179' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_179' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_206`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_206`  
-  IBR 'pv_206' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_206' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_275`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_275`  
   IBR 'pv_275' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_180`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_180`  
   IBR 'pv_180' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_171`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_171`  
   IBR 'pv_171' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_114`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_114`  
   IBR 'pv_114' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_86`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_86`  
   IBR 'pv_86' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_37`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_37`  
   IBR 'pv_37' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_147`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_147`  
   IBR 'pv_147' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_22`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_22`  
-  IBR 'pv_22' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_22' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_238`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_238`  
   IBR 'pv_238' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_150`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_150`  
   IBR 'pv_150' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_247`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_247`  
   IBR 'pv_247' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_120`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_120`  
   IBR 'pv_120' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_260`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_260`  
   IBR 'pv_260' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_211`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_211`  
   IBR 'pv_211' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_46`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_46`  
-  IBR 'pv_46' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_46' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_39`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_39`  
-  IBR 'pv_39' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_39' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_100`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_100`  
   IBR 'pv_100' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_274`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_274`  
   IBR 'pv_274' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_25`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_25`  
   IBR 'pv_25' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_131`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_131`  
   IBR 'pv_131' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_277`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_277`  
   IBR 'pv_277' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_71`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_71`  
   IBR 'pv_71' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_276`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_276`  
   IBR 'pv_276' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_283`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_283`  
-  IBR 'pv_283' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_283' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_293`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_293`  
   IBR 'pv_293' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_242`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_242`  
   IBR 'pv_242' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_6`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_6`  
   IBR 'pv_6' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_234`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_234`  
-  IBR 'pv_234' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_234' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_173`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_173`  
   IBR 'pv_173' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_44`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_44`  
-  IBR 'pv_44' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_44' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_166`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_166`  
   IBR 'pv_166' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_215`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_215`  
   IBR 'pv_215' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_278`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_278`  
   IBR 'pv_278' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_13`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_13`  
-  IBR 'pv_13' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_13' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_299`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_299`  
-  IBR 'pv_299' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_299' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_5`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_5`  
-  IBR 'pv_5' phase 'c': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_5' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_184`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_184`  
-  IBR 'pv_184' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_184' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_219`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_219`  
   IBR 'pv_219' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_42`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_42`  
-  IBR 'pv_42' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_42' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_202`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_202`  
   IBR 'pv_202' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_273`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_273`  
   IBR 'pv_273' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_50`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_50`  
   IBR 'pv_50' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_52`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_52`  
   IBR 'pv_52' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_35`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_35`  
-  IBR 'pv_35' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_35' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_246`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_246`  
   IBR 'pv_246' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_116`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_116`  
-  IBR 'pv_116' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_116' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_106`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_106`  
   IBR 'pv_106' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_258`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_258`  
-  IBR 'pv_258' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_258' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_135`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_135`  
-  IBR 'pv_135' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_135' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_148`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_148`  
-  IBR 'pv_148' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_148' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_28`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_28`  
-  IBR 'pv_28' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_28' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_159`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_159`  
   IBR 'pv_159' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_84`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_84`  
   IBR 'pv_84' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_217`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_217`  
-  IBR 'pv_217' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_217' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_230`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_230`  
   IBR 'pv_230' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_98`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_98`  
-  IBR 'pv_98' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_98' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_255`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_255`  
-  IBR 'pv_255' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_255' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_72`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_72`  
   IBR 'pv_72' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_221`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_221`  
   IBR 'pv_221' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_174`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_174`  
   IBR 'pv_174' phase 'b': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_105`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_105`  
-  IBR 'pv_105' phase 'a': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_105' phase 'a': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_76`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_76`  
-  IBR 'pv_76' phase 'c': pg=-0.0 W is within 1 % of its P bound.
+  IBR 'pv_76' phase 'c': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_182`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_182`  
-  IBR 'pv_182' phase 'b': pg=0.0 W is within 1 % of its P bound.
+  IBR 'pv_182' phase 'b': pg=-0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_161`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_161`  
   IBR 'pv_161' phase 'a': pg=0.0 W is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_280`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_280`  
   IBR 'pv_280' phase 'b': pg=0.0 W is within 1 % of its P bound.
 - INFO `I.SOL.BINDING_SUMMARY`  
-  Solution bound summary: 0 violation(s), 0 active constraint(s). Voltage: 0V / 0A. Thermal: 0V / 0A. Generator: 0V / 0A.
+  Solution bound summary: 0 violation(s), 302 active constraint(s). Voltage: 0V / 0A. Thermal: 0V / 0A. Generator: 0V / 0A. IBR: 0V / 302A.
 - INFO `I.SOL.NEUTRAL_SHIFT`  
   Maximum neutral terminal voltage: 5.98 V at bus '6440' — reflects the neutral shift under unbalanced loading.
 

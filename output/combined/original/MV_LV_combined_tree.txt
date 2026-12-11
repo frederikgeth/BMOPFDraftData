@@ -20,10 +20,10 @@ b1726 (SRC)
             └── b712
                 └── [SW]── b479
                     └── b380
-                        └── [tx2059: Dyn0 11.0kV/433V]── → Section 1: tx2059  (245 buses, 121 loads)
+                        └── [tx2059: Dyn1 11.0kV/433V (b380→b255)]── → Section 1: tx2059  (245 buses, 121 loads)
 
 ────────────────────────────────────────────────────────────
-# Section 1: tx2059  (tx2059: Dyn0 11.0kV/433V,  245 buses)
+# Section 1: tx2059  (tx2059: Dyn1 11.0kV/433V (b380→b255),  245 buses)
 
 b255
 ├── b1350
@@ -194,7 +194,7 @@ Loads (121 total):
   … and 71 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 2: tx2677  (tx2677: Dyn0 11.0kV/433V,  205 buses)
+# Section 2: tx2677  (tx2677: Dyn1 11.0kV/433V (b1386→b1337),  205 buses)
 
 b1337
 ├── b1317
@@ -327,7 +327,7 @@ Loads (94 total):
   … and 44 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 3: tx3831  (tx3831: Dyn0 11.0kV/433V,  100 buses)
+# Section 3: tx3831  (tx3831: Dyn1 11.0kV/433V (b2234→b3041),  100 buses)
 
 b3041
 ├── b14
@@ -455,7 +455,7 @@ Loads (22 total):
   L22 = ld971_load_b       10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 4: tx215  (tx215: Dyn0 11.0kV/433V,  12 buses)
+# Section 4: tx215  (tx215: Dyn1 11.0kV/433V (b467→b1520),  12 buses)
 
 b1520
 └── b259
@@ -474,7 +474,7 @@ Loads (1 total):
   L1 = ld313_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 5: tx3676  (tx3676: Dyn0 11.0kV/433V,  14 buses)
+# Section 5: tx3676  (tx3676: Dyn1 11.0kV/433V (b548→b694),  14 buses)
 
 b694
 ├── b1969
@@ -496,7 +496,7 @@ Loads (2 total):
   L2 = ld535_load_b       10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 6: tx4258  (tx4258: Dyn0 11.0kV/433V,  20 buses)
+# Section 6: tx4258  (tx4258: Dyn1 11.0kV/433V (b784→b855),  20 buses)
 
 b855
 └── b1955
@@ -523,7 +523,7 @@ Loads (1 total):
   L1 = ld833_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 7: tx2458  (tx2458: Dyn0 11.0kV/433V,  14 buses)
+# Section 7: tx2458  (tx2458: Dyn1 11.0kV/433V (b2439→b2549),  14 buses)
 
 b2549
 ├── b2105
@@ -545,7 +545,7 @@ Loads (2 total):
   L2 = ld3812_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 8: tx4271  (tx4271: Dyn0 11.0kV/433V,  43 buses)
+# Section 8: tx4271  (tx4271: Dyn1 11.0kV/433V (b3198→b1522),  43 buses)
 
 b1522
 ├── b2252
@@ -601,7 +601,7 @@ Loads (7 total):
   L7 = ld4568_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 9: tx2831  (tx2831: Dyn0 11.0kV/433V,  13 buses)
+# Section 9: tx2831  (tx2831: Dyn1 11.0kV/433V (b325→b1090),  13 buses)
 
 b1090
 ├── b1438
@@ -621,7 +621,7 @@ Loads (1 total):
   L1 = ld4032_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 10: tx1840  (tx1840: Dyn0 11.0kV/433V,  26 buses)
+# Section 10: tx1840  (tx1840: Dyn1 11.0kV/433V (b2157→b2824),  26 buses)
 
 b2824
 └── b1699
@@ -657,7 +657,7 @@ Loads (4 total):
   L4 = ld3757_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 11: tx1108  (tx1108: Dyn0 11.0kV/433V,  315 buses)
+# Section 11: tx1108  (tx1108: Dyn1 11.0kV/433V (b271→b468),  315 buses)
 
 b468
 ├── b2518
@@ -842,7 +842,7 @@ Loads (151 total):
   … and 101 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 12: tx269  (tx269: Dyn0 11.0kV/433V,  279 buses)
+# Section 12: tx269  (tx269: Dyn1 11.0kV/433V (b3309→b451),  279 buses)
 
 b451
 ├── b1783
@@ -994,7 +994,7 @@ Loads (141 total):
   … and 91 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 13: tx3170  (tx3170: Dyn0 11.0kV/433V,  14 buses)
+# Section 13: tx3170  (tx3170: Dyn1 11.0kV/433V (b2577→b179),  14 buses)
 
 b179
 ├── b1989
@@ -1016,7 +1016,7 @@ Loads (2 total):
   L2 = ld3433_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 14: tx2187  (tx2187: Dyn0 11.0kV/433V,  223 buses)
+# Section 14: tx2187  (tx2187: Dyn1 11.0kV/433V (b185→b1862),  223 buses)
 
 b1862
 └── b2612
@@ -1195,7 +1195,7 @@ Loads (94 total):
   … and 44 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 15: tx4279  (tx4279: Dyn0 11.0kV/433V,  232 buses)
+# Section 15: tx4279  (tx4279: Dyn1 11.0kV/433V (b2995→b639),  232 buses)
 
 b639
 ├── b1448 (L86)
@@ -1323,7 +1323,7 @@ Loads (112 total):
   … and 62 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 16: tx2382  (tx2382: Dyn0 11.0kV/433V,  248 buses)
+# Section 16: tx2382  (tx2382: Dyn1 11.0kV/433V (b2268→b908),  248 buses)
 
 b908
 └── b1122
@@ -1451,7 +1451,7 @@ Loads (121 total):
   … and 71 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 17: tx2620  (tx2620: Dyn0 11.0kV/433V,  258 buses)
+# Section 17: tx2620  (tx2620: Dyn1 11.0kV/433V (b1690→b342),  258 buses)
 
 b342
 ├── b1097 (L31)
@@ -1575,7 +1575,7 @@ Loads (123 total):
   … and 73 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 18: tx3703  (tx3703: Dyn0 11.0kV/433V,  55 buses)
+# Section 18: tx3703  (tx3703: Dyn1 11.0kV/433V (b804→b641),  55 buses)
 
 b641
 ├── b2972
@@ -1648,7 +1648,7 @@ Loads (12 total):
   L12 = ld868_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 19: tx2615  (tx2615: Dyn0 11.0kV/433V,  90 buses)
+# Section 19: tx2615  (tx2615: Dyn1 11.0kV/433V (b2700→b3001),  90 buses)
 
 b3001
 └── b2340
@@ -1785,7 +1785,7 @@ Loads (41 total):
   L41 = ld998_load_c       10.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 20: tx1941  (tx1941: Dyn0 11.0kV/433V,  216 buses)
+# Section 20: tx1941  (tx1941: Dyn1 11.0kV/433V (b3125→b1041),  216 buses)
 
 b1041
 ├── b1187 (L17)
@@ -1909,7 +1909,7 @@ Loads (110 total):
   … and 60 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 21: tx3270  (tx3270: Dyn0 11.0kV/433V,  58 buses)
+# Section 21: tx3270  (tx3270: Dyn1 11.0kV/433V (b1504→b1080),  58 buses)
 
 b1080
 ├── b2165
@@ -1984,7 +1984,7 @@ Loads (11 total):
   L11 = ld4405_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 22: tx1902  (tx1902: Dyn0 11.0kV/433V,  17 buses)
+# Section 22: tx1902  (tx1902: Dyn1 11.0kV/433V (b2918→b915),  17 buses)
 
 b915
 └── b3199
@@ -2008,7 +2008,7 @@ Loads (1 total):
   L1 = ld826_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 23: tx848  (tx848: Dyn0 11.0kV/433V,  29 buses)
+# Section 23: tx848  (tx848: Dyn1 11.0kV/433V (b2407→b2581),  29 buses)
 
 b2581
 ├── b1382
@@ -2048,7 +2048,7 @@ Loads (5 total):
   L5 = ld4569_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 24: tx1632  (tx1632: Dyn0 11.0kV/433V,  80 buses)
+# Section 24: tx1632  (tx1632: Dyn1 11.0kV/433V (b212→b557),  80 buses)
 
 b557
 └── b722
@@ -2155,7 +2155,7 @@ Loads (21 total):
   L21 = ld986_load_b       10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 25: tx3913  (tx3913: Dyn0 11.0kV/415V,  25 buses)
+# Section 25: tx3913  (tx3913: Dyn1 11.0kV/415V (b598→b897),  25 buses)
 
 b897
 └── b554
@@ -2189,7 +2189,7 @@ Loads (3 total):
   L3 = ld3531_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 26: tx1257  (tx1257: Dyn0 11.0kV/433V,  13 buses)
+# Section 26: tx1257  (tx1257: Dyn1 11.0kV/433V (b2755→b395),  13 buses)
 
 b395
 ├── b560
@@ -2206,7 +2206,7 @@ b395
                 └── [SW]── b2715
 
 ────────────────────────────────────────────────────────────
-# Section 27: tx381  (tx381: Dyn0 11.0kV/433V,  13 buses)
+# Section 27: tx381  (tx381: Dyn1 11.0kV/433V (b2262→b1163),  13 buses)
 
 b1163
 ├── b1275
@@ -2223,12 +2223,12 @@ b1163
                 └── [SW]── b2032
 
 ────────────────────────────────────────────────────────────
-# Section 28: tx475  (tx475: Dyn0 11.0kV/433V,  1 buses)
+# Section 28: tx475  (tx475: Dyn1 11.0kV/433V (b2650→b2885),  1 buses)
 
 b2885
 
 ────────────────────────────────────────────────────────────
-# Section 29: tx377  (tx377: Dyn0 11.0kV/433V,  36 buses)
+# Section 29: tx377  (tx377: Dyn1 11.0kV/433V (b3271→b1609),  36 buses)
 
 b1609
 └── b1756
@@ -2271,7 +2271,7 @@ Loads (1 total):
   L1 = ld2827_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 30: tx1621  (tx1621: Dyn0 11.0kV/433V,  12 buses)
+# Section 30: tx1621  (tx1621: Dyn1 11.0kV/433V (b1569→b2161),  12 buses)
 
 b2161
 └── b2886
@@ -2290,7 +2290,7 @@ Loads (1 total):
   L1 = ld361_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 31: tx2177  (tx2177: Dyn0 11.0kV/433V,  15 buses)
+# Section 31: tx2177  (tx2177: Dyn1 11.0kV/433V (b3190→b1279),  15 buses)
 
 b1279
 ├── b1210
@@ -2314,7 +2314,7 @@ Loads (3 total):
   L3 = ld3571_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 32: tx3394  (tx3394: Dyn0 11.0kV/433V,  137 buses)
+# Section 32: tx3394  (tx3394: Dyn1 11.0kV/433V (b169→b921),  137 buses)
 
 b921
 ├── b138
@@ -2503,7 +2503,7 @@ Loads (46 total):
   L46 = ld838_load_c       10.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 33: tx1777  (tx1777: Dyn0 11.0kV/433V,  23 buses)
+# Section 33: tx1777  (tx1777: Dyn1 11.0kV/433V (b449→b1595),  23 buses)
 
 b1595
 ├── b194

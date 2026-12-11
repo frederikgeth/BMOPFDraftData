@@ -121,16 +121,19 @@ end
 # licence is inherited from the upstream dataset — see the License.md next to
 # each source directory. NOTE: the CSIRO MV/LV set is NonCommercial-ShareAlike;
 # derivatives must carry the same licence.
-const META_CSIRO_MVLV = Dict{String,Any}(
-    "source"    => "Realistic Australian Medium Voltage Feeder with Associated LV Feeders (CSIRO)",
-    "reference" => "Geth, Heidari, Clark, Lucas & Nimalsiri, 2025, DOI: 10.25919/ghnz-bk28",
-    "license"   => "CC-BY-NC-SA-4.0",
+# Uses only fields the draft schema declares for `meta` (it sets
+# `additionalProperties: false`); the citation is kept under `provenance`.
+_dataset_meta(name, doi, citation, license) = Dict{String,Any}(
+    "data_sources" => [Dict{String,Any}("name" => name, "doi" => doi, "format" => "OpenDSS")],
+    "provenance"   => Dict{String,Any}("citation" => citation),
+    "license"      => license,
 )
-const META_CSIRO_ENWL = Dict{String,Any}(
-    "source"    => "Four-wire low voltage power network dataset (CSIRO)",
-    "reference" => "Heidarihaei, Geth & Claeys, 2024, DOI: 10.25919/jaae-vc35",
-    "license"   => "CC-BY-4.0",
-)
+const META_CSIRO_MVLV = _dataset_meta(
+    "Realistic Australian Medium Voltage Feeder with Associated LV Feeders (CSIRO)",
+    "10.25919/ghnz-bk28", "Geth, Heidari, Clark, Lucas & Nimalsiri, 2025", "CC-BY-NC-SA-4.0")
+const META_CSIRO_ENWL = _dataset_meta(
+    "Four-wire low voltage power network dataset (CSIRO)",
+    "10.25919/jaae-vc35", "Heidarihaei, Geth & Claeys, 2024", "CC-BY-4.0")
 
 # ── LV: test/data/LV/<name>/Master.dss ───────────────────────────────────────
 lv_dir = joinpath(DATA_DIR, "LV")
@@ -195,11 +198,8 @@ if isdir(dsuite_dir)
         master = joinpath(dsuite_dir, key, "master_scaled.dss")
         isfile(master) || continue
         name = DSUITE_NAMES[key]
-        meta = Dict{String,Any}(
-            "source"    => "D-Suite Alpha v1.1",
-            "reference" => "M. Deakin, DOI: 10.25405/data.ncl.27175317",
-            "license"   => "CC-BY-4.0",
-        )
+        meta = _dataset_meta("D-Suite Alpha v1.1", "10.25405/data.ncl.27175317",
+                             "M. Deakin", "CC-BY-4.0")
         add_case!("DSuite", name, master, name; meta=meta)
     end
 end

@@ -1,10 +1,15 @@
 # BMOPF Network Summary: 75_MVFeeder4178
 
-**Generated:** 2026-10-01 23:34:29  
-**Findings:** 0 errors · 5 warnings · 115 info  
+**Generated:** 2026-12-12 07:25:58  
+**Findings:** 0 errors · 4 warnings · 12 info  
 **Convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 7 grounding point(s); symmetric π-only line model
 
 ---
+
+
+**Assessment coverage:** 2 assessed, 2 indeterminate, 0 skipped, 2 not applicable (of 6 tracked checks; not a validation score).
+- boundary distance: indeterminate for 7 of 8 galvanic zone(s) — unresolved boundary (7)
+- feeder threshold: indeterminate for 7 of 8 galvanic zone(s) — unresolved boundary (7)
 
 ## 1. Component Inventory
 
@@ -26,6 +31,8 @@
 
 **Voltage levels identified:** 2
 
+Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values are √3 times these values.
+
 | Level | Nominal | Buses | Lines | Loads | Generators |
 |-------|---------|------:|------:|------:|-----------:|
 | MV_11.8kV | 11.78 kV | 10 | 9 | 2 | 0 |
@@ -33,13 +40,13 @@
 
 **Transformer transitions:**
 
-- `75_MVLV127651_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `75_MVLV124161_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `75_MVLV159075_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `75_MVLV023730_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `75_MVLV025266_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `75_MVLV124162_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `75_MVLV158438_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
+- `75_MVLV127651_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `75_MVLV124161_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `75_MVLV159075_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `75_MVLV023730_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `75_MVLV025266_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `75_MVLV124162_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `75_MVLV158438_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
 
 ## 3. Connectivity & Topology
 
@@ -69,8 +76,6 @@ Galvanic zones: 8; zones with simple cycles: 0; zones incident to multiple isola
 |---|---|---:|---:|---:|---:|
 | 75_MVBus131911 | MV_11.8kV | 10 | 0 | 0 | 7 |
 
-Parallel line groups: 0. Classification counts: different_declared_fields=0, incomplete_terminal_map=0, same_declared_fields=0, terminal_map_disagreement=0.
-
 ### Mapped conductor paths
 
 650 declared bus terminals; 619 mapped line/closed-switch conductor edges; 31 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
@@ -84,6 +89,126 @@ inapplicable: No switch records.
 ### Switch-state mapped conductor paths
 
 inapplicable: No switch records.
+
+### Geographic evidence
+
+Bus coordinates: 165/165 complete longitude/latitude pairs; 0 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
+
+**Coordinate reference:** unspecified. Coordinate system is not confirmed as WGS84. Longitude/latitude fields may contain arbitrary x/y; bus meter distances remain indeterminate.
+
+Coordinate semantics: frame `nothing`, units `nothing`; 0 metric-eligible buses; 0 with reported accuracy.
+
+- `unavailable_network_frame`: 165 buses
+
+**Proximity:** indeterminate (no_eligible_coordinates); radius 1.0 m; unassessed near bus pairs; unassessed clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
+
+Partial observations: 0 near pairs; 0 candidate location pairs checked. Totals are unavailable.
+
+<details>
+<summary>Proximity inventory — no connectivity claim</summary>
+
+
+</details>
+
+> **Coordinate coverage:** 0 of 165 buses (0.0%) eligible for metric checks; **165 not eligible** for bus-distance checks.
+>
+> Frame: unspecified. Reported coordinate accuracy: 0 of 165 buses.
+>
+> Queue completeness covers applicable checks within search and capture limits. It does not cover excluded bus geometry or establish model correctness.
+
+Coordinate issue counts (may overlap): unavailable network frame: 165.
+
+**Cleanup review:** indeterminate (incomplete_scan_or_capture); 0 captured items in 0 exact review locations. Queue complete within scope: false.
+
+Reviewer dispositions are assertions with provenance, not validation or repairs. Resolved items remain visible. Unknown frames never become map coordinates.
+
+- Coverage `branch_spans`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `nearby_topology`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `route_defects`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `route_endpoints`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `route_overlaps`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `series_paths`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `source_intervals`: inapplicable (no_explicit_source_intervals); 0/0 observed candidates captured.
+
+
+Priority is an inspection order, not error probability. Impact counts refer only to identified subjects and directly attached loads.
+
+| Automated evidence category | Captured observations |
+| --- | ---: |
+| context only | 0 |
+| needs information | 0 |
+| review candidate | 0 |
+| data inconsistency | 0 |
+
+These are observation counts, not error counts. Confirmed issues are recorded separately as reviewer dispositions. Context alone does not imply a required correction.
+
+**Candidate index — 0 of 0 attention observations**
+
+Links lead to the detailed entries below. The display limit applies to both the index and details; JSON retains all captured items. Row numbers are navigation aids, not stable identities.
+
+**Needs inspection or information**
+
+
+Showing 0 of 0 attention observations; JSON retains all captured items.
+
+<details>
+<summary>Contextual observations — overlap alone is not an issue</summary>
+
+
+Showing 0 of 0 context observations; JSON retains all captured items.
+
+</details>
+
+<details>
+<summary>Underlying geometry and topology observations</summary>
+
+Candidates describe geometry and declared bus-level topology, not conductor continuity, duplicate circuits, intended connections or safe repairs. Open switches and transformer isolation may be intentional.
+
+- **branch_spans:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **nearby_topology:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+  - Observed component relations: ; 0 endpoint-like pairs.
+- **route_defects:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **route_endpoints:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **route_overlaps:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **series_paths:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **source_intervals:** inapplicable (no_explicit_source_intervals); unavailable candidates; 0 observed; counts include contextual evidence.
+
+Full terminal, switch, coordinate and branch evidence is retained in the JSON report. Unassessed: electrical_equivalence, automatic_repair, tolerant_partial_route_overlap, arbitrary_route_crossings.
+
+</details>
+
+Line routes: 0/157; 0 WGS84 routes match their bus endpoints.
+
+Exact coordinate coincidence: 7 groups containing 14 buses. Coordinate equality does not establish electrical connectivity, duplicate assets, or a need to merge buses. Context tags describe direct branch declarations only.
+
+- `75_MVLV023730`, `75_MVLV023730_LV`: transformer_ports
+- `75_MVLV025266`, `75_MVLV025266_LV`: transformer_ports
+- `75_MVLV124161`, `75_MVLV124161_LV`: transformer_ports
+- `75_MVLV124162`, `75_MVLV124162_LV`: transformer_ports
+- `75_MVLV127651`, `75_MVLV127651_LV`: transformer_ports
+
+| Voltage tier | Lines with length | Median length (m) | 99th percentile (m) | Maximum (m) |
+|---|---:|---:|---:|---:|
+| LV_236V | 148 | 42.7 | 227.7 | 302.5 |
+| MV_11.8kV | 9 | 385.4 | 872.8 | 872.8 |
+
+Longest lines relative to their voltage-tier 99th percentile:
+- `75_LVBranch0478024` (LV_236V): 302.5 m (1.3× tier p99)
+- `75_347392` (MV_11.8kV): 872.8 m (1.0× tier p99)
+- `75_LVBranch0517525` (LV_236V): 227.7 m (1.0× tier p99)
+- `75_LVBranch0411177` (LV_236V): 216.1 m (0.9× tier p99)
+- `75_LVBranch0118862` (LV_236V): 186.3 m (0.8× tier p99)
+
+Transformer extents: 0/7 assessed; 7 indeterminate; 0 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
+
+**Physical and electrical length context.** Physical length metadata takes precedence over declared electrical length. Regularized electrical length alone has no physical interpretation. Route agreement is internal consistency, not independent confirmation of surveyed geometry.
+
+| Comparison | Passed | Failed | Indeterminate | Inapplicable |
+|---|---:|---:|---:|---:|
+| chord_check | 0 | 0 | 157 | 0 |
+| declared_physical_check | 0 | 0 | 0 | 157 |
+| physical_route_check | 0 | 0 | 0 | 157 |
+| route_length_check | 0 | 0 | 0 | 157 |
 
 > 🟡 **[W.CONN.DANGLING]** 1 bus(es) are degree-1 with no attached load, generator, shunt, capacitor, ibr, or source.
 
@@ -116,109 +241,14 @@ inapplicable: No switch records.
 |-----------|-----|-----|----|---|
 | s_rating | 176000.0 | 440000.0 | 0.353 | 7 |
 
-> 🟡 **[W.DIV.LOAD_SYMMETRIC]** 179 of 298 loads share identical (p_nom, q_nom) — possible copy-paste symmetry.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697250_consumption' has phase imbalance of 211.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697230_consumption' has phase imbalance of 88.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697150_consumption' has phase imbalance of 183.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697141_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697120_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697274_consumption' has phase imbalance of 122.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697277_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697134_consumption' has phase imbalance of 32.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697280_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697272_consumption' has phase imbalance of 152.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697191_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697273_consumption' has phase imbalance of 279.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697132_consumption' has phase imbalance of 258.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697283_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697275_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697127_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697192_consumption' has phase imbalance of 193.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697131_consumption' has phase imbalance of 53.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697259_consumption' has phase imbalance of 216.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697232_consumption' has phase imbalance of 236.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697268_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697145_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697126_consumption' has phase imbalance of 183.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697185_consumption' has phase imbalance of 277.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697143_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697213_consumption' has phase imbalance of 237.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697144_consumption' has phase imbalance of 185.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697227_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697142_consumption' has phase imbalance of 182.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697252_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697256_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697130_consumption' has phase imbalance of 52.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697205_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697276_consumption' has phase imbalance of 215.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697271_consumption' has phase imbalance of 263.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697203_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697254_consumption' has phase imbalance of 238.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697201_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697262_consumption' has phase imbalance of 259.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697234_consumption' has phase imbalance of 174.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697285_consumption' has phase imbalance of 160.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697119_consumption' has phase imbalance of 73.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697137_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697248_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697279_consumption' has phase imbalance of 195.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697212_consumption' has phase imbalance of 144.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697181_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697211_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697124_consumption' has phase imbalance of 185.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697221_consumption' has phase imbalance of 238.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697229_consumption' has phase imbalance of 281.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697180_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697138_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697196_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697266_consumption' has phase imbalance of 222.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697178_consumption' has phase imbalance of 262.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697247_consumption' has phase imbalance of 178.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697140_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697117_consumption' has phase imbalance of 56.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697184_consumption' has phase imbalance of 218.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697159_consumption' has phase imbalance of 126.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697257_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697237_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697129_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697235_consumption' has phase imbalance of 105.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697200_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697147_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697118_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697216_consumption' has phase imbalance of 45.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697123_consumption' has phase imbalance of 65.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697231_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697125_consumption' has phase imbalance of 238.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697158_consumption' has phase imbalance of 41.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697199_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697139_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697267_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697217_consumption' has phase imbalance of 50.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697148_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697228_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697236_consumption' has phase imbalance of 59.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697233_consumption' has phase imbalance of 226.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697258_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697287_consumption' has phase imbalance of 271.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697245_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697286_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697128_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697246_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697121_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697253_consumption' has phase imbalance of 37.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697206_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697133_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697284_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697251_consumption' has phase imbalance of 174.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697204_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697174_consumption' has phase imbalance of 45.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697177_consumption' has phase imbalance of 211.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697179_consumption' has phase imbalance of 107.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697278_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697189_consumption' has phase imbalance of 243.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697243_consumption' has phase imbalance of 216.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '75_LVBus1697269_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 298 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
+
+Load repetitions: 298 assessed loads, 119 distinct P/Q tuples, 179 excess repetitions; largest group 180, 1 repeated groups with 180 members. Excluded invalid/incomplete tuples: 0.
+
+- P=[0, 0, 0], Q=[0, 0, 0]: 180 loads; examples 75_LVBus1697117_production, 75_LVBus1697118_production, 75_LVBus1697119_production, 75_LVBus1697120_production, 75_LVBus1697121_production (member list truncated)
+
+> 🟡 **[W.DIV.LOAD_SYMMETRIC]** 298 assessed loads have 119 distinct ordered P/Q tuples and 179 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
+> 🔵 **[I.DIV.LOAD_IMBALANCE]** 101 load components raise I.DIV.LOAD_IMBALANCE (75_LVBus1697117_consumption, 75_LVBus1697118_consumption, 75_LVBus1697119_consumption, 75_LVBus1697120_consumption, 75_LVBus1697121_consumption, …). Example — Load '75_LVBus1697117_consumption' has an active-power setpoint spread of 679.5 W across its phases, 56.7% of the mean setpoint magnitude.
+> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 298 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
 
 ## 5. Loading & Operational Summary
 
@@ -229,19 +259,34 @@ inapplicable: No switch records.
 | Total gen capacity | 0.0 W |
 | Generation/load ratio | 0.0% |
 
-**Transformer utilisation:**
 
-| ID | Rating | Loading (est.) |
-|----|--------|---------------:|
-| 75_MVLV127651_Transformer | 440.0 kVA | 25.5% |
-| 75_MVLV124161_Transformer | 176.0 kVA | 32.5% |
-| 75_MVLV159075_Transformer | 440.0 kVA | 38.7% |
+Transformer nameplate comparison (nominal load estimate):
+
+Radial component estimates (7):
+
+| ID | Nameplate | Nominal demand/nameplate (est.) |
+|---|---|---:|
 | 75_MVLV023730_Transformer | 440.0 kVA | 24.8% |
 | 75_MVLV025266_Transformer | 440.0 kVA | 28.7% |
+| 75_MVLV124161_Transformer | 176.0 kVA | 32.5% |
 | 75_MVLV124162_Transformer | 440.0 kVA | 22.6% |
+| 75_MVLV127651_Transformer | 440.0 kVA | 25.5% |
 | 75_MVLV158438_Transformer | 176.0 kVA | 18.8% |
+| 75_MVLV159075_Transformer | 440.0 kVA | 38.7% |
 
-> 🟡 **[W.OPS.IMPORT_DEPENDENT]** Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (0.68 MW).
+
+Farthest bus from the nearest supply boundary (declared line lengths; up to 10 zones):
+- 75_YDES: 4432.2 m (from the zone anchor: 4432.2 m)
+
+Supply-boundary distance unassessed for 7 zone(s): unresolved boundary (7). Supported boundaries: voltage sources and untapped two-port n-winding, single-phase, wye-delta and delta-wye transformers with consistent voltage bases.
+
+Zones with several transformers attached: 1. Only ports with a source beyond them can supply the zone; two or more such ports mean parallel supply worth reviewing.
+- 75_YDES: 10 buses, 2 loads, 7 transformers; voltage band MV; ports with a source beyond: 0, load side: 7, unresolved: 0.
+    delta_wye/75_MVLV023730_Transformer winding 1 at 75_MVLV023730: no source beyond (load side) — no independent voltage source path
+    delta_wye/75_MVLV025266_Transformer winding 1 at 75_MVLV025266: no source beyond (load side) — no independent voltage source path
+    delta_wye/75_MVLV124161_Transformer winding 1 at 75_MVLV124161: no source beyond (load side) — no independent voltage source path
+    delta_wye/75_MVLV124162_Transformer winding 1 at 75_MVLV124162: no source beyond (load side) — no independent voltage source path
+    delta_wye/75_MVLV127651_Transformer winding 1 at 75_MVLV127651: no source beyond (load side) — no independent voltage source path
 
 ## 6. Infeasibility Pre-flight
 
@@ -249,14 +294,30 @@ inapplicable: No switch records.
 |-------|--------|
 | Import dependent | true |
 | Constraint conflicts | 0 |
-| Buses without voltage bounds | 165 |
-| Single point of failure | true |
+| Buses without voltage bounds | 0 |
+| Modeled voltage sources | 1 |
 | TPIA status | not_run |
 
-> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 165 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-> 🔵 **[I.PRE.SINGLE_SOURCE]** Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
+**Nominal transformer coil headroom (estimate):**
+
+At each load's nominal voltage; losses, mutual coupling and neutral displacement omitted. Signed P/Q are summed per coil. This is not a feasibility or infeasibility certificate.
+
+| Transformer | Coil (from) | Nominal S (VA) | Cap (VA) | Headroom (VA) |
+|---|---|---:|---:|---:|
+| 75_MVLV023730_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 75_MVLV025266_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 75_MVLV124161_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 75_MVLV124162_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 75_MVLV127651_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 75_MVLV158438_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 75_MVLV159075_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+
+> 🔵 **[I.PRE.XFMR_COIL_UNASSESSED]** Nominal coil headroom is unassessed for 7 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
 
 ## 7. Provenance & Model Conventions
+
+
+Three-wire linecode patterns (hints, not history): 1 no pattern. See the matching INFO findings.
 
 **Inferred convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 7 grounding point(s); symmetric π-only line model
 
@@ -293,21 +354,20 @@ inapplicable: No switch records.
 
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
-| 11.78 kV | 10 | ≤3-wire | none | 0 | isolated |
-| 236.0 V | 28 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 24 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 17 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 19 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 25 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 14 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 28 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
+| 11.78 kV | 10 | 3-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 28 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 24 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 17 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 19 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 25 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 14 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 28 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
 
-> 🔵 **[I.PROV.SEQ_DERIVED]** 1 linecode(s) have exactly balanced impedance matrices (equal self, equal mutual entries) — likely constructed from sequence parameters (r1,x1,r0,x0) or a transposition assumption, not from conductor geometry: T_AL_70.
-> 🔵 **[I.PROV.DECOUPLED_PHASES]** 1 linecode(s) have zero mutual coupling (diagonal impedance matrix) — positive-sequence-only data; the phases decouple into independent single-phase networks: U_AL_150.
-> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
-> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'T_AL_70' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+> 🔵 **[I.PROV.SEQ_DERIVED]** 1 linecode(s) have a balanced phase block and an explicit extra conductor. Sequence input materialized by a converter, separately supplied neutral parameters, transposition or physical symmetry can explain this. Inspect that conductor's coupling and grounding: T_AL_70.
+> 🔵 **[I.PROV.DECOUPLED_PHASES]** 1 linecode(s) have negligible mutual phase coupling, suggesting independent per-phase data. For their nearly uniform phase blocks, Z0 ≈ Z1; review the return path. Check coordinates and source parameters: U_AL_150.
+> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'T_AL_70' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
 > 🔵 **[I.PROV.LINE_MODEL_UNIFORM]** All 3 line-model definition(s) use a single, consistent model: symmetric π. Every branch carries a symmetric π shunt — line charging is represented consistently across the network.
-> 🔵 **[I.PROV.IMPEDANCE_TRANSFORM_KR]** 1 three-wire linecode(s) match the impedance signature of Kron reduction — neutral row/column eliminated from the original four-wire Carson impedance matrix via Schur complement. Exact when every neutral is perfectly grounded; approximate with finite grounding. Zero-sequence behaviour is not captured by the three-wire representation.: U_AL_150.
 
 ## 8. Spec Conformance & Benchmark Readiness
 
@@ -328,7 +388,8 @@ inapplicable: No switch records.
 |---------------------|------:|
 | Objective well-posed | false |
 | Only slack generation | false |
-| Buses with \|V\| bounds | 0.0% |
+| Buses with any \|V\| bound | 100.0% |
+| Buses with v\_min/v\_max (phase-to-ground) | 0.0% |
 | Buses with vpn / vpp / vpos bounds | 155 / 10 / 0 |
 | Lines with thermal limits | 100.0% |
 | Generators with no DOF (p\_min≈p\_max) | 0 |
@@ -339,258 +400,119 @@ inapplicable: No switch records.
 **Augmentation needed:**
 
 - no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs
-- no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground)
 
-> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground).
+> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs.
 > 🔵 **[I.BENCH.LOAD_ZERO_PNOM]** 180 load(s) have p_nom = 0 on all phases — these loads impose no real power demand: 75_LVBus1697117_production, 75_LVBus1697118_production, 75_LVBus1697119_production, 75_LVBus1697120_production, 75_LVBus1697121_production, 75_LVBus1697123_production, 75_LVBus1697124_production, 75_LVBus1697125_production, 75_LVBus1697126_production, 75_LVBus1697127_production, 75_LVBus1697128_production, 75_LVBus1697129_production, 75_LVBus1697130_production, 75_LVBus1697131_production, 75_LVBus1697132_production, 75_LVBus1697133_production, 75_LVBus1697134_production, 75_LVBus1697135_consumption, 75_LVBus1697135_production, 75_LVBus1697137_production, 75_LVBus1697138_production, 75_LVBus1697139_production, 75_LVBus1697140_production, 75_LVBus1697141_production, 75_LVBus1697142_production, 75_LVBus1697143_production, 75_LVBus1697144_production, 75_LVBus1697145_production, 75_LVBus1697147_production, 75_LVBus1697148_production, 75_LVBus1697149_production, 75_LVBus1697150_production, 75_LVBus1697152_production, 75_LVBus1697153_consumption, 75_LVBus1697153_production, 75_LVBus1697154_consumption, 75_LVBus1697154_production, 75_LVBus1697155_production, 75_LVBus1697156_consumption, 75_LVBus1697156_production, 75_LVBus1697158_production, 75_LVBus1697159_production, 75_LVBus1697161_consumption, 75_LVBus1697161_production, 75_LVBus1697162_production, 75_LVBus1697164_production, 75_LVBus1697165_consumption, 75_LVBus1697165_production, 75_LVBus1697166_production, 75_LVBus1697167_consumption, 75_LVBus1697167_production, 75_LVBus1697168_production, 75_LVBus1697169_consumption, 75_LVBus1697169_production, 75_LVBus1697171_consumption, 75_LVBus1697171_production, 75_LVBus1697172_production, 75_LVBus1697173_production, 75_LVBus1697174_production, 75_LVBus1697176_consumption, 75_LVBus1697176_production, 75_LVBus1697177_production, 75_LVBus1697178_production, 75_LVBus1697179_production, 75_LVBus1697180_production, 75_LVBus1697181_production, 75_LVBus1697182_consumption, 75_LVBus1697182_production, 75_LVBus1697184_production, 75_LVBus1697185_production, 75_LVBus1697186_consumption, 75_LVBus1697186_production, 75_LVBus1697187_consumption, 75_LVBus1697187_production, 75_LVBus1697189_production, 75_LVBus1697190_consumption, 75_LVBus1697190_production, 75_LVBus1697191_production, 75_LVBus1697192_production, 75_LVBus1697193_consumption, 75_LVBus1697193_production, 75_LVBus1697195_consumption, 75_LVBus1697195_production, 75_LVBus1697196_production, 75_LVBus1697198_consumption, 75_LVBus1697198_production, 75_LVBus1697199_production, 75_LVBus1697200_production, 75_LVBus1697201_production, 75_LVBus1697202_consumption, 75_LVBus1697202_production, 75_LVBus1697203_production, 75_LVBus1697204_production, 75_LVBus1697205_production, 75_LVBus1697206_production, 75_LVBus1697207_consumption, 75_LVBus1697207_production, 75_LVBus1697208_production, 75_LVBus1697209_production, 75_LVBus1697210_consumption, 75_LVBus1697210_production, 75_LVBus1697211_production, 75_LVBus1697212_production, 75_LVBus1697213_production, 75_LVBus1697215_consumption, 75_LVBus1697215_production, 75_LVBus1697216_production, 75_LVBus1697217_production, 75_LVBus1697218_consumption, 75_LVBus1697218_production, 75_LVBus1697220_consumption, 75_LVBus1697220_production, 75_LVBus1697221_production, 75_LVBus1697222_production, 75_LVBus1697224_consumption, 75_LVBus1697224_production, 75_LVBus1697225_consumption, 75_LVBus1697225_production, 75_LVBus1697226_consumption, 75_LVBus1697226_production, 75_LVBus1697227_production, 75_LVBus1697228_production, 75_LVBus1697229_production, 75_LVBus1697230_production, 75_LVBus1697231_production, 75_LVBus1697232_production, 75_LVBus1697233_production, 75_LVBus1697234_production, 75_LVBus1697235_production, 75_LVBus1697236_production, 75_LVBus1697237_production, 75_LVBus1697239_production, 75_LVBus1697241_consumption, 75_LVBus1697241_production, 75_LVBus1697243_production, 75_LVBus1697245_production, 75_LVBus1697246_production, 75_LVBus1697247_production, 75_LVBus1697248_production, 75_LVBus1697250_production, 75_LVBus1697251_production, 75_LVBus1697252_production, 75_LVBus1697253_production, 75_LVBus1697254_production, 75_LVBus1697256_production, 75_LVBus1697257_production, 75_LVBus1697258_production, 75_LVBus1697259_production, 75_LVBus1697261_consumption, 75_LVBus1697261_production, 75_LVBus1697262_production, 75_LVBus1697263_production, 75_LVBus1697265_consumption, 75_LVBus1697265_production, 75_LVBus1697266_production, 75_LVBus1697267_production, 75_LVBus1697268_production, 75_LVBus1697269_production, 75_LVBus1697270_production, 75_LVBus1697271_production, 75_LVBus1697272_production, 75_LVBus1697273_production, 75_LVBus1697274_production, 75_LVBus1697275_production, 75_LVBus1697276_production, 75_LVBus1697277_production, 75_LVBus1697278_production, 75_LVBus1697279_production, 75_LVBus1697280_production, 75_LVBus1697282_production, 75_LVBus1697283_production, 75_LVBus1697284_production, 75_LVBus1697285_production, 75_LVBus1697286_production, 75_LVBus1697287_production, 75_LVBus1697289_production, 75_LVBus1697290_consumption, 75_LVBus1697290_production, 75_MVLV005403_consumption, 75_MVLV005403_production.
 
 ## 9. Data Quality Summary
 
-**Total findings:** 120 (0 errors, 5 warnings, 115 info)
+**Total findings:** 16 (0 errors, 4 warnings, 12 info)
 
 ### 🟡 Warnings
 
 - **[W.CONN.DANGLING]** `bus`  
   1 bus(es) are degree-1 with no attached load, generator, shunt, capacitor, ibr, or source.
+
 - **[W.DIV.LOAD_SYMMETRIC]** `load`  
-  179 of 298 loads share identical (p_nom, q_nom) — possible copy-paste symmetry.
-- **[W.OPS.IMPORT_DEPENDENT]** `network`  
-  Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (0.68 MW).
+  298 assessed loads have 119 distinct ordered P/Q tuples and 179 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
+
 - **[W.CONV.TERMINAL_ROLES_INFERRED]** `network`  
-  No `terminal_conventions` block: phase/neutral/earth terminal roles were inferred from the naming convention (a terminal named "n"/"N" is neutral, all others phase). Declare `terminal_conventions` to make the classification explicit and self-documenting.
+  No terminal_conventions block: legacy bus-name inference is used where terminal names can be assessed.
+
 - **[W.RED.ZERO_LOADS]** `load`  
   180 load(s) have p_nom=0 and q_nom=0 — electrically inert.
 
+
 ### 🔵 Info
 
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697250_consumption`  
-  Load '75_LVBus1697250_consumption' has phase imbalance of 211.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697230_consumption`  
-  Load '75_LVBus1697230_consumption' has phase imbalance of 88.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697150_consumption`  
-  Load '75_LVBus1697150_consumption' has phase imbalance of 183.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697141_consumption`  
-  Load '75_LVBus1697141_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697120_consumption`  
-  Load '75_LVBus1697120_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697274_consumption`  
-  Load '75_LVBus1697274_consumption' has phase imbalance of 122.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697277_consumption`  
-  Load '75_LVBus1697277_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697134_consumption`  
-  Load '75_LVBus1697134_consumption' has phase imbalance of 32.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697280_consumption`  
-  Load '75_LVBus1697280_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697272_consumption`  
-  Load '75_LVBus1697272_consumption' has phase imbalance of 152.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697191_consumption`  
-  Load '75_LVBus1697191_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697273_consumption`  
-  Load '75_LVBus1697273_consumption' has phase imbalance of 279.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697132_consumption`  
-  Load '75_LVBus1697132_consumption' has phase imbalance of 258.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697283_consumption`  
-  Load '75_LVBus1697283_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697275_consumption`  
-  Load '75_LVBus1697275_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697127_consumption`  
-  Load '75_LVBus1697127_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697192_consumption`  
-  Load '75_LVBus1697192_consumption' has phase imbalance of 193.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697131_consumption`  
-  Load '75_LVBus1697131_consumption' has phase imbalance of 53.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697259_consumption`  
-  Load '75_LVBus1697259_consumption' has phase imbalance of 216.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697232_consumption`  
-  Load '75_LVBus1697232_consumption' has phase imbalance of 236.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697268_consumption`  
-  Load '75_LVBus1697268_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697145_consumption`  
-  Load '75_LVBus1697145_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697126_consumption`  
-  Load '75_LVBus1697126_consumption' has phase imbalance of 183.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697185_consumption`  
-  Load '75_LVBus1697185_consumption' has phase imbalance of 277.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697143_consumption`  
-  Load '75_LVBus1697143_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697213_consumption`  
-  Load '75_LVBus1697213_consumption' has phase imbalance of 237.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697144_consumption`  
-  Load '75_LVBus1697144_consumption' has phase imbalance of 185.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697227_consumption`  
-  Load '75_LVBus1697227_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697142_consumption`  
-  Load '75_LVBus1697142_consumption' has phase imbalance of 182.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697252_consumption`  
-  Load '75_LVBus1697252_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697256_consumption`  
-  Load '75_LVBus1697256_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697130_consumption`  
-  Load '75_LVBus1697130_consumption' has phase imbalance of 52.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697205_consumption`  
-  Load '75_LVBus1697205_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697276_consumption`  
-  Load '75_LVBus1697276_consumption' has phase imbalance of 215.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697271_consumption`  
-  Load '75_LVBus1697271_consumption' has phase imbalance of 263.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697203_consumption`  
-  Load '75_LVBus1697203_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697254_consumption`  
-  Load '75_LVBus1697254_consumption' has phase imbalance of 238.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697201_consumption`  
-  Load '75_LVBus1697201_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697262_consumption`  
-  Load '75_LVBus1697262_consumption' has phase imbalance of 259.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697234_consumption`  
-  Load '75_LVBus1697234_consumption' has phase imbalance of 174.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697285_consumption`  
-  Load '75_LVBus1697285_consumption' has phase imbalance of 160.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697119_consumption`  
-  Load '75_LVBus1697119_consumption' has phase imbalance of 73.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697137_consumption`  
-  Load '75_LVBus1697137_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697248_consumption`  
-  Load '75_LVBus1697248_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697279_consumption`  
-  Load '75_LVBus1697279_consumption' has phase imbalance of 195.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697212_consumption`  
-  Load '75_LVBus1697212_consumption' has phase imbalance of 144.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697181_consumption`  
-  Load '75_LVBus1697181_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697211_consumption`  
-  Load '75_LVBus1697211_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697124_consumption`  
-  Load '75_LVBus1697124_consumption' has phase imbalance of 185.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697221_consumption`  
-  Load '75_LVBus1697221_consumption' has phase imbalance of 238.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697229_consumption`  
-  Load '75_LVBus1697229_consumption' has phase imbalance of 281.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697180_consumption`  
-  Load '75_LVBus1697180_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697138_consumption`  
-  Load '75_LVBus1697138_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697196_consumption`  
-  Load '75_LVBus1697196_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697266_consumption`  
-  Load '75_LVBus1697266_consumption' has phase imbalance of 222.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697178_consumption`  
-  Load '75_LVBus1697178_consumption' has phase imbalance of 262.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697247_consumption`  
-  Load '75_LVBus1697247_consumption' has phase imbalance of 178.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697140_consumption`  
-  Load '75_LVBus1697140_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697117_consumption`  
-  Load '75_LVBus1697117_consumption' has phase imbalance of 56.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697184_consumption`  
-  Load '75_LVBus1697184_consumption' has phase imbalance of 218.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697159_consumption`  
-  Load '75_LVBus1697159_consumption' has phase imbalance of 126.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697257_consumption`  
-  Load '75_LVBus1697257_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697237_consumption`  
-  Load '75_LVBus1697237_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697129_consumption`  
-  Load '75_LVBus1697129_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697235_consumption`  
-  Load '75_LVBus1697235_consumption' has phase imbalance of 105.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697200_consumption`  
-  Load '75_LVBus1697200_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697147_consumption`  
-  Load '75_LVBus1697147_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697118_consumption`  
-  Load '75_LVBus1697118_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697216_consumption`  
-  Load '75_LVBus1697216_consumption' has phase imbalance of 45.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697123_consumption`  
-  Load '75_LVBus1697123_consumption' has phase imbalance of 65.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697231_consumption`  
-  Load '75_LVBus1697231_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697125_consumption`  
-  Load '75_LVBus1697125_consumption' has phase imbalance of 238.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697158_consumption`  
-  Load '75_LVBus1697158_consumption' has phase imbalance of 41.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697199_consumption`  
-  Load '75_LVBus1697199_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697139_consumption`  
-  Load '75_LVBus1697139_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697267_consumption`  
-  Load '75_LVBus1697267_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697217_consumption`  
-  Load '75_LVBus1697217_consumption' has phase imbalance of 50.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697148_consumption`  
-  Load '75_LVBus1697148_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697228_consumption`  
-  Load '75_LVBus1697228_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697236_consumption`  
-  Load '75_LVBus1697236_consumption' has phase imbalance of 59.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697233_consumption`  
-  Load '75_LVBus1697233_consumption' has phase imbalance of 226.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697258_consumption`  
-  Load '75_LVBus1697258_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697287_consumption`  
-  Load '75_LVBus1697287_consumption' has phase imbalance of 271.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697245_consumption`  
-  Load '75_LVBus1697245_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697286_consumption`  
-  Load '75_LVBus1697286_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697128_consumption`  
-  Load '75_LVBus1697128_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697246_consumption`  
-  Load '75_LVBus1697246_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697121_consumption`  
-  Load '75_LVBus1697121_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697253_consumption`  
-  Load '75_LVBus1697253_consumption' has phase imbalance of 37.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697206_consumption`  
-  Load '75_LVBus1697206_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697133_consumption`  
-  Load '75_LVBus1697133_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697284_consumption`  
-  Load '75_LVBus1697284_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697251_consumption`  
-  Load '75_LVBus1697251_consumption' has phase imbalance of 174.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697204_consumption`  
-  Load '75_LVBus1697204_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697174_consumption`  
-  Load '75_LVBus1697174_consumption' has phase imbalance of 45.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697177_consumption`  
-  Load '75_LVBus1697177_consumption' has phase imbalance of 211.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697179_consumption`  
-  Load '75_LVBus1697179_consumption' has phase imbalance of 107.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697278_consumption`  
-  Load '75_LVBus1697278_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697189_consumption`  
-  Load '75_LVBus1697189_consumption' has phase imbalance of 243.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697243_consumption`  
-  Load '75_LVBus1697243_consumption' has phase imbalance of 216.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `75_LVBus1697269_consumption`  
-  Load '75_LVBus1697269_consumption' has phase imbalance of 300.0%.
+- **[I.DIV.LOAD_IMBALANCE]** `load`  
+  101 load components raise I.DIV.LOAD_IMBALANCE (75_LVBus1697117_consumption, 75_LVBus1697118_consumption, 75_LVBus1697119_consumption, 75_LVBus1697120_consumption, 75_LVBus1697121_consumption, …). Example — Load '75_LVBus1697117_consumption' has an active-power setpoint spread of 679.5 W across its phases, 56.7% of the mean setpoint magnitude.
+
 - **[I.DIV.LOAD_UNIFORM_MODEL]** `load`  
-  All 298 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
+  All 298 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
+
 - **[I.PROV.SEQ_DERIVED]** `linecode`  
-  1 linecode(s) have exactly balanced impedance matrices (equal self, equal mutual entries) — likely constructed from sequence parameters (r1,x1,r0,x0) or a transposition assumption, not from conductor geometry: T_AL_70.
+  1 linecode(s) have a balanced phase block and an explicit extra conductor. Sequence input materialized by a converter, separately supplied neutral parameters, transposition or physical symmetry can explain this. Inspect that conductor's coupling and grounding: T_AL_70.
+
+  <details><summary>How to read this</summary>
+
+  **Likely meaning:**
+
+  - Sequence values can define the phase block of a larger matrix. A converter can materialize extra conductors from sequence input, or neutral parameters can be supplied separately; conductor count alone does not select the construction method.
+  - A transposition or phase-symmetry assumption averaged out the geometric coupling.
+
+  **Why it matters:**
+
+  - The inspected three-conductor series block contains no phase-pair geometric asymmetry. Coupling to additional conductors, grounding, shunts and other equipment can still create unbalance.
+  - 1 of these matrices retain conductors outside the inspected phase block. A neutral can remain explicit; inspect its coupling and grounding before drawing conclusions about phase-to-neutral unbalance or recovery.
+
+  **Other explanations:**
+
+  - A physically symmetric arrangement (e.g. trefoil or triplex cable) gives nearly this pattern.
+
+  **What to check:**
+
+  - Compare with the source sequence values, conductor geometry or transposition specification.
+  - For unbalance or neutral studies, inspect retained conductors and their coupling. Use geometry-based data (`compile_linecode` from `line_geometry`) when the omitted geometric asymmetry matters.
+
+  **Learn more:** [Sequence-derived matrices and Z₁/Z₀ recovery](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/) · [The line-impedance fidelity ladder](https://frederikgeth.github.io/BMOPFTools.jl/dev/semantic_modeling/#impedance-ladder)
+
+  *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
+
+  </details>
+
 - **[I.PROV.DECOUPLED_PHASES]** `linecode`  
-  1 linecode(s) have zero mutual coupling (diagonal impedance matrix) — positive-sequence-only data; the phases decouple into independent single-phase networks: U_AL_150.
+  1 linecode(s) have negligible mutual phase coupling, suggesting independent per-phase data. For their nearly uniform phase blocks, Z0 ≈ Z1; review the return path. Check coordinates and source parameters: U_AL_150.
+
+  <details><summary>How to read this</summary>
+
+  **Likely meaning:**
+
+  - Phase impedances may have been supplied independently without mutual series coupling; a positive-sequence-only diagonal is one common uniform case.
+
+  **Why it matters:**
+
+  - For this nearly uniform diagonal three-conductor block, Z0 and Z1 are approximately equal within the classifier tolerance. Review whether this simplification represents the intended return path; additional conductors and other network factors remain separate.
+
+  **Other explanations:**
+
+  - The entries may be sequence values (Z0, Z1, Z2) stored as if they were phase values.
+  - Coupling may be genuinely negligible, e.g. widely spaced single-core cables.
+  - A prior Schur reduction can also yield a diagonal block when its correction cancels the original mutual entries; this signature alone does not exclude Kron history.
+
+  **What to check:**
+
+  - Check whether the supplied entries are in phase or sequence coordinates; `compile_linecode` from `line_geometry` gives coupled phase-frame matrices when geometry is known.
+  - Shunts, transformers and connections can still couple phases; inspect them before treating the phases as independent networks.
+
+  **Learn more:** [7. The Fortescue transform vs sequence decoupling](https://frederikgeth.github.io/BMOPFTools.jl/dev/tutorial_grounding/) · [Impedance matrix invariants vs fingerprints](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/)
+
+  *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
+
+  </details>
+
 - **[I.PROV.SHUNT_CONDUCTANCE]** `U_AL_150_lv`  
-  Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+  Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+
 - **[I.PROV.SHUNT_CONDUCTANCE]** `T_AL_70`  
-  Linecode 'T_AL_70' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+  Linecode 'T_AL_70' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+
 - **[I.PROV.LINE_MODEL_UNIFORM]** `linecode`  
   All 3 line-model definition(s) use a single, consistent model: symmetric π. Every branch carries a symmetric π shunt — line charging is represented consistently across the network.
-- **[I.PROV.IMPEDANCE_TRANSFORM_KR]** `linecode`  
-  1 three-wire linecode(s) match the impedance signature of Kron reduction — neutral row/column eliminated from the original four-wire Carson impedance matrix via Schur complement. Exact when every neutral is perfectly grounded; approximate with finite grounding. Zero-sequence behaviour is not captured by the three-wire representation.: U_AL_150.
-- **[I.PRE.NO_VOLT_BOUNDS]** `bus`  
-  165 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-- **[I.PRE.SINGLE_SOURCE]** `network`  
-  Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
-- **[I.SCHEMA.UNKNOWN_FIELDS]** `top_level`  
-  (top-level) has field(s) not in the BMOPF schema: extras.
+
+- **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
+  Nominal coil headroom is unassessed for 7 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
+
 - **[I.RED.LOAD_SPARSE_PHASES]** `load`  
   78 WYE load(s) have one or more phases with p≈0 and q≈0 while other phases are active — consider splitting into per-phase SINGLE_PHASE loads to reduce model size: 75_LVBus1697118_consumption, 75_LVBus1697120_consumption, 75_LVBus1697121_consumption, 75_LVBus1697124_consumption, 75_LVBus1697125_consumption, 75_LVBus1697126_consumption, 75_LVBus1697127_consumption, 75_LVBus1697128_consumption, 75_LVBus1697129_consumption, 75_LVBus1697132_consumption, 75_LVBus1697133_consumption, 75_LVBus1697137_consumption, 75_LVBus1697138_consumption, 75_LVBus1697139_consumption, 75_LVBus1697140_consumption, 75_LVBus1697141_consumption, 75_LVBus1697142_consumption, 75_LVBus1697143_consumption, 75_LVBus1697144_consumption, 75_LVBus1697145_consumption, 75_LVBus1697147_consumption, 75_LVBus1697148_consumption, 75_LVBus1697177_consumption, 75_LVBus1697178_consumption, 75_LVBus1697180_consumption, 75_LVBus1697181_consumption, 75_LVBus1697184_consumption, 75_LVBus1697185_consumption, 75_LVBus1697189_consumption, 75_LVBus1697191_consumption, 75_LVBus1697196_consumption, 75_LVBus1697199_consumption, 75_LVBus1697200_consumption, 75_LVBus1697201_consumption, 75_LVBus1697203_consumption, 75_LVBus1697204_consumption, 75_LVBus1697205_consumption, 75_LVBus1697206_consumption, 75_LVBus1697211_consumption, 75_LVBus1697213_consumption, 75_LVBus1697221_consumption, 75_LVBus1697227_consumption, 75_LVBus1697228_consumption, 75_LVBus1697229_consumption, 75_LVBus1697231_consumption, 75_LVBus1697232_consumption, 75_LVBus1697233_consumption, 75_LVBus1697237_consumption, 75_LVBus1697243_consumption, 75_LVBus1697245_consumption, 75_LVBus1697246_consumption, 75_LVBus1697247_consumption, 75_LVBus1697248_consumption, 75_LVBus1697250_consumption, 75_LVBus1697251_consumption, 75_LVBus1697252_consumption, 75_LVBus1697254_consumption, 75_LVBus1697256_consumption, 75_LVBus1697257_consumption, 75_LVBus1697258_consumption, 75_LVBus1697259_consumption, 75_LVBus1697262_consumption, 75_LVBus1697266_consumption, 75_LVBus1697267_consumption, 75_LVBus1697268_consumption, 75_LVBus1697269_consumption, 75_LVBus1697272_consumption, 75_LVBus1697273_consumption, 75_LVBus1697275_consumption, 75_LVBus1697276_consumption, 75_LVBus1697277_consumption, 75_LVBus1697278_consumption, 75_LVBus1697279_consumption, 75_LVBus1697280_consumption, 75_LVBus1697283_consumption, 75_LVBus1697284_consumption, 75_LVBus1697286_consumption, 75_LVBus1697287_consumption.
+
 - **[I.RED.LOAD_MERGEABLE]** `load`  
   149 group(s) of loads (298 loads total) share the same bus, configuration and terminal_map — each group can be collapsed into a single load with summed setpoints.
+
 - **[I.BENCH.AUGMENTATION]** `network`  
-  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground).
+  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs.
+
 - **[I.BENCH.LOAD_ZERO_PNOM]** `load`  
   180 load(s) have p_nom = 0 on all phases — these loads impose no real power demand: 75_LVBus1697117_production, 75_LVBus1697118_production, 75_LVBus1697119_production, 75_LVBus1697120_production, 75_LVBus1697121_production, 75_LVBus1697123_production, 75_LVBus1697124_production, 75_LVBus1697125_production, 75_LVBus1697126_production, 75_LVBus1697127_production, 75_LVBus1697128_production, 75_LVBus1697129_production, 75_LVBus1697130_production, 75_LVBus1697131_production, 75_LVBus1697132_production, 75_LVBus1697133_production, 75_LVBus1697134_production, 75_LVBus1697135_consumption, 75_LVBus1697135_production, 75_LVBus1697137_production, 75_LVBus1697138_production, 75_LVBus1697139_production, 75_LVBus1697140_production, 75_LVBus1697141_production, 75_LVBus1697142_production, 75_LVBus1697143_production, 75_LVBus1697144_production, 75_LVBus1697145_production, 75_LVBus1697147_production, 75_LVBus1697148_production, 75_LVBus1697149_production, 75_LVBus1697150_production, 75_LVBus1697152_production, 75_LVBus1697153_consumption, 75_LVBus1697153_production, 75_LVBus1697154_consumption, 75_LVBus1697154_production, 75_LVBus1697155_production, 75_LVBus1697156_consumption, 75_LVBus1697156_production, 75_LVBus1697158_production, 75_LVBus1697159_production, 75_LVBus1697161_consumption, 75_LVBus1697161_production, 75_LVBus1697162_production, 75_LVBus1697164_production, 75_LVBus1697165_consumption, 75_LVBus1697165_production, 75_LVBus1697166_production, 75_LVBus1697167_consumption, 75_LVBus1697167_production, 75_LVBus1697168_production, 75_LVBus1697169_consumption, 75_LVBus1697169_production, 75_LVBus1697171_consumption, 75_LVBus1697171_production, 75_LVBus1697172_production, 75_LVBus1697173_production, 75_LVBus1697174_production, 75_LVBus1697176_consumption, 75_LVBus1697176_production, 75_LVBus1697177_production, 75_LVBus1697178_production, 75_LVBus1697179_production, 75_LVBus1697180_production, 75_LVBus1697181_production, 75_LVBus1697182_consumption, 75_LVBus1697182_production, 75_LVBus1697184_production, 75_LVBus1697185_production, 75_LVBus1697186_consumption, 75_LVBus1697186_production, 75_LVBus1697187_consumption, 75_LVBus1697187_production, 75_LVBus1697189_production, 75_LVBus1697190_consumption, 75_LVBus1697190_production, 75_LVBus1697191_production, 75_LVBus1697192_production, 75_LVBus1697193_consumption, 75_LVBus1697193_production, 75_LVBus1697195_consumption, 75_LVBus1697195_production, 75_LVBus1697196_production, 75_LVBus1697198_consumption, 75_LVBus1697198_production, 75_LVBus1697199_production, 75_LVBus1697200_production, 75_LVBus1697201_production, 75_LVBus1697202_consumption, 75_LVBus1697202_production, 75_LVBus1697203_production, 75_LVBus1697204_production, 75_LVBus1697205_production, 75_LVBus1697206_production, 75_LVBus1697207_consumption, 75_LVBus1697207_production, 75_LVBus1697208_production, 75_LVBus1697209_production, 75_LVBus1697210_consumption, 75_LVBus1697210_production, 75_LVBus1697211_production, 75_LVBus1697212_production, 75_LVBus1697213_production, 75_LVBus1697215_consumption, 75_LVBus1697215_production, 75_LVBus1697216_production, 75_LVBus1697217_production, 75_LVBus1697218_consumption, 75_LVBus1697218_production, 75_LVBus1697220_consumption, 75_LVBus1697220_production, 75_LVBus1697221_production, 75_LVBus1697222_production, 75_LVBus1697224_consumption, 75_LVBus1697224_production, 75_LVBus1697225_consumption, 75_LVBus1697225_production, 75_LVBus1697226_consumption, 75_LVBus1697226_production, 75_LVBus1697227_production, 75_LVBus1697228_production, 75_LVBus1697229_production, 75_LVBus1697230_production, 75_LVBus1697231_production, 75_LVBus1697232_production, 75_LVBus1697233_production, 75_LVBus1697234_production, 75_LVBus1697235_production, 75_LVBus1697236_production, 75_LVBus1697237_production, 75_LVBus1697239_production, 75_LVBus1697241_consumption, 75_LVBus1697241_production, 75_LVBus1697243_production, 75_LVBus1697245_production, 75_LVBus1697246_production, 75_LVBus1697247_production, 75_LVBus1697248_production, 75_LVBus1697250_production, 75_LVBus1697251_production, 75_LVBus1697252_production, 75_LVBus1697253_production, 75_LVBus1697254_production, 75_LVBus1697256_production, 75_LVBus1697257_production, 75_LVBus1697258_production, 75_LVBus1697259_production, 75_LVBus1697261_consumption, 75_LVBus1697261_production, 75_LVBus1697262_production, 75_LVBus1697263_production, 75_LVBus1697265_consumption, 75_LVBus1697265_production, 75_LVBus1697266_production, 75_LVBus1697267_production, 75_LVBus1697268_production, 75_LVBus1697269_production, 75_LVBus1697270_production, 75_LVBus1697271_production, 75_LVBus1697272_production, 75_LVBus1697273_production, 75_LVBus1697274_production, 75_LVBus1697275_production, 75_LVBus1697276_production, 75_LVBus1697277_production, 75_LVBus1697278_production, 75_LVBus1697279_production, 75_LVBus1697280_production, 75_LVBus1697282_production, 75_LVBus1697283_production, 75_LVBus1697284_production, 75_LVBus1697285_production, 75_LVBus1697286_production, 75_LVBus1697287_production, 75_LVBus1697289_production, 75_LVBus1697290_consumption, 75_LVBus1697290_production, 75_MVLV005403_consumption, 75_MVLV005403_production.
+
 

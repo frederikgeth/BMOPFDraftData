@@ -1,10 +1,15 @@
 # BMOPF Network Summary: 84_MVFeeder3744
 
-**Generated:** 2026-10-01 23:34:45  
-**Findings:** 0 errors · 5 warnings · 159 info  
+**Generated:** 2026-12-12 07:26:22  
+**Findings:** 0 errors · 4 warnings · 15 info  
 **Convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 24 grounding point(s); symmetric π-only line model
 
 ---
+
+
+**Assessment coverage:** 2 assessed, 2 indeterminate, 0 skipped, 2 not applicable (of 6 tracked checks; not a validation score).
+- boundary distance: indeterminate for 24 of 25 galvanic zone(s) — unresolved boundary (24)
+- feeder threshold: indeterminate for 24 of 25 galvanic zone(s) — unresolved boundary (24)
 
 ## 1. Component Inventory
 
@@ -26,6 +31,8 @@
 
 **Voltage levels identified:** 2
 
+Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values are √3 times these values.
+
 | Level | Nominal | Buses | Lines | Loads | Generators |
 |-------|---------|------:|------:|------:|-----------:|
 | MV_11.8kV | 11.78 kV | 30 | 29 | 6 | 0 |
@@ -33,30 +40,30 @@
 
 **Transformer transitions:**
 
-- `84_MVLV021262_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV115483_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV037894_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV055819_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV157593_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV065248_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV114776_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV079196_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV080021_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV006260_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV147270_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV148715_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV079132_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV054961_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV149045_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV152966_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV000846_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV019210_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV150288_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV115539_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV104873_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV095411_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV022335_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `84_MVLV104285_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
+- `84_MVLV021262_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV115483_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV037894_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV055819_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV157593_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV065248_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV114776_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV079196_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV080021_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV006260_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV147270_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV148715_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV079132_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV054961_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV149045_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV152966_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV000846_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV019210_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV150288_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV115539_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV104873_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV095411_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV022335_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `84_MVLV104285_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
 
 ## 3. Connectivity & Topology
 
@@ -86,8 +93,6 @@ Galvanic zones: 25; zones with simple cycles: 0; zones incident to multiple isol
 |---|---|---:|---:|---:|---:|
 | 84_MVBus092597 | MV_11.8kV | 30 | 0 | 0 | 24 |
 
-Parallel line groups: 0. Classification counts: different_declared_fields=0, incomplete_terminal_map=0, same_declared_fields=0, terminal_map_disagreement=0.
-
 ### Mapped conductor paths
 
 1362 declared bus terminals; 1263 mapped line/closed-switch conductor edges; 99 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
@@ -101,6 +106,126 @@ inapplicable: No switch records.
 ### Switch-state mapped conductor paths
 
 inapplicable: No switch records.
+
+### Geographic evidence
+
+Bus coordinates: 348/348 complete longitude/latitude pairs; 0 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
+
+**Coordinate reference:** unspecified. Coordinate system is not confirmed as WGS84. Longitude/latitude fields may contain arbitrary x/y; bus meter distances remain indeterminate.
+
+Coordinate semantics: frame `nothing`, units `nothing`; 0 metric-eligible buses; 0 with reported accuracy.
+
+- `unavailable_network_frame`: 348 buses
+
+**Proximity:** indeterminate (no_eligible_coordinates); radius 1.0 m; unassessed near bus pairs; unassessed clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
+
+Partial observations: 0 near pairs; 0 candidate location pairs checked. Totals are unavailable.
+
+<details>
+<summary>Proximity inventory — no connectivity claim</summary>
+
+
+</details>
+
+> **Coordinate coverage:** 0 of 348 buses (0.0%) eligible for metric checks; **348 not eligible** for bus-distance checks.
+>
+> Frame: unspecified. Reported coordinate accuracy: 0 of 348 buses.
+>
+> Queue completeness covers applicable checks within search and capture limits. It does not cover excluded bus geometry or establish model correctness.
+
+Coordinate issue counts (may overlap): unavailable network frame: 348.
+
+**Cleanup review:** indeterminate (incomplete_scan_or_capture); 0 captured items in 0 exact review locations. Queue complete within scope: false.
+
+Reviewer dispositions are assertions with provenance, not validation or repairs. Resolved items remain visible. Unknown frames never become map coordinates.
+
+- Coverage `branch_spans`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `nearby_topology`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `route_defects`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `route_endpoints`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `route_overlaps`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `series_paths`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `source_intervals`: inapplicable (no_explicit_source_intervals); 0/0 observed candidates captured.
+
+
+Priority is an inspection order, not error probability. Impact counts refer only to identified subjects and directly attached loads.
+
+| Automated evidence category | Captured observations |
+| --- | ---: |
+| context only | 0 |
+| needs information | 0 |
+| review candidate | 0 |
+| data inconsistency | 0 |
+
+These are observation counts, not error counts. Confirmed issues are recorded separately as reviewer dispositions. Context alone does not imply a required correction.
+
+**Candidate index — 0 of 0 attention observations**
+
+Links lead to the detailed entries below. The display limit applies to both the index and details; JSON retains all captured items. Row numbers are navigation aids, not stable identities.
+
+**Needs inspection or information**
+
+
+Showing 0 of 0 attention observations; JSON retains all captured items.
+
+<details>
+<summary>Contextual observations — overlap alone is not an issue</summary>
+
+
+Showing 0 of 0 context observations; JSON retains all captured items.
+
+</details>
+
+<details>
+<summary>Underlying geometry and topology observations</summary>
+
+Candidates describe geometry and declared bus-level topology, not conductor continuity, duplicate circuits, intended connections or safe repairs. Open switches and transformer isolation may be intentional.
+
+- **branch_spans:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **nearby_topology:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+  - Observed component relations: ; 0 endpoint-like pairs.
+- **route_defects:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **route_endpoints:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **route_overlaps:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **series_paths:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **source_intervals:** inapplicable (no_explicit_source_intervals); unavailable candidates; 0 observed; counts include contextual evidence.
+
+Full terminal, switch, coordinate and branch evidence is retained in the JSON report. Unassessed: electrical_equivalence, automatic_repair, tolerant_partial_route_overlap, arbitrary_route_crossings.
+
+</details>
+
+Line routes: 0/323; 0 WGS84 routes match their bus endpoints.
+
+Exact coordinate coincidence: 24 groups containing 48 buses. Coordinate equality does not establish electrical connectivity, duplicate assets, or a need to merge buses. Context tags describe direct branch declarations only.
+
+- `84_MVLV000846`, `84_MVLV000846_LV`: transformer_ports
+- `84_MVLV006260`, `84_MVLV006260_LV`: transformer_ports
+- `84_MVLV019210`, `84_MVLV019210_LV`: transformer_ports
+- `84_MVLV021262`, `84_MVLV021262_LV`: transformer_ports
+- `84_MVLV022335`, `84_MVLV022335_LV`: transformer_ports
+
+| Voltage tier | Lines with length | Median length (m) | 99th percentile (m) | Maximum (m) |
+|---|---:|---:|---:|---:|
+| LV_236V | 294 | 43.6 | 224.3 | 262.9 |
+| MV_11.8kV | 29 | 230.2 | 2558.7 | 2558.7 |
+
+Longest lines relative to their voltage-tier 99th percentile:
+- `84_LVBranch1599668` (LV_236V): 262.9 m (1.2× tier p99)
+- `84_LVBranch0170687` (LV_236V): 253.0 m (1.1× tier p99)
+- `84_LVBranch1164038` (LV_236V): 249.1 m (1.1× tier p99)
+- `84_356484` (MV_11.8kV): 2558.7 m (1.0× tier p99)
+- `84_LVBranch0826484` (LV_236V): 224.3 m (1.0× tier p99)
+
+Transformer extents: 0/24 assessed; 24 indeterminate; 0 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
+
+**Physical and electrical length context.** Physical length metadata takes precedence over declared electrical length. Regularized electrical length alone has no physical interpretation. Route agreement is internal consistency, not independent confirmation of surveyed geometry.
+
+| Comparison | Passed | Failed | Indeterminate | Inapplicable |
+|---|---:|---:|---:|---:|
+| chord_check | 0 | 0 | 323 | 0 |
+| declared_physical_check | 0 | 0 | 0 | 323 |
+| physical_route_check | 0 | 0 | 0 | 323 |
+| route_length_check | 0 | 0 | 0 | 323 |
 
 > 🟡 **[W.CONN.DANGLING]** 2 bus(es) are degree-1 with no attached load, generator, shunt, capacitor, ibr, or source.
 
@@ -133,152 +258,17 @@ inapplicable: No switch records.
 |-----------|-----|-----|----|---|
 | s_rating | 176000.0 | 2.2e6 | 0.818 | 24 |
 
-> 🟡 **[W.DIV.LOAD_SYMMETRIC]** 423 of 594 loads share identical (p_nom, q_nom) — possible copy-paste symmetry.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319407_consumption' has phase imbalance of 124.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2090790_consumption' has phase imbalance of 211.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319362_consumption' has phase imbalance of 46.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2144653_consumption' has phase imbalance of 227.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319258_consumption' has phase imbalance of 73.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319453_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319364_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319150_consumption' has phase imbalance of 72.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319401_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2192004_consumption' has phase imbalance of 214.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319199_consumption' has phase imbalance of 67.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319385_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319405_consumption' has phase imbalance of 71.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319277_consumption' has phase imbalance of 73.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319203_consumption' has phase imbalance of 37.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319228_consumption' has phase imbalance of 61.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319238_consumption' has phase imbalance of 90.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319221_consumption' has phase imbalance of 30.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319410_consumption' has phase imbalance of 42.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2090783_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319137_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319233_consumption' has phase imbalance of 248.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319302_consumption' has phase imbalance of 22.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319422_consumption' has phase imbalance of 231.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319517_consumption' has phase imbalance of 24.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2144652_consumption' has phase imbalance of 177.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319132_consumption' has phase imbalance of 40.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319267_consumption' has phase imbalance of 75.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319351_consumption' has phase imbalance of 235.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319209_consumption' has phase imbalance of 86.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319205_consumption' has phase imbalance of 94.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319180_consumption' has phase imbalance of 230.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319413_consumption' has phase imbalance of 223.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319433_consumption' has phase imbalance of 191.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319382_consumption' has phase imbalance of 32.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319215_consumption' has phase imbalance of 55.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2090787_consumption' has phase imbalance of 45.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319232_consumption' has phase imbalance of 201.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319315_consumption' has phase imbalance of 72.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319133_consumption' has phase imbalance of 67.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319288_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319234_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319188_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319386_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319435_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319408_consumption' has phase imbalance of 40.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319259_consumption' has phase imbalance of 162.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319391_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319426_consumption' has phase imbalance of 171.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319417_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319498_consumption' has phase imbalance of 53.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2090791_consumption' has phase imbalance of 51.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319378_consumption' has phase imbalance of 85.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2086353_consumption' has phase imbalance of 70.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319301_consumption' has phase imbalance of 40.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319355_consumption' has phase imbalance of 33.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319388_consumption' has phase imbalance of 64.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319293_consumption' has phase imbalance of 42.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2086354_consumption' has phase imbalance of 25.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319359_consumption' has phase imbalance of 161.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319434_consumption' has phase imbalance of 78.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319354_consumption' has phase imbalance of 233.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319443_consumption' has phase imbalance of 136.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319225_consumption' has phase imbalance of 55.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319295_consumption' has phase imbalance of 52.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319178_consumption' has phase imbalance of 121.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319402_consumption' has phase imbalance of 162.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319240_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319128_consumption' has phase imbalance of 50.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319384_consumption' has phase imbalance of 90.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319250_consumption' has phase imbalance of 116.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319356_consumption' has phase imbalance of 56.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319403_consumption' has phase imbalance of 116.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319201_consumption' has phase imbalance of 63.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319248_consumption' has phase imbalance of 161.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319235_consumption' has phase imbalance of 120.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319339_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319440_consumption' has phase imbalance of 128.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319412_consumption' has phase imbalance of 217.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319431_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2090788_consumption' has phase imbalance of 89.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319398_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319176_consumption' has phase imbalance of 200.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319337_consumption' has phase imbalance of 52.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319328_consumption' has phase imbalance of 20.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319196_consumption' has phase imbalance of 29.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319483_consumption' has phase imbalance of 62.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319122_consumption' has phase imbalance of 124.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2090789_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319419_consumption' has phase imbalance of 195.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319424_consumption' has phase imbalance of 173.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319125_consumption' has phase imbalance of 64.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319264_consumption' has phase imbalance of 34.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319266_consumption' has phase imbalance of 75.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319297_consumption' has phase imbalance of 45.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319375_consumption' has phase imbalance of 87.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319415_consumption' has phase imbalance of 125.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319310_consumption' has phase imbalance of 71.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319420_consumption' has phase imbalance of 197.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319469_consumption' has phase imbalance of 74.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319421_consumption' has phase imbalance of 58.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319174_consumption' has phase imbalance of 174.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319358_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319427_consumption' has phase imbalance of 161.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319409_consumption' has phase imbalance of 49.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319280_consumption' has phase imbalance of 44.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319471_consumption' has phase imbalance of 51.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319400_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2090784_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319191_consumption' has phase imbalance of 96.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319399_consumption' has phase imbalance of 58.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319352_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319490_consumption' has phase imbalance of 102.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319357_consumption' has phase imbalance of 222.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2090786_consumption' has phase imbalance of 185.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319230_consumption' has phase imbalance of 130.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319300_consumption' has phase imbalance of 36.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319331_consumption' has phase imbalance of 26.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319294_consumption' has phase imbalance of 54.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319154_consumption' has phase imbalance of 96.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319320_consumption' has phase imbalance of 60.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319229_consumption' has phase imbalance of 37.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319479_consumption' has phase imbalance of 52.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319223_consumption' has phase imbalance of 59.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2166677_consumption' has phase imbalance of 50.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319246_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319436_consumption' has phase imbalance of 294.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319464_consumption' has phase imbalance of 49.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319425_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319284_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319414_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319131_consumption' has phase imbalance of 87.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319211_consumption' has phase imbalance of 95.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319383_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319249_consumption' has phase imbalance of 202.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus2166678_consumption' has phase imbalance of 101.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319185_consumption' has phase imbalance of 26.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319418_consumption' has phase imbalance of 189.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319437_consumption' has phase imbalance of 196.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319257_consumption' has phase imbalance of 69.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '84_LVBus1319317_consumption' has phase imbalance of 61.2%.
-> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 594 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
-> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '84_SSGE7' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
-> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '84_LVBus1319269' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
-> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '84_LVBus1319156' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
+
+Load repetitions: 594 assessed loads, 171 distinct P/Q tuples, 423 excess repetitions; largest group 424, 1 repeated groups with 424 members. Excluded invalid/incomplete tuples: 0.
+
+- P=[0, 0, 0], Q=[0, 0, 0]: 424 loads; examples 84_LVBus1319119_consumption, 84_LVBus1319119_production, 84_LVBus1319120_consumption, 84_LVBus1319120_production, 84_LVBus1319121_consumption (member list truncated)
+
+> 🟡 **[W.DIV.LOAD_SYMMETRIC]** 594 assessed loads have 171 distinct ordered P/Q tuples and 423 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
+> 🔵 **[I.DIV.LOAD_IMBALANCE]** 141 load components raise I.DIV.LOAD_IMBALANCE (84_LVBus1319122_consumption, 84_LVBus1319125_consumption, 84_LVBus1319128_consumption, 84_LVBus1319131_consumption, 84_LVBus1319132_consumption, …). Example — Load '84_LVBus1319122_consumption' has an active-power setpoint spread of 4218.1 W across its phases, 124.9% of the mean setpoint magnitude.
+> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 594 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
+> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '84_SSGE7' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
+> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '84_LVBus1319269' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
+> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '84_LVBus1319156' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
 
 ## 5. Loading & Operational Summary
 
@@ -289,37 +279,51 @@ inapplicable: No switch records.
 | Total gen capacity | 0.0 W |
 | Generation/load ratio | 0.0% |
 
-**Transformer utilisation:**
 
-| ID | Rating | Loading (est.) |
-|----|--------|---------------:|
+Transformer nameplate comparison (nominal load estimate):
+
+Radial component estimates (24):
+
+| ID | Nameplate | Nominal demand/nameplate (est.) |
+|---|---|---:|
+| 84_MVLV000846_Transformer | 440.0 kVA | 35.3% |
+| 84_MVLV006260_Transformer | 440.0 kVA | 15.2% |
+| 84_MVLV019210_Transformer | 275.0 kVA | 14.2% |
 | 84_MVLV021262_Transformer | 275.0 kVA | 22.6% |
-| 84_MVLV115483_Transformer | 1.1 MVA | 29.9% |
+| 84_MVLV022335_Transformer | 693.0 kVA | 30.4% |
 | 84_MVLV037894_Transformer | 275.0 kVA | 29.6% |
+| 84_MVLV054961_Transformer | 440.0 kVA | 45.0% |
 | 84_MVLV055819_Transformer | 275.0 kVA | 32.3% |
-| 84_MVLV157593_Transformer | 176.0 kVA | 38.8% |
 | 84_MVLV065248_Transformer | 275.0 kVA | 11.6% |
-| 84_MVLV114776_Transformer | 275.0 kVA | 10.1% |
+| 84_MVLV079132_Transformer | 440.0 kVA | 28.1% |
 | 84_MVLV079196_Transformer | 693.0 kVA | 22.6% |
 | 84_MVLV080021_Transformer | 693.0 kVA | 22.6% |
-| 84_MVLV006260_Transformer | 440.0 kVA | 15.2% |
+| 84_MVLV095411_Transformer | 275.0 kVA | 17.8% |
+| 84_MVLV104285_Transformer | 440.0 kVA | 26.8% |
+| 84_MVLV104873_Transformer | 275.0 kVA | 51.3% |
+| 84_MVLV114776_Transformer | 275.0 kVA | 10.1% |
+| 84_MVLV115483_Transformer | 1.1 MVA | 29.9% |
+| 84_MVLV115539_Transformer | 2.2 MVA | 18.3% |
 | 84_MVLV147270_Transformer | 693.0 kVA | 36.3% |
 | 84_MVLV148715_Transformer | 693.0 kVA | 13.2% |
-| 84_MVLV079132_Transformer | 440.0 kVA | 28.1% |
-| 84_MVLV054961_Transformer | 440.0 kVA | 45.0% |
 | 84_MVLV149045_Transformer | 440.0 kVA | 41.9% |
-| 84_MVLV152966_Transformer | 275.0 kVA | 17.1% |
-| 84_MVLV000846_Transformer | 440.0 kVA | 35.3% |
-| 84_MVLV019210_Transformer | 275.0 kVA | 14.2% |
 | 84_MVLV150288_Transformer | 275.0 kVA | 20.4% |
-| 84_MVLV115539_Transformer | 2.2 MVA | 18.3% |
-| 84_MVLV104873_Transformer | 275.0 kVA | 51.3% |
-| 84_MVLV095411_Transformer | 275.0 kVA | 17.8% |
-| 84_MVLV022335_Transformer | 693.0 kVA | 30.4% |
-| 84_MVLV104285_Transformer | 440.0 kVA | 26.8% |
+| 84_MVLV152966_Transformer | 275.0 kVA | 17.1% |
+| 84_MVLV157593_Transformer | 176.0 kVA | 38.8% |
 
-> 🟡 **[W.OPS.IMPORT_DEPENDENT]** Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (3.33 MW).
-> 🔵 **[I.OPS.FEEDER_SHORT]** Galvanic zone anchored at bus '84_LVBus1319494' (LV, 0.24 kV) has an electrical reach of 5.9 m — shorter than typical for a LV feeder (30.0 m); electrically it is a stub/service drop rather than a feeder.
+
+Farthest bus from the nearest supply boundary (declared line lengths; up to 10 zones):
+- 84_SSGE7: 8347.3 m (from the zone anchor: 8347.3 m)
+
+Supply-boundary distance unassessed for 24 zone(s): unresolved boundary (24). Supported boundaries: voltage sources and untapped two-port n-winding, single-phase, wye-delta and delta-wye transformers with consistent voltage bases.
+
+Zones with several transformers attached: 1. Only ports with a source beyond them can supply the zone; two or more such ports mean parallel supply worth reviewing.
+- 84_SSGE7: 30 buses, 6 loads, 24 transformers; voltage band MV; ports with a source beyond: 0, load side: 24, unresolved: 0.
+    delta_wye/84_MVLV000846_Transformer winding 1 at 84_MVLV000846: no source beyond (load side) — no independent voltage source path
+    delta_wye/84_MVLV006260_Transformer winding 1 at 84_MVLV006260: no source beyond (load side) — no independent voltage source path
+    delta_wye/84_MVLV019210_Transformer winding 1 at 84_MVLV019210: no source beyond (load side) — no independent voltage source path
+    delta_wye/84_MVLV021262_Transformer winding 1 at 84_MVLV021262: no source beyond (load side) — no independent voltage source path
+    delta_wye/84_MVLV022335_Transformer winding 1 at 84_MVLV022335: no source beyond (load side) — no independent voltage source path
 
 ## 6. Infeasibility Pre-flight
 
@@ -327,14 +331,47 @@ inapplicable: No switch records.
 |-------|--------|
 | Import dependent | true |
 | Constraint conflicts | 0 |
-| Buses without voltage bounds | 348 |
-| Single point of failure | true |
+| Buses without voltage bounds | 0 |
+| Modeled voltage sources | 1 |
 | TPIA status | not_run |
 
-> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 348 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-> 🔵 **[I.PRE.SINGLE_SOURCE]** Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
+**Nominal transformer coil headroom (estimate):**
+
+At each load's nominal voltage; losses, mutual coupling and neutral displacement omitted. Signed P/Q are summed per coil. This is not a feasibility or infeasibility certificate.
+
+| Transformer | Coil (from) | Nominal S (VA) | Cap (VA) | Headroom (VA) |
+|---|---|---:|---:|---:|
+| 84_MVLV000846_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV006260_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV019210_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV021262_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV022335_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV037894_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV054961_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV055819_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV065248_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV079132_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV079196_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV080021_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV095411_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV104285_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV104873_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV114776_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV115483_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV115539_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV147270_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV148715_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV149045_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV150288_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV152966_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 84_MVLV157593_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+
+> 🔵 **[I.PRE.XFMR_COIL_UNASSESSED]** Nominal coil headroom is unassessed for 24 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
 
 ## 7. Provenance & Model Conventions
+
+
+Three-wire linecode patterns (hints, not history): 1 no pattern. See the matching INFO findings.
 
 **Inferred convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 24 grounding point(s); symmetric π-only line model
 
@@ -371,38 +408,37 @@ inapplicable: No switch records.
 
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
-| 11.78 kV | 30 | ≤3-wire | none | 0 | isolated |
-| 236.0 V | 14 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 8 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 6 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 10 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 9 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 11 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 11 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 3 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 4 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 26 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 13 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 5 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 8 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 19 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 10 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 10 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 21 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 29 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 36 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 29 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 16 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 4 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 5 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 11 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
+| 11.78 kV | 30 | 3-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 14 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 8 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 6 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 10 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 9 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 11 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 11 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 3 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 4 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 26 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 13 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 5 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 8 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 19 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 10 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 10 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 21 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 29 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 36 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 29 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 16 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 4 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 5 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 11 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
 
-> 🔵 **[I.PROV.SEQ_DERIVED]** 1 linecode(s) have exactly balanced impedance matrices (equal self, equal mutual entries) — likely constructed from sequence parameters (r1,x1,r0,x0) or a transposition assumption, not from conductor geometry: T_AL_70.
-> 🔵 **[I.PROV.DECOUPLED_PHASES]** 1 linecode(s) have zero mutual coupling (diagonal impedance matrix) — positive-sequence-only data; the phases decouple into independent single-phase networks: U_AL_150.
-> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
-> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'T_AL_70' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+> 🔵 **[I.PROV.SEQ_DERIVED]** 1 linecode(s) have a balanced phase block and an explicit extra conductor. Sequence input materialized by a converter, separately supplied neutral parameters, transposition or physical symmetry can explain this. Inspect that conductor's coupling and grounding: T_AL_70.
+> 🔵 **[I.PROV.DECOUPLED_PHASES]** 1 linecode(s) have negligible mutual phase coupling, suggesting independent per-phase data. For their nearly uniform phase blocks, Z0 ≈ Z1; review the return path. Check coordinates and source parameters: U_AL_150.
+> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'T_AL_70' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
 > 🔵 **[I.PROV.LINE_MODEL_UNIFORM]** All 3 line-model definition(s) use a single, consistent model: symmetric π. Every branch carries a symmetric π shunt — line charging is represented consistently across the network.
-> 🔵 **[I.PROV.IMPEDANCE_TRANSFORM_KR]** 1 three-wire linecode(s) match the impedance signature of Kron reduction — neutral row/column eliminated from the original four-wire Carson impedance matrix via Schur complement. Exact when every neutral is perfectly grounded; approximate with finite grounding. Zero-sequence behaviour is not captured by the three-wire representation.: U_AL_150.
 
 ## 8. Spec Conformance & Benchmark Readiness
 
@@ -423,7 +459,8 @@ inapplicable: No switch records.
 |---------------------|------:|
 | Objective well-posed | false |
 | Only slack generation | false |
-| Buses with \|V\| bounds | 0.0% |
+| Buses with any \|V\| bound | 100.0% |
+| Buses with v\_min/v\_max (phase-to-ground) | 0.0% |
 | Buses with vpn / vpp / vpos bounds | 318 / 30 / 0 |
 | Lines with thermal limits | 100.0% |
 | Generators with no DOF (p\_min≈p\_max) | 0 |
@@ -434,346 +471,128 @@ inapplicable: No switch records.
 **Augmentation needed:**
 
 - no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs
-- no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground)
 
-> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground).
+> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs.
 > 🔵 **[I.BENCH.LOAD_ZERO_PNOM]** 424 load(s) have p_nom = 0 on all phases — these loads impose no real power demand: 84_LVBus1319119_consumption, 84_LVBus1319119_production, 84_LVBus1319120_consumption, 84_LVBus1319120_production, 84_LVBus1319121_consumption, 84_LVBus1319121_production, 84_LVBus1319122_production, 84_LVBus1319123_consumption, 84_LVBus1319123_production, 84_LVBus1319125_production, 84_LVBus1319126_consumption, 84_LVBus1319126_production, 84_LVBus1319127_consumption, 84_LVBus1319127_production, 84_LVBus1319128_production, 84_LVBus1319130_consumption, 84_LVBus1319130_production, 84_LVBus1319131_production, 84_LVBus1319132_production, 84_LVBus1319133_production, 84_LVBus1319135_production, 84_LVBus1319137_production, 84_LVBus1319139_consumption, 84_LVBus1319139_production, 84_LVBus1319141_consumption, 84_LVBus1319141_production, 84_LVBus1319143_consumption, 84_LVBus1319143_production, 84_LVBus1319145_consumption, 84_LVBus1319145_production, 84_LVBus1319147_consumption, 84_LVBus1319147_production, 84_LVBus1319149_consumption, 84_LVBus1319149_production, 84_LVBus1319150_production, 84_LVBus1319151_consumption, 84_LVBus1319151_production, 84_LVBus1319152_consumption, 84_LVBus1319152_production, 84_LVBus1319154_production, 84_LVBus1319156_production, 84_LVBus1319158_production, 84_LVBus1319160_production, 84_LVBus1319162_consumption, 84_LVBus1319162_production, 84_LVBus1319164_consumption, 84_LVBus1319164_production, 84_LVBus1319166_consumption, 84_LVBus1319166_production, 84_LVBus1319168_production, 84_LVBus1319170_consumption, 84_LVBus1319170_production, 84_LVBus1319172_consumption, 84_LVBus1319172_production, 84_LVBus1319174_production, 84_LVBus1319176_production, 84_LVBus1319178_production, 84_LVBus1319180_production, 84_LVBus1319182_consumption, 84_LVBus1319182_production, 84_LVBus1319183_consumption, 84_LVBus1319183_production, 84_LVBus1319185_production, 84_LVBus1319187_consumption, 84_LVBus1319187_production, 84_LVBus1319188_production, 84_LVBus1319189_consumption, 84_LVBus1319189_production, 84_LVBus1319191_production, 84_LVBus1319193_consumption, 84_LVBus1319193_production, 84_LVBus1319195_consumption, 84_LVBus1319195_production, 84_LVBus1319196_production, 84_LVBus1319198_consumption, 84_LVBus1319198_production, 84_LVBus1319199_production, 84_LVBus1319201_production, 84_LVBus1319203_production, 84_LVBus1319205_production, 84_LVBus1319207_consumption, 84_LVBus1319207_production, 84_LVBus1319209_production, 84_LVBus1319211_production, 84_LVBus1319213_consumption, 84_LVBus1319213_production, 84_LVBus1319215_production, 84_LVBus1319217_consumption, 84_LVBus1319217_production, 84_LVBus1319219_production, 84_LVBus1319221_production, 84_LVBus1319223_production, 84_LVBus1319225_production, 84_LVBus1319227_consumption, 84_LVBus1319227_production, 84_LVBus1319228_production, 84_LVBus1319229_production, 84_LVBus1319230_production, 84_LVBus1319232_production, 84_LVBus1319233_production, 84_LVBus1319234_production, 84_LVBus1319235_production, 84_LVBus1319237_consumption, 84_LVBus1319237_production, 84_LVBus1319238_production, 84_LVBus1319239_consumption, 84_LVBus1319239_production, 84_LVBus1319240_production, 84_LVBus1319242_consumption, 84_LVBus1319242_production, 84_LVBus1319243_consumption, 84_LVBus1319243_production, 84_LVBus1319244_consumption, 84_LVBus1319244_production, 84_LVBus1319246_production, 84_LVBus1319247_consumption, 84_LVBus1319247_production, 84_LVBus1319248_production, 84_LVBus1319249_production, 84_LVBus1319250_production, 84_LVBus1319255_consumption, 84_LVBus1319255_production, 84_LVBus1319256_consumption, 84_LVBus1319256_production, 84_LVBus1319257_production, 84_LVBus1319258_production, 84_LVBus1319259_production, 84_LVBus1319261_consumption, 84_LVBus1319261_production, 84_LVBus1319262_consumption, 84_LVBus1319262_production, 84_LVBus1319263_consumption, 84_LVBus1319263_production, 84_LVBus1319264_production, 84_LVBus1319265_consumption, 84_LVBus1319265_production, 84_LVBus1319266_production, 84_LVBus1319267_production, 84_LVBus1319269_consumption, 84_LVBus1319269_production, 84_LVBus1319271_production, 84_LVBus1319273_consumption, 84_LVBus1319273_production, 84_LVBus1319275_production, 84_LVBus1319277_production, 84_LVBus1319279_consumption, 84_LVBus1319279_production, 84_LVBus1319280_production, 84_LVBus1319282_consumption, 84_LVBus1319282_production, 84_LVBus1319284_production, 84_LVBus1319286_consumption, 84_LVBus1319286_production, 84_LVBus1319288_production, 84_LVBus1319289_consumption, 84_LVBus1319289_production, 84_LVBus1319290_consumption, 84_LVBus1319290_production, 84_LVBus1319291_consumption, 84_LVBus1319291_production, 84_LVBus1319292_consumption, 84_LVBus1319292_production, 84_LVBus1319293_production, 84_LVBus1319294_production, 84_LVBus1319295_production, 84_LVBus1319297_production, 84_LVBus1319299_consumption, 84_LVBus1319299_production, 84_LVBus1319300_production, 84_LVBus1319301_production, 84_LVBus1319302_production, 84_LVBus1319304_consumption, 84_LVBus1319304_production, 84_LVBus1319306_consumption, 84_LVBus1319306_production, 84_LVBus1319308_consumption, 84_LVBus1319308_production, 84_LVBus1319309_consumption, 84_LVBus1319309_production, 84_LVBus1319310_production, 84_LVBus1319312_consumption, 84_LVBus1319312_production, 84_LVBus1319313_consumption, 84_LVBus1319313_production, 84_LVBus1319315_production, 84_LVBus1319317_production, 84_LVBus1319319_consumption, 84_LVBus1319319_production, 84_LVBus1319320_production, 84_LVBus1319322_consumption, 84_LVBus1319322_production, 84_LVBus1319323_consumption, 84_LVBus1319323_production, 84_LVBus1319324_consumption, 84_LVBus1319324_production, 84_LVBus1319326_consumption, 84_LVBus1319326_production, 84_LVBus1319328_production, 84_LVBus1319329_consumption, 84_LVBus1319329_production, 84_LVBus1319331_production, 84_LVBus1319333_consumption, 84_LVBus1319333_production, 84_LVBus1319334_consumption, 84_LVBus1319334_production, 84_LVBus1319337_production, 84_LVBus1319338_consumption, 84_LVBus1319338_production, 84_LVBus1319339_production, 84_LVBus1319340_consumption, 84_LVBus1319340_production, 84_LVBus1319342_production, 84_LVBus1319343_consumption, 84_LVBus1319343_production, 84_LVBus1319344_production, 84_LVBus1319346_production, 84_LVBus1319348_consumption, 84_LVBus1319348_production, 84_LVBus1319350_production, 84_LVBus1319351_production, 84_LVBus1319352_production, 84_LVBus1319353_production, 84_LVBus1319354_production, 84_LVBus1319355_production, 84_LVBus1319356_production, 84_LVBus1319357_production, 84_LVBus1319358_production, 84_LVBus1319359_production, 84_LVBus1319361_production, 84_LVBus1319362_production, 84_LVBus1319364_production, 84_LVBus1319366_consumption, 84_LVBus1319366_production, 84_LVBus1319368_consumption, 84_LVBus1319368_production, 84_LVBus1319370_consumption, 84_LVBus1319370_production, 84_LVBus1319372_consumption, 84_LVBus1319372_production, 84_LVBus1319373_production, 84_LVBus1319375_production, 84_LVBus1319377_consumption, 84_LVBus1319377_production, 84_LVBus1319378_production, 84_LVBus1319379_consumption, 84_LVBus1319379_production, 84_LVBus1319380_consumption, 84_LVBus1319380_production, 84_LVBus1319381_consumption, 84_LVBus1319381_production, 84_LVBus1319382_production, 84_LVBus1319383_production, 84_LVBus1319384_production, 84_LVBus1319385_production, 84_LVBus1319386_production, 84_LVBus1319387_production, 84_LVBus1319388_production, 84_LVBus1319389_production, 84_LVBus1319391_production, 84_LVBus1319392_consumption, 84_LVBus1319392_production, 84_LVBus1319393_consumption, 84_LVBus1319393_production, 84_LVBus1319395_consumption, 84_LVBus1319395_production, 84_LVBus1319397_consumption, 84_LVBus1319397_production, 84_LVBus1319398_production, 84_LVBus1319399_production, 84_LVBus1319400_production, 84_LVBus1319401_production, 84_LVBus1319402_production, 84_LVBus1319403_production, 84_LVBus1319405_production, 84_LVBus1319406_consumption, 84_LVBus1319406_production, 84_LVBus1319407_production, 84_LVBus1319408_production, 84_LVBus1319409_production, 84_LVBus1319410_production, 84_LVBus1319412_production, 84_LVBus1319413_production, 84_LVBus1319414_production, 84_LVBus1319415_production, 84_LVBus1319417_production, 84_LVBus1319418_production, 84_LVBus1319419_production, 84_LVBus1319420_production, 84_LVBus1319421_production, 84_LVBus1319422_production, 84_LVBus1319424_production, 84_LVBus1319425_production, 84_LVBus1319426_production, 84_LVBus1319427_production, 84_LVBus1319429_consumption, 84_LVBus1319429_production, 84_LVBus1319431_production, 84_LVBus1319432_production, 84_LVBus1319433_production, 84_LVBus1319434_production, 84_LVBus1319435_production, 84_LVBus1319436_production, 84_LVBus1319437_production, 84_LVBus1319439_consumption, 84_LVBus1319439_production, 84_LVBus1319440_production, 84_LVBus1319442_consumption, 84_LVBus1319442_production, 84_LVBus1319443_production, 84_LVBus1319445_production, 84_LVBus1319447_production, 84_LVBus1319448_consumption, 84_LVBus1319448_production, 84_LVBus1319450_consumption, 84_LVBus1319450_production, 84_LVBus1319451_consumption, 84_LVBus1319451_production, 84_LVBus1319452_consumption, 84_LVBus1319452_production, 84_LVBus1319453_production, 84_LVBus1319455_production, 84_LVBus1319456_consumption, 84_LVBus1319456_production, 84_LVBus1319457_consumption, 84_LVBus1319457_production, 84_LVBus1319459_consumption, 84_LVBus1319459_production, 84_LVBus1319461_production, 84_LVBus1319463_consumption, 84_LVBus1319463_production, 84_LVBus1319464_production, 84_LVBus1319466_consumption, 84_LVBus1319466_production, 84_LVBus1319467_consumption, 84_LVBus1319467_production, 84_LVBus1319469_production, 84_LVBus1319471_production, 84_LVBus1319473_consumption, 84_LVBus1319473_production, 84_LVBus1319474_consumption, 84_LVBus1319474_production, 84_LVBus1319476_consumption, 84_LVBus1319476_production, 84_LVBus1319477_consumption, 84_LVBus1319477_production, 84_LVBus1319479_production, 84_LVBus1319481_consumption, 84_LVBus1319481_production, 84_LVBus1319483_production, 84_LVBus1319485_consumption, 84_LVBus1319485_production, 84_LVBus1319486_consumption, 84_LVBus1319486_production, 84_LVBus1319488_consumption, 84_LVBus1319488_production, 84_LVBus1319490_production, 84_LVBus1319492_production, 84_LVBus1319494_consumption, 84_LVBus1319494_production, 84_LVBus1319496_consumption, 84_LVBus1319496_production, 84_LVBus1319498_production, 84_LVBus1319500_consumption, 84_LVBus1319500_production, 84_LVBus1319502_consumption, 84_LVBus1319502_production, 84_LVBus1319504_consumption, 84_LVBus1319504_production, 84_LVBus1319505_consumption, 84_LVBus1319505_production, 84_LVBus1319507_consumption, 84_LVBus1319507_production, 84_LVBus1319509_consumption, 84_LVBus1319509_production, 84_LVBus1319510_consumption, 84_LVBus1319510_production, 84_LVBus1319512_consumption, 84_LVBus1319512_production, 84_LVBus1319514_consumption, 84_LVBus1319514_production, 84_LVBus1319515_consumption, 84_LVBus1319515_production, 84_LVBus1319517_production, 84_LVBus2020930_consumption, 84_LVBus2020930_production, 84_LVBus2032356_consumption, 84_LVBus2032356_production, 84_LVBus2086353_production, 84_LVBus2086354_production, 84_LVBus2090780_consumption, 84_LVBus2090780_production, 84_LVBus2090781_consumption, 84_LVBus2090781_production, 84_LVBus2090782_consumption, 84_LVBus2090782_production, 84_LVBus2090783_production, 84_LVBus2090784_production, 84_LVBus2090785_consumption, 84_LVBus2090785_production, 84_LVBus2090786_production, 84_LVBus2090787_production, 84_LVBus2090788_production, 84_LVBus2090789_production, 84_LVBus2090790_production, 84_LVBus2090791_production, 84_LVBus2108376_production, 84_LVBus2111675_production, 84_LVBus2144652_production, 84_LVBus2144653_production, 84_LVBus2166675_consumption, 84_LVBus2166675_production, 84_LVBus2166676_consumption, 84_LVBus2166676_production, 84_LVBus2166677_production, 84_LVBus2166678_production, 84_LVBus2176608_production, 84_LVBus2176609_production, 84_LVBus2192003_consumption, 84_LVBus2192003_production, 84_LVBus2192004_production, 84_MVLV037301_production, 84_MVLV079864_consumption, 84_MVLV079864_production, 84_MVLV138901_production.
 
 ## 9. Data Quality Summary
 
-**Total findings:** 164 (0 errors, 5 warnings, 159 info)
+**Total findings:** 19 (0 errors, 4 warnings, 15 info)
 
 ### 🟡 Warnings
 
 - **[W.CONN.DANGLING]** `bus`  
   2 bus(es) are degree-1 with no attached load, generator, shunt, capacitor, ibr, or source.
+
 - **[W.DIV.LOAD_SYMMETRIC]** `load`  
-  423 of 594 loads share identical (p_nom, q_nom) — possible copy-paste symmetry.
-- **[W.OPS.IMPORT_DEPENDENT]** `network`  
-  Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (3.33 MW).
+  594 assessed loads have 171 distinct ordered P/Q tuples and 423 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
+
 - **[W.CONV.TERMINAL_ROLES_INFERRED]** `network`  
-  No `terminal_conventions` block: phase/neutral/earth terminal roles were inferred from the naming convention (a terminal named "n"/"N" is neutral, all others phase). Declare `terminal_conventions` to make the classification explicit and self-documenting.
+  No terminal_conventions block: legacy bus-name inference is used where terminal names can be assessed.
+
 - **[W.RED.ZERO_LOADS]** `load`  
   424 load(s) have p_nom=0 and q_nom=0 — electrically inert.
 
+
 ### 🔵 Info
 
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319407_consumption`  
-  Load '84_LVBus1319407_consumption' has phase imbalance of 124.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2090790_consumption`  
-  Load '84_LVBus2090790_consumption' has phase imbalance of 211.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319362_consumption`  
-  Load '84_LVBus1319362_consumption' has phase imbalance of 46.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2144653_consumption`  
-  Load '84_LVBus2144653_consumption' has phase imbalance of 227.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319258_consumption`  
-  Load '84_LVBus1319258_consumption' has phase imbalance of 73.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319453_consumption`  
-  Load '84_LVBus1319453_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319364_consumption`  
-  Load '84_LVBus1319364_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319150_consumption`  
-  Load '84_LVBus1319150_consumption' has phase imbalance of 72.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319401_consumption`  
-  Load '84_LVBus1319401_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2192004_consumption`  
-  Load '84_LVBus2192004_consumption' has phase imbalance of 214.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319199_consumption`  
-  Load '84_LVBus1319199_consumption' has phase imbalance of 67.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319385_consumption`  
-  Load '84_LVBus1319385_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319405_consumption`  
-  Load '84_LVBus1319405_consumption' has phase imbalance of 71.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319277_consumption`  
-  Load '84_LVBus1319277_consumption' has phase imbalance of 73.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319203_consumption`  
-  Load '84_LVBus1319203_consumption' has phase imbalance of 37.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319228_consumption`  
-  Load '84_LVBus1319228_consumption' has phase imbalance of 61.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319238_consumption`  
-  Load '84_LVBus1319238_consumption' has phase imbalance of 90.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319221_consumption`  
-  Load '84_LVBus1319221_consumption' has phase imbalance of 30.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319410_consumption`  
-  Load '84_LVBus1319410_consumption' has phase imbalance of 42.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2090783_consumption`  
-  Load '84_LVBus2090783_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319137_consumption`  
-  Load '84_LVBus1319137_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319233_consumption`  
-  Load '84_LVBus1319233_consumption' has phase imbalance of 248.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319302_consumption`  
-  Load '84_LVBus1319302_consumption' has phase imbalance of 22.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319422_consumption`  
-  Load '84_LVBus1319422_consumption' has phase imbalance of 231.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319517_consumption`  
-  Load '84_LVBus1319517_consumption' has phase imbalance of 24.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2144652_consumption`  
-  Load '84_LVBus2144652_consumption' has phase imbalance of 177.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319132_consumption`  
-  Load '84_LVBus1319132_consumption' has phase imbalance of 40.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319267_consumption`  
-  Load '84_LVBus1319267_consumption' has phase imbalance of 75.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319351_consumption`  
-  Load '84_LVBus1319351_consumption' has phase imbalance of 235.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319209_consumption`  
-  Load '84_LVBus1319209_consumption' has phase imbalance of 86.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319205_consumption`  
-  Load '84_LVBus1319205_consumption' has phase imbalance of 94.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319180_consumption`  
-  Load '84_LVBus1319180_consumption' has phase imbalance of 230.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319413_consumption`  
-  Load '84_LVBus1319413_consumption' has phase imbalance of 223.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319433_consumption`  
-  Load '84_LVBus1319433_consumption' has phase imbalance of 191.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319382_consumption`  
-  Load '84_LVBus1319382_consumption' has phase imbalance of 32.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319215_consumption`  
-  Load '84_LVBus1319215_consumption' has phase imbalance of 55.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2090787_consumption`  
-  Load '84_LVBus2090787_consumption' has phase imbalance of 45.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319232_consumption`  
-  Load '84_LVBus1319232_consumption' has phase imbalance of 201.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319315_consumption`  
-  Load '84_LVBus1319315_consumption' has phase imbalance of 72.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319133_consumption`  
-  Load '84_LVBus1319133_consumption' has phase imbalance of 67.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319288_consumption`  
-  Load '84_LVBus1319288_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319234_consumption`  
-  Load '84_LVBus1319234_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319188_consumption`  
-  Load '84_LVBus1319188_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319386_consumption`  
-  Load '84_LVBus1319386_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319435_consumption`  
-  Load '84_LVBus1319435_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319408_consumption`  
-  Load '84_LVBus1319408_consumption' has phase imbalance of 40.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319259_consumption`  
-  Load '84_LVBus1319259_consumption' has phase imbalance of 162.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319391_consumption`  
-  Load '84_LVBus1319391_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319426_consumption`  
-  Load '84_LVBus1319426_consumption' has phase imbalance of 171.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319417_consumption`  
-  Load '84_LVBus1319417_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319498_consumption`  
-  Load '84_LVBus1319498_consumption' has phase imbalance of 53.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2090791_consumption`  
-  Load '84_LVBus2090791_consumption' has phase imbalance of 51.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319378_consumption`  
-  Load '84_LVBus1319378_consumption' has phase imbalance of 85.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2086353_consumption`  
-  Load '84_LVBus2086353_consumption' has phase imbalance of 70.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319301_consumption`  
-  Load '84_LVBus1319301_consumption' has phase imbalance of 40.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319355_consumption`  
-  Load '84_LVBus1319355_consumption' has phase imbalance of 33.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319388_consumption`  
-  Load '84_LVBus1319388_consumption' has phase imbalance of 64.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319293_consumption`  
-  Load '84_LVBus1319293_consumption' has phase imbalance of 42.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2086354_consumption`  
-  Load '84_LVBus2086354_consumption' has phase imbalance of 25.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319359_consumption`  
-  Load '84_LVBus1319359_consumption' has phase imbalance of 161.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319434_consumption`  
-  Load '84_LVBus1319434_consumption' has phase imbalance of 78.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319354_consumption`  
-  Load '84_LVBus1319354_consumption' has phase imbalance of 233.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319443_consumption`  
-  Load '84_LVBus1319443_consumption' has phase imbalance of 136.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319225_consumption`  
-  Load '84_LVBus1319225_consumption' has phase imbalance of 55.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319295_consumption`  
-  Load '84_LVBus1319295_consumption' has phase imbalance of 52.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319178_consumption`  
-  Load '84_LVBus1319178_consumption' has phase imbalance of 121.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319402_consumption`  
-  Load '84_LVBus1319402_consumption' has phase imbalance of 162.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319240_consumption`  
-  Load '84_LVBus1319240_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319128_consumption`  
-  Load '84_LVBus1319128_consumption' has phase imbalance of 50.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319384_consumption`  
-  Load '84_LVBus1319384_consumption' has phase imbalance of 90.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319250_consumption`  
-  Load '84_LVBus1319250_consumption' has phase imbalance of 116.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319356_consumption`  
-  Load '84_LVBus1319356_consumption' has phase imbalance of 56.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319403_consumption`  
-  Load '84_LVBus1319403_consumption' has phase imbalance of 116.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319201_consumption`  
-  Load '84_LVBus1319201_consumption' has phase imbalance of 63.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319248_consumption`  
-  Load '84_LVBus1319248_consumption' has phase imbalance of 161.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319235_consumption`  
-  Load '84_LVBus1319235_consumption' has phase imbalance of 120.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319339_consumption`  
-  Load '84_LVBus1319339_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319440_consumption`  
-  Load '84_LVBus1319440_consumption' has phase imbalance of 128.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319412_consumption`  
-  Load '84_LVBus1319412_consumption' has phase imbalance of 217.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319431_consumption`  
-  Load '84_LVBus1319431_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2090788_consumption`  
-  Load '84_LVBus2090788_consumption' has phase imbalance of 89.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319398_consumption`  
-  Load '84_LVBus1319398_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319176_consumption`  
-  Load '84_LVBus1319176_consumption' has phase imbalance of 200.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319337_consumption`  
-  Load '84_LVBus1319337_consumption' has phase imbalance of 52.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319328_consumption`  
-  Load '84_LVBus1319328_consumption' has phase imbalance of 20.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319196_consumption`  
-  Load '84_LVBus1319196_consumption' has phase imbalance of 29.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319483_consumption`  
-  Load '84_LVBus1319483_consumption' has phase imbalance of 62.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319122_consumption`  
-  Load '84_LVBus1319122_consumption' has phase imbalance of 124.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2090789_consumption`  
-  Load '84_LVBus2090789_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319419_consumption`  
-  Load '84_LVBus1319419_consumption' has phase imbalance of 195.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319424_consumption`  
-  Load '84_LVBus1319424_consumption' has phase imbalance of 173.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319125_consumption`  
-  Load '84_LVBus1319125_consumption' has phase imbalance of 64.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319264_consumption`  
-  Load '84_LVBus1319264_consumption' has phase imbalance of 34.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319266_consumption`  
-  Load '84_LVBus1319266_consumption' has phase imbalance of 75.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319297_consumption`  
-  Load '84_LVBus1319297_consumption' has phase imbalance of 45.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319375_consumption`  
-  Load '84_LVBus1319375_consumption' has phase imbalance of 87.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319415_consumption`  
-  Load '84_LVBus1319415_consumption' has phase imbalance of 125.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319310_consumption`  
-  Load '84_LVBus1319310_consumption' has phase imbalance of 71.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319420_consumption`  
-  Load '84_LVBus1319420_consumption' has phase imbalance of 197.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319469_consumption`  
-  Load '84_LVBus1319469_consumption' has phase imbalance of 74.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319421_consumption`  
-  Load '84_LVBus1319421_consumption' has phase imbalance of 58.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319174_consumption`  
-  Load '84_LVBus1319174_consumption' has phase imbalance of 174.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319358_consumption`  
-  Load '84_LVBus1319358_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319427_consumption`  
-  Load '84_LVBus1319427_consumption' has phase imbalance of 161.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319409_consumption`  
-  Load '84_LVBus1319409_consumption' has phase imbalance of 49.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319280_consumption`  
-  Load '84_LVBus1319280_consumption' has phase imbalance of 44.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319471_consumption`  
-  Load '84_LVBus1319471_consumption' has phase imbalance of 51.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319400_consumption`  
-  Load '84_LVBus1319400_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2090784_consumption`  
-  Load '84_LVBus2090784_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319191_consumption`  
-  Load '84_LVBus1319191_consumption' has phase imbalance of 96.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319399_consumption`  
-  Load '84_LVBus1319399_consumption' has phase imbalance of 58.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319352_consumption`  
-  Load '84_LVBus1319352_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319490_consumption`  
-  Load '84_LVBus1319490_consumption' has phase imbalance of 102.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319357_consumption`  
-  Load '84_LVBus1319357_consumption' has phase imbalance of 222.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2090786_consumption`  
-  Load '84_LVBus2090786_consumption' has phase imbalance of 185.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319230_consumption`  
-  Load '84_LVBus1319230_consumption' has phase imbalance of 130.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319300_consumption`  
-  Load '84_LVBus1319300_consumption' has phase imbalance of 36.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319331_consumption`  
-  Load '84_LVBus1319331_consumption' has phase imbalance of 26.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319294_consumption`  
-  Load '84_LVBus1319294_consumption' has phase imbalance of 54.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319154_consumption`  
-  Load '84_LVBus1319154_consumption' has phase imbalance of 96.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319320_consumption`  
-  Load '84_LVBus1319320_consumption' has phase imbalance of 60.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319229_consumption`  
-  Load '84_LVBus1319229_consumption' has phase imbalance of 37.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319479_consumption`  
-  Load '84_LVBus1319479_consumption' has phase imbalance of 52.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319223_consumption`  
-  Load '84_LVBus1319223_consumption' has phase imbalance of 59.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2166677_consumption`  
-  Load '84_LVBus2166677_consumption' has phase imbalance of 50.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319246_consumption`  
-  Load '84_LVBus1319246_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319436_consumption`  
-  Load '84_LVBus1319436_consumption' has phase imbalance of 294.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319464_consumption`  
-  Load '84_LVBus1319464_consumption' has phase imbalance of 49.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319425_consumption`  
-  Load '84_LVBus1319425_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319284_consumption`  
-  Load '84_LVBus1319284_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319414_consumption`  
-  Load '84_LVBus1319414_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319131_consumption`  
-  Load '84_LVBus1319131_consumption' has phase imbalance of 87.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319211_consumption`  
-  Load '84_LVBus1319211_consumption' has phase imbalance of 95.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319383_consumption`  
-  Load '84_LVBus1319383_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319249_consumption`  
-  Load '84_LVBus1319249_consumption' has phase imbalance of 202.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus2166678_consumption`  
-  Load '84_LVBus2166678_consumption' has phase imbalance of 101.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319185_consumption`  
-  Load '84_LVBus1319185_consumption' has phase imbalance of 26.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319418_consumption`  
-  Load '84_LVBus1319418_consumption' has phase imbalance of 189.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319437_consumption`  
-  Load '84_LVBus1319437_consumption' has phase imbalance of 196.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319257_consumption`  
-  Load '84_LVBus1319257_consumption' has phase imbalance of 69.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `84_LVBus1319317_consumption`  
-  Load '84_LVBus1319317_consumption' has phase imbalance of 61.2%.
+- **[I.DIV.LOAD_IMBALANCE]** `load`  
+  141 load components raise I.DIV.LOAD_IMBALANCE (84_LVBus1319122_consumption, 84_LVBus1319125_consumption, 84_LVBus1319128_consumption, 84_LVBus1319131_consumption, 84_LVBus1319132_consumption, …). Example — Load '84_LVBus1319122_consumption' has an active-power setpoint spread of 4218.1 W across its phases, 124.9% of the mean setpoint magnitude.
+
 - **[I.DIV.LOAD_UNIFORM_MODEL]** `load`  
-  All 594 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
+  All 594 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
+
 - **[I.DIV.LOAD_PHASE_BALANCED]** `load`  
-  Galvanic zone anchored at '84_SSGE7' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
+  Galvanic zone anchored at '84_SSGE7' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
+
 - **[I.DIV.LOAD_PHASE_BALANCED]** `load`  
-  Galvanic zone anchored at '84_LVBus1319269' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
+  Galvanic zone anchored at '84_LVBus1319269' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
+
 - **[I.DIV.LOAD_PHASE_BALANCED]** `load`  
-  Galvanic zone anchored at '84_LVBus1319156' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
-- **[I.OPS.FEEDER_SHORT]** `network`  
-  Galvanic zone anchored at bus '84_LVBus1319494' (LV, 0.24 kV) has an electrical reach of 5.9 m — shorter than typical for a LV feeder (30.0 m); electrically it is a stub/service drop rather than a feeder.
+  Galvanic zone anchored at '84_LVBus1319156' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
+
 - **[I.PROV.SEQ_DERIVED]** `linecode`  
-  1 linecode(s) have exactly balanced impedance matrices (equal self, equal mutual entries) — likely constructed from sequence parameters (r1,x1,r0,x0) or a transposition assumption, not from conductor geometry: T_AL_70.
+  1 linecode(s) have a balanced phase block and an explicit extra conductor. Sequence input materialized by a converter, separately supplied neutral parameters, transposition or physical symmetry can explain this. Inspect that conductor's coupling and grounding: T_AL_70.
+
+  <details><summary>How to read this</summary>
+
+  **Likely meaning:**
+
+  - Sequence values can define the phase block of a larger matrix. A converter can materialize extra conductors from sequence input, or neutral parameters can be supplied separately; conductor count alone does not select the construction method.
+  - A transposition or phase-symmetry assumption averaged out the geometric coupling.
+
+  **Why it matters:**
+
+  - The inspected three-conductor series block contains no phase-pair geometric asymmetry. Coupling to additional conductors, grounding, shunts and other equipment can still create unbalance.
+  - 1 of these matrices retain conductors outside the inspected phase block. A neutral can remain explicit; inspect its coupling and grounding before drawing conclusions about phase-to-neutral unbalance or recovery.
+
+  **Other explanations:**
+
+  - A physically symmetric arrangement (e.g. trefoil or triplex cable) gives nearly this pattern.
+
+  **What to check:**
+
+  - Compare with the source sequence values, conductor geometry or transposition specification.
+  - For unbalance or neutral studies, inspect retained conductors and their coupling. Use geometry-based data (`compile_linecode` from `line_geometry`) when the omitted geometric asymmetry matters.
+
+  **Learn more:** [Sequence-derived matrices and Z₁/Z₀ recovery](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/) · [The line-impedance fidelity ladder](https://frederikgeth.github.io/BMOPFTools.jl/dev/semantic_modeling/#impedance-ladder)
+
+  *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
+
+  </details>
+
 - **[I.PROV.DECOUPLED_PHASES]** `linecode`  
-  1 linecode(s) have zero mutual coupling (diagonal impedance matrix) — positive-sequence-only data; the phases decouple into independent single-phase networks: U_AL_150.
+  1 linecode(s) have negligible mutual phase coupling, suggesting independent per-phase data. For their nearly uniform phase blocks, Z0 ≈ Z1; review the return path. Check coordinates and source parameters: U_AL_150.
+
+  <details><summary>How to read this</summary>
+
+  **Likely meaning:**
+
+  - Phase impedances may have been supplied independently without mutual series coupling; a positive-sequence-only diagonal is one common uniform case.
+
+  **Why it matters:**
+
+  - For this nearly uniform diagonal three-conductor block, Z0 and Z1 are approximately equal within the classifier tolerance. Review whether this simplification represents the intended return path; additional conductors and other network factors remain separate.
+
+  **Other explanations:**
+
+  - The entries may be sequence values (Z0, Z1, Z2) stored as if they were phase values.
+  - Coupling may be genuinely negligible, e.g. widely spaced single-core cables.
+  - A prior Schur reduction can also yield a diagonal block when its correction cancels the original mutual entries; this signature alone does not exclude Kron history.
+
+  **What to check:**
+
+  - Check whether the supplied entries are in phase or sequence coordinates; `compile_linecode` from `line_geometry` gives coupled phase-frame matrices when geometry is known.
+  - Shunts, transformers and connections can still couple phases; inspect them before treating the phases as independent networks.
+
+  **Learn more:** [7. The Fortescue transform vs sequence decoupling](https://frederikgeth.github.io/BMOPFTools.jl/dev/tutorial_grounding/) · [Impedance matrix invariants vs fingerprints](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/)
+
+  *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
+
+  </details>
+
 - **[I.PROV.SHUNT_CONDUCTANCE]** `U_AL_150_lv`  
-  Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+  Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+
 - **[I.PROV.SHUNT_CONDUCTANCE]** `T_AL_70`  
-  Linecode 'T_AL_70' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+  Linecode 'T_AL_70' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+
 - **[I.PROV.LINE_MODEL_UNIFORM]** `linecode`  
   All 3 line-model definition(s) use a single, consistent model: symmetric π. Every branch carries a symmetric π shunt — line charging is represented consistently across the network.
-- **[I.PROV.IMPEDANCE_TRANSFORM_KR]** `linecode`  
-  1 three-wire linecode(s) match the impedance signature of Kron reduction — neutral row/column eliminated from the original four-wire Carson impedance matrix via Schur complement. Exact when every neutral is perfectly grounded; approximate with finite grounding. Zero-sequence behaviour is not captured by the three-wire representation.: U_AL_150.
-- **[I.PRE.NO_VOLT_BOUNDS]** `bus`  
-  348 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-- **[I.PRE.SINGLE_SOURCE]** `network`  
-  Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
-- **[I.SCHEMA.UNKNOWN_FIELDS]** `top_level`  
-  (top-level) has field(s) not in the BMOPF schema: extras.
+
+- **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
+  Nominal coil headroom is unassessed for 24 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
+
 - **[I.RED.LOAD_SPARSE_PHASES]** `load`  
   52 WYE load(s) have one or more phases with p≈0 and q≈0 while other phases are active — consider splitting into per-phase SINGLE_PHASE loads to reduce model size: 84_LVBus1319137_consumption, 84_LVBus1319174_consumption, 84_LVBus1319176_consumption, 84_LVBus1319180_consumption, 84_LVBus1319188_consumption, 84_LVBus1319232_consumption, 84_LVBus1319233_consumption, 84_LVBus1319234_consumption, 84_LVBus1319240_consumption, 84_LVBus1319246_consumption, 84_LVBus1319248_consumption, 84_LVBus1319249_consumption, 84_LVBus1319284_consumption, 84_LVBus1319288_consumption, 84_LVBus1319339_consumption, 84_LVBus1319351_consumption, 84_LVBus1319352_consumption, 84_LVBus1319354_consumption, 84_LVBus1319357_consumption, 84_LVBus1319358_consumption, 84_LVBus1319364_consumption, 84_LVBus1319383_consumption, 84_LVBus1319385_consumption, 84_LVBus1319386_consumption, 84_LVBus1319391_consumption, 84_LVBus1319398_consumption, 84_LVBus1319400_consumption, 84_LVBus1319401_consumption, 84_LVBus1319412_consumption, 84_LVBus1319413_consumption, 84_LVBus1319414_consumption, 84_LVBus1319417_consumption, 84_LVBus1319418_consumption, 84_LVBus1319419_consumption, 84_LVBus1319420_consumption, 84_LVBus1319422_consumption, 84_LVBus1319424_consumption, 84_LVBus1319425_consumption, 84_LVBus1319426_consumption, 84_LVBus1319431_consumption, 84_LVBus1319433_consumption, 84_LVBus1319435_consumption, 84_LVBus1319436_consumption, 84_LVBus1319453_consumption, 84_LVBus2090783_consumption, 84_LVBus2090784_consumption, 84_LVBus2090786_consumption, 84_LVBus2090789_consumption, 84_LVBus2090790_consumption, 84_LVBus2144652_consumption, 84_LVBus2144653_consumption, 84_LVBus2192004_consumption.
+
 - **[I.RED.LOAD_MERGEABLE]** `load`  
   297 group(s) of loads (594 loads total) share the same bus, configuration and terminal_map — each group can be collapsed into a single load with summed setpoints.
+
 - **[I.BENCH.AUGMENTATION]** `network`  
-  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground).
+  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs.
+
 - **[I.BENCH.LOAD_ZERO_PNOM]** `load`  
   424 load(s) have p_nom = 0 on all phases — these loads impose no real power demand: 84_LVBus1319119_consumption, 84_LVBus1319119_production, 84_LVBus1319120_consumption, 84_LVBus1319120_production, 84_LVBus1319121_consumption, 84_LVBus1319121_production, 84_LVBus1319122_production, 84_LVBus1319123_consumption, 84_LVBus1319123_production, 84_LVBus1319125_production, 84_LVBus1319126_consumption, 84_LVBus1319126_production, 84_LVBus1319127_consumption, 84_LVBus1319127_production, 84_LVBus1319128_production, 84_LVBus1319130_consumption, 84_LVBus1319130_production, 84_LVBus1319131_production, 84_LVBus1319132_production, 84_LVBus1319133_production, 84_LVBus1319135_production, 84_LVBus1319137_production, 84_LVBus1319139_consumption, 84_LVBus1319139_production, 84_LVBus1319141_consumption, 84_LVBus1319141_production, 84_LVBus1319143_consumption, 84_LVBus1319143_production, 84_LVBus1319145_consumption, 84_LVBus1319145_production, 84_LVBus1319147_consumption, 84_LVBus1319147_production, 84_LVBus1319149_consumption, 84_LVBus1319149_production, 84_LVBus1319150_production, 84_LVBus1319151_consumption, 84_LVBus1319151_production, 84_LVBus1319152_consumption, 84_LVBus1319152_production, 84_LVBus1319154_production, 84_LVBus1319156_production, 84_LVBus1319158_production, 84_LVBus1319160_production, 84_LVBus1319162_consumption, 84_LVBus1319162_production, 84_LVBus1319164_consumption, 84_LVBus1319164_production, 84_LVBus1319166_consumption, 84_LVBus1319166_production, 84_LVBus1319168_production, 84_LVBus1319170_consumption, 84_LVBus1319170_production, 84_LVBus1319172_consumption, 84_LVBus1319172_production, 84_LVBus1319174_production, 84_LVBus1319176_production, 84_LVBus1319178_production, 84_LVBus1319180_production, 84_LVBus1319182_consumption, 84_LVBus1319182_production, 84_LVBus1319183_consumption, 84_LVBus1319183_production, 84_LVBus1319185_production, 84_LVBus1319187_consumption, 84_LVBus1319187_production, 84_LVBus1319188_production, 84_LVBus1319189_consumption, 84_LVBus1319189_production, 84_LVBus1319191_production, 84_LVBus1319193_consumption, 84_LVBus1319193_production, 84_LVBus1319195_consumption, 84_LVBus1319195_production, 84_LVBus1319196_production, 84_LVBus1319198_consumption, 84_LVBus1319198_production, 84_LVBus1319199_production, 84_LVBus1319201_production, 84_LVBus1319203_production, 84_LVBus1319205_production, 84_LVBus1319207_consumption, 84_LVBus1319207_production, 84_LVBus1319209_production, 84_LVBus1319211_production, 84_LVBus1319213_consumption, 84_LVBus1319213_production, 84_LVBus1319215_production, 84_LVBus1319217_consumption, 84_LVBus1319217_production, 84_LVBus1319219_production, 84_LVBus1319221_production, 84_LVBus1319223_production, 84_LVBus1319225_production, 84_LVBus1319227_consumption, 84_LVBus1319227_production, 84_LVBus1319228_production, 84_LVBus1319229_production, 84_LVBus1319230_production, 84_LVBus1319232_production, 84_LVBus1319233_production, 84_LVBus1319234_production, 84_LVBus1319235_production, 84_LVBus1319237_consumption, 84_LVBus1319237_production, 84_LVBus1319238_production, 84_LVBus1319239_consumption, 84_LVBus1319239_production, 84_LVBus1319240_production, 84_LVBus1319242_consumption, 84_LVBus1319242_production, 84_LVBus1319243_consumption, 84_LVBus1319243_production, 84_LVBus1319244_consumption, 84_LVBus1319244_production, 84_LVBus1319246_production, 84_LVBus1319247_consumption, 84_LVBus1319247_production, 84_LVBus1319248_production, 84_LVBus1319249_production, 84_LVBus1319250_production, 84_LVBus1319255_consumption, 84_LVBus1319255_production, 84_LVBus1319256_consumption, 84_LVBus1319256_production, 84_LVBus1319257_production, 84_LVBus1319258_production, 84_LVBus1319259_production, 84_LVBus1319261_consumption, 84_LVBus1319261_production, 84_LVBus1319262_consumption, 84_LVBus1319262_production, 84_LVBus1319263_consumption, 84_LVBus1319263_production, 84_LVBus1319264_production, 84_LVBus1319265_consumption, 84_LVBus1319265_production, 84_LVBus1319266_production, 84_LVBus1319267_production, 84_LVBus1319269_consumption, 84_LVBus1319269_production, 84_LVBus1319271_production, 84_LVBus1319273_consumption, 84_LVBus1319273_production, 84_LVBus1319275_production, 84_LVBus1319277_production, 84_LVBus1319279_consumption, 84_LVBus1319279_production, 84_LVBus1319280_production, 84_LVBus1319282_consumption, 84_LVBus1319282_production, 84_LVBus1319284_production, 84_LVBus1319286_consumption, 84_LVBus1319286_production, 84_LVBus1319288_production, 84_LVBus1319289_consumption, 84_LVBus1319289_production, 84_LVBus1319290_consumption, 84_LVBus1319290_production, 84_LVBus1319291_consumption, 84_LVBus1319291_production, 84_LVBus1319292_consumption, 84_LVBus1319292_production, 84_LVBus1319293_production, 84_LVBus1319294_production, 84_LVBus1319295_production, 84_LVBus1319297_production, 84_LVBus1319299_consumption, 84_LVBus1319299_production, 84_LVBus1319300_production, 84_LVBus1319301_production, 84_LVBus1319302_production, 84_LVBus1319304_consumption, 84_LVBus1319304_production, 84_LVBus1319306_consumption, 84_LVBus1319306_production, 84_LVBus1319308_consumption, 84_LVBus1319308_production, 84_LVBus1319309_consumption, 84_LVBus1319309_production, 84_LVBus1319310_production, 84_LVBus1319312_consumption, 84_LVBus1319312_production, 84_LVBus1319313_consumption, 84_LVBus1319313_production, 84_LVBus1319315_production, 84_LVBus1319317_production, 84_LVBus1319319_consumption, 84_LVBus1319319_production, 84_LVBus1319320_production, 84_LVBus1319322_consumption, 84_LVBus1319322_production, 84_LVBus1319323_consumption, 84_LVBus1319323_production, 84_LVBus1319324_consumption, 84_LVBus1319324_production, 84_LVBus1319326_consumption, 84_LVBus1319326_production, 84_LVBus1319328_production, 84_LVBus1319329_consumption, 84_LVBus1319329_production, 84_LVBus1319331_production, 84_LVBus1319333_consumption, 84_LVBus1319333_production, 84_LVBus1319334_consumption, 84_LVBus1319334_production, 84_LVBus1319337_production, 84_LVBus1319338_consumption, 84_LVBus1319338_production, 84_LVBus1319339_production, 84_LVBus1319340_consumption, 84_LVBus1319340_production, 84_LVBus1319342_production, 84_LVBus1319343_consumption, 84_LVBus1319343_production, 84_LVBus1319344_production, 84_LVBus1319346_production, 84_LVBus1319348_consumption, 84_LVBus1319348_production, 84_LVBus1319350_production, 84_LVBus1319351_production, 84_LVBus1319352_production, 84_LVBus1319353_production, 84_LVBus1319354_production, 84_LVBus1319355_production, 84_LVBus1319356_production, 84_LVBus1319357_production, 84_LVBus1319358_production, 84_LVBus1319359_production, 84_LVBus1319361_production, 84_LVBus1319362_production, 84_LVBus1319364_production, 84_LVBus1319366_consumption, 84_LVBus1319366_production, 84_LVBus1319368_consumption, 84_LVBus1319368_production, 84_LVBus1319370_consumption, 84_LVBus1319370_production, 84_LVBus1319372_consumption, 84_LVBus1319372_production, 84_LVBus1319373_production, 84_LVBus1319375_production, 84_LVBus1319377_consumption, 84_LVBus1319377_production, 84_LVBus1319378_production, 84_LVBus1319379_consumption, 84_LVBus1319379_production, 84_LVBus1319380_consumption, 84_LVBus1319380_production, 84_LVBus1319381_consumption, 84_LVBus1319381_production, 84_LVBus1319382_production, 84_LVBus1319383_production, 84_LVBus1319384_production, 84_LVBus1319385_production, 84_LVBus1319386_production, 84_LVBus1319387_production, 84_LVBus1319388_production, 84_LVBus1319389_production, 84_LVBus1319391_production, 84_LVBus1319392_consumption, 84_LVBus1319392_production, 84_LVBus1319393_consumption, 84_LVBus1319393_production, 84_LVBus1319395_consumption, 84_LVBus1319395_production, 84_LVBus1319397_consumption, 84_LVBus1319397_production, 84_LVBus1319398_production, 84_LVBus1319399_production, 84_LVBus1319400_production, 84_LVBus1319401_production, 84_LVBus1319402_production, 84_LVBus1319403_production, 84_LVBus1319405_production, 84_LVBus1319406_consumption, 84_LVBus1319406_production, 84_LVBus1319407_production, 84_LVBus1319408_production, 84_LVBus1319409_production, 84_LVBus1319410_production, 84_LVBus1319412_production, 84_LVBus1319413_production, 84_LVBus1319414_production, 84_LVBus1319415_production, 84_LVBus1319417_production, 84_LVBus1319418_production, 84_LVBus1319419_production, 84_LVBus1319420_production, 84_LVBus1319421_production, 84_LVBus1319422_production, 84_LVBus1319424_production, 84_LVBus1319425_production, 84_LVBus1319426_production, 84_LVBus1319427_production, 84_LVBus1319429_consumption, 84_LVBus1319429_production, 84_LVBus1319431_production, 84_LVBus1319432_production, 84_LVBus1319433_production, 84_LVBus1319434_production, 84_LVBus1319435_production, 84_LVBus1319436_production, 84_LVBus1319437_production, 84_LVBus1319439_consumption, 84_LVBus1319439_production, 84_LVBus1319440_production, 84_LVBus1319442_consumption, 84_LVBus1319442_production, 84_LVBus1319443_production, 84_LVBus1319445_production, 84_LVBus1319447_production, 84_LVBus1319448_consumption, 84_LVBus1319448_production, 84_LVBus1319450_consumption, 84_LVBus1319450_production, 84_LVBus1319451_consumption, 84_LVBus1319451_production, 84_LVBus1319452_consumption, 84_LVBus1319452_production, 84_LVBus1319453_production, 84_LVBus1319455_production, 84_LVBus1319456_consumption, 84_LVBus1319456_production, 84_LVBus1319457_consumption, 84_LVBus1319457_production, 84_LVBus1319459_consumption, 84_LVBus1319459_production, 84_LVBus1319461_production, 84_LVBus1319463_consumption, 84_LVBus1319463_production, 84_LVBus1319464_production, 84_LVBus1319466_consumption, 84_LVBus1319466_production, 84_LVBus1319467_consumption, 84_LVBus1319467_production, 84_LVBus1319469_production, 84_LVBus1319471_production, 84_LVBus1319473_consumption, 84_LVBus1319473_production, 84_LVBus1319474_consumption, 84_LVBus1319474_production, 84_LVBus1319476_consumption, 84_LVBus1319476_production, 84_LVBus1319477_consumption, 84_LVBus1319477_production, 84_LVBus1319479_production, 84_LVBus1319481_consumption, 84_LVBus1319481_production, 84_LVBus1319483_production, 84_LVBus1319485_consumption, 84_LVBus1319485_production, 84_LVBus1319486_consumption, 84_LVBus1319486_production, 84_LVBus1319488_consumption, 84_LVBus1319488_production, 84_LVBus1319490_production, 84_LVBus1319492_production, 84_LVBus1319494_consumption, 84_LVBus1319494_production, 84_LVBus1319496_consumption, 84_LVBus1319496_production, 84_LVBus1319498_production, 84_LVBus1319500_consumption, 84_LVBus1319500_production, 84_LVBus1319502_consumption, 84_LVBus1319502_production, 84_LVBus1319504_consumption, 84_LVBus1319504_production, 84_LVBus1319505_consumption, 84_LVBus1319505_production, 84_LVBus1319507_consumption, 84_LVBus1319507_production, 84_LVBus1319509_consumption, 84_LVBus1319509_production, 84_LVBus1319510_consumption, 84_LVBus1319510_production, 84_LVBus1319512_consumption, 84_LVBus1319512_production, 84_LVBus1319514_consumption, 84_LVBus1319514_production, 84_LVBus1319515_consumption, 84_LVBus1319515_production, 84_LVBus1319517_production, 84_LVBus2020930_consumption, 84_LVBus2020930_production, 84_LVBus2032356_consumption, 84_LVBus2032356_production, 84_LVBus2086353_production, 84_LVBus2086354_production, 84_LVBus2090780_consumption, 84_LVBus2090780_production, 84_LVBus2090781_consumption, 84_LVBus2090781_production, 84_LVBus2090782_consumption, 84_LVBus2090782_production, 84_LVBus2090783_production, 84_LVBus2090784_production, 84_LVBus2090785_consumption, 84_LVBus2090785_production, 84_LVBus2090786_production, 84_LVBus2090787_production, 84_LVBus2090788_production, 84_LVBus2090789_production, 84_LVBus2090790_production, 84_LVBus2090791_production, 84_LVBus2108376_production, 84_LVBus2111675_production, 84_LVBus2144652_production, 84_LVBus2144653_production, 84_LVBus2166675_consumption, 84_LVBus2166675_production, 84_LVBus2166676_consumption, 84_LVBus2166676_production, 84_LVBus2166677_production, 84_LVBus2166678_production, 84_LVBus2176608_production, 84_LVBus2176609_production, 84_LVBus2192003_consumption, 84_LVBus2192003_production, 84_LVBus2192004_production, 84_MVLV037301_production, 84_MVLV079864_consumption, 84_MVLV079864_production, 84_MVLV138901_production.
+
 

@@ -2,11 +2,11 @@
 
 53_AURAY (SRC)
 └── 53_MVLV74360
-    ├── [53_MVLV74360_Transformer: Dyn11 20.0kV/400V]── → Section 1: 53_MVLV74360_Transformer  (13 buses, 24 loads)
+    ├── [53_MVLV74360_Transformer: Dyn11 20.0kV/400V (53_MVLV74360→53_MVLV74360_LV)]── → Section 1: 53_MVLV74360_Transformer  (13 buses, 24 loads)
     └── 53_MVLV81026
         ├── 53_MVBus02951
         │   ├── 53_MVLV61150
-        │   │   └── [53_MVLV61150_Transformer: Dyn11 20.0kV/400V]── → Section 3: 53_MVLV61150_Transformer  (8 buses, 14 loads)
+        │   │   └── [53_MVLV61150_Transformer: Dyn11 20.0kV/400V (53_MVLV61150→53_MVLV61150_LV)]── → Section 3: 53_MVLV61150_Transformer  (8 buses, 14 loads)
         │   └── 53_MVLV79091
         │       ├── 53_MVLV26526
         │       │   ├── 53_MVBus02952
@@ -20,24 +20,24 @@
         │       │   │   │   │   │   │   │   │   │   ├── 53_MVBus02959
         │       │   │   │   │   │   │   │   │   │   │   ├── 53_MVBus02960
         │       │   │   │   │   │   │   │   │   │   │   │   ├── 53_MVLV21042
-        │       │   │   │   │   │   │   │   │   │   │   │   │   └── [53_MVLV21042_Transformer: Dyn11 20.0kV/400V]── → Section 17: 53_MVLV21042_Transformer  (3 buses, 4 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │   │   └── [53_MVLV21042_Transformer: Dyn11 20.0kV/400V (53_MVLV21042→53_MVLV21042_LV)]── → Section 17: 53_MVLV21042_Transformer  (3 buses, 4 loads)
         │       │   │   │   │   │   │   │   │   │   │   │   └── 53_MVLV55085
         │       │   │   │   │   │   │   │   │   │   │   │       ├── 53_MVBus02963
         │       │   │   │   │   │   │   │   │   │   │   │       │   ├── 53_MVBus02964
         │       │   │   │   │   │   │   │   │   │   │   │       │   │   └── 53_MVLV69210
-        │       │   │   │   │   │   │   │   │   │   │   │       │   │       └── [53_MVLV69210_Transformer: Dyn11 20.0kV/400V]── → Section 19: 53_MVLV69210_Transformer  (5 buses, 8 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │   │       └── [53_MVLV69210_Transformer: Dyn11 20.0kV/400V (53_MVLV69210→53_MVLV69210_LV)]── → Section 19: 53_MVLV69210_Transformer  (5 buses, 8 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │   └── 53_MVBus02965
         │       │   │   │   │   │   │   │   │   │   │   │       │       ├── 53_MVLV28911
-        │       │   │   │   │   │   │   │   │   │   │   │       │       │   └── [53_MVLV28911_Transformer: Dyn11 20.0kV/400V]── → Section 20: 53_MVLV28911_Transformer  (3 buses, 4 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │       │   └── [53_MVLV28911_Transformer: Dyn11 20.0kV/400V (53_MVLV28911→53_MVLV28911_LV)]── → Section 20: 53_MVLV28911_Transformer  (3 buses, 4 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │       └── 53_MVLV32203
         │       │   │   │   │   │   │   │   │   │   │   │       │           ├── 53_MVBus02966
         │       │   │   │   │   │   │   │   │   │   │   │       │           │   └── 53_MVBus02967
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       ├── 53_MVBus02968
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │   ├── 53_MVLV42990
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │   │   └── [53_MVLV42990_Transformer: Dyn11 20.0kV/400V]── → Section 23: 53_MVLV42990_Transformer  (17 buses, 32 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │   │   └── [53_MVLV42990_Transformer: Dyn11 20.0kV/400V (53_MVLV42990→53_MVLV42990_LV)]── → Section 23: 53_MVLV42990_Transformer  (17 buses, 32 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │   └── 53_MVLV70629
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       ├── 53_MVLV09027
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │   ├── [53_MVLV09027_Transformer: Dyn11 20.0kV/400V]── → Section 25: 53_MVLV09027_Transformer  (23 buses, 44 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │   ├── [53_MVLV09027_Transformer: Dyn11 20.0kV/400V (53_MVLV09027→53_MVLV09027_LV)]── → Section 25: 53_MVLV09027_Transformer  (23 buses, 44 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │   └── 53_MVLV62281
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       ├── 53_MVBus02969
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   ├── 53_MVBus02970
@@ -54,7 +54,7 @@
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   ├── 53_MVBus02980
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │   ├── 53_MVBus02981
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │   │   └── 53_MVLV07986
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │   │       └── [53_MVLV07986_Transformer: Dyn11 20.0kV/400V]── → Section 44: 53_MVLV07986_Transformer  (5 buses, 8 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │   │       └── [53_MVLV07986_Transformer: Dyn11 20.0kV/400V (53_MVLV07986→53_MVLV07986_LV)]── → Section 44: 53_MVLV07986_Transformer  (5 buses, 8 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │   └── 53_MVBus02982
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       ├── 53_MVBus02983
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │   └── 53_MVLV52290
@@ -65,21 +65,21 @@
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   ├── 53_MVBus02997
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   ├── 53_MVBus02998
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   │   ├── 53_MVLV24765
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   │   │   └── [53_MVLV24765_Transformer: Dyn11 20.0kV/400V]── → Section 55: 53_MVLV24765_Transformer  (2 buses, 2 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   │   │   └── [53_MVLV24765_Transformer: Dyn11 20.0kV/400V (53_MVLV24765→53_MVLV24765_LV)]── → Section 55: 53_MVLV24765_Transformer  (2 buses, 2 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   │   └── 53_MVLV53142
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   │       └── [53_MVLV53142_Transformer: Dyn11 20.0kV/400V]── → Section 56: 53_MVLV53142_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   │       └── [53_MVLV53142_Transformer: Dyn11 20.0kV/400V (53_MVLV53142→53_MVLV53142_LV)]── → Section 56: 53_MVLV53142_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   ├── 53_MVBus02999
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │   └── 53_MVLV23104
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │       └── [53_MVLV23104_Transformer: Dyn11 20.0kV/400V]── → Section 54: 53_MVLV23104_Transformer  (5 buses, 8 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   │       └── [53_MVLV23104_Transformer: Dyn11 20.0kV/400V (53_MVLV23104→53_MVLV23104_LV)]── → Section 54: 53_MVLV23104_Transformer  (5 buses, 8 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │   └── 53_MVLV48416
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │       └── [53_MVLV48416_Transformer: Dyn11 20.0kV/400V]── → Section 53: 53_MVLV48416_Transformer  (6 buses, 10 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   │       └── [53_MVLV48416_Transformer: Dyn11 20.0kV/400V (53_MVLV48416→53_MVLV48416_LV)]── → Section 53: 53_MVLV48416_Transformer  (6 buses, 10 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │   └── 53_MVLV32424
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │       └── [53_MVLV32424_Transformer: Dyn11 20.0kV/400V]── → Section 52: 53_MVLV32424_Transformer  (2 buses, 2 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       │       └── [53_MVLV32424_Transformer: Dyn11 20.0kV/400V (53_MVLV32424→53_MVLV32424_LV)]── → Section 52: 53_MVLV32424_Transformer  (2 buses, 2 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │       └── 53_MVLV34368
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │           └── [53_MVLV34368_Transformer: Dyn11 20.0kV/400V]── → Section 50: 53_MVLV34368_Transformer  (7 buses, 12 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │           └── [53_MVLV34368_Transformer: Dyn11 20.0kV/400V (53_MVLV34368→53_MVLV34368_LV)]── → Section 50: 53_MVLV34368_Transformer  (7 buses, 12 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       ├── 53_MVLV43980
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   ├── 53_MVLV25369
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │   ├── [53_MVLV25369_Transformer: Dyn11 20.0kV/400V]── → Section 49: 53_MVLV25369_Transformer  (38 buses, 74 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │   ├── [53_MVLV25369_Transformer: Dyn11 20.0kV/400V (53_MVLV25369→53_MVLV25369_LV)]── → Section 49: 53_MVLV25369_Transformer  (38 buses, 74 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │   └── 53_MVLV55177
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       ├── 53_MVBus03000
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │   └── 53_MVBus03001
@@ -91,122 +91,122 @@
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   ├── 53_MVBus03006
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   │   ├── 53_MVBus03007
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   │   │   └── 53_MVLV31919
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   │   │       └── [53_MVLV31919_Transformer: Dyn11 20.0kV/400V]── → Section 65: 53_MVLV31919_Transformer  (18 buses, 34 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   │   │       └── [53_MVLV31919_Transformer: Dyn11 20.0kV/400V (53_MVLV31919→53_MVLV31919_LV)]── → Section 65: 53_MVLV31919_Transformer  (18 buses, 34 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   │   └── 53_MVLV30657
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   │       └── [53_MVLV30657_Transformer: Dyn11 20.0kV/400V]── → Section 63: 53_MVLV30657_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   │       └── [53_MVLV30657_Transformer: Dyn11 20.0kV/400V (53_MVLV30657→53_MVLV30657_LV)]── → Section 63: 53_MVLV30657_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   └── 53_MVBus03008
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       ├── 53_MVBus03009
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       │   └── 53_MVLV28952
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       │       ├── [53_MVLV28952_Transformer: Dyn11 20.0kV/400V]── → Section 66: 53_MVLV28952_Transformer  (8 buses, 14 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       │       ├── [53_MVLV28952_Transformer: Dyn11 20.0kV/400V (53_MVLV28952→53_MVLV28952_LV)]── → Section 66: 53_MVLV28952_Transformer  (8 buses, 14 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       │       └── 53_MVLV39771
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       │           └── [53_MVLV39771_Transformer: Dyn11 20.0kV/400V]── → Section 67: 53_MVLV39771_Transformer  (7 buses, 12 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       │           └── [53_MVLV39771_Transformer: Dyn11 20.0kV/400V (53_MVLV39771→53_MVLV39771_LV)]── → Section 67: 53_MVLV39771_Transformer  (7 buses, 12 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       └── 53_MVLV43617
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │           └── [53_MVLV43617_Transformer: Dyn11 20.0kV/400V]── → Section 64: 53_MVLV43617_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │           └── [53_MVLV43617_Transformer: Dyn11 20.0kV/400V (53_MVLV43617→53_MVLV43617_LV)]── → Section 64: 53_MVLV43617_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       ├── 53_MVBus03010
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │   └── 53_MVLV36792
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       └── [53_MVLV36792_Transformer: Dyn11 20.0kV/400V]── → Section 61: 53_MVLV36792_Transformer  (23 buses, 44 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       │       └── [53_MVLV36792_Transformer: Dyn11 20.0kV/400V (53_MVLV36792→53_MVLV36792_LV)]── → Section 61: 53_MVLV36792_Transformer  (23 buses, 44 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │       └── 53_MVLV26349
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │           └── [53_MVLV26349_Transformer: Dyn11 20.0kV/400V]── → Section 59: 53_MVLV26349_Transformer  (11 buses, 20 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   │           └── [53_MVLV26349_Transformer: Dyn11 20.0kV/400V (53_MVLV26349→53_MVLV26349_LV)]── → Section 59: 53_MVLV26349_Transformer  (11 buses, 20 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │   └── 53_MVBus03011
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       ├── 53_MVBus03012
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       │   ├── 53_MVBus03013
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       │   │   ├── 53_MVBus03014
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       │   │   └── 53_MVLV20397
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       │   │       └── [53_MVLV20397_Transformer: Dyn11 20.0kV/400V]── → Section 62: 53_MVLV20397_Transformer  (6 buses, 10 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       │   │       └── [53_MVLV20397_Transformer: Dyn11 20.0kV/400V (53_MVLV20397→53_MVLV20397_LV)]── → Section 62: 53_MVLV20397_Transformer  (6 buses, 10 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       │   └── 53_MVLV39847
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       │       └── [53_MVLV39847_Transformer: Dyn11 20.0kV/400V]── → Section 60: 53_MVLV39847_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       │       └── [53_MVLV39847_Transformer: Dyn11 20.0kV/400V (53_MVLV39847→53_MVLV39847_LV)]── → Section 60: 53_MVLV39847_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │       └── 53_MVLV78654
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │           └── [53_MVLV78654_Transformer: Dyn11 20.0kV/400V]── → Section 58: 53_MVLV78654_Transformer  (2 buses, 2 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           │           └── [53_MVLV78654_Transformer: Dyn11 20.0kV/400V (53_MVLV78654→53_MVLV78654_LV)]── → Section 58: 53_MVLV78654_Transformer  (2 buses, 2 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │           └── 53_MVLV81792
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │               └── [53_MVLV81792_Transformer: Dyn11 20.0kV/400V]── → Section 57: 53_MVLV81792_Transformer  (8 buses, 14 loads)
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       └── [53_MVLV55177_Transformer: Dyn11 20.0kV/400V]── → Section 51: 53_MVLV55177_Transformer  (24 buses, 46 loads)
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   └── [53_MVLV43980_Transformer: Dyn11 20.0kV/400V]── → Section 48: 53_MVLV43980_Transformer  (44 buses, 86 loads)
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       └── [53_MVLV52290_Transformer: Dyn11 20.0kV/400V]── → Section 45: 53_MVLV52290_Transformer  (7 buses, 12 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       │               └── [53_MVLV81792_Transformer: Dyn11 20.0kV/400V (53_MVLV81792→53_MVLV81792_LV)]── → Section 57: 53_MVLV81792_Transformer  (8 buses, 14 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   │       └── [53_MVLV55177_Transformer: Dyn11 20.0kV/400V (53_MVLV55177→53_MVLV55177_LV)]── → Section 51: 53_MVLV55177_Transformer  (24 buses, 46 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       │   └── [53_MVLV43980_Transformer: Dyn11 20.0kV/400V (53_MVLV43980→53_MVLV43980_LV)]── → Section 48: 53_MVLV43980_Transformer  (44 buses, 86 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       │       └── [53_MVLV52290_Transformer: Dyn11 20.0kV/400V (53_MVLV52290→53_MVLV52290_LV)]── → Section 45: 53_MVLV52290_Transformer  (7 buses, 12 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │       └── 53_MVBus02984
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │           ├── 53_MVLV40538
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │           │   └── [53_MVLV40538_Transformer: Dyn11 20.0kV/400V]── → Section 46: 53_MVLV40538_Transformer  (9 buses, 16 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │           │   └── [53_MVLV40538_Transformer: Dyn11 20.0kV/400V (53_MVLV40538→53_MVLV40538_LV)]── → Section 46: 53_MVLV40538_Transformer  (9 buses, 16 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │           └── 53_MVLV43730
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │               └── [53_MVLV43730_Transformer: Dyn11 20.0kV/400V]── → Section 47: 53_MVLV43730_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   │               └── [53_MVLV43730_Transformer: Dyn11 20.0kV/400V (53_MVLV43730→53_MVLV43730_LV)]── → Section 47: 53_MVLV43730_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │   └── 53_MVLV41556
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │       └── [53_MVLV41556_Transformer: Dyn11 20.0kV/400V]── → Section 37: 53_MVLV41556_Transformer  (18 buses, 34 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   │       └── [53_MVLV41556_Transformer: Dyn11 20.0kV/400V (53_MVLV41556→53_MVLV41556_LV)]── → Section 37: 53_MVLV41556_Transformer  (18 buses, 34 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │   └── 53_MVLV40500
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │       └── [53_MVLV40500_Transformer: Dyn11 20.0kV/400V]── → Section 35: 53_MVLV40500_Transformer  (2 buses, 2 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   │       └── [53_MVLV40500_Transformer: Dyn11 20.0kV/400V (53_MVLV40500→53_MVLV40500_LV)]── → Section 35: 53_MVLV40500_Transformer  (2 buses, 2 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │   └── 53_MVLV71606
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │       └── [53_MVLV71606_Transformer: Dyn11 20.0kV/400V]── → Section 34: 53_MVLV71606_Transformer  (6 buses, 10 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   │       └── [53_MVLV71606_Transformer: Dyn11 20.0kV/400V (53_MVLV71606→53_MVLV71606_LV)]── → Section 34: 53_MVLV71606_Transformer  (6 buses, 10 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │   └── 53_MVLV31982
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │       └── [53_MVLV31982_Transformer: Dyn11 20.0kV/400V]── → Section 32: 53_MVLV31982_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       │       └── [53_MVLV31982_Transformer: Dyn11 20.0kV/400V (53_MVLV31982→53_MVLV31982_LV)]── → Section 32: 53_MVLV31982_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │       └── 53_MVBus02985
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           ├── 53_MVBus02986
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   ├── 53_MVBus02987
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   │   ├── 53_MVBus02988
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   │   │   └── 53_MVLV73006
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   │   │       └── [53_MVLV73006_Transformer: Dyn11 20.0kV/400V]── → Section 38: 53_MVLV73006_Transformer  (8 buses, 14 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   │   │       └── [53_MVLV73006_Transformer: Dyn11 20.0kV/400V (53_MVLV73006→53_MVLV73006_LV)]── → Section 38: 53_MVLV73006_Transformer  (8 buses, 14 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   │   └── 53_MVLV64820
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   │       └── [53_MVLV64820_Transformer: Dyn11 20.0kV/400V]── → Section 36: 53_MVLV64820_Transformer  (7 buses, 12 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   │       └── [53_MVLV64820_Transformer: Dyn11 20.0kV/400V (53_MVLV64820→53_MVLV64820_LV)]── → Section 36: 53_MVLV64820_Transformer  (7 buses, 12 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │   └── 53_MVBus02989
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       ├── 53_MVBus02990
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │   └── 53_MVLV01550
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │       └── [53_MVLV01550_Transformer: Dyn11 20.0kV/400V]── → Section 39: 53_MVLV01550_Transformer  (10 buses, 18 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │       └── [53_MVLV01550_Transformer: Dyn11 20.0kV/400V (53_MVLV01550→53_MVLV01550_LV)]── → Section 39: 53_MVLV01550_Transformer  (10 buses, 18 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       ├── 53_MVBus02991
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │   ├── 53_MVLV39556
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │   │   └── [53_MVLV39556_Transformer: Dyn11 20.0kV/400V]── → Section 40: 53_MVLV39556_Transformer  (9 buses, 16 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │   │   └── [53_MVLV39556_Transformer: Dyn11 20.0kV/400V (53_MVLV39556→53_MVLV39556_LV)]── → Section 40: 53_MVLV39556_Transformer  (9 buses, 16 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │   └── 53_MVLV70324
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │       └── [53_MVLV70324_Transformer: Dyn11 20.0kV/400V]── → Section 41: 53_MVLV70324_Transformer  (6 buses, 10 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       │       └── [53_MVLV70324_Transformer: Dyn11 20.0kV/400V (53_MVLV70324→53_MVLV70324_LV)]── → Section 41: 53_MVLV70324_Transformer  (6 buses, 10 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │       └── 53_MVBus02992
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │           ├── 53_MVLV29065
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │           │   └── [53_MVLV29065_Transformer: Dyn11 20.0kV/400V]── → Section 42: 53_MVLV29065_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │           │   └── [53_MVLV29065_Transformer: Dyn11 20.0kV/400V (53_MVLV29065→53_MVLV29065_LV)]── → Section 42: 53_MVLV29065_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │           └── 53_MVLV59020
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │               └── [53_MVLV59020_Transformer: Dyn11 20.0kV/400V]── → Section 43: 53_MVLV59020_Transformer  (8 buses, 14 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           │               └── [53_MVLV59020_Transformer: Dyn11 20.0kV/400V (53_MVLV59020→53_MVLV59020_LV)]── → Section 43: 53_MVLV59020_Transformer  (8 buses, 14 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │           └── 53_MVLV75413
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │               └── [53_MVLV75413_Transformer: Dyn11 20.0kV/400V]── → Section 33: 53_MVLV75413_Transformer  (9 buses, 16 loads)
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       └── [53_MVLV60930_Transformer: Dyn11 20.0kV/400V]── → Section 31: 53_MVLV60930_Transformer  (10 buses, 18 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       │               └── [53_MVLV75413_Transformer: Dyn11 20.0kV/400V (53_MVLV75413→53_MVLV75413_LV)]── → Section 33: 53_MVLV75413_Transformer  (9 buses, 16 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   │       └── [53_MVLV60930_Transformer: Dyn11 20.0kV/400V (53_MVLV60930→53_MVLV60930_LV)]── → Section 31: 53_MVLV60930_Transformer  (10 buses, 18 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │   └── 53_MVLV52785
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │       └── [53_MVLV52785_Transformer: Dyn11 20.0kV/400V]── → Section 30: 53_MVLV52785_Transformer  (10 buses, 18 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       │       └── [53_MVLV52785_Transformer: Dyn11 20.0kV/400V (53_MVLV52785→53_MVLV52785_LV)]── → Section 30: 53_MVLV52785_Transformer  (10 buses, 18 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │       └── 53_MVLV50554
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │           └── [53_MVLV50554_Transformer: Dyn11 20.0kV/400V]── → Section 29: 53_MVLV50554_Transformer  (19 buses, 36 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   │           └── [53_MVLV50554_Transformer: Dyn11 20.0kV/400V (53_MVLV50554→53_MVLV50554_LV)]── → Section 29: 53_MVLV50554_Transformer  (19 buses, 36 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   └── 53_MVLV30312
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │       └── [53_MVLV30312_Transformer: Dyn11 20.0kV/400V]── → Section 28: 53_MVLV30312_Transformer  (10 buses, 18 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │       └── [53_MVLV30312_Transformer: Dyn11 20.0kV/400V (53_MVLV30312→53_MVLV30312_LV)]── → Section 28: 53_MVLV30312_Transformer  (10 buses, 18 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       ├── 53_MVLV24369
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   └── [53_MVLV24369_Transformer: Dyn11 20.0kV/400V]── → Section 27: 53_MVLV24369_Transformer  (33 buses, 64 loads)
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       └── [53_MVLV62281_Transformer: Dyn11 20.0kV/400V]── → Section 26: 53_MVLV62281_Transformer  (24 buses, 46 loads)
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       └── [53_MVLV70629_Transformer: Dyn11 20.0kV/400V]── → Section 24: 53_MVLV70629_Transformer  (10 buses, 18 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       │   └── [53_MVLV24369_Transformer: Dyn11 20.0kV/400V (53_MVLV24369→53_MVLV24369_LV)]── → Section 27: 53_MVLV24369_Transformer  (33 buses, 64 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       │       └── [53_MVLV62281_Transformer: Dyn11 20.0kV/400V (53_MVLV62281→53_MVLV62281_LV)]── → Section 26: 53_MVLV62281_Transformer  (24 buses, 46 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │       │       └── [53_MVLV70629_Transformer: Dyn11 20.0kV/400V (53_MVLV70629→53_MVLV70629_LV)]── → Section 24: 53_MVLV70629_Transformer  (10 buses, 18 loads)
         │       │   │   │   │   │   │   │   │   │   │   │       │           │       └── 53_MVLV82036
-        │       │   │   │   │   │   │   │   │   │   │   │       │           │           └── [53_MVLV82036_Transformer: Dyn11 20.0kV/400V]── → Section 22: 53_MVLV82036_Transformer  (7 buses, 12 loads)
-        │       │   │   │   │   │   │   │   │   │   │   │       │           └── [53_MVLV32203_Transformer: Dyn11 20.0kV/400V]── → Section 21: 53_MVLV32203_Transformer  (11 buses, 20 loads)
-        │       │   │   │   │   │   │   │   │   │   │   │       └── [53_MVLV55085_Transformer: Dyn11 20.0kV/400V]── → Section 18: 53_MVLV55085_Transformer  (5 buses, 8 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           │           └── [53_MVLV82036_Transformer: Dyn11 20.0kV/400V (53_MVLV82036→53_MVLV82036_LV)]── → Section 22: 53_MVLV82036_Transformer  (7 buses, 12 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       │           └── [53_MVLV32203_Transformer: Dyn11 20.0kV/400V (53_MVLV32203→53_MVLV32203_LV)]── → Section 21: 53_MVLV32203_Transformer  (11 buses, 20 loads)
+        │       │   │   │   │   │   │   │   │   │   │   │       └── [53_MVLV55085_Transformer: Dyn11 20.0kV/400V (53_MVLV55085→53_MVLV55085_LV)]── → Section 18: 53_MVLV55085_Transformer  (5 buses, 8 loads)
         │       │   │   │   │   │   │   │   │   │   │   └── 53_MVLV45269
-        │       │   │   │   │   │   │   │   │   │   │       └── [53_MVLV45269_Transformer: Dyn11 20.0kV/400V]── → Section 16: 53_MVLV45269_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │   │   │   │   │   │       └── [53_MVLV45269_Transformer: Dyn11 20.0kV/400V (53_MVLV45269→53_MVLV45269_LV)]── → Section 16: 53_MVLV45269_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   │   │   │   │   │   └── 53_MVLV30853
-        │       │   │   │   │   │   │   │   │   │       └── [53_MVLV30853_Transformer: Dyn11 20.0kV/400V]── → Section 15: 53_MVLV30853_Transformer  (5 buses, 8 loads)
+        │       │   │   │   │   │   │   │   │   │       └── [53_MVLV30853_Transformer: Dyn11 20.0kV/400V (53_MVLV30853→53_MVLV30853_LV)]── → Section 15: 53_MVLV30853_Transformer  (5 buses, 8 loads)
         │       │   │   │   │   │   │   │   │   └── 53_MVLV24912
-        │       │   │   │   │   │   │   │   │       └── [53_MVLV24912_Transformer: Dyn11 20.0kV/400V]── → Section 14: 53_MVLV24912_Transformer  (8 buses, 14 loads)
+        │       │   │   │   │   │   │   │   │       └── [53_MVLV24912_Transformer: Dyn11 20.0kV/400V (53_MVLV24912→53_MVLV24912_LV)]── → Section 14: 53_MVLV24912_Transformer  (8 buses, 14 loads)
         │       │   │   │   │   │   │   │   └── 53_MVLV19946
-        │       │   │   │   │   │   │   │       └── [53_MVLV19946_Transformer: Dyn11 20.0kV/400V]── → Section 11: 53_MVLV19946_Transformer  (3 buses, 4 loads)
+        │       │   │   │   │   │   │   │       └── [53_MVLV19946_Transformer: Dyn11 20.0kV/400V (53_MVLV19946→53_MVLV19946_LV)]── → Section 11: 53_MVLV19946_Transformer  (3 buses, 4 loads)
         │       │   │   │   │   │   │   └── 53_MVLV83014
-        │       │   │   │   │   │   │       └── [53_MVLV83014_Transformer: Dyn11 20.0kV/400V]── → Section 9: 53_MVLV83014_Transformer  (8 buses, 14 loads)
+        │       │   │   │   │   │   │       └── [53_MVLV83014_Transformer: Dyn11 20.0kV/400V (53_MVLV83014→53_MVLV83014_LV)]── → Section 9: 53_MVLV83014_Transformer  (8 buses, 14 loads)
         │       │   │   │   │   │   └── 53_MVBus02961
         │       │   │   │   │   │       ├── 53_MVBus02962
         │       │   │   │   │   │       │   ├── 53_MVLV18268
-        │       │   │   │   │   │       │   │   └── [53_MVLV18268_Transformer: Dyn11 20.0kV/400V]── → Section 12: 53_MVLV18268_Transformer  (10 buses, 18 loads)
+        │       │   │   │   │   │       │   │   └── [53_MVLV18268_Transformer: Dyn11 20.0kV/400V (53_MVLV18268→53_MVLV18268_LV)]── → Section 12: 53_MVLV18268_Transformer  (10 buses, 18 loads)
         │       │   │   │   │   │       │   └── 53_MVLV19957
-        │       │   │   │   │   │       │       └── [53_MVLV19957_Transformer: Dyn11 20.0kV/400V]── → Section 13: 53_MVLV19957_Transformer  (5 buses, 8 loads)
+        │       │   │   │   │   │       │       └── [53_MVLV19957_Transformer: Dyn11 20.0kV/400V (53_MVLV19957→53_MVLV19957_LV)]── → Section 13: 53_MVLV19957_Transformer  (5 buses, 8 loads)
         │       │   │   │   │   │       └── 53_MVLV72332
-        │       │   │   │   │   │           └── [53_MVLV72332_Transformer: Dyn11 20.0kV/400V]── → Section 10: 53_MVLV72332_Transformer  (4 buses, 6 loads)
+        │       │   │   │   │   │           └── [53_MVLV72332_Transformer: Dyn11 20.0kV/400V (53_MVLV72332→53_MVLV72332_LV)]── → Section 10: 53_MVLV72332_Transformer  (4 buses, 6 loads)
         │       │   │   │   │   └── 53_MVLV66606
-        │       │   │   │   │       └── [53_MVLV66606_Transformer: Dyn11 20.0kV/400V]── → Section 8: 53_MVLV66606_Transformer  (10 buses, 18 loads)
-        │       │   │   │   └── [53_MVLV00743_Transformer: Dyn11 20.0kV/400V]── → Section 6: 53_MVLV00743_Transformer  (7 buses, 12 loads)
+        │       │   │   │   │       └── [53_MVLV66606_Transformer: Dyn11 20.0kV/400V (53_MVLV66606→53_MVLV66606_LV)]── → Section 8: 53_MVLV66606_Transformer  (10 buses, 18 loads)
+        │       │   │   │   └── [53_MVLV00743_Transformer: Dyn11 20.0kV/400V (53_MVLV00743→53_MVLV00743_LV)]── → Section 6: 53_MVLV00743_Transformer  (7 buses, 12 loads)
         │       │   │   └── 53_MVLV61628
-        │       │   │       └── [53_MVLV61628_Transformer: Dyn11 20.0kV/400V]── → Section 7: 53_MVLV61628_Transformer  (7 buses, 12 loads)
-        │       │   └── [53_MVLV26526_Transformer: Dyn11 20.0kV/400V]── → Section 5: 53_MVLV26526_Transformer  (10 buses, 18 loads)
-        │       └── [53_MVLV79091_Transformer: Dyn11 20.0kV/400V]── → Section 4: 53_MVLV79091_Transformer  (5 buses, 8 loads)
-        └── [53_MVLV81026_Transformer: Dyn11 20.0kV/400V]── → Section 2: 53_MVLV81026_Transformer  (12 buses, 22 loads)
+        │       │   │       └── [53_MVLV61628_Transformer: Dyn11 20.0kV/400V (53_MVLV61628→53_MVLV61628_LV)]── → Section 7: 53_MVLV61628_Transformer  (7 buses, 12 loads)
+        │       │   └── [53_MVLV26526_Transformer: Dyn11 20.0kV/400V (53_MVLV26526→53_MVLV26526_LV)]── → Section 5: 53_MVLV26526_Transformer  (10 buses, 18 loads)
+        │       └── [53_MVLV79091_Transformer: Dyn11 20.0kV/400V (53_MVLV79091→53_MVLV79091_LV)]── → Section 4: 53_MVLV79091_Transformer  (5 buses, 8 loads)
+        └── [53_MVLV81026_Transformer: Dyn11 20.0kV/400V (53_MVLV81026→53_MVLV81026_LV)]── → Section 2: 53_MVLV81026_Transformer  (12 buses, 22 loads)
 
 Loads (2 total):
   L1 = 53_MVLV17823_consumption    0.0 kW  DELTA  terminals: 1,2,3
   L2 = 53_MVLV17823_production    0.0 kW  DELTA  terminals: 1,2,3
 
 ────────────────────────────────────────────────────────────
-# Section 1: 53_MVLV74360_Transformer  (53_MVLV74360_Transformer: Dyn11 20.0kV/400V,  13 buses)
+# Section 1: 53_MVLV74360_Transformer  (53_MVLV74360_Transformer: Dyn11 20.0kV/400V (53_MVLV74360→53_MVLV74360_LV),  13 buses)
 
 53_MVLV74360_LV
 └── 53_LVBus182571 (L1,L2)
@@ -249,7 +249,7 @@ Loads (24 total):
   L24 = 53_LVBus182582_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 2: 53_MVLV81026_Transformer  (53_MVLV81026_Transformer: Dyn11 20.0kV/400V,  12 buses)
+# Section 2: 53_MVLV81026_Transformer  (53_MVLV81026_Transformer: Dyn11 20.0kV/400V (53_MVLV81026→53_MVLV81026_LV),  12 buses)
 
 53_MVLV81026_LV
 └── 53_LVBus182600 (L1,L2)
@@ -289,7 +289,7 @@ Loads (22 total):
   L22 = 53_LVBus182610_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 3: 53_MVLV61150_Transformer  (53_MVLV61150_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 3: 53_MVLV61150_Transformer  (53_MVLV61150_Transformer: Dyn11 20.0kV/400V (53_MVLV61150→53_MVLV61150_LV),  8 buses)
 
 53_MVLV61150_LV
 ├── 53_LVBus182472 (L1,L2)
@@ -317,7 +317,7 @@ Loads (14 total):
   L14 = 53_LVBus979481_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 4: 53_MVLV79091_Transformer  (53_MVLV79091_Transformer: Dyn11 20.0kV/400V,  5 buses)
+# Section 4: 53_MVLV79091_Transformer  (53_MVLV79091_Transformer: Dyn11 20.0kV/400V (53_MVLV79091→53_MVLV79091_LV),  5 buses)
 
 53_MVLV79091_LV
 └── 53_LVBus182595 (L1,L2)
@@ -336,7 +336,7 @@ Loads (8 total):
   L8 = 53_LVBus182598_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 5: 53_MVLV26526_Transformer  (53_MVLV26526_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 5: 53_MVLV26526_Transformer  (53_MVLV26526_Transformer: Dyn11 20.0kV/400V (53_MVLV26526→53_MVLV26526_LV),  10 buses)
 
 53_MVLV26526_LV
 ├── 53_LVBus182131 (L1,L2)
@@ -370,7 +370,7 @@ Loads (18 total):
   L18 = 53_LVBus182140_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 6: 53_MVLV00743_Transformer  (53_MVLV00743_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 6: 53_MVLV00743_Transformer  (53_MVLV00743_Transformer: Dyn11 20.0kV/400V (53_MVLV00743→53_MVLV00743_LV),  7 buses)
 
 53_MVLV00743_LV
 └── 53_LVBus181984 (L1,L2)
@@ -395,7 +395,7 @@ Loads (12 total):
   L12 = 53_LVBus181989_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 7: 53_MVLV61628_Transformer  (53_MVLV61628_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 7: 53_MVLV61628_Transformer  (53_MVLV61628_Transformer: Dyn11 20.0kV/400V (53_MVLV61628→53_MVLV61628_LV),  7 buses)
 
 53_MVLV61628_LV
 ├── 53_LVBus182478 (L1,L2)
@@ -420,7 +420,7 @@ Loads (12 total):
   L12 = 53_LVBus182484_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 8: 53_MVLV66606_Transformer  (53_MVLV66606_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 8: 53_MVLV66606_Transformer  (53_MVLV66606_Transformer: Dyn11 20.0kV/400V (53_MVLV66606→53_MVLV66606_LV),  10 buses)
 
 53_MVLV66606_LV
 └── 53_LVBus182520 (L1,L2)
@@ -454,7 +454,7 @@ Loads (18 total):
   L18 = 53_LVBus182528_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 9: 53_MVLV83014_Transformer  (53_MVLV83014_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 9: 53_MVLV83014_Transformer  (53_MVLV83014_Transformer: Dyn11 20.0kV/400V (53_MVLV83014→53_MVLV83014_LV),  8 buses)
 
 53_MVLV83014_LV
 └── 53_LVBus182627 (L1,L2)
@@ -482,7 +482,7 @@ Loads (14 total):
   L14 = 53_LVBus182633_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 10: 53_MVLV72332_Transformer  (53_MVLV72332_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 10: 53_MVLV72332_Transformer  (53_MVLV72332_Transformer: Dyn11 20.0kV/400V (53_MVLV72332→53_MVLV72332_LV),  4 buses)
 
 53_MVLV72332_LV
 └── 53_LVBus182558 (L1,L2)
@@ -498,7 +498,7 @@ Loads (6 total):
   L6 = 53_LVBus182560_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 11: 53_MVLV19946_Transformer  (53_MVLV19946_Transformer: Dyn11 20.0kV/400V,  3 buses)
+# Section 11: 53_MVLV19946_Transformer  (53_MVLV19946_Transformer: Dyn11 20.0kV/400V (53_MVLV19946→53_MVLV19946_LV),  3 buses)
 
 53_MVLV19946_LV
 └── 53_LVBus182046 (L1,L2)
@@ -511,7 +511,7 @@ Loads (4 total):
   L4 = 53_LVBus182047_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 12: 53_MVLV18268_Transformer  (53_MVLV18268_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 12: 53_MVLV18268_Transformer  (53_MVLV18268_Transformer: Dyn11 20.0kV/400V (53_MVLV18268→53_MVLV18268_LV),  10 buses)
 
 53_MVLV18268_LV
 └── 53_LVBus182036 (L1,L2)
@@ -545,7 +545,7 @@ Loads (18 total):
   L18 = 53_LVBus182044_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 13: 53_MVLV19957_Transformer  (53_MVLV19957_Transformer: Dyn11 20.0kV/400V,  5 buses)
+# Section 13: 53_MVLV19957_Transformer  (53_MVLV19957_Transformer: Dyn11 20.0kV/400V (53_MVLV19957→53_MVLV19957_LV),  5 buses)
 
 53_MVLV19957_LV
 └── 53_LVBus182050 (L1,L2)
@@ -564,7 +564,7 @@ Loads (8 total):
   L8 = 53_LVBus182053_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 14: 53_MVLV24912_Transformer  (53_MVLV24912_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 14: 53_MVLV24912_Transformer  (53_MVLV24912_Transformer: Dyn11 20.0kV/400V (53_MVLV24912→53_MVLV24912_LV),  8 buses)
 
 53_MVLV24912_LV
 └── 53_LVBus182109 (L1,L2)
@@ -592,7 +592,7 @@ Loads (14 total):
   L14 = 53_LVBus182115_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 15: 53_MVLV30853_Transformer  (53_MVLV30853_Transformer: Dyn11 20.0kV/400V,  5 buses)
+# Section 15: 53_MVLV30853_Transformer  (53_MVLV30853_Transformer: Dyn11 20.0kV/400V (53_MVLV30853→53_MVLV30853_LV),  5 buses)
 
 53_MVLV30853_LV
 └── 53_LVBus182175 (L1,L2)
@@ -611,7 +611,7 @@ Loads (8 total):
   L8 = 53_LVBus182178_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 16: 53_MVLV45269_Transformer  (53_MVLV45269_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 16: 53_MVLV45269_Transformer  (53_MVLV45269_Transformer: Dyn11 20.0kV/400V (53_MVLV45269→53_MVLV45269_LV),  4 buses)
 
 53_MVLV45269_LV
 └── 53_LVBus182367 (L1,L2)
@@ -627,7 +627,7 @@ Loads (6 total):
   L6 = 53_LVBus182369_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 17: 53_MVLV21042_Transformer  (53_MVLV21042_Transformer: Dyn11 20.0kV/400V,  3 buses)
+# Section 17: 53_MVLV21042_Transformer  (53_MVLV21042_Transformer: Dyn11 20.0kV/400V (53_MVLV21042→53_MVLV21042_LV),  3 buses)
 
 53_MVLV21042_LV
 └── 53_LVBus182063 (L1,L2)
@@ -640,7 +640,7 @@ Loads (4 total):
   L4 = 53_LVBus182064_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 18: 53_MVLV55085_Transformer  (53_MVLV55085_Transformer: Dyn11 20.0kV/400V,  5 buses)
+# Section 18: 53_MVLV55085_Transformer  (53_MVLV55085_Transformer: Dyn11 20.0kV/400V (53_MVLV55085→53_MVLV55085_LV),  5 buses)
 
 53_MVLV55085_LV
 └── 53_LVBus182421 (L1,L2)
@@ -659,7 +659,7 @@ Loads (8 total):
   L8 = 53_LVBus182424_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 19: 53_MVLV69210_Transformer  (53_MVLV69210_Transformer: Dyn11 20.0kV/400V,  5 buses)
+# Section 19: 53_MVLV69210_Transformer  (53_MVLV69210_Transformer: Dyn11 20.0kV/400V (53_MVLV69210→53_MVLV69210_LV),  5 buses)
 
 53_MVLV69210_LV
 └── 53_LVBus182530 (L1,L2)
@@ -678,7 +678,7 @@ Loads (8 total):
   L8 = 53_LVBus182533_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 20: 53_MVLV28911_Transformer  (53_MVLV28911_Transformer: Dyn11 20.0kV/400V,  3 buses)
+# Section 20: 53_MVLV28911_Transformer  (53_MVLV28911_Transformer: Dyn11 20.0kV/400V (53_MVLV28911→53_MVLV28911_LV),  3 buses)
 
 53_MVLV28911_LV
 └── 53_LVBus182142 (L1,L2)
@@ -691,7 +691,7 @@ Loads (4 total):
   L4 = 53_LVBus182143_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 21: 53_MVLV32203_Transformer  (53_MVLV32203_Transformer: Dyn11 20.0kV/400V,  11 buses)
+# Section 21: 53_MVLV32203_Transformer  (53_MVLV32203_Transformer: Dyn11 20.0kV/400V (53_MVLV32203→53_MVLV32203_LV),  11 buses)
 
 53_MVLV32203_LV
 └── 53_LVBus182204 (L1,L2)
@@ -728,7 +728,7 @@ Loads (20 total):
   L20 = 53_LVBus182213_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 22: 53_MVLV82036_Transformer  (53_MVLV82036_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 22: 53_MVLV82036_Transformer  (53_MVLV82036_Transformer: Dyn11 20.0kV/400V (53_MVLV82036→53_MVLV82036_LV),  7 buses)
 
 53_MVLV82036_LV
 └── 53_LVBus182618 (L1,L2)
@@ -753,7 +753,7 @@ Loads (12 total):
   L12 = 53_LVBus182623_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 23: 53_MVLV42990_Transformer  (53_MVLV42990_Transformer: Dyn11 20.0kV/400V,  17 buses)
+# Section 23: 53_MVLV42990_Transformer  (53_MVLV42990_Transformer: Dyn11 20.0kV/400V (53_MVLV42990→53_MVLV42990_LV),  17 buses)
 
 53_MVLV42990_LV
 ├── 53_LVBus182290 (L1,L2)
@@ -808,7 +808,7 @@ Loads (32 total):
   L32 = 53_LVBus182307_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 24: 53_MVLV70629_Transformer  (53_MVLV70629_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 24: 53_MVLV70629_Transformer  (53_MVLV70629_Transformer: Dyn11 20.0kV/400V (53_MVLV70629→53_MVLV70629_LV),  10 buses)
 
 53_MVLV70629_LV
 └── 53_LVBus182543 (L1,L2)
@@ -842,7 +842,7 @@ Loads (18 total):
   L18 = 53_LVBus980086_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 25: 53_MVLV09027_Transformer  (53_MVLV09027_Transformer: Dyn11 20.0kV/400V,  23 buses)
+# Section 25: 53_MVLV09027_Transformer  (53_MVLV09027_Transformer: Dyn11 20.0kV/400V (53_MVLV09027→53_MVLV09027_LV),  23 buses)
 
 53_MVLV09027_LV
 ├── 53_LVBus182010 (L1,L2)
@@ -915,7 +915,7 @@ Loads (44 total):
   L44 = 53_LVBus182034_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 26: 53_MVLV62281_Transformer  (53_MVLV62281_Transformer: Dyn11 20.0kV/400V,  24 buses)
+# Section 26: 53_MVLV62281_Transformer  (53_MVLV62281_Transformer: Dyn11 20.0kV/400V (53_MVLV62281→53_MVLV62281_LV),  24 buses)
 
 53_MVLV62281_LV
 ├── 53_LVBus182486 (L1,L2)
@@ -991,7 +991,7 @@ Loads (46 total):
   L46 = 53_LVBus182509_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 27: 53_MVLV24369_Transformer  (53_MVLV24369_Transformer: Dyn11 20.0kV/400V,  33 buses)
+# Section 27: 53_MVLV24369_Transformer  (53_MVLV24369_Transformer: Dyn11 20.0kV/400V (53_MVLV24369→53_MVLV24369_LV),  33 buses)
 
 53_MVLV24369_LV
 ├── 53_LVBus182071 (L1,L2)
@@ -1081,7 +1081,7 @@ Loads (64 total):
   … and 14 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 28: 53_MVLV30312_Transformer  (53_MVLV30312_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 28: 53_MVLV30312_Transformer  (53_MVLV30312_Transformer: Dyn11 20.0kV/400V (53_MVLV30312→53_MVLV30312_LV),  10 buses)
 
 53_MVLV30312_LV
 ├── 53_LVBus182157 (L1,L2)
@@ -1115,7 +1115,7 @@ Loads (18 total):
   L18 = 53_LVBus182166_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 29: 53_MVLV50554_Transformer  (53_MVLV50554_Transformer: Dyn11 20.0kV/400V,  19 buses)
+# Section 29: 53_MVLV50554_Transformer  (53_MVLV50554_Transformer: Dyn11 20.0kV/400V (53_MVLV50554→53_MVLV50554_LV),  19 buses)
 
 53_MVLV50554_LV
 └── 53_LVBus182378 (L1,L2)
@@ -1176,7 +1176,7 @@ Loads (36 total):
   L36 = 53_LVBus182395_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 30: 53_MVLV52785_Transformer  (53_MVLV52785_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 30: 53_MVLV52785_Transformer  (53_MVLV52785_Transformer: Dyn11 20.0kV/400V (53_MVLV52785→53_MVLV52785_LV),  10 buses)
 
 53_MVLV52785_LV
 └── 53_LVBus182405 (L1,L2)
@@ -1210,7 +1210,7 @@ Loads (18 total):
   L18 = 53_LVBus182413_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 31: 53_MVLV60930_Transformer  (53_MVLV60930_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 31: 53_MVLV60930_Transformer  (53_MVLV60930_Transformer: Dyn11 20.0kV/400V (53_MVLV60930→53_MVLV60930_LV),  10 buses)
 
 53_MVLV60930_LV
 ├── 53_LVBus182461 (L1,L2)
@@ -1244,7 +1244,7 @@ Loads (18 total):
   L18 = 53_LVBus182470_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 32: 53_MVLV31982_Transformer  (53_MVLV31982_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 32: 53_MVLV31982_Transformer  (53_MVLV31982_Transformer: Dyn11 20.0kV/400V (53_MVLV31982→53_MVLV31982_LV),  4 buses)
 
 53_MVLV31982_LV
 └── 53_LVBus182200 (L1,L2)
@@ -1260,7 +1260,7 @@ Loads (6 total):
   L6 = 53_LVBus182202_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 33: 53_MVLV75413_Transformer  (53_MVLV75413_Transformer: Dyn11 20.0kV/400V,  9 buses)
+# Section 33: 53_MVLV75413_Transformer  (53_MVLV75413_Transformer: Dyn11 20.0kV/400V (53_MVLV75413→53_MVLV75413_LV),  9 buses)
 
 53_MVLV75413_LV
 └── 53_LVBus182584 (L1,L2)
@@ -1291,7 +1291,7 @@ Loads (16 total):
   L16 = 53_LVBus182591_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 34: 53_MVLV71606_Transformer  (53_MVLV71606_Transformer: Dyn11 20.0kV/400V,  6 buses)
+# Section 34: 53_MVLV71606_Transformer  (53_MVLV71606_Transformer: Dyn11 20.0kV/400V (53_MVLV71606→53_MVLV71606_LV),  6 buses)
 
 53_MVLV71606_LV
 └── 53_LVBus182550 (L1,L2)
@@ -1313,7 +1313,7 @@ Loads (10 total):
   L10 = 53_LVBus182554_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 35: 53_MVLV40500_Transformer  (53_MVLV40500_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 35: 53_MVLV40500_Transformer  (53_MVLV40500_Transformer: Dyn11 20.0kV/400V (53_MVLV40500→53_MVLV40500_LV),  2 buses)
 
 53_MVLV40500_LV
 └── 53_LVBus182260 (L1,L2)
@@ -1323,7 +1323,7 @@ Loads (2 total):
   L2 = 53_LVBus182260_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 36: 53_MVLV64820_Transformer  (53_MVLV64820_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 36: 53_MVLV64820_Transformer  (53_MVLV64820_Transformer: Dyn11 20.0kV/400V (53_MVLV64820→53_MVLV64820_LV),  7 buses)
 
 53_MVLV64820_LV
 └── 53_LVBus182511 (L1,L2)
@@ -1348,7 +1348,7 @@ Loads (12 total):
   L12 = 53_LVBus182516_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 37: 53_MVLV41556_Transformer  (53_MVLV41556_Transformer: Dyn11 20.0kV/400V,  18 buses)
+# Section 37: 53_MVLV41556_Transformer  (53_MVLV41556_Transformer: Dyn11 20.0kV/400V (53_MVLV41556→53_MVLV41556_LV),  18 buses)
 
 53_MVLV41556_LV
 ├── 53_LVBus182271 (L1,L2)
@@ -1406,7 +1406,7 @@ Loads (34 total):
   L34 = 53_LVBus182288_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 38: 53_MVLV73006_Transformer  (53_MVLV73006_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 38: 53_MVLV73006_Transformer  (53_MVLV73006_Transformer: Dyn11 20.0kV/400V (53_MVLV73006→53_MVLV73006_LV),  8 buses)
 
 53_MVLV73006_LV
 └── 53_LVBus182562 (L1,L2)
@@ -1434,7 +1434,7 @@ Loads (14 total):
   L14 = 53_LVBus975988_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 39: 53_MVLV01550_Transformer  (53_MVLV01550_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 39: 53_MVLV01550_Transformer  (53_MVLV01550_Transformer: Dyn11 20.0kV/400V (53_MVLV01550→53_MVLV01550_LV),  10 buses)
 
 53_MVLV01550_LV
 ├── 53_LVBus181991 (L1,L2)
@@ -1468,7 +1468,7 @@ Loads (18 total):
   L18 = 53_LVBus182000_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 40: 53_MVLV39556_Transformer  (53_MVLV39556_Transformer: Dyn11 20.0kV/400V,  9 buses)
+# Section 40: 53_MVLV39556_Transformer  (53_MVLV39556_Transformer: Dyn11 20.0kV/400V (53_MVLV39556→53_MVLV39556_LV),  9 buses)
 
 53_MVLV39556_LV
 └── 53_LVBus182238 (L1,L2)
@@ -1499,7 +1499,7 @@ Loads (16 total):
   L16 = 53_LVBus182245_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 41: 53_MVLV70324_Transformer  (53_MVLV70324_Transformer: Dyn11 20.0kV/400V,  6 buses)
+# Section 41: 53_MVLV70324_Transformer  (53_MVLV70324_Transformer: Dyn11 20.0kV/400V (53_MVLV70324→53_MVLV70324_LV),  6 buses)
 
 53_MVLV70324_LV
 └── 53_LVBus182535 (L1,L2)
@@ -1521,7 +1521,7 @@ Loads (10 total):
   L10 = 53_LVBus182539_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 42: 53_MVLV29065_Transformer  (53_MVLV29065_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 42: 53_MVLV29065_Transformer  (53_MVLV29065_Transformer: Dyn11 20.0kV/400V (53_MVLV29065→53_MVLV29065_LV),  4 buses)
 
 53_MVLV29065_LV
 └── 53_LVBus182153 (L1,L2)
@@ -1537,7 +1537,7 @@ Loads (6 total):
   L6 = 53_LVBus182155_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 43: 53_MVLV59020_Transformer  (53_MVLV59020_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 43: 53_MVLV59020_Transformer  (53_MVLV59020_Transformer: Dyn11 20.0kV/400V (53_MVLV59020→53_MVLV59020_LV),  8 buses)
 
 53_MVLV59020_LV
 ├── 53_LVBus182450 (L1,L2)
@@ -1565,7 +1565,7 @@ Loads (14 total):
   L14 = 53_LVBus182457_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 44: 53_MVLV07986_Transformer  (53_MVLV07986_Transformer: Dyn11 20.0kV/400V,  5 buses)
+# Section 44: 53_MVLV07986_Transformer  (53_MVLV07986_Transformer: Dyn11 20.0kV/400V (53_MVLV07986→53_MVLV07986_LV),  5 buses)
 
 53_MVLV07986_LV
 └── 53_LVBus182003 (L1,L2)
@@ -1584,7 +1584,7 @@ Loads (8 total):
   L8 = 53_LVBus182006_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 45: 53_MVLV52290_Transformer  (53_MVLV52290_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 45: 53_MVLV52290_Transformer  (53_MVLV52290_Transformer: Dyn11 20.0kV/400V (53_MVLV52290→53_MVLV52290_LV),  7 buses)
 
 53_MVLV52290_LV
 ├── 53_LVBus182397 (L1,L2)
@@ -1609,7 +1609,7 @@ Loads (12 total):
   L12 = 53_LVBus182403_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 46: 53_MVLV40538_Transformer  (53_MVLV40538_Transformer: Dyn11 20.0kV/400V,  9 buses)
+# Section 46: 53_MVLV40538_Transformer  (53_MVLV40538_Transformer: Dyn11 20.0kV/400V (53_MVLV40538→53_MVLV40538_LV),  9 buses)
 
 53_MVLV40538_LV
 └── 53_LVBus182262 (L1,L2)
@@ -1640,7 +1640,7 @@ Loads (16 total):
   L16 = 53_LVBus182269_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 47: 53_MVLV43730_Transformer  (53_MVLV43730_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 47: 53_MVLV43730_Transformer  (53_MVLV43730_Transformer: Dyn11 20.0kV/400V (53_MVLV43730→53_MVLV43730_LV),  4 buses)
 
 53_MVLV43730_LV
 └── 53_LVBus182316 (L1,L2)
@@ -1656,7 +1656,7 @@ Loads (6 total):
   L6 = 53_LVBus182318_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 48: 53_MVLV43980_Transformer  (53_MVLV43980_Transformer: Dyn11 20.0kV/400V,  44 buses)
+# Section 48: 53_MVLV43980_Transformer  (53_MVLV43980_Transformer: Dyn11 20.0kV/400V (53_MVLV43980→53_MVLV43980_LV),  44 buses)
 
 53_MVLV43980_LV
 ├── 53_LVBus182320 (L1,L2)
@@ -1757,7 +1757,7 @@ Loads (86 total):
   … and 36 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 49: 53_MVLV25369_Transformer  (53_MVLV25369_Transformer: Dyn11 20.0kV/400V,  38 buses)
+# Section 49: 53_MVLV25369_Transformer  (53_MVLV25369_Transformer: Dyn11 20.0kV/400V (53_MVLV25369→53_MVLV25369_LV),  38 buses)
 
 53_MVLV25369_LV
 ├── 53_LVBus182119 (L1,L2)
@@ -1852,7 +1852,7 @@ Loads (74 total):
   … and 24 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 50: 53_MVLV34368_Transformer  (53_MVLV34368_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 50: 53_MVLV34368_Transformer  (53_MVLV34368_Transformer: Dyn11 20.0kV/400V (53_MVLV34368→53_MVLV34368_LV),  7 buses)
 
 53_MVLV34368_LV
 └── 53_LVBus182217 (L1,L2)
@@ -1877,7 +1877,7 @@ Loads (12 total):
   L12 = 53_LVBus182222_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 51: 53_MVLV55177_Transformer  (53_MVLV55177_Transformer: Dyn11 20.0kV/400V,  24 buses)
+# Section 51: 53_MVLV55177_Transformer  (53_MVLV55177_Transformer: Dyn11 20.0kV/400V (53_MVLV55177→53_MVLV55177_LV),  24 buses)
 
 53_MVLV55177_LV
 ├── 53_LVBus182426 (L1,L2)
@@ -1953,7 +1953,7 @@ Loads (46 total):
   L46 = 53_LVBus998104_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 52: 53_MVLV32424_Transformer  (53_MVLV32424_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 52: 53_MVLV32424_Transformer  (53_MVLV32424_Transformer: Dyn11 20.0kV/400V (53_MVLV32424→53_MVLV32424_LV),  2 buses)
 
 53_MVLV32424_LV
 └── 53_LVBus182215 (L1,L2)
@@ -1963,7 +1963,7 @@ Loads (2 total):
   L2 = 53_LVBus182215_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 53: 53_MVLV48416_Transformer  (53_MVLV48416_Transformer: Dyn11 20.0kV/400V,  6 buses)
+# Section 53: 53_MVLV48416_Transformer  (53_MVLV48416_Transformer: Dyn11 20.0kV/400V (53_MVLV48416→53_MVLV48416_LV),  6 buses)
 
 53_MVLV48416_LV
 ├── 53_LVBus182371 (L1,L2)
@@ -1985,7 +1985,7 @@ Loads (10 total):
   L10 = 53_LVBus182376_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 54: 53_MVLV23104_Transformer  (53_MVLV23104_Transformer: Dyn11 20.0kV/400V,  5 buses)
+# Section 54: 53_MVLV23104_Transformer  (53_MVLV23104_Transformer: Dyn11 20.0kV/400V (53_MVLV23104→53_MVLV23104_LV),  5 buses)
 
 53_MVLV23104_LV
 └── 53_LVBus182066 (L1,L2)
@@ -2004,7 +2004,7 @@ Loads (8 total):
   L8 = 53_LVBus182069_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 55: 53_MVLV24765_Transformer  (53_MVLV24765_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 55: 53_MVLV24765_Transformer  (53_MVLV24765_Transformer: Dyn11 20.0kV/400V (53_MVLV24765→53_MVLV24765_LV),  2 buses)
 
 53_MVLV24765_LV
 └── 53_LVBus182107 (L1,L2)
@@ -2014,7 +2014,7 @@ Loads (2 total):
   L2 = 53_LVBus182107_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 56: 53_MVLV53142_Transformer  (53_MVLV53142_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 56: 53_MVLV53142_Transformer  (53_MVLV53142_Transformer: Dyn11 20.0kV/400V (53_MVLV53142→53_MVLV53142_LV),  4 buses)
 
 53_MVLV53142_LV
 └── 53_LVBus182417 (L1,L2)
@@ -2030,7 +2030,7 @@ Loads (6 total):
   L6 = 53_LVBus182419_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 57: 53_MVLV81792_Transformer  (53_MVLV81792_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 57: 53_MVLV81792_Transformer  (53_MVLV81792_Transformer: Dyn11 20.0kV/400V (53_MVLV81792→53_MVLV81792_LV),  8 buses)
 
 53_MVLV81792_LV
 └── 53_LVBus182612 (L1,L2)
@@ -2058,7 +2058,7 @@ Loads (14 total):
   L14 = 53_LVBus977035_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 58: 53_MVLV78654_Transformer  (53_MVLV78654_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 58: 53_MVLV78654_Transformer  (53_MVLV78654_Transformer: Dyn11 20.0kV/400V (53_MVLV78654→53_MVLV78654_LV),  2 buses)
 
 53_MVLV78654_LV
 └── 53_LVBus182593 (L1,L2)
@@ -2068,7 +2068,7 @@ Loads (2 total):
   L2 = 53_LVBus182593_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 59: 53_MVLV26349_Transformer  (53_MVLV26349_Transformer: Dyn11 20.0kV/400V,  11 buses)
+# Section 59: 53_MVLV26349_Transformer  (53_MVLV26349_Transformer: Dyn11 20.0kV/400V (53_MVLV26349→53_MVLV26349_LV),  11 buses)
 
 53_MVLV26349_LV
 └── 53_LVBus182125 (L1,L2)
@@ -2105,7 +2105,7 @@ Loads (20 total):
   L20 = 53_LVBus991557_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 60: 53_MVLV39847_Transformer  (53_MVLV39847_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 60: 53_MVLV39847_Transformer  (53_MVLV39847_Transformer: Dyn11 20.0kV/400V (53_MVLV39847→53_MVLV39847_LV),  4 buses)
 
 53_MVLV39847_LV
 └── 53_LVBus182256 (L1,L2)
@@ -2121,7 +2121,7 @@ Loads (6 total):
   L6 = 53_LVBus182258_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 61: 53_MVLV36792_Transformer  (53_MVLV36792_Transformer: Dyn11 20.0kV/400V,  23 buses)
+# Section 61: 53_MVLV36792_Transformer  (53_MVLV36792_Transformer: Dyn11 20.0kV/400V (53_MVLV36792→53_MVLV36792_LV),  23 buses)
 
 53_MVLV36792_LV
 └── 53_LVBus182224 (L1,L2)
@@ -2194,7 +2194,7 @@ Loads (44 total):
   L44 = 53_LVBus991546_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 62: 53_MVLV20397_Transformer  (53_MVLV20397_Transformer: Dyn11 20.0kV/400V,  6 buses)
+# Section 62: 53_MVLV20397_Transformer  (53_MVLV20397_Transformer: Dyn11 20.0kV/400V (53_MVLV20397→53_MVLV20397_LV),  6 buses)
 
 53_MVLV20397_LV
 └── 53_LVBus182055 (L1,L2)
@@ -2216,7 +2216,7 @@ Loads (10 total):
   L10 = 53_LVBus182059_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 63: 53_MVLV30657_Transformer  (53_MVLV30657_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 63: 53_MVLV30657_Transformer  (53_MVLV30657_Transformer: Dyn11 20.0kV/400V (53_MVLV30657→53_MVLV30657_LV),  4 buses)
 
 53_MVLV30657_LV
 └── 53_LVBus182169 (L1,L2)
@@ -2232,7 +2232,7 @@ Loads (6 total):
   L6 = 53_LVBus182171_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 64: 53_MVLV43617_Transformer  (53_MVLV43617_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 64: 53_MVLV43617_Transformer  (53_MVLV43617_Transformer: Dyn11 20.0kV/400V (53_MVLV43617→53_MVLV43617_LV),  4 buses)
 
 53_MVLV43617_LV
 └── 53_LVBus182312 (L1,L2)
@@ -2248,7 +2248,7 @@ Loads (6 total):
   L6 = 53_LVBus182314_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 65: 53_MVLV31919_Transformer  (53_MVLV31919_Transformer: Dyn11 20.0kV/400V,  18 buses)
+# Section 65: 53_MVLV31919_Transformer  (53_MVLV31919_Transformer: Dyn11 20.0kV/400V (53_MVLV31919→53_MVLV31919_LV),  18 buses)
 
 53_MVLV31919_LV
 ├── 53_LVBus182180 (L1,L2)
@@ -2306,7 +2306,7 @@ Loads (34 total):
   L34 = 53_LVBus182198_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 66: 53_MVLV28952_Transformer  (53_MVLV28952_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 66: 53_MVLV28952_Transformer  (53_MVLV28952_Transformer: Dyn11 20.0kV/400V (53_MVLV28952→53_MVLV28952_LV),  8 buses)
 
 53_MVLV28952_LV
 └── 53_LVBus182145 (L1,L2)
@@ -2334,7 +2334,7 @@ Loads (14 total):
   L14 = 53_LVBus182151_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 67: 53_MVLV39771_Transformer  (53_MVLV39771_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 67: 53_MVLV39771_Transformer  (53_MVLV39771_Transformer: Dyn11 20.0kV/400V (53_MVLV39771→53_MVLV39771_LV),  7 buses)
 
 53_MVLV39771_LV
 └── 53_LVBus182247 (L1,L2)

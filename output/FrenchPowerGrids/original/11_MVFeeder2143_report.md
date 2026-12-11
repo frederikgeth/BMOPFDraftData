@@ -1,10 +1,15 @@
 # BMOPF Network Summary: 11_MVFeeder2143
 
-**Generated:** 2026-10-01 23:33:55  
-**Findings:** 0 errors · 4 warnings · 49 info  
+**Generated:** 2026-12-12 07:25:07  
+**Findings:** 0 errors · 3 warnings · 12 info  
 **Convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 4 grounding point(s); symmetric π-only line model
 
 ---
+
+
+**Assessment coverage:** 2 assessed, 2 indeterminate, 0 skipped, 2 not applicable (of 6 tracked checks; not a validation score).
+- boundary distance: indeterminate for 4 of 5 galvanic zone(s) — unresolved boundary (4)
+- feeder threshold: indeterminate for 4 of 5 galvanic zone(s) — unresolved boundary (4)
 
 ## 1. Component Inventory
 
@@ -26,6 +31,8 @@
 
 **Voltage levels identified:** 2
 
+Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values are √3 times these values.
+
 | Level | Nominal | Buses | Lines | Loads | Generators |
 |-------|---------|------:|------:|------:|-----------:|
 | MV_11.8kV | 11.78 kV | 6 | 5 | 2 | 0 |
@@ -33,10 +40,10 @@
 
 **Transformer transitions:**
 
-- `11_MVLV10320_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `11_MVLV36406_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `11_MVLV25613_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
-- `11_MVLV58538_Transformer`: MV_11.8kV → LV_236V (delta_wye, Dyn11)
+- `11_MVLV10320_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `11_MVLV36406_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `11_MVLV25613_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
+- `11_MVLV58538_Transformer`: MV_11.8kV → LV_236V (delta_wye, effective Dyn11)
 
 ## 3. Connectivity & Topology
 
@@ -66,8 +73,6 @@ Galvanic zones: 5; zones with simple cycles: 0; zones incident to multiple isola
 |---|---|---:|---:|---:|---:|
 | 11_GUINE | MV_11.8kV | 6 | 0 | 0 | 4 |
 
-Parallel line groups: 0. Classification counts: different_declared_fields=0, incomplete_terminal_map=0, same_declared_fields=0, terminal_map_disagreement=0.
-
 ### Mapped conductor paths
 
 202 declared bus terminals; 183 mapped line/closed-switch conductor edges; 19 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
@@ -81,6 +86,125 @@ inapplicable: No switch records.
 ### Switch-state mapped conductor paths
 
 inapplicable: No switch records.
+
+### Geographic evidence
+
+Bus coordinates: 52/52 complete longitude/latitude pairs; 0 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
+
+**Coordinate reference:** unspecified. Coordinate system is not confirmed as WGS84. Longitude/latitude fields may contain arbitrary x/y; bus meter distances remain indeterminate.
+
+Coordinate semantics: frame `nothing`, units `nothing`; 0 metric-eligible buses; 0 with reported accuracy.
+
+- `unavailable_network_frame`: 52 buses
+
+**Proximity:** indeterminate (no_eligible_coordinates); radius 1.0 m; unassessed near bus pairs; unassessed clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
+
+Partial observations: 0 near pairs; 0 candidate location pairs checked. Totals are unavailable.
+
+<details>
+<summary>Proximity inventory — no connectivity claim</summary>
+
+
+</details>
+
+> **Coordinate coverage:** 0 of 52 buses (0.0%) eligible for metric checks; **52 not eligible** for bus-distance checks.
+>
+> Frame: unspecified. Reported coordinate accuracy: 0 of 52 buses.
+>
+> Queue completeness covers applicable checks within search and capture limits. It does not cover excluded bus geometry or establish model correctness.
+
+Coordinate issue counts (may overlap): unavailable network frame: 52.
+
+**Cleanup review:** indeterminate (incomplete_scan_or_capture); 0 captured items in 0 exact review locations. Queue complete within scope: false.
+
+Reviewer dispositions are assertions with provenance, not validation or repairs. Resolved items remain visible. Unknown frames never become map coordinates.
+
+- Coverage `branch_spans`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `nearby_topology`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `route_defects`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `route_endpoints`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `route_overlaps`: inapplicable (no_routes); 0/0 observed candidates captured.
+- Coverage `series_paths`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
+- Coverage `source_intervals`: inapplicable (no_explicit_source_intervals); 0/0 observed candidates captured.
+
+
+Priority is an inspection order, not error probability. Impact counts refer only to identified subjects and directly attached loads.
+
+| Automated evidence category | Captured observations |
+| --- | ---: |
+| context only | 0 |
+| needs information | 0 |
+| review candidate | 0 |
+| data inconsistency | 0 |
+
+These are observation counts, not error counts. Confirmed issues are recorded separately as reviewer dispositions. Context alone does not imply a required correction.
+
+**Candidate index — 0 of 0 attention observations**
+
+Links lead to the detailed entries below. The display limit applies to both the index and details; JSON retains all captured items. Row numbers are navigation aids, not stable identities.
+
+**Needs inspection or information**
+
+
+Showing 0 of 0 attention observations; JSON retains all captured items.
+
+<details>
+<summary>Contextual observations — overlap alone is not an issue</summary>
+
+
+Showing 0 of 0 context observations; JSON retains all captured items.
+
+</details>
+
+<details>
+<summary>Underlying geometry and topology observations</summary>
+
+Candidates describe geometry and declared bus-level topology, not conductor continuity, duplicate circuits, intended connections or safe repairs. Open switches and transformer isolation may be intentional.
+
+- **branch_spans:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **nearby_topology:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+  - Observed component relations: ; 0 endpoint-like pairs.
+- **route_defects:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **route_endpoints:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **route_overlaps:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
+- **series_paths:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **source_intervals:** inapplicable (no_explicit_source_intervals); unavailable candidates; 0 observed; counts include contextual evidence.
+
+Full terminal, switch, coordinate and branch evidence is retained in the JSON report. Unassessed: electrical_equivalence, automatic_repair, tolerant_partial_route_overlap, arbitrary_route_crossings.
+
+</details>
+
+Line routes: 0/47; 0 WGS84 routes match their bus endpoints.
+
+Exact coordinate coincidence: 4 groups containing 8 buses. Coordinate equality does not establish electrical connectivity, duplicate assets, or a need to merge buses. Context tags describe direct branch declarations only.
+
+- `11_MVLV10320`, `11_MVLV10320_LV`: transformer_ports
+- `11_MVLV25613`, `11_MVLV25613_LV`: transformer_ports
+- `11_MVLV36406`, `11_MVLV36406_LV`: transformer_ports
+- `11_MVLV58538`, `11_MVLV58538_LV`: transformer_ports
+
+| Voltage tier | Lines with length | Median length (m) | 99th percentile (m) | Maximum (m) |
+|---|---:|---:|---:|---:|
+| LV_236V | 42 | 46.8 | 230.4 | 230.4 |
+| MV_11.8kV | 5 | 897.6 | 1777.1 | 1777.1 |
+
+Longest lines relative to their voltage-tier 99th percentile:
+- `11_263510` (MV_11.8kV): 1777.1 m (1.0× tier p99)
+- `11_LVBranch0518630` (LV_236V): 230.4 m (1.0× tier p99)
+- `11_LVBranch0189683` (LV_236V): 165.9 m (0.7× tier p99)
+- `11_319898` (MV_11.8kV): 1279.0 m (0.7× tier p99)
+- `11_LVBranch0637718` (LV_236V): 129.9 m (0.6× tier p99)
+
+Transformer extents: 0/4 assessed; 4 indeterminate; 0 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
+
+**Physical and electrical length context.** Physical length metadata takes precedence over declared electrical length. Regularized electrical length alone has no physical interpretation. Route agreement is internal consistency, not independent confirmation of surveyed geometry.
+
+| Comparison | Passed | Failed | Indeterminate | Inapplicable |
+|---|---:|---:|---:|---:|
+| chord_check | 0 | 0 | 47 | 0 |
+| declared_physical_check | 0 | 0 | 0 | 47 |
+| physical_route_check | 0 | 0 | 0 | 47 |
+| route_length_check | 0 | 0 | 0 | 47 |
 
 ## 4. Diversity & Variance
 
@@ -111,43 +235,16 @@ inapplicable: No switch records.
 |-----------|-----|-----|----|---|
 | s_rating | 110000.0 | 550000.0 | 0.893 | 4 |
 
-> 🟡 **[W.DIV.LOAD_SYMMETRIC]** 47 of 86 loads share identical (p_nom, q_nom) — possible copy-paste symmetry.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101861_consumption' has phase imbalance of 144.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101891_consumption' has phase imbalance of 185.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101889_consumption' has phase imbalance of 184.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101869_consumption' has phase imbalance of 74.9%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101890_consumption' has phase imbalance of 137.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101887_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101864_consumption' has phase imbalance of 74.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101862_consumption' has phase imbalance of 81.3%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101877_consumption' has phase imbalance of 109.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101845_consumption' has phase imbalance of 170.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101851_consumption' has phase imbalance of 46.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101867_consumption' has phase imbalance of 203.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101843_consumption' has phase imbalance of 142.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101865_consumption' has phase imbalance of 280.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101846_consumption' has phase imbalance of 152.6%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101842_consumption' has phase imbalance of 198.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101848_consumption' has phase imbalance of 275.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101875_consumption' has phase imbalance of 208.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101879_consumption' has phase imbalance of 230.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101873_consumption' has phase imbalance of 270.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101882_consumption' has phase imbalance of 135.5%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101885_consumption' has phase imbalance of 280.8%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101878_consumption' has phase imbalance of 123.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101850_consumption' has phase imbalance of 182.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101855_consumption' has phase imbalance of 97.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101881_consumption' has phase imbalance of 111.1%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101841_consumption' has phase imbalance of 172.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101888_consumption' has phase imbalance of 269.7%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101874_consumption' has phase imbalance of 300.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101870_consumption' has phase imbalance of 72.0%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101871_consumption' has phase imbalance of 32.2%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101886_consumption' has phase imbalance of 177.4%.
-> 🔵 **[I.DIV.LOAD_IMBALANCE]** Load '11_LVBus1101866_consumption' has phase imbalance of 182.3%.
-> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 86 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
-> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '11_LVBus1101857' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
-> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '11_GUINE' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
+
+Load repetitions: 86 assessed loads, 39 distinct P/Q tuples, 47 excess repetitions; largest group 48, 1 repeated groups with 48 members. Excluded invalid/incomplete tuples: 0.
+
+- P=[0, 0, 0], Q=[0, 0, 0]: 48 loads; examples 11_LVBus1101841_production, 11_LVBus1101842_production, 11_LVBus1101843_production, 11_LVBus1101845_production, 11_LVBus1101846_production (member list truncated)
+
+> 🟡 **[W.DIV.LOAD_SYMMETRIC]** 86 assessed loads have 39 distinct ordered P/Q tuples and 47 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
+> 🔵 **[I.DIV.LOAD_IMBALANCE]** 33 load components raise I.DIV.LOAD_IMBALANCE (11_LVBus1101841_consumption, 11_LVBus1101842_consumption, 11_LVBus1101843_consumption, 11_LVBus1101845_consumption, 11_LVBus1101846_consumption, …). Example — Load '11_LVBus1101841_consumption' has an active-power setpoint spread of 4776.9 W across its phases, 172.0% of the mean setpoint magnitude.
+> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 86 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
+> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '11_LVBus1101857' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
+> 🔵 **[I.DIV.LOAD_PHASE_BALANCED]** Galvanic zone anchored at '11_GUINE' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
 
 ## 5. Loading & Operational Summary
 
@@ -158,18 +255,30 @@ inapplicable: No switch records.
 | Total gen capacity | 0.0 W |
 | Generation/load ratio | 0.0% |
 
-**Transformer utilisation:**
 
-| ID | Rating | Loading (est.) |
-|----|--------|---------------:|
+Transformer nameplate comparison (nominal load estimate):
+
+Radial component estimates (4):
+
+| ID | Nameplate | Nominal demand/nameplate (est.) |
+|---|---|---:|
 | 11_MVLV10320_Transformer | 110.0 kVA | 82.7% |
-| 11_MVLV36406_Transformer | 176.0 kVA | 0.0% |
 | 11_MVLV25613_Transformer | 110.0 kVA | 2.7% |
+| 11_MVLV36406_Transformer | 176.0 kVA | 0.0% |
 | 11_MVLV58538_Transformer | 550.0 kVA | 87.7% |
 
-> 🟡 **[W.OPS.IMPORT_DEPENDENT]** Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (0.96 MW).
-> 🔵 **[I.OPS.FEEDER_SHORT]** Galvanic zone anchored at bus '11_LVBus1101857' (LV, 0.24 kV) has an electrical reach of 12.3 m — shorter than typical for a LV feeder (30.0 m); electrically it is a stub/service drop rather than a feeder.
-> 🔵 **[I.OPS.FEEDER_SHORT]** Galvanic zone anchored at bus '11_LVBus1101859' (LV, 0.24 kV) has an electrical reach of 6.3 m — shorter than typical for a LV feeder (30.0 m); electrically it is a stub/service drop rather than a feeder.
+
+Farthest bus from the nearest supply boundary (declared line lengths; up to 10 zones):
+- 11_GUINE: 4391.5 m (from the zone anchor: 4391.5 m)
+
+Supply-boundary distance unassessed for 4 zone(s): unresolved boundary (4). Supported boundaries: voltage sources and untapped two-port n-winding, single-phase, wye-delta and delta-wye transformers with consistent voltage bases.
+
+Zones with several transformers attached: 1. Only ports with a source beyond them can supply the zone; two or more such ports mean parallel supply worth reviewing.
+- 11_GUINE: 6 buses, 2 loads, 4 transformers; voltage band MV; ports with a source beyond: 0, load side: 4, unresolved: 0.
+    delta_wye/11_MVLV10320_Transformer winding 1 at 11_MVLV10320: no source beyond (load side) — no independent voltage source path
+    delta_wye/11_MVLV25613_Transformer winding 1 at 11_MVLV25613: no source beyond (load side) — no independent voltage source path
+    delta_wye/11_MVLV36406_Transformer winding 1 at 11_MVLV36406: no source beyond (load side) — no independent voltage source path
+    delta_wye/11_MVLV58538_Transformer winding 1 at 11_MVLV58538: no source beyond (load side) — no independent voltage source path
 
 ## 6. Infeasibility Pre-flight
 
@@ -177,14 +286,27 @@ inapplicable: No switch records.
 |-------|--------|
 | Import dependent | true |
 | Constraint conflicts | 0 |
-| Buses without voltage bounds | 52 |
-| Single point of failure | true |
+| Buses without voltage bounds | 0 |
+| Modeled voltage sources | 1 |
 | TPIA status | not_run |
 
-> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 52 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-> 🔵 **[I.PRE.SINGLE_SOURCE]** Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
+**Nominal transformer coil headroom (estimate):**
+
+At each load's nominal voltage; losses, mutual coupling and neutral displacement omitted. Signed P/Q are summed per coil. This is not a feasibility or infeasibility certificate.
+
+| Transformer | Coil (from) | Nominal S (VA) | Cap (VA) | Headroom (VA) |
+|---|---|---:|---:|---:|
+| 11_MVLV10320_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 11_MVLV25613_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 11_MVLV36406_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+| 11_MVLV58538_Transformer | unassessed: requires_one_transformer_bank | — | — | — |
+
+> 🔵 **[I.PRE.XFMR_COIL_UNASSESSED]** Nominal coil headroom is unassessed for 4 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
 
 ## 7. Provenance & Model Conventions
+
+
+Three-wire linecode patterns (hints, not history): 1 no pattern. See the matching INFO findings.
 
 **Inferred convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 4 grounding point(s); symmetric π-only line model
 
@@ -220,16 +342,15 @@ inapplicable: No switch records.
 
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
-| 11.78 kV | 6 | ≤3-wire | none | 0 | isolated |
-| 236.0 V | 13 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 2 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 2 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
-| 236.0 V | 29 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
+| 11.78 kV | 6 | 3-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 13 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 2 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 2 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 236.0 V | 29 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
 
-> 🔵 **[I.PROV.DECOUPLED_PHASES]** 1 linecode(s) have zero mutual coupling (diagonal impedance matrix) — positive-sequence-only data; the phases decouple into independent single-phase networks: U_AL_150.
-> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+> 🔵 **[I.PROV.DECOUPLED_PHASES]** 1 linecode(s) have negligible mutual phase coupling, suggesting independent per-phase data. For their nearly uniform phase blocks, Z0 ≈ Z1; review the return path. Check coordinates and source parameters: U_AL_150.
+> 🔵 **[I.PROV.SHUNT_CONDUCTANCE]** Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
 > 🔵 **[I.PROV.LINE_MODEL_UNIFORM]** All 2 line-model definition(s) use a single, consistent model: symmetric π. Every branch carries a symmetric π shunt — line charging is represented consistently across the network.
-> 🔵 **[I.PROV.IMPEDANCE_TRANSFORM_KR]** 1 three-wire linecode(s) match the impedance signature of Kron reduction — neutral row/column eliminated from the original four-wire Carson impedance matrix via Schur complement. Exact when every neutral is perfectly grounded; approximate with finite grounding. Zero-sequence behaviour is not captured by the three-wire representation.: U_AL_150.
 
 ## 8. Spec Conformance & Benchmark Readiness
 
@@ -250,7 +371,8 @@ inapplicable: No switch records.
 |---------------------|------:|
 | Objective well-posed | false |
 | Only slack generation | false |
-| Buses with \|V\| bounds | 0.0% |
+| Buses with any \|V\| bound | 100.0% |
+| Buses with v\_min/v\_max (phase-to-ground) | 0.0% |
 | Buses with vpn / vpp / vpos bounds | 46 / 6 / 0 |
 | Lines with thermal limits | 100.0% |
 | Generators with no DOF (p\_min≈p\_max) | 0 |
@@ -261,124 +383,89 @@ inapplicable: No switch records.
 **Augmentation needed:**
 
 - no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs
-- no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground)
 
-> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground).
+> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs.
 > 🔵 **[I.BENCH.LOAD_ZERO_PNOM]** 48 load(s) have p_nom = 0 on all phases — these loads impose no real power demand: 11_LVBus1101841_production, 11_LVBus1101842_production, 11_LVBus1101843_production, 11_LVBus1101845_production, 11_LVBus1101846_production, 11_LVBus1101847_consumption, 11_LVBus1101847_production, 11_LVBus1101848_production, 11_LVBus1101850_production, 11_LVBus1101851_production, 11_LVBus1101853_consumption, 11_LVBus1101853_production, 11_LVBus1101854_consumption, 11_LVBus1101854_production, 11_LVBus1101855_production, 11_LVBus1101857_production, 11_LVBus1101859_consumption, 11_LVBus1101859_production, 11_LVBus1101861_production, 11_LVBus1101862_production, 11_LVBus1101864_production, 11_LVBus1101865_production, 11_LVBus1101866_production, 11_LVBus1101867_production, 11_LVBus1101868_production, 11_LVBus1101869_production, 11_LVBus1101870_production, 11_LVBus1101871_production, 11_LVBus1101873_production, 11_LVBus1101874_production, 11_LVBus1101875_production, 11_LVBus1101876_production, 11_LVBus1101877_production, 11_LVBus1101878_production, 11_LVBus1101879_production, 11_LVBus1101881_production, 11_LVBus1101882_production, 11_LVBus1101883_consumption, 11_LVBus1101883_production, 11_LVBus1101884_production, 11_LVBus1101885_production, 11_LVBus1101886_production, 11_LVBus1101887_production, 11_LVBus1101888_production, 11_LVBus1101889_production, 11_LVBus1101890_production, 11_LVBus1101891_production, 11_MVLV03346_production.
 
 ## 9. Data Quality Summary
 
-**Total findings:** 53 (0 errors, 4 warnings, 49 info)
+**Total findings:** 15 (0 errors, 3 warnings, 12 info)
 
 ### 🟡 Warnings
 
 - **[W.DIV.LOAD_SYMMETRIC]** `load`  
-  47 of 86 loads share identical (p_nom, q_nom) — possible copy-paste symmetry.
-- **[W.OPS.IMPORT_DEPENDENT]** `network`  
-  Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (0.96 MW).
+  86 assessed loads have 39 distinct ordered P/Q tuples and 47 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
+
 - **[W.CONV.TERMINAL_ROLES_INFERRED]** `network`  
-  No `terminal_conventions` block: phase/neutral/earth terminal roles were inferred from the naming convention (a terminal named "n"/"N" is neutral, all others phase). Declare `terminal_conventions` to make the classification explicit and self-documenting.
+  No terminal_conventions block: legacy bus-name inference is used where terminal names can be assessed.
+
 - **[W.RED.ZERO_LOADS]** `load`  
   48 load(s) have p_nom=0 and q_nom=0 — electrically inert.
 
+
 ### 🔵 Info
 
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101861_consumption`  
-  Load '11_LVBus1101861_consumption' has phase imbalance of 144.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101891_consumption`  
-  Load '11_LVBus1101891_consumption' has phase imbalance of 185.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101889_consumption`  
-  Load '11_LVBus1101889_consumption' has phase imbalance of 184.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101869_consumption`  
-  Load '11_LVBus1101869_consumption' has phase imbalance of 74.9%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101890_consumption`  
-  Load '11_LVBus1101890_consumption' has phase imbalance of 137.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101887_consumption`  
-  Load '11_LVBus1101887_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101864_consumption`  
-  Load '11_LVBus1101864_consumption' has phase imbalance of 74.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101862_consumption`  
-  Load '11_LVBus1101862_consumption' has phase imbalance of 81.3%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101877_consumption`  
-  Load '11_LVBus1101877_consumption' has phase imbalance of 109.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101845_consumption`  
-  Load '11_LVBus1101845_consumption' has phase imbalance of 170.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101851_consumption`  
-  Load '11_LVBus1101851_consumption' has phase imbalance of 46.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101867_consumption`  
-  Load '11_LVBus1101867_consumption' has phase imbalance of 203.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101843_consumption`  
-  Load '11_LVBus1101843_consumption' has phase imbalance of 142.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101865_consumption`  
-  Load '11_LVBus1101865_consumption' has phase imbalance of 280.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101846_consumption`  
-  Load '11_LVBus1101846_consumption' has phase imbalance of 152.6%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101842_consumption`  
-  Load '11_LVBus1101842_consumption' has phase imbalance of 198.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101848_consumption`  
-  Load '11_LVBus1101848_consumption' has phase imbalance of 275.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101875_consumption`  
-  Load '11_LVBus1101875_consumption' has phase imbalance of 208.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101879_consumption`  
-  Load '11_LVBus1101879_consumption' has phase imbalance of 230.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101873_consumption`  
-  Load '11_LVBus1101873_consumption' has phase imbalance of 270.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101882_consumption`  
-  Load '11_LVBus1101882_consumption' has phase imbalance of 135.5%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101885_consumption`  
-  Load '11_LVBus1101885_consumption' has phase imbalance of 280.8%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101878_consumption`  
-  Load '11_LVBus1101878_consumption' has phase imbalance of 123.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101850_consumption`  
-  Load '11_LVBus1101850_consumption' has phase imbalance of 182.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101855_consumption`  
-  Load '11_LVBus1101855_consumption' has phase imbalance of 97.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101881_consumption`  
-  Load '11_LVBus1101881_consumption' has phase imbalance of 111.1%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101841_consumption`  
-  Load '11_LVBus1101841_consumption' has phase imbalance of 172.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101888_consumption`  
-  Load '11_LVBus1101888_consumption' has phase imbalance of 269.7%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101874_consumption`  
-  Load '11_LVBus1101874_consumption' has phase imbalance of 300.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101870_consumption`  
-  Load '11_LVBus1101870_consumption' has phase imbalance of 72.0%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101871_consumption`  
-  Load '11_LVBus1101871_consumption' has phase imbalance of 32.2%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101886_consumption`  
-  Load '11_LVBus1101886_consumption' has phase imbalance of 177.4%.
-- **[I.DIV.LOAD_IMBALANCE]** `11_LVBus1101866_consumption`  
-  Load '11_LVBus1101866_consumption' has phase imbalance of 182.3%.
+- **[I.DIV.LOAD_IMBALANCE]** `load`  
+  33 load components raise I.DIV.LOAD_IMBALANCE (11_LVBus1101841_consumption, 11_LVBus1101842_consumption, 11_LVBus1101843_consumption, 11_LVBus1101845_consumption, 11_LVBus1101846_consumption, …). Example — Load '11_LVBus1101841_consumption' has an active-power setpoint spread of 4776.9 W across its phases, 172.0% of the mean setpoint magnitude.
+
 - **[I.DIV.LOAD_UNIFORM_MODEL]** `load`  
-  All 86 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
+  All 86 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
+
 - **[I.DIV.LOAD_PHASE_BALANCED]** `load`  
-  Galvanic zone anchored at '11_LVBus1101857' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
+  Galvanic zone anchored at '11_LVBus1101857' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
+
 - **[I.DIV.LOAD_PHASE_BALANCED]** `load`  
-  Galvanic zone anchored at '11_GUINE' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — the network is effectively balanced and a single-phase equivalent would suffice.
-- **[I.OPS.FEEDER_SHORT]** `network`  
-  Galvanic zone anchored at bus '11_LVBus1101857' (LV, 0.24 kV) has an electrical reach of 12.3 m — shorter than typical for a LV feeder (30.0 m); electrically it is a stub/service drop rather than a feeder.
-- **[I.OPS.FEEDER_SHORT]** `network`  
-  Galvanic zone anchored at bus '11_LVBus1101859' (LV, 0.24 kV) has an electrical reach of 6.3 m — shorter than typical for a LV feeder (30.0 m); electrically it is a stub/service drop rather than a feeder.
+  Galvanic zone anchored at '11_GUINE' has balanced aggregate load across 3 phase(s) (max spread 0.0%) — aggregate balance alone does not establish single-phase model applicability.
+
 - **[I.PROV.DECOUPLED_PHASES]** `linecode`  
-  1 linecode(s) have zero mutual coupling (diagonal impedance matrix) — positive-sequence-only data; the phases decouple into independent single-phase networks: U_AL_150.
+  1 linecode(s) have negligible mutual phase coupling, suggesting independent per-phase data. For their nearly uniform phase blocks, Z0 ≈ Z1; review the return path. Check coordinates and source parameters: U_AL_150.
+
+  <details><summary>How to read this</summary>
+
+  **Likely meaning:**
+
+  - Phase impedances may have been supplied independently without mutual series coupling; a positive-sequence-only diagonal is one common uniform case.
+
+  **Why it matters:**
+
+  - For this nearly uniform diagonal three-conductor block, Z0 and Z1 are approximately equal within the classifier tolerance. Review whether this simplification represents the intended return path; additional conductors and other network factors remain separate.
+
+  **Other explanations:**
+
+  - The entries may be sequence values (Z0, Z1, Z2) stored as if they were phase values.
+  - Coupling may be genuinely negligible, e.g. widely spaced single-core cables.
+  - A prior Schur reduction can also yield a diagonal block when its correction cancels the original mutual entries; this signature alone does not exclude Kron history.
+
+  **What to check:**
+
+  - Check whether the supplied entries are in phase or sequence coordinates; `compile_linecode` from `line_geometry` gives coupled phase-frame matrices when geometry is known.
+  - Shunts, transformers and connections can still couple phases; inspect them before treating the phases as independent networks.
+
+  **Learn more:** [7. The Fortescue transform vs sequence decoupling](https://frederikgeth.github.io/BMOPFTools.jl/dev/tutorial_grounding/) · [Impedance matrix invariants vs fingerprints](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/)
+
+  *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
+
+  </details>
+
 - **[I.PROV.SHUNT_CONDUCTANCE]** `U_AL_150_lv`  
-  Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modelled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+  Linecode 'U_AL_150_lv' carries a non-zero shunt conductance (G_from/G_to) — dielectric-loss / leakage current is modeled. This is unusual in distribution networks, where the line shunt is normally purely capacitive; confirm it is not an X/B or units confusion.
+
 - **[I.PROV.LINE_MODEL_UNIFORM]** `linecode`  
   All 2 line-model definition(s) use a single, consistent model: symmetric π. Every branch carries a symmetric π shunt — line charging is represented consistently across the network.
-- **[I.PROV.IMPEDANCE_TRANSFORM_KR]** `linecode`  
-  1 three-wire linecode(s) match the impedance signature of Kron reduction — neutral row/column eliminated from the original four-wire Carson impedance matrix via Schur complement. Exact when every neutral is perfectly grounded; approximate with finite grounding. Zero-sequence behaviour is not captured by the three-wire representation.: U_AL_150.
-- **[I.PRE.NO_VOLT_BOUNDS]** `bus`  
-  52 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-- **[I.PRE.SINGLE_SOURCE]** `network`  
-  Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
-- **[I.SCHEMA.UNKNOWN_FIELDS]** `top_level`  
-  (top-level) has field(s) not in the BMOPF schema: extras.
+
+- **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
+  Nominal coil headroom is unassessed for 4 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
+
 - **[I.RED.LOAD_SPARSE_PHASES]** `load`  
   17 WYE load(s) have one or more phases with p≈0 and q≈0 while other phases are active — consider splitting into per-phase SINGLE_PHASE loads to reduce model size: 11_LVBus1101841_consumption, 11_LVBus1101842_consumption, 11_LVBus1101845_consumption, 11_LVBus1101848_consumption, 11_LVBus1101850_consumption, 11_LVBus1101865_consumption, 11_LVBus1101866_consumption, 11_LVBus1101867_consumption, 11_LVBus1101873_consumption, 11_LVBus1101874_consumption, 11_LVBus1101875_consumption, 11_LVBus1101879_consumption, 11_LVBus1101885_consumption, 11_LVBus1101886_consumption, 11_LVBus1101887_consumption, 11_LVBus1101888_consumption, 11_LVBus1101889_consumption.
+
 - **[I.RED.LOAD_MERGEABLE]** `load`  
   43 group(s) of loads (86 loads total) share the same bus, configuration and terminal_map — each group can be collapsed into a single load with summed setpoints.
+
 - **[I.BENCH.AUGMENTATION]** `network`  
-  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground).
+  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs.
+
 - **[I.BENCH.LOAD_ZERO_PNOM]** `load`  
   48 load(s) have p_nom = 0 on all phases — these loads impose no real power demand: 11_LVBus1101841_production, 11_LVBus1101842_production, 11_LVBus1101843_production, 11_LVBus1101845_production, 11_LVBus1101846_production, 11_LVBus1101847_consumption, 11_LVBus1101847_production, 11_LVBus1101848_production, 11_LVBus1101850_production, 11_LVBus1101851_production, 11_LVBus1101853_consumption, 11_LVBus1101853_production, 11_LVBus1101854_consumption, 11_LVBus1101854_production, 11_LVBus1101855_production, 11_LVBus1101857_production, 11_LVBus1101859_consumption, 11_LVBus1101859_production, 11_LVBus1101861_production, 11_LVBus1101862_production, 11_LVBus1101864_production, 11_LVBus1101865_production, 11_LVBus1101866_production, 11_LVBus1101867_production, 11_LVBus1101868_production, 11_LVBus1101869_production, 11_LVBus1101870_production, 11_LVBus1101871_production, 11_LVBus1101873_production, 11_LVBus1101874_production, 11_LVBus1101875_production, 11_LVBus1101876_production, 11_LVBus1101877_production, 11_LVBus1101878_production, 11_LVBus1101879_production, 11_LVBus1101881_production, 11_LVBus1101882_production, 11_LVBus1101883_consumption, 11_LVBus1101883_production, 11_LVBus1101884_production, 11_LVBus1101885_production, 11_LVBus1101886_production, 11_LVBus1101887_production, 11_LVBus1101888_production, 11_LVBus1101889_production, 11_LVBus1101890_production, 11_LVBus1101891_production, 11_MVLV03346_production.
+
 

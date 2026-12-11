@@ -2,25 +2,25 @@
 
 84_RIVIE (SRC)
 └── 84_MVLV087413
-    ├── [84_MVLV087413_Transformer: Dyn11 20.0kV/400V]── → Section 1: 84_MVLV087413_Transformer  (39 buses, 76 loads)
+    ├── [84_MVLV087413_Transformer: Dyn11 20.0kV/400V (84_MVLV087413→84_MVLV087413_LV)]── → Section 1: 84_MVLV087413_Transformer  (39 buses, 76 loads)
     └── 84_MVLV131148
         ├── 84_MVLV081429
-        │   ├── [84_MVLV081429_Transformer: Dyn11 20.0kV/400V]── → Section 3: 84_MVLV081429_Transformer  (2 buses, 2 loads)
+        │   ├── [84_MVLV081429_Transformer: Dyn11 20.0kV/400V (84_MVLV081429→84_MVLV081429_LV)]── → Section 3: 84_MVLV081429_Transformer  (2 buses, 2 loads)
         │   └── 84_MVLV089689
         │       ├── 84_MVLV007371 (L1,L2)
         │       │   └── 84_MVLV064583
-        │       │       └── [84_MVLV064583_Transformer: Dyn11 20.0kV/400V]── → Section 5: 84_MVLV064583_Transformer  (11 buses, 20 loads)
-        │       ├── [84_MVLV089689_Transformer: Dyn11 20.0kV/400V]── → Section 4: 84_MVLV089689_Transformer  (13 buses, 24 loads)
+        │       │       └── [84_MVLV064583_Transformer: Dyn11 20.0kV/400V (84_MVLV064583→84_MVLV064583_LV)]── → Section 5: 84_MVLV064583_Transformer  (11 buses, 20 loads)
+        │       ├── [84_MVLV089689_Transformer: Dyn11 20.0kV/400V (84_MVLV089689→84_MVLV089689_LV)]── → Section 4: 84_MVLV089689_Transformer  (13 buses, 24 loads)
         │       └── 84_MVLV118408 (L7,L8)
         │           └── 84_MVLV044849
-        │               ├── [84_MVLV044849_Transformer: Dyn11 20.0kV/400V]── → Section 6: 84_MVLV044849_Transformer  (10 buses, 18 loads)
+        │               ├── [84_MVLV044849_Transformer: Dyn11 20.0kV/400V (84_MVLV044849→84_MVLV044849_LV)]── → Section 6: 84_MVLV044849_Transformer  (10 buses, 18 loads)
         │               └── 84_MVLV089500 (L5,L6)
         │                   └── 84_MVLV014216 (L3,L4)
         │                       └── 84_MVLV100908
-        │                           ├── [84_MVLV100908_Transformer: Dyn11 20.0kV/400V]── → Section 7: 84_MVLV100908_Transformer  (3 buses, 4 loads)
+        │                           ├── [84_MVLV100908_Transformer: Dyn11 20.0kV/400V (84_MVLV100908→84_MVLV100908_LV)]── → Section 7: 84_MVLV100908_Transformer  (3 buses, 4 loads)
         │                           └── 84_MVLV153611
-        │                               └── [84_MVLV153611_Transformer: Dyn11 20.0kV/400V]── → Section 8: 84_MVLV153611_Transformer  (9 buses, 16 loads)
-        └── [84_MVLV131148_Transformer: Dyn11 20.0kV/400V]── → Section 2: 84_MVLV131148_Transformer  (13 buses, 24 loads)
+        │                               └── [84_MVLV153611_Transformer: Dyn11 20.0kV/400V (84_MVLV153611→84_MVLV153611_LV)]── → Section 8: 84_MVLV153611_Transformer  (9 buses, 16 loads)
+        └── [84_MVLV131148_Transformer: Dyn11 20.0kV/400V (84_MVLV131148→84_MVLV131148_LV)]── → Section 2: 84_MVLV131148_Transformer  (13 buses, 24 loads)
 
 Loads (8 total):
   L1 = 84_MVLV007371_consumption    0.0 kW  DELTA  terminals: 1,2,3
@@ -33,7 +33,7 @@ Loads (8 total):
   L8 = 84_MVLV118408_production    0.0 kW  DELTA  terminals: 1,2,3
 
 ────────────────────────────────────────────────────────────
-# Section 1: 84_MVLV087413_Transformer  (84_MVLV087413_Transformer: Dyn11 20.0kV/400V,  39 buses)
+# Section 1: 84_MVLV087413_Transformer  (84_MVLV087413_Transformer: Dyn11 20.0kV/400V (84_MVLV087413→84_MVLV087413_LV),  39 buses)
 
 84_MVLV087413_LV
 ├── 84_LVBus0332028 (L1,L2)
@@ -129,7 +129,7 @@ Loads (76 total):
   … and 26 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 2: 84_MVLV131148_Transformer  (84_MVLV131148_Transformer: Dyn11 20.0kV/400V,  13 buses)
+# Section 2: 84_MVLV131148_Transformer  (84_MVLV131148_Transformer: Dyn11 20.0kV/400V (84_MVLV131148→84_MVLV131148_LV),  13 buses)
 
 84_MVLV131148_LV
 ├── 84_LVBus0332094 (L1,L2)
@@ -172,7 +172,7 @@ Loads (24 total):
   L24 = 84_LVBus0332108_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 3: 84_MVLV081429_Transformer  (84_MVLV081429_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 3: 84_MVLV081429_Transformer  (84_MVLV081429_Transformer: Dyn11 20.0kV/400V (84_MVLV081429→84_MVLV081429_LV),  2 buses)
 
 84_MVLV081429_LV
 └── 84_LVBus0332026 (L1,L2)
@@ -182,7 +182,7 @@ Loads (2 total):
   L2 = 84_LVBus0332026_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 4: 84_MVLV089689_Transformer  (84_MVLV089689_Transformer: Dyn11 20.0kV/400V,  13 buses)
+# Section 4: 84_MVLV089689_Transformer  (84_MVLV089689_Transformer: Dyn11 20.0kV/400V (84_MVLV089689→84_MVLV089689_LV),  13 buses)
 
 84_MVLV089689_LV
 ├── 84_LVBus0332074 (L1,L2)
@@ -225,7 +225,7 @@ Loads (24 total):
   L24 = 84_LVBus0332088_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 5: 84_MVLV064583_Transformer  (84_MVLV064583_Transformer: Dyn11 20.0kV/400V,  11 buses)
+# Section 5: 84_MVLV064583_Transformer  (84_MVLV064583_Transformer: Dyn11 20.0kV/400V (84_MVLV064583→84_MVLV064583_LV),  11 buses)
 
 84_MVLV064583_LV
 ├── 84_LVBus0332007 (L1,L2)
@@ -262,7 +262,7 @@ Loads (20 total):
   L20 = 84_LVBus0332024_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 6: 84_MVLV044849_Transformer  (84_MVLV044849_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 6: 84_MVLV044849_Transformer  (84_MVLV044849_Transformer: Dyn11 20.0kV/400V (84_MVLV044849→84_MVLV044849_LV),  10 buses)
 
 84_MVLV044849_LV
 ├── 84_LVBus0331997 (L1,L2)
@@ -296,7 +296,7 @@ Loads (18 total):
   L18 = 84_LVBus2263564_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 7: 84_MVLV100908_Transformer  (84_MVLV100908_Transformer: Dyn11 20.0kV/400V,  3 buses)
+# Section 7: 84_MVLV100908_Transformer  (84_MVLV100908_Transformer: Dyn11 20.0kV/400V (84_MVLV100908→84_MVLV100908_LV),  3 buses)
 
 84_MVLV100908_LV
 ├── 84_LVBus0332090 (L1,L2)
@@ -309,7 +309,7 @@ Loads (4 total):
   L4 = 84_LVBus0332092_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 8: 84_MVLV153611_Transformer  (84_MVLV153611_Transformer: Dyn11 20.0kV/400V,  9 buses)
+# Section 8: 84_MVLV153611_Transformer  (84_MVLV153611_Transformer: Dyn11 20.0kV/400V (84_MVLV153611→84_MVLV153611_LV),  9 buses)
 
 84_MVLV153611_LV
 ├── 84_LVBus0332110 (L1,L2)

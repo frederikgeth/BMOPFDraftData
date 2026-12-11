@@ -10,7 +10,7 @@ b1726 (SRC)
                 │       └── b96
                 │           └── b1714
                 │               ├── b1386
-                │               │   └── [tx2677: Dyn0 11.0kV/433V]── → Section 2: tx2677  (141 buses, 94 loads)
+                │               │   └── [tx2677: Dyn1 11.0kV/433V (b1386→b1337)]── → Section 2: tx2677  (141 buses, 94 loads)
                 │               └── b3171
                 │                   └── b3029
                 │                       └── b2627
@@ -31,12 +31,12 @@ b1726 (SRC)
                 │                           │           │           │                   │           └── b2507
                 │                           │           │           │                   │               └── b330
                 │                           │           │           │                   │                   ├── b2157
-                │                           │           │           │                   │                   │   └── [tx1840: Dyn0 11.0kV/433V]── → Section 10: tx1840  (12 buses, 4 loads)
+                │                           │           │           │                   │                   │   └── [tx1840: Dyn1 11.0kV/433V (b2157→b2824)]── → Section 10: tx1840  (12 buses, 4 loads)
                 │                           │           │           │                   │                   └── b3322
                 │                           │           │           │                   │                       └── b866
                 │                           │           │           │                   │                           └── b843
                 │                           │           │           │                   │                               ├── b2577
-                │                           │           │           │                   │                               │   └── [tx3170: Dyn0 11.0kV/433V]── → Section 14: tx3170  (6 buses, 2 loads)
+                │                           │           │           │                   │                               │   └── [tx3170: Dyn1 11.0kV/433V (b2577→b179)]── → Section 14: tx3170  (6 buses, 2 loads)
                 │                           │           │           │                   │                               └── b2703
                 │                           │           │           │                   │                                   └── b2926
                 │                           │           │           │                   │                                       └── b2804
@@ -44,7 +44,7 @@ b1726 (SRC)
                 │                           │           │           │                   │                                           │   └── b1887
                 │                           │           │           │                   │                                           │       └── b3301
                 │                           │           │           │                   │                                           │           ├── b1504
-                │                           │           │           │                   │                                           │           │   └── [tx3270: Dyn0 11.0kV/433V]── → Section 21: tx3270  (24 buses, 11 loads)
+                │                           │           │           │                   │                                           │           │   └── [tx3270: Dyn1 11.0kV/433V (b1504→b1080)]── → Section 21: tx3270  (24 buses, 11 loads)
                 │                           │           │           │                   │                                           │           └── b391
                 │                           │           │           │                   │                                           │               └── b3132
                 │                           │           │           │                   │                                           │                   └── b673
@@ -55,7 +55,7 @@ b1726 (SRC)
                 │                           │           │           │                   │                                           │                       │           │   └── b515
                 │                           │           │           │                   │                                           │                       │           │       └── b2666
                 │                           │           │           │                   │                                           │                       │           │           ├── b212
-                │                           │           │           │                   │                                           │                       │           │           │   └── [tx1632: Dyn0 11.0kV/433V]── → Section 24: tx1632  (47 buses, 21 loads)
+                │                           │           │           │                   │                                           │                       │           │           │   └── [tx1632: Dyn1 11.0kV/433V (b212→b557)]── → Section 24: tx1632  (47 buses, 21 loads)
                 │                           │           │           │                   │                                           │                       │           │           └── b2215
                 │                           │           │           │                   │                                           │                       │           │               └── b378
                 │                           │           │           │                   │                                           │                       │           │                   └── b2788
@@ -71,49 +71,49 @@ b1726 (SRC)
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │   └── b2521
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │       └── b1748
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │           ├── b1569
-                │                           │           │           │                   │                                           │                       │           │                           │   │                       │           │   └── [tx1621: Dyn0 11.0kV/433V]── → Section 30: tx1621  (3 buses, 1 loads)
+                │                           │           │           │                   │                                           │                       │           │                           │   │                       │           │   └── [tx1621: Dyn1 11.0kV/433V (b1569→b2161)]── → Section 30: tx1621  (3 buses, 1 loads)
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │           └── b351
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │               └── b933
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │                   └── b1689
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │                       └── b3365
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │                           ├── b169
-                │                           │           │           │                   │                                           │                       │           │                           │   │                       │                           │   └── [tx3394: Dyn0 11.0kV/433V]── → Section 32: tx3394  (75 buses, 46 loads)
+                │                           │           │           │                   │                                           │                       │           │                           │   │                       │                           │   └── [tx3394: Dyn1 11.0kV/433V (b169→b921)]── → Section 32: tx3394  (75 buses, 46 loads)
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │                           └── b658
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │                               └── b979
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       │                                   └── b449
-                │                           │           │           │                   │                                           │                       │           │                           │   │                       │                                       └── [tx1777: Dyn0 11.0kV/433V]── → Section 33: tx1777  (2 buses, 1 loads)
+                │                           │           │           │                   │                                           │                       │           │                           │   │                       │                                       └── [tx1777: Dyn1 11.0kV/433V (b449→b1595)]── → Section 33: tx1777  (2 buses, 1 loads)
                 │                           │           │           │                   │                                           │                       │           │                           │   │                       └── b2628
                 │                           │           │           │                   │                                           │                       │           │                           │   │                           └── b3271
-                │                           │           │           │                   │                                           │                       │           │                           │   │                               └── [tx377: Dyn0 11.0kV/433V]── → Section 28: tx377  (4 buses, 1 loads)
+                │                           │           │           │                   │                                           │                       │           │                           │   │                               └── [tx377: Dyn1 11.0kV/433V (b3271→b1609)]── → Section 28: tx377  (4 buses, 1 loads)
                 │                           │           │           │                   │                                           │                       │           │                           │   └── b1685
                 │                           │           │           │                   │                                           │                       │           │                           │       └── b3232
                 │                           │           │           │                   │                                           │                       │           │                           │           └── b1640
                 │                           │           │           │                   │                                           │                       │           │                           │               ├── b2755
-                │                           │           │           │                   │                                           │                       │           │                           │               │   └── [tx1257: Dyn0 11.0kV/433V]── → Section 26: tx1257  (1 buses, 0 loads)
+                │                           │           │           │                   │                                           │                       │           │                           │               │   └── [tx1257: Dyn1 11.0kV/433V (b2755→b395)]── → Section 26: tx1257  (1 buses, 0 loads)
                 │                           │           │           │                   │                                           │                       │           │                           │               └── b834
                 │                           │           │           │                   │                                           │                       │           │                           │                   └── b650
                 │                           │           │           │                   │                                           │                       │           │                           │                       └── b498
                 │                           │           │           │                   │                                           │                       │           │                           │                           ├── b1037
                 │                           │           │           │                   │                                           │                       │           │                           │                           │   └── b2589
                 │                           │           │           │                   │                                           │                       │           │                           │                           │       ├── b2650
-                │                           │           │           │                   │                                           │                       │           │                           │                           │       │   └── [tx475: Dyn0 11.0kV/433V]── → Section 29: tx475  (1 buses, 0 loads)
+                │                           │           │           │                   │                                           │                       │           │                           │                           │       │   └── [tx475: Dyn1 11.0kV/433V (b2650→b2885)]── → Section 29: tx475  (1 buses, 0 loads)
                 │                           │           │           │                   │                                           │                       │           │                           │                           │       └── b296
                 │                           │           │           │                   │                                           │                       │           │                           │                           │           └── b3190
-                │                           │           │           │                   │                                           │                       │           │                           │                           │               └── [tx2177: Dyn0 11.0kV/433V]── → Section 31: tx2177  (5 buses, 3 loads)
+                │                           │           │           │                   │                                           │                       │           │                           │                           │               └── [tx2177: Dyn1 11.0kV/433V (b3190→b1279)]── → Section 31: tx2177  (5 buses, 3 loads)
                 │                           │           │           │                   │                                           │                       │           │                           │                           └── b2262
-                │                           │           │           │                   │                                           │                       │           │                           │                               └── [tx381: Dyn0 11.0kV/433V]── → Section 27: tx381  (1 buses, 0 loads)
+                │                           │           │           │                   │                                           │                       │           │                           │                               └── [tx381: Dyn1 11.0kV/433V (b2262→b1163)]── → Section 27: tx381  (1 buses, 0 loads)
                 │                           │           │           │                   │                                           │                       │           │                           └── b598
-                │                           │           │           │                   │                                           │                       │           │                               └── [tx3913: Dyn0 11.0kV/415V]── → Section 25: tx3913  (13 buses, 3 loads)
+                │                           │           │           │                   │                                           │                       │           │                               └── [tx3913: Dyn1 11.0kV/415V (b598→b897)]── → Section 25: tx3913  (13 buses, 3 loads)
                 │                           │           │           │                   │                                           │                       │           └── b2407
-                │                           │           │           │                   │                                           │                       │               └── [tx848: Dyn0 11.0kV/433V]── → Section 23: tx848  (13 buses, 5 loads)
+                │                           │           │           │                   │                                           │                       │               └── [tx848: Dyn1 11.0kV/433V (b2407→b2581)]── → Section 23: tx848  (13 buses, 5 loads)
                 │                           │           │           │                   │                                           │                       └── b2918
-                │                           │           │           │                   │                                           │                           └── [tx1902: Dyn0 11.0kV/433V]── → Section 22: tx1902  (3 buses, 1 loads)
+                │                           │           │           │                   │                                           │                           └── [tx1902: Dyn1 11.0kV/433V (b2918→b915)]── → Section 22: tx1902  (3 buses, 1 loads)
                 │                           │           │           │                   │                                           └── b804
-                │                           │           │           │                   │                                               └── [tx3703: Dyn0 11.0kV/433V]── → Section 18: tx3703  (27 buses, 12 loads)
+                │                           │           │           │                   │                                               └── [tx3703: Dyn1 11.0kV/433V (b804→b641)]── → Section 18: tx3703  (27 buses, 12 loads)
                 │                           │           │           │                   └── b3198
-                │                           │           │           │                       └── [tx4271: Dyn0 11.0kV/433V]── → Section 8: tx4271  (24 buses, 7 loads)
+                │                           │           │           │                       └── [tx4271: Dyn1 11.0kV/433V (b3198→b1522)]── → Section 8: tx4271  (24 buses, 7 loads)
                 │                           │           │           └── b467
-                │                           │           │               └── [tx215: Dyn0 11.0kV/433V]── → Section 5: tx215  (3 buses, 1 loads)
+                │                           │           │               └── [tx215: Dyn1 11.0kV/433V (b467→b1520)]── → Section 5: tx215  (3 buses, 1 loads)
                 │                           │           └── b2776
                 │                           │               └── b865
                 │                           │                   └── b2903
@@ -122,13 +122,13 @@ b1726 (SRC)
                 │                           │                           │   └── b3254
                 │                           │                           │       └── b3011
                 │                           │                           │           └── b2439
-                │                           │                           │               └── [tx2458: Dyn0 11.0kV/433V]── → Section 7: tx2458  (6 buses, 2 loads)
+                │                           │                           │               └── [tx2458: Dyn1 11.0kV/433V (b2439→b2549)]── → Section 7: tx2458  (6 buses, 2 loads)
                 │                           │                           └── b784
-                │                           │                               └── [tx4258: Dyn0 11.0kV/433V]── → Section 6: tx4258  (5 buses, 1 loads)
+                │                           │                               └── [tx4258: Dyn1 11.0kV/433V (b784→b855)]── → Section 6: tx4258  (5 buses, 1 loads)
                 │                           └── b817
                 │                               └── b2590
                 │                                   ├── b2234
-                │                                   │   └── [tx3831: Dyn0 11.0kV/433V]── → Section 3: tx3831  (38 buses, 22 loads)
+                │                                   │   └── [tx3831: Dyn1 11.0kV/433V (b2234→b3041)]── → Section 3: tx3831  (38 buses, 22 loads)
                 │                                   └── b936
                 │                                       └── b370
                 │                                           └── b647
@@ -139,7 +139,7 @@ b1726 (SRC)
                 │                                               │               └── b2477
                 │                                               │                   └── b2800
                 │                                               │                       ├── b325
-                │                                               │                       │   └── [tx2831: Dyn0 11.0kV/433V]── → Section 9: tx2831  (3 buses, 1 loads)
+                │                                               │                       │   └── [tx2831: Dyn1 11.0kV/433V (b325→b1090)]── → Section 9: tx2831  (3 buses, 1 loads)
                 │                                               │                       └── b946
                 │                                               │                           └── b49
                 │                                               │                               └── b2192
@@ -151,38 +151,38 @@ b1726 (SRC)
                 │                                               │                                   │       │       │   ├── b1256
                 │                                               │                                   │       │       │   │   └── b77
                 │                                               │                                   │       │       │   │       ├── b1690
-                │                                               │                                   │       │       │   │       │   └── [tx2620: Dyn0 11.0kV/433V]── → Section 17: tx2620  (188 buses, 123 loads)
+                │                                               │                                   │       │       │   │       │   └── [tx2620: Dyn1 11.0kV/433V (b1690→b342)]── → Section 17: tx2620  (188 buses, 123 loads)
                 │                                               │                                   │       │       │   │       └── b2068
                 │                                               │                                   │       │       │   │           └── b1365
                 │                                               │                                   │       │       │   │               ├── b1156
                 │                                               │                                   │       │       │   │               │   └── b2700
-                │                                               │                                   │       │       │   │               │       └── [tx2615: Dyn0 11.0kV/433V]── → Section 19: tx2615  (66 buses, 41 loads)
+                │                                               │                                   │       │       │   │               │       └── [tx2615: Dyn1 11.0kV/433V (b2700→b3001)]── → Section 19: tx2615  (66 buses, 41 loads)
                 │                                               │                                   │       │       │   │               └── b775
                 │                                               │                                   │       │       │   │                   └── b3125
-                │                                               │                                   │       │       │   │                       └── [tx1941: Dyn0 11.0kV/433V]── → Section 20: tx1941  (169 buses, 110 loads)
+                │                                               │                                   │       │       │   │                       └── [tx1941: Dyn1 11.0kV/433V (b3125→b1041)]── → Section 20: tx1941  (169 buses, 110 loads)
                 │                                               │                                   │       │       │   └── b2791
                 │                                               │                                   │       │       │       └── b2268
-                │                                               │                                   │       │       │           └── [tx2382: Dyn0 11.0kV/433V]── → Section 16: tx2382  (181 buses, 121 loads)
+                │                                               │                                   │       │       │           └── [tx2382: Dyn1 11.0kV/433V (b2268→b908)]── → Section 16: tx2382  (181 buses, 121 loads)
                 │                                               │                                   │       │       └── b2369
                 │                                               │                                   │       │           └── b2995
-                │                                               │                                   │       │               └── [tx4279: Dyn0 11.0kV/433V]── → Section 15: tx4279  (175 buses, 112 loads)
+                │                                               │                                   │       │               └── [tx4279: Dyn1 11.0kV/433V (b2995→b639)]── → Section 15: tx4279  (175 buses, 112 loads)
                 │                                               │                                   │       └── b3309
-                │                                               │                                   │           └── [tx269: Dyn0 11.0kV/433V]── → Section 11: tx269  (213 buses, 141 loads)
+                │                                               │                                   │           └── [tx269: Dyn1 11.0kV/433V (b3309→b451)]── → Section 11: tx269  (213 buses, 141 loads)
                 │                                               │                                   └── b786
                 │                                               │                                       └── b587
                 │                                               │                                           ├── b271
-                │                                               │                                           │   └── [tx1108: Dyn0 11.0kV/433V]── → Section 12: tx1108  (233 buses, 151 loads)
+                │                                               │                                           │   └── [tx1108: Dyn1 11.0kV/433V (b271→b468)]── → Section 12: tx1108  (233 buses, 151 loads)
                 │                                               │                                           └── b3399
                 │                                               │                                               └── b1975
                 │                                               │                                                   └── b185
-                │                                               │                                                       └── [tx2187: Dyn0 11.0kV/433V]── → Section 13: tx2187  (146 buses, 94 loads)
+                │                                               │                                                       └── [tx2187: Dyn1 11.0kV/433V (b185→b1862)]── → Section 13: tx2187  (146 buses, 94 loads)
                 │                                               └── b548
-                │                                                   └── [tx3676: Dyn0 11.0kV/433V]── → Section 4: tx3676  (4 buses, 2 loads)
+                │                                                   └── [tx3676: Dyn1 11.0kV/433V (b548→b694)]── → Section 4: tx3676  (4 buses, 2 loads)
                 └── b380
-                    └── [tx2059: Dyn0 11.0kV/433V]── → Section 1: tx2059  (190 buses, 121 loads)
+                    └── [tx2059: Dyn1 11.0kV/433V (b380→b255)]── → Section 1: tx2059  (190 buses, 121 loads)
 
 ────────────────────────────────────────────────────────────
-# Section 1: tx2059  (tx2059: Dyn0 11.0kV/433V,  190 buses)
+# Section 1: tx2059  (tx2059: Dyn1 11.0kV/433V (b380→b255),  190 buses)
 
 b255
 ├── b2727
@@ -429,7 +429,7 @@ Loads (121 total):
   … and 71 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 2: tx2677  (tx2677: Dyn0 11.0kV/433V,  141 buses)
+# Section 2: tx2677  (tx2677: Dyn1 11.0kV/433V (b1386→b1337),  141 buses)
 
 b1337
 ├── b1457 (L17)
@@ -627,7 +627,7 @@ Loads (94 total):
   … and 44 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 3: tx3831  (tx3831: Dyn0 11.0kV/433V,  38 buses)
+# Section 3: tx3831  (tx3831: Dyn1 11.0kV/433V (b2234→b3041),  38 buses)
 
 b3041
 ├── b2164 (L3)
@@ -693,7 +693,7 @@ Loads (22 total):
   L22 = ld971_load_b       10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 4: tx3676  (tx3676: Dyn0 11.0kV/433V,  4 buses)
+# Section 4: tx3676  (tx3676: Dyn1 11.0kV/433V (b548→b694),  4 buses)
 
 b694
 ├── b1579
@@ -705,7 +705,7 @@ Loads (2 total):
   L2 = ld535_load_b       10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 5: tx215  (tx215: Dyn0 11.0kV/433V,  3 buses)
+# Section 5: tx215  (tx215: Dyn1 11.0kV/433V (b467→b1520),  3 buses)
 
 b1520
 └── b1255
@@ -715,7 +715,7 @@ Loads (1 total):
   L1 = ld313_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 6: tx4258  (tx4258: Dyn0 11.0kV/433V,  5 buses)
+# Section 6: tx4258  (tx4258: Dyn1 11.0kV/433V (b784→b855),  5 buses)
 
 b855
 └── b801
@@ -727,7 +727,7 @@ Loads (1 total):
   L1 = ld833_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 7: tx2458  (tx2458: Dyn0 11.0kV/433V,  6 buses)
+# Section 7: tx2458  (tx2458: Dyn1 11.0kV/433V (b2439→b2549),  6 buses)
 
 b2549
 └── b31
@@ -741,7 +741,7 @@ Loads (2 total):
   L2 = ld3812_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 8: tx4271  (tx4271: Dyn0 11.0kV/433V,  24 buses)
+# Section 8: tx4271  (tx4271: Dyn1 11.0kV/433V (b3198→b1522),  24 buses)
 
 b1522
 └── b278
@@ -778,7 +778,7 @@ Loads (7 total):
   L7 = ld4568_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 9: tx2831  (tx2831: Dyn0 11.0kV/433V,  3 buses)
+# Section 9: tx2831  (tx2831: Dyn1 11.0kV/433V (b325→b1090),  3 buses)
 
 b1090
 └── b2635
@@ -788,7 +788,7 @@ Loads (1 total):
   L1 = ld4032_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 10: tx1840  (tx1840: Dyn0 11.0kV/433V,  12 buses)
+# Section 10: tx1840  (tx1840: Dyn1 11.0kV/433V (b2157→b2824),  12 buses)
 
 b2824
 └── b1450
@@ -810,7 +810,7 @@ Loads (4 total):
   L4 = ld3757_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 11: tx269  (tx269: Dyn0 11.0kV/433V,  213 buses)
+# Section 11: tx269  (tx269: Dyn1 11.0kV/433V (b3309→b451),  213 buses)
 
 b451
 ├── b2523 (L58)
@@ -1071,7 +1071,7 @@ Loads (141 total):
   … and 91 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 12: tx1108  (tx1108: Dyn0 11.0kV/433V,  233 buses)
+# Section 12: tx1108  (tx1108: Dyn1 11.0kV/433V (b271→b468),  233 buses)
 
 b468
 ├── b1328
@@ -1352,7 +1352,7 @@ Loads (151 total):
   … and 101 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 13: tx2187  (tx2187: Dyn0 11.0kV/433V,  146 buses)
+# Section 13: tx2187  (tx2187: Dyn1 11.0kV/433V (b185→b1862),  146 buses)
 
 b1862
 └── b1827
@@ -1555,7 +1555,7 @@ Loads (94 total):
   … and 44 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 14: tx3170  (tx3170: Dyn0 11.0kV/433V,  6 buses)
+# Section 14: tx3170  (tx3170: Dyn1 11.0kV/433V (b2577→b179),  6 buses)
 
 b179
 └── b2734
@@ -1569,7 +1569,7 @@ Loads (2 total):
   L2 = ld3433_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 15: tx4279  (tx4279: Dyn0 11.0kV/433V,  175 buses)
+# Section 15: tx4279  (tx4279: Dyn1 11.0kV/433V (b2995→b639),  175 buses)
 
 b639
 ├── b1448 (L86)
@@ -1801,7 +1801,7 @@ Loads (112 total):
   … and 62 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 16: tx2382  (tx2382: Dyn0 11.0kV/433V,  181 buses)
+# Section 16: tx2382  (tx2382: Dyn1 11.0kV/433V (b2268→b908),  181 buses)
 
 b908
 └── b800
@@ -2039,7 +2039,7 @@ Loads (121 total):
   … and 71 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 17: tx2620  (tx2620: Dyn0 11.0kV/433V,  188 buses)
+# Section 17: tx2620  (tx2620: Dyn1 11.0kV/433V (b1690→b342),  188 buses)
 
 b342
 ├── b1097 (L31)
@@ -2284,7 +2284,7 @@ Loads (123 total):
   … and 73 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 18: tx3703  (tx3703: Dyn0 11.0kV/433V,  27 buses)
+# Section 18: tx3703  (tx3703: Dyn1 11.0kV/433V (b804→b641),  27 buses)
 
 b641
 └── b2004
@@ -2329,7 +2329,7 @@ Loads (12 total):
   L12 = ld868_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 19: tx2615  (tx2615: Dyn0 11.0kV/433V,  66 buses)
+# Section 19: tx2615  (tx2615: Dyn1 11.0kV/433V (b2700→b3001),  66 buses)
 
 b3001
 └── b856
@@ -2442,7 +2442,7 @@ Loads (41 total):
   L41 = ld998_load_c       10.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 20: tx1941  (tx1941: Dyn0 11.0kV/433V,  169 buses)
+# Section 20: tx1941  (tx1941: Dyn1 11.0kV/433V (b3125→b1041),  169 buses)
 
 b1041
 ├── b1187 (L17)
@@ -2668,7 +2668,7 @@ Loads (110 total):
   … and 60 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 21: tx3270  (tx3270: Dyn0 11.0kV/433V,  24 buses)
+# Section 21: tx3270  (tx3270: Dyn1 11.0kV/433V (b1504→b1080),  24 buses)
 
 b1080
 └── b3285
@@ -2709,7 +2709,7 @@ Loads (11 total):
   L11 = ld4405_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 22: tx1902  (tx1902: Dyn0 11.0kV/433V,  3 buses)
+# Section 22: tx1902  (tx1902: Dyn1 11.0kV/433V (b2918→b915),  3 buses)
 
 b915
 └── b2337
@@ -2719,7 +2719,7 @@ Loads (1 total):
   L1 = ld826_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 23: tx848  (tx848: Dyn0 11.0kV/433V,  13 buses)
+# Section 23: tx848  (tx848: Dyn1 11.0kV/433V (b2407→b2581),  13 buses)
 
 b2581
 └── b1115
@@ -2743,7 +2743,7 @@ Loads (5 total):
   L5 = ld4569_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 24: tx1632  (tx1632: Dyn0 11.0kV/433V,  47 buses)
+# Section 24: tx1632  (tx1632: Dyn1 11.0kV/433V (b212→b557),  47 buses)
 
 b557
 └── b2115
@@ -2817,7 +2817,7 @@ Loads (21 total):
   L21 = ld986_load_b       10.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 25: tx3913  (tx3913: Dyn0 11.0kV/415V,  13 buses)
+# Section 25: tx3913  (tx3913: Dyn1 11.0kV/415V (b598→b897),  13 buses)
 
 b897
 └── b2086
@@ -2839,17 +2839,17 @@ Loads (3 total):
   L3 = ld3531_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 26: tx1257  (tx1257: Dyn0 11.0kV/433V,  1 buses)
+# Section 26: tx1257  (tx1257: Dyn1 11.0kV/433V (b2755→b395),  1 buses)
 
 b395
 
 ────────────────────────────────────────────────────────────
-# Section 27: tx381  (tx381: Dyn0 11.0kV/433V,  1 buses)
+# Section 27: tx381  (tx381: Dyn1 11.0kV/433V (b2262→b1163),  1 buses)
 
 b1163
 
 ────────────────────────────────────────────────────────────
-# Section 28: tx377  (tx377: Dyn0 11.0kV/433V,  4 buses)
+# Section 28: tx377  (tx377: Dyn1 11.0kV/433V (b3271→b1609),  4 buses)
 
 b1609
 └── b3297
@@ -2860,12 +2860,12 @@ Loads (1 total):
   L1 = ld2827_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 29: tx475  (tx475: Dyn0 11.0kV/433V,  1 buses)
+# Section 29: tx475  (tx475: Dyn1 11.0kV/433V (b2650→b2885),  1 buses)
 
 b2885
 
 ────────────────────────────────────────────────────────────
-# Section 30: tx1621  (tx1621: Dyn0 11.0kV/433V,  3 buses)
+# Section 30: tx1621  (tx1621: Dyn1 11.0kV/433V (b1569→b2161),  3 buses)
 
 b2161
 └── b526
@@ -2875,7 +2875,7 @@ Loads (1 total):
   L1 = ld361_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
 
 ────────────────────────────────────────────────────────────
-# Section 31: tx2177  (tx2177: Dyn0 11.0kV/433V,  5 buses)
+# Section 31: tx2177  (tx2177: Dyn1 11.0kV/433V (b3190→b1279),  5 buses)
 
 b1279
 ├── b2158 (L1)
@@ -2889,7 +2889,7 @@ Loads (3 total):
   L3 = ld3571_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 32: tx3394  (tx3394: Dyn0 11.0kV/433V,  75 buses)
+# Section 32: tx3394  (tx3394: Dyn1 11.0kV/433V (b169→b921),  75 buses)
 
 b921
 └── b1696
@@ -3016,7 +3016,7 @@ Loads (46 total):
   L46 = ld838_load_c       10.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 33: tx1777  (tx1777: Dyn0 11.0kV/433V,  2 buses)
+# Section 33: tx1777  (tx1777: Dyn1 11.0kV/433V (b449→b1595),  2 buses)
 
 b1595
 └── b2223 (L1)

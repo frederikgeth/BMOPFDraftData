@@ -2,11 +2,11 @@
 
 27_SEMIN (SRC)
 └── 27_MVLV36908
-    ├── [27_MVLV36908_Transformer: Dyn11 20.0kV/400V]── → Section 1: 27_MVLV36908_Transformer  (7 buses, 12 loads)
+    ├── [27_MVLV36908_Transformer: Dyn11 20.0kV/400V (27_MVLV36908→27_MVLV36908_LV)]── → Section 1: 27_MVLV36908_Transformer  (7 buses, 12 loads)
     └── 27_MVLV48840 (L11,L12)
         └── 27_MVLV40970
             ├── 27_MVLV36906
-            │   ├── [27_MVLV36906_Transformer: Dyn11 20.0kV/400V]── → Section 3: 27_MVLV36906_Transformer  (9 buses, 16 loads)
+            │   ├── [27_MVLV36906_Transformer: Dyn11 20.0kV/400V (27_MVLV36906→27_MVLV36906_LV)]── → Section 3: 27_MVLV36906_Transformer  (9 buses, 16 loads)
             │   └── 27_MVLV72327 (L15,L16)
             │       └── 27_MVBus60118
             │           ├── 27_MVLV14984 (L3,L4)
@@ -16,18 +16,18 @@
             │           │       │   │   ├── 27_MVLV00865 (L1,L2)
             │           │       │   │   │   └── 27_MVLV62425
             │           │       │   │   │       ├── 27_MVBus60120
-            │           │       │   │   │       └── [27_MVLV62425_Transformer: Dyn11 20.0kV/400V]── → Section 8: 27_MVLV62425_Transformer  (19 buses, 36 loads)
-            │           │       │   │   ├── [27_MVLV23528_Transformer: Dyn11 20.0kV/400V]── → Section 6: 27_MVLV23528_Transformer  (16 buses, 30 loads)
+            │           │       │   │   │       └── [27_MVLV62425_Transformer: Dyn11 20.0kV/400V (27_MVLV62425→27_MVLV62425_LV)]── → Section 8: 27_MVLV62425_Transformer  (19 buses, 36 loads)
+            │           │       │   │   ├── [27_MVLV23528_Transformer: Dyn11 20.0kV/400V (27_MVLV23528→27_MVLV23528_LV)]── → Section 6: 27_MVLV23528_Transformer  (16 buses, 30 loads)
             │           │       │   │   └── 27_MVLV37750 (L10,L9)
-            │           │       │   └── [27_MVLV26137_Transformer: Dyn11 20.0kV/400V]── → Section 5: 27_MVLV26137_Transformer  (19 buses, 36 loads)
+            │           │       │   └── [27_MVLV26137_Transformer: Dyn11 20.0kV/400V (27_MVLV26137→27_MVLV26137_LV)]── → Section 5: 27_MVLV26137_Transformer  (19 buses, 36 loads)
             │           │       ├── 27_MVLV26140 (L7,L8)
             │           │       │   └── 27_MVLV00217
-            │           │       │       ├── [27_MVLV00217_Transformer: Dyn11 20.0kV/400V]── → Section 7: 27_MVLV00217_Transformer  (21 buses, 40 loads)
+            │           │       │       ├── [27_MVLV00217_Transformer: Dyn11 20.0kV/400V (27_MVLV00217→27_MVLV00217_LV)]── → Section 7: 27_MVLV00217_Transformer  (21 buses, 40 loads)
             │           │       │       └── 27_MVLV48842 (L13,L14)
             │           │       │           └── 27_MVBus60119
-            │           │       └── [27_MVLV36907_Transformer: Dyn11 20.0kV/400V]── → Section 4: 27_MVLV36907_Transformer  (20 buses, 38 loads)
+            │           │       └── [27_MVLV36907_Transformer: Dyn11 20.0kV/400V (27_MVLV36907→27_MVLV36907_LV)]── → Section 4: 27_MVLV36907_Transformer  (20 buses, 38 loads)
             │           └── 27_MVLV17681 (L5,L6)
-            └── [27_MVLV40970_Transformer: Dyn11 20.0kV/400V]── → Section 2: 27_MVLV40970_Transformer  (10 buses, 18 loads)
+            └── [27_MVLV40970_Transformer: Dyn11 20.0kV/400V (27_MVLV40970→27_MVLV40970_LV)]── → Section 2: 27_MVLV40970_Transformer  (10 buses, 18 loads)
 
 Loads (16 total):
   L1 = 27_MVLV00865_consumption    0.0 kW  DELTA  terminals: 1,2,3
@@ -48,7 +48,7 @@ Loads (16 total):
   L16 = 27_MVLV72327_production    0.0 kW  DELTA  terminals: 1,2,3
 
 ────────────────────────────────────────────────────────────
-# Section 1: 27_MVLV36908_Transformer  (27_MVLV36908_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 1: 27_MVLV36908_Transformer  (27_MVLV36908_Transformer: Dyn11 20.0kV/400V (27_MVLV36908→27_MVLV36908_LV),  7 buses)
 
 27_MVLV36908_LV
 ├── 27_LVBus768457 (L1,L2)
@@ -73,7 +73,7 @@ Loads (12 total):
   L12 = 27_LVBus768465_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 2: 27_MVLV40970_Transformer  (27_MVLV40970_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 2: 27_MVLV40970_Transformer  (27_MVLV40970_Transformer: Dyn11 20.0kV/400V (27_MVLV40970→27_MVLV40970_LV),  10 buses)
 
 27_MVLV40970_LV
 ├── 27_LVBus768467 (L1,L2)
@@ -107,7 +107,7 @@ Loads (18 total):
   L18 = 27_LVBus768476_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 3: 27_MVLV36906_Transformer  (27_MVLV36906_Transformer: Dyn11 20.0kV/400V,  9 buses)
+# Section 3: 27_MVLV36906_Transformer  (27_MVLV36906_Transformer: Dyn11 20.0kV/400V (27_MVLV36906→27_MVLV36906_LV),  9 buses)
 
 27_MVLV36906_LV
 ├── 27_LVBus768418 (L1,L2)
@@ -138,7 +138,7 @@ Loads (16 total):
   L16 = 27_LVBus768429_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 4: 27_MVLV36907_Transformer  (27_MVLV36907_Transformer: Dyn11 20.0kV/400V,  20 buses)
+# Section 4: 27_MVLV36907_Transformer  (27_MVLV36907_Transformer: Dyn11 20.0kV/400V (27_MVLV36907→27_MVLV36907_LV),  20 buses)
 
 27_MVLV36907_LV
 ├── 27_LVBus768431 (L1,L2)
@@ -202,7 +202,7 @@ Loads (38 total):
   L38 = 27_LVBus768455_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 5: 27_MVLV26137_Transformer  (27_MVLV26137_Transformer: Dyn11 20.0kV/400V,  19 buses)
+# Section 5: 27_MVLV26137_Transformer  (27_MVLV26137_Transformer: Dyn11 20.0kV/400V (27_MVLV26137→27_MVLV26137_LV),  19 buses)
 
 27_MVLV26137_LV
 ├── 27_LVBus768397 (L1,L2)
@@ -263,7 +263,7 @@ Loads (36 total):
   L36 = 27_LVBus768416_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 6: 27_MVLV23528_Transformer  (27_MVLV23528_Transformer: Dyn11 20.0kV/400V,  16 buses)
+# Section 6: 27_MVLV23528_Transformer  (27_MVLV23528_Transformer: Dyn11 20.0kV/400V (27_MVLV23528→27_MVLV23528_LV),  16 buses)
 
 27_MVLV23528_LV
 ├── 27_LVBus768379 (L1,L2)
@@ -315,7 +315,7 @@ Loads (30 total):
   L30 = 27_LVBus768395_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 7: 27_MVLV00217_Transformer  (27_MVLV00217_Transformer: Dyn11 20.0kV/400V,  21 buses)
+# Section 7: 27_MVLV00217_Transformer  (27_MVLV00217_Transformer: Dyn11 20.0kV/400V (27_MVLV00217→27_MVLV00217_LV),  21 buses)
 
 27_MVLV00217_LV
 ├── 27_LVBus768349 (L1,L2)
@@ -382,7 +382,7 @@ Loads (40 total):
   L40 = 27_LVBus768375_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 8: 27_MVLV62425_Transformer  (27_MVLV62425_Transformer: Dyn11 20.0kV/400V,  19 buses)
+# Section 8: 27_MVLV62425_Transformer  (27_MVLV62425_Transformer: Dyn11 20.0kV/400V (27_MVLV62425→27_MVLV62425_LV),  19 buses)
 
 27_MVLV62425_LV
 ├── 27_LVBus768478 (L1,L2)

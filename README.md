@@ -114,6 +114,9 @@ form by [`scripts/migrate_schema.py`](scripts/migrate_schema.py). It edits only
 `W.MIGRATE.DATASET_SCHEMA` note. With `--powerio-020` it also translates the
 Texas7k pilot from the PowerIO BMOPF 0.2.0 proposal it was generated in.
 `output/SAPN/` holds byte-identical copies and is skipped.
+[`scripts/regenerate_reports.jl`](scripts/regenerate_reports.jl) re-renders the
+per-case reports, trees and existing solution reports from the committed JSON
+with the installed BMOPFTools.
 
 ## How to use it
 

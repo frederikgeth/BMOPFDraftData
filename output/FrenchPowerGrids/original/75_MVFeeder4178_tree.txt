@@ -6,24 +6,24 @@
         ├── 75_MVLV124162
         │   ├── 75_MVLV124161
         │   │   ├── 75_MVLV025266
-        │   │   │   ├── [75_MVLV025266_Transformer: Dyn11 20.0kV/400V]── → Section 4: 75_MVLV025266_Transformer  (24 buses, 46 loads)
+        │   │   │   ├── [75_MVLV025266_Transformer: Dyn11 20.0kV/400V (75_MVLV025266→75_MVLV025266_LV)]── → Section 4: 75_MVLV025266_Transformer  (24 buses, 46 loads)
         │   │   │   └── 75_MVLV127651
-        │   │   │       ├── [75_MVLV127651_Transformer: Dyn11 20.0kV/400V]── → Section 5: 75_MVLV127651_Transformer  (25 buses, 48 loads)
+        │   │   │       ├── [75_MVLV127651_Transformer: Dyn11 20.0kV/400V (75_MVLV127651→75_MVLV127651_LV)]── → Section 5: 75_MVLV127651_Transformer  (25 buses, 48 loads)
         │   │   │       └── 75_MVLV158438
         │   │   │           ├── 75_MVLV023730
         │   │   │           │   ├── 75_MVBus131911
-        │   │   │           │   └── [75_MVLV023730_Transformer: Dyn11 20.0kV/400V]── → Section 7: 75_MVLV023730_Transformer  (28 buses, 54 loads)
-        │   │   │           └── [75_MVLV158438_Transformer: Dyn11 20.0kV/400V]── → Section 6: 75_MVLV158438_Transformer  (14 buses, 26 loads)
-        │   │   └── [75_MVLV124161_Transformer: Dyn11 20.0kV/400V]── → Section 3: 75_MVLV124161_Transformer  (17 buses, 32 loads)
-        │   └── [75_MVLV124162_Transformer: Dyn11 20.0kV/400V]── → Section 2: 75_MVLV124162_Transformer  (19 buses, 36 loads)
-        └── [75_MVLV159075_Transformer: Dyn11 20.0kV/400V]── → Section 1: 75_MVLV159075_Transformer  (28 buses, 54 loads)
+        │   │   │           │   └── [75_MVLV023730_Transformer: Dyn11 20.0kV/400V (75_MVLV023730→75_MVLV023730_LV)]── → Section 7: 75_MVLV023730_Transformer  (28 buses, 54 loads)
+        │   │   │           └── [75_MVLV158438_Transformer: Dyn11 20.0kV/400V (75_MVLV158438→75_MVLV158438_LV)]── → Section 6: 75_MVLV158438_Transformer  (14 buses, 26 loads)
+        │   │   └── [75_MVLV124161_Transformer: Dyn11 20.0kV/400V (75_MVLV124161→75_MVLV124161_LV)]── → Section 3: 75_MVLV124161_Transformer  (17 buses, 32 loads)
+        │   └── [75_MVLV124162_Transformer: Dyn11 20.0kV/400V (75_MVLV124162→75_MVLV124162_LV)]── → Section 2: 75_MVLV124162_Transformer  (19 buses, 36 loads)
+        └── [75_MVLV159075_Transformer: Dyn11 20.0kV/400V (75_MVLV159075→75_MVLV159075_LV)]── → Section 1: 75_MVLV159075_Transformer  (28 buses, 54 loads)
 
 Loads (2 total):
   L1 = 75_MVLV005403_consumption    0.0 kW  DELTA  terminals: 1,2,3
   L2 = 75_MVLV005403_production    0.0 kW  DELTA  terminals: 1,2,3
 
 ────────────────────────────────────────────────────────────
-# Section 1: 75_MVLV159075_Transformer  (75_MVLV159075_Transformer: Dyn11 20.0kV/400V,  28 buses)
+# Section 1: 75_MVLV159075_Transformer  (75_MVLV159075_Transformer: Dyn11 20.0kV/400V (75_MVLV159075→75_MVLV159075_LV),  28 buses)
 
 75_MVLV159075_LV
 ├── 75_LVBus1697261 (L1,L2)
@@ -108,7 +108,7 @@ Loads (54 total):
   … and 4 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 2: 75_MVLV124162_Transformer  (75_MVLV124162_Transformer: Dyn11 20.0kV/400V,  19 buses)
+# Section 2: 75_MVLV124162_Transformer  (75_MVLV124162_Transformer: Dyn11 20.0kV/400V (75_MVLV124162→75_MVLV124162_LV),  19 buses)
 
 75_MVLV124162_LV
 ├── 75_LVBus1697195 (L1,L2)
@@ -169,7 +169,7 @@ Loads (36 total):
   L36 = 75_LVBus1697213_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 3: 75_MVLV124161_Transformer  (75_MVLV124161_Transformer: Dyn11 20.0kV/400V,  17 buses)
+# Section 3: 75_MVLV124161_Transformer  (75_MVLV124161_Transformer: Dyn11 20.0kV/400V (75_MVLV124161→75_MVLV124161_LV),  17 buses)
 
 75_MVLV124161_LV
 ├── 75_LVBus1697176 (L1,L2)
@@ -224,7 +224,7 @@ Loads (32 total):
   L32 = 75_LVBus1697193_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 4: 75_MVLV025266_Transformer  (75_MVLV025266_Transformer: Dyn11 20.0kV/400V,  24 buses)
+# Section 4: 75_MVLV025266_Transformer  (75_MVLV025266_Transformer: Dyn11 20.0kV/400V (75_MVLV025266→75_MVLV025266_LV),  24 buses)
 
 75_MVLV025266_LV
 ├── 75_LVBus1697147 (L1,L2)
@@ -300,7 +300,7 @@ Loads (46 total):
   L46 = 75_LVBus1697174_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 5: 75_MVLV127651_Transformer  (75_MVLV127651_Transformer: Dyn11 20.0kV/400V,  25 buses)
+# Section 5: 75_MVLV127651_Transformer  (75_MVLV127651_Transformer: Dyn11 20.0kV/400V (75_MVLV127651→75_MVLV127651_LV),  25 buses)
 
 75_MVLV127651_LV
 ├── 75_LVBus1697215 (L1,L2)
@@ -379,7 +379,7 @@ Loads (48 total):
   L48 = 75_LVBus1697243_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 6: 75_MVLV158438_Transformer  (75_MVLV158438_Transformer: Dyn11 20.0kV/400V,  14 buses)
+# Section 6: 75_MVLV158438_Transformer  (75_MVLV158438_Transformer: Dyn11 20.0kV/400V (75_MVLV158438→75_MVLV158438_LV),  14 buses)
 
 75_MVLV158438_LV
 ├── 75_LVBus1697245 (L1,L2)
@@ -425,7 +425,7 @@ Loads (26 total):
   L26 = 75_LVBus1697259_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 7: 75_MVLV023730_Transformer  (75_MVLV023730_Transformer: Dyn11 20.0kV/400V,  28 buses)
+# Section 7: 75_MVLV023730_Transformer  (75_MVLV023730_Transformer: Dyn11 20.0kV/400V (75_MVLV023730→75_MVLV023730_LV),  28 buses)
 
 75_MVLV023730_LV
 ├── 75_LVBus1697117 (L1,L2)

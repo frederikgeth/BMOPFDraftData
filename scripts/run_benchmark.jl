@@ -11,8 +11,9 @@ Stages (run in this order when none is named):
              original/ and reduced/.
   opf        Solve each reduced case with Ipopt in both SI and per-unit, then
              write opf_results.json and opf_comparison.md.
-  solutions  Solve each reduced case (SI) and write a profile_solution report
-             (<stem>_solution.md) next to it.
+  solutions  Solve each reduced case (solve_opf's default scaling, per-unit since
+             BMOPFTools' scaling-mode change) and write a profile_solution
+             report (<stem>_solution.md) next to it.
 
 Usage:
     julia --project=scripts scripts/run_benchmark.jl               # all stages
@@ -209,7 +210,7 @@ function stage_opf()
 end
 
 # ── Stage: solutions ──────────────────────────────────────────────────────────
-# Solve each reduced case (SI) and write a profile_solution report beside it.
+# Solve each reduced case (default scaling) and write a profile_solution report beside it.
 
 function stage_solutions()
     sources = discover_cases(REDUCED_DIR)
