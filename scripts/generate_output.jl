@@ -37,6 +37,9 @@ unchanged):
     build the source at the 60 Hz session default and give it zero EMF.
   - LV33_1bus is skipped: its deck has a single transformer that is not
     connected to the source bus, and no lines or loads.
+  - The MVLVmeshed overlay redirects into ../MV and ../LV, which PowerIO
+    refuses; it is converted from a copy of its master in test/data with the
+    redirects rebased. Its `open line.<tie> term=1` commands are honoured.
   - D-Suite bus coordinates are planar kilometres, not longitude/latitude.
     They are loaded as `x`/`y` with a Cartesian km frame declaration and a
     `projected` GeoLayer, so Tellegen draws them without a basemap.
@@ -168,6 +171,13 @@ if isfile(combined_master)
               meta=META_CSIRO_MVLV)
 end
 
+# ── Meshed MV+LV: test/data/MVLVmeshed/Master.dss (overlay on the combined deck)
+mvlv_meshed = joinpath(DATA_DIR, "MVLVmeshed", "Master.dss")
+if isfile(mvlv_meshed)
+    add_case!("MVLVmeshed", "MVLVmeshed", mvlv_meshed, "MVLVmeshed";
+              meta=META_CSIRO_MVLV)
+end
+
 # ── ENWL 4-wire: test/data/ENWL/<network>/<feeder>/Master.dss ───────────────
 enwl_dir = joinpath(DATA_DIR, "ENWL")
 if isdir(enwl_dir)
@@ -252,7 +262,32 @@ function _late_base_frequency(master)
     parse(Float64, m.captures[1])
 end
 
+# PowerIO refuses includes that leave the deck's folder. The MVLVmeshed overlay
+# redirects into ../MV and ../LV, so it is converted from a sibling copy of its
+# master placed in test/data, with the redirects rebased there.
+function _rebased_master(master)
+    dir = dirname(abspath(master)); root = abspath(DATA_DIR)
+    occursin(r"(?im)^\s*redirect\s+\.\./", read(master, String)) || return nothing
+    rel = relpath(dir, root)
+    text = replace(read(master, String), r"(?im)^(\s*redirect\s+)(\S+)" => s -> begin
+        m = match(r"(?i)^(\s*redirect\s+)(\S+)", s)
+        m.captures[1] * relpath(normpath(joinpath(dir, m.captures[2])), root)
+    end)
+    copy_path = joinpath(root, ".bmopf_rebased_" * replace(rel, r"[\\/]" => "_") * "_" * basename(master))
+    write(copy_path, text)
+    copy_path
+end
+
 function convert_deck(master)
+    rebased = _rebased_master(master)
+    if rebased !== nothing
+        try
+            net, note = convert_deck(rebased)
+            return (net, note * "  redirects rebased to test/data")
+        finally
+            rm(rebased; force=true)
+        end
+    end
     hz = _late_base_frequency(master)
     hz === nothing && return (from_dss(master), "")
     copy_path = joinpath(dirname(master), ".bmopf_basefreq_" * basename(master))
@@ -303,6 +338,46 @@ function repair_leadlag!(net)
     length(repaired)
 end
 
+# ── Open tie lines ────────────────────────────────────────────────────────────
+# PowerIO models `open line.<name> term=1` as a port bus joined to both line ends
+# by closed switches, with the line's remaining capacitive coupling as an 8×8
+# shunt between the ports (about 1e-10 S for these 1 m switch lines). BMOPFTools'
+# terminal-role checks reject that port bus. Replace each with a native BMOPF
+# switch, `open_switch = true`, between the two original buses, dropping the
+# negligible coupling. Recorded under meta.provenance.conversion_repairs.
+function collapse_open_lines!(net)
+    prefix = "_pio_open_line_"
+    ports = sort([k for k in keys(get(net, "bus", Dict())) if startswith(k, prefix) && endswith(k, "_ports")])
+    names = String[]
+    for pb in ports
+        name = pb[length(prefix)+1:end-length("_ports")]
+        a = net["switch"][prefix * name * "_from"]; b = net["switch"][prefix * name * "_to"]
+        (a["bus_to"] == pb && b["bus_to"] == pb) || error("open line $name: unexpected port wiring")
+        sh = net["shunt"][prefix * name]
+        maxy = maximum(abs(v) for (k, v) in sh if v isa Real && occursin(r"^[GB]_", k); init=0.0)
+        maxy < 1e-6 || error("open line $name: port coupling $(maxy) S is not negligible")
+        haskey(net["switch"], name) && error("switch $name already exists")
+        net["switch"][name] = Dict{String,Any}(
+            "bus_from" => a["bus_from"], "bus_to" => b["bus_from"],
+            "terminal_map_from" => a["terminal_map_from"], "terminal_map_to" => b["terminal_map_from"],
+            "open_switch" => true)
+        delete!(net["switch"], prefix * name * "_from"); delete!(net["switch"], prefix * name * "_to")
+        delete!(net["shunt"], prefix * name); delete!(net["bus"], pb)
+        lc = "_pio_line_" * name
+        any(l -> get(l, "linecode", "") == lc, values(net["line"])) || delete!(get(net, "linecode", Dict()), lc)
+        push!(names, name)
+    end
+    if !isempty(names)
+        prov = get!(get!(net, "meta", Dict{String,Any}()), "provenance", Dict{String,Any}())
+        push!(get!(prov, "conversion_repairs", Any[]), Dict{String,Any}(
+            "kind" => "open_line_as_switch", "switches" => names,
+            "description" => "OpenDSS `open line.<name> term=1` ties: PowerIO's port-bus " *
+                "construct replaced by a switch with open_switch=true between the two buses; " *
+                "the dropped capacitive coupling is below 1e-6 S."))
+    end
+    length(names)
+end
+
 # D-Suite coordinates as a projected GeoLayer for PowerIO readers (Tellegen).
 function add_projected_geolayer!(net)
     feats = [Dict{String,Any}("type" => "Feature",
@@ -337,6 +412,8 @@ let ok = 0, failed = 0
             meta !== nothing && merge!(get!(net_orig, "meta", Dict{String,Any}()), deepcopy(meta))
             n_ll = repair_leadlag!(net_orig)
             n_ll > 0 && (freq_note *= "  leadlag repaired on $(n_ll) transformer(s)")
+            n_open = collapse_open_lines!(net_orig)
+            n_open > 0 && (freq_note *= "  $(n_open) open tie(s) as open switches")
 
             # Sideload bus coordinates for D-Suite cases (the parser ignores Buscoords).
             # Coordinates from the original network propagate automatically to the

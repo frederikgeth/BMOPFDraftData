@@ -1,8 +1,8 @@
-! Switches re-added for the derived meshed case (see README_meshed.md).
+! Switches re-added for the derived meshed case (see README.md).
 ! These were left commented-out in the per-feeder LV*/Switches.dss files when the
 ! combined model was made radial. Restored here, deduplicated by name (the 34
 ! _OPEN inter-feeder ties were each cross-listed in both feeders they bridge).
-!   - 34 *_OPEN   : normally-open ties; opened by `open` commands in Master_meshed.dss
+!   - 34 *_OPEN   : normally-open ties; opened by `open` commands in Master.dss
 !   - 4  *_CLOSED : intra-feeder loop switches that make the network non-radial
 new line.Switch_1059_OPEN lineCode=ughv_400al_triplex_ug_4w_bundled bus1=B1877 bus2=B2913 length=0.00100000000000 units=km switch=y phases=4
 new line.Switch_1147_OPEN lineCode=ughv_400al_triplex_ug_4w_bundled bus1=B3117 bus2=B3291 length=0.00100000000000 units=km switch=y phases=4

@@ -154,6 +154,12 @@ Bus voltages from BMOPFTools' power flow match OpenDSS to within 2e-7 of the
 nominal voltage on all 32 LV feeders, the combined network and a sample of 12
 ENWL feeders. The exception is ENWL `network_17_Feeder_7` (0.8%), where one load
 falls below OpenDSS's `vminpu` and OpenDSS switches it to constant impedance.
+`output/MVLVmeshed` was rebuilt the same way from its overlay deck, which was
+checked against the original CSIRO release (see
+[`test/data/MVLVmeshed/README.md`](test/data/MVLVmeshed/README.md)). Its 34
+normally-open ties are now open BMOPF switches, so it is meshed only through
+the 4 closed switches and 2 restored lines, and it matches OpenDSS to within
+1e-7 of nominal.
 `LV33_1bus` was dropped: its deck has one transformer, no lines or loads, and
 no connection to the source bus. The re-converted files are larger because
 BMOPFTools now stores PowerIO's source evidence under `meta.provenance`.

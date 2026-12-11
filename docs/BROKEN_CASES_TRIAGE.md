@@ -134,8 +134,10 @@ convention; fix the coordinates so Tellegen renders the cases correctly.
 
 Still open:
 
-- **MVLVmeshed** has the same late base-frequency statement as the LV decks.
-  It does not use `generate_output.jl` and was not re-converted.
+- ~~MVLVmeshed~~ Done afterwards: rebuilt from its overlay deck, which matches
+  the original CSIRO release (DOI 10.25919/ghnz-bk28) exactly. PowerIO now
+  honours its `open` commands; the 34 ties are open BMOPF switches, the case has
+  6 loops and matches OpenDSS within 1e-7 of nominal.
 - **ENWLvariants** came from the same old converter but raised no grounding
   errors; they were not re-converted.
 - **LV augmented/DER cases** derive from the old `LV1_14bus` conversion.
