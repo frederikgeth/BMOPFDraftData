@@ -104,8 +104,9 @@ bounds, objectives and — where available — **reference solutions**.
   `Network_14_Feeder_1`); read them as currency/h at these small coefficients.
   Solve in per-unit (the `solve_opf` default): in SI the resulting objective is
   so small relative to the voltage and current scales that Ipopt can stall
-  (27 of the 128 reduced ENWL cases hit the iteration limit in SI and all of
-  them solve in per-unit).
+  (27 of the 128 reduced ENWL cases hit the iteration limit in SI, and 26 of
+  the SI "successes" stop at non-optimal points; all solve to the optimum in
+  per-unit). See [`docs/si_objective_scaling/`](docs/si_objective_scaling/README.md).
 - **`benchmarks/ENWLsnapshots/`** — time-series *snapshots* of selected
   networks (e.g. `30bus`, `99bus`, `538bus` at line-to-ground / line-to-neutral
   variants) with per-timestep BMOPF cases, solved results (`*_result_si.json`,
