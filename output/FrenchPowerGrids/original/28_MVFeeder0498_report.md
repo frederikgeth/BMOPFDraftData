@@ -1,7 +1,7 @@
 # BMOPF Network Summary: 28_MVFeeder0498
 
-**Generated:** 2026-12-12 07:25:16  
-**Findings:** 0 errors · 4 warnings · 15 info  
+**Generated:** 2026-12-12 08:55:12  
+**Findings:** 0 errors · 4 warnings · 17 info  
 **Convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 66 grounding point(s); symmetric π-only line model
 
 ---
@@ -153,48 +153,42 @@ inapplicable: No switch records.
 
 Bus coordinates: 825/825 complete longitude/latitude pairs; 0 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
 
-**Coordinate reference:** unspecified. Coordinate system is not confirmed as WGS84. Longitude/latitude fields may contain arbitrary x/y; bus meter distances remain indeterminate.
+**Coordinate reference:** declared_wgs84. Network metadata declares a geographic longitude/latitude frame (WGS84); meter distances use valid longitude/latitude pairs only.
 
-Coordinate semantics: frame `nothing`, units `nothing`; 0 metric-eligible buses; 0 with reported accuracy.
+Coordinate semantics: frame `WGS84`, units `degrees`; 825 metric-eligible buses; 0 with reported accuracy.
 
-- `unavailable_network_frame`: 825 buses
 
-**Proximity:** indeterminate (no_eligible_coordinates); radius 1.0 m; unassessed near bus pairs; unassessed clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
-
-Partial observations: 0 near pairs; 0 candidate location pairs checked. Totals are unavailable.
+**Proximity:** assessed (completed); radius 1.0 m; 1 near bus pairs; 1 clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
 
 <details>
 <summary>Proximity inventory — no connectivity claim</summary>
 
+- `28_MVBus13542` ↔ `28_MVBus13478`: 0.6056 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
 
 </details>
 
-> **Coordinate coverage:** 0 of 825 buses (0.0%) eligible for metric checks; **825 not eligible** for bus-distance checks.
+> **Coordinate coverage:** 825 of 825 buses (100.0%) eligible for metric checks; **0 not eligible** for bus-distance checks.
 >
-> Frame: unspecified. Reported coordinate accuracy: 0 of 825 buses.
+> Frame: declared\_wgs84. Reported coordinate accuracy: 0 of 825 buses.
 >
 > Queue completeness covers applicable checks within search and capture limits. It does not cover excluded bus geometry or establish model correctness.
 
-Coordinate issue counts (may overlap): unavailable network frame: 825.
-
-**Cleanup review:** indeterminate (incomplete_scan_or_capture); 0 captured items in 0 exact review locations. Queue complete within scope: false.
+**Cleanup review:** assessed (completed_within_declared_scope); 1 captured items in 1 exact review locations. Queue complete within scope: true.
 
 Reviewer dispositions are assertions with provenance, not validation or repairs. Resolved items remain visible. Unknown frames never become map coordinates.
 
-- Coverage `branch_spans`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
-- Coverage `nearby_topology`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `route_defects`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_endpoints`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_overlaps`: inapplicable (no_routes); 0/0 observed candidates captured.
-- Coverage `series_paths`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `source_intervals`: inapplicable (no_explicit_source_intervals); 0/0 observed candidates captured.
 
+- Disposition `unreviewed`: 1
 
 Priority is an inspection order, not error probability. Impact counts refer only to identified subjects and directly attached loads.
 
 | Automated evidence category | Captured observations |
 | --- | ---: |
-| context only | 0 |
+| context only | 1 |
 | needs information | 0 |
 | review candidate | 0 |
 | data inconsistency | 0 |
@@ -214,7 +208,32 @@ Showing 0 of 0 attention observations; JSON retains all captured items.
 <summary>Contextual observations — overlap alone is not an issue</summary>
 
 
-Showing 0 of 0 context observations; JSON retains all captured items.
+**Review location: 0.993038479112536, 49.58972546616494 degrees in WGS84**
+
+<a id="spatial-item-283d0823ff863b8a0cc784e45c68cd9b1981a233e3bc46836e93654337aed227"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:28\_MVBus13478, bus:28\_MVBus13542.
+
+  Evidence: separation 0.6056 m; voltage relation: same; 28\_MVBus13542: MV\_11.8kV, 28\_MVBus13478: MV\_11.8kV.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 28\_MVBus13478: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 28\_MVBus13542: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 0. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-ded2455e81cd50df33d8421362f0b6aaefcf0bd33b6d3f17c02e36e89aff844e`.
+
+
+Showing 1 of 1 context observations; JSON retains all captured items.
 
 </details>
 
@@ -223,13 +242,14 @@ Showing 0 of 0 context observations; JSON retains all captured items.
 
 Candidates describe geometry and declared bus-level topology, not conductor continuity, duplicate circuits, intended connections or safe repairs. Open switches and transformer isolation may be intentional.
 
-- **branch_spans:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-- **nearby_topology:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-  - Observed component relations: ; 0 endpoint-like pairs.
+- **branch_spans:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
+- **nearby_topology:** assessed (completed); 1 candidates; 1 observed; counts include contextual evidence.
+  - Observed component relations: same_bus_component=1; 0 endpoint-like pairs.
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 28_MVBus13542 ↔ 28_MVBus13478: 0.606 m; same_bus_component; voltage tiers same
 - **route_defects:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_endpoints:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_overlaps:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
-- **series_paths:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **series_paths:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
 - **source_intervals:** inapplicable (no_explicit_source_intervals); unavailable candidates; 0 observed; counts include contextual evidence.
 
 Full terminal, switch, coordinate and branch evidence is retained in the JSON report. Unassessed: electrical_equivalence, automatic_repair, tolerant_partial_route_overlap, arbitrary_route_crossings.
@@ -258,13 +278,24 @@ Longest lines relative to their voltage-tier 99th percentile:
 - `28_14913` (MV_11.8kV): 2959.3 m (1.0× tier p99)
 - `28_LVBranch100438` (LV_236V): 391.8 m (1.0× tier p99)
 
-Transformer extents: 0/66 assessed; 66 indeterminate; 0 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
+Metric comparisons: 758 lines with endpoint distances; 0 declared lengths below their endpoint chord by more than max(5 m, 10% of chord). Route endpoint gaps over 5 m: unassessed of 0 compared; route/declaration length mismatches: unassessed of 0 compared.
+
+Transformer extent across all winding buses: median 0.0 m, 99th percentile 0.0 m, maximum 0.0 m.
+
+Farthest transformer bus pairs:
+- `28_MVLV01086_Transformer`: 0.0 m
+- `28_MVLV07575_Transformer`: 0.0 m
+- `28_MVLV07590_Transformer`: 0.0 m
+- `28_MVLV07620_Transformer`: 0.0 m
+- `28_MVLV09518_Transformer`: 0.0 m
+
+Transformer extents: 66/66 assessed; 0 indeterminate; 66 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
 
 **Physical and electrical length context.** Physical length metadata takes precedence over declared electrical length. Regularized electrical length alone has no physical interpretation. Route agreement is internal consistency, not independent confirmation of surveyed geometry.
 
 | Comparison | Passed | Failed | Indeterminate | Inapplicable |
 |---|---:|---:|---:|---:|
-| chord_check | 0 | 0 | 758 | 0 |
+| chord_check | 758 | 0 | 0 | 0 |
 | declared_physical_check | 0 | 0 | 0 | 758 |
 | physical_route_check | 0 | 0 | 0 | 758 |
 | route_length_check | 0 | 0 | 0 | 758 |
@@ -645,7 +676,7 @@ Three-wire linecode patterns (hints, not history): 3 no pattern. See the matchin
 
 ## 9. Data Quality Summary
 
-**Total findings:** 19 (0 errors, 4 warnings, 15 info)
+**Total findings:** 21 (0 errors, 4 warnings, 17 info)
 
 ### 🟡 Warnings
 
@@ -774,6 +805,12 @@ Three-wire linecode patterns (hints, not history): 3 no pattern. See the matchin
 
 - **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
   Nominal coil headroom is unassessed for 66 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `meta`  
+  Additional property not defined in schema at [meta].
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `network`  
+  meta has field(s) not in the BMOPF schema: crs.
 
 - **[I.RED.LOAD_SPARSE_PHASES]** `load`  
   315 WYE load(s) have one or more phases with p≈0 and q≈0 while other phases are active — consider splitting into per-phase SINGLE_PHASE loads to reduce model size: 28_LVBus504373_consumption, 28_LVBus504380_consumption, 28_LVBus504382_consumption, 28_LVBus504383_consumption, 28_LVBus504386_consumption, 28_LVBus504387_consumption, 28_LVBus504388_consumption, 28_LVBus504391_consumption, 28_LVBus504393_consumption, 28_LVBus504394_consumption, 28_LVBus504397_consumption, 28_LVBus504403_consumption, 28_LVBus504405_consumption, 28_LVBus504407_consumption, 28_LVBus504409_consumption, 28_LVBus504413_consumption, 28_LVBus504416_consumption, 28_LVBus504418_consumption, 28_LVBus504419_consumption, 28_LVBus504420_consumption, 28_LVBus504426_consumption, 28_LVBus504427_consumption, 28_LVBus504433_consumption, 28_LVBus504435_consumption, 28_LVBus504437_consumption, 28_LVBus504438_consumption, 28_LVBus504443_consumption, 28_LVBus504444_consumption, 28_LVBus504447_consumption, 28_LVBus504448_consumption, 28_LVBus504451_consumption, 28_LVBus504453_consumption, 28_LVBus504455_consumption, 28_LVBus504457_consumption, 28_LVBus504460_consumption, 28_LVBus504462_consumption, 28_LVBus504466_consumption, 28_LVBus504471_consumption, 28_LVBus504473_consumption, 28_LVBus504474_consumption, 28_LVBus504480_consumption, 28_LVBus504482_consumption, 28_LVBus504486_consumption, 28_LVBus504487_consumption, 28_LVBus504489_consumption, 28_LVBus504490_consumption, 28_LVBus504494_consumption, 28_LVBus504495_consumption, 28_LVBus504497_consumption, 28_LVBus504498_consumption, 28_LVBus504500_consumption, 28_LVBus504502_consumption, 28_LVBus504504_consumption, 28_LVBus504507_consumption, 28_LVBus504508_consumption, 28_LVBus504509_consumption, 28_LVBus504516_consumption, 28_LVBus504524_consumption, 28_LVBus504525_consumption, 28_LVBus504528_consumption, 28_LVBus504531_consumption, 28_LVBus504533_consumption, 28_LVBus504535_consumption, 28_LVBus504540_consumption, 28_LVBus504542_consumption, 28_LVBus504543_consumption, 28_LVBus504547_consumption, 28_LVBus504549_consumption, 28_LVBus504556_consumption, 28_LVBus504557_consumption, 28_LVBus504558_consumption, 28_LVBus504563_consumption, 28_LVBus504564_consumption, 28_LVBus504565_consumption, 28_LVBus504566_consumption, 28_LVBus504567_consumption, 28_LVBus504568_consumption, 28_LVBus504569_consumption, 28_LVBus504572_consumption, 28_LVBus504574_consumption, 28_LVBus504575_consumption, 28_LVBus504582_consumption, 28_LVBus504583_consumption, 28_LVBus504584_consumption, 28_LVBus504586_consumption, 28_LVBus504587_consumption, 28_LVBus504588_consumption, 28_LVBus504589_consumption, 28_LVBus504590_consumption, 28_LVBus504592_consumption, 28_LVBus504593_consumption, 28_LVBus504600_consumption, 28_LVBus504601_consumption, 28_LVBus504602_consumption, 28_LVBus504606_consumption, 28_LVBus504607_consumption, 28_LVBus504608_consumption, 28_LVBus504611_consumption, 28_LVBus504615_consumption, 28_LVBus504616_consumption, 28_LVBus504617_consumption, 28_LVBus504618_consumption, 28_LVBus504619_consumption, 28_LVBus504621_consumption, 28_LVBus504622_consumption, 28_LVBus504623_consumption, 28_LVBus504626_consumption, 28_LVBus504628_consumption, 28_LVBus504631_consumption, 28_LVBus504632_consumption, 28_LVBus504633_consumption, 28_LVBus504635_consumption, 28_LVBus504636_consumption, 28_LVBus504638_consumption, 28_LVBus504644_consumption, 28_LVBus504646_consumption, 28_LVBus504649_consumption, 28_LVBus504650_consumption, 28_LVBus504652_consumption, 28_LVBus504653_consumption, 28_LVBus504656_consumption, 28_LVBus504662_consumption, 28_LVBus504664_consumption, 28_LVBus504665_consumption, 28_LVBus504667_consumption, 28_LVBus504668_consumption, 28_LVBus504669_consumption, 28_LVBus504674_consumption, 28_LVBus504675_consumption, 28_LVBus504676_consumption, 28_LVBus504677_consumption, 28_LVBus504680_consumption, 28_LVBus504681_consumption, 28_LVBus504682_consumption, 28_LVBus504684_consumption, 28_LVBus504687_consumption, 28_LVBus504689_consumption, 28_LVBus504690_consumption, 28_LVBus504691_consumption, 28_LVBus504694_consumption, 28_LVBus504696_consumption, 28_LVBus504703_consumption, 28_LVBus504704_consumption, 28_LVBus504706_consumption, 28_LVBus504707_consumption, 28_LVBus504708_consumption, 28_LVBus504718_consumption, 28_LVBus504719_consumption, 28_LVBus504721_consumption, 28_LVBus504722_consumption, 28_LVBus504724_consumption, 28_LVBus504725_consumption, 28_LVBus504727_consumption, 28_LVBus504728_consumption, 28_LVBus504732_consumption, 28_LVBus504733_consumption, 28_LVBus504734_consumption, 28_LVBus504739_consumption, 28_LVBus504740_consumption, 28_LVBus504742_consumption, 28_LVBus504744_consumption, 28_LVBus504747_consumption, 28_LVBus504752_consumption, 28_LVBus504753_consumption, 28_LVBus504754_consumption, 28_LVBus504755_consumption, 28_LVBus504756_consumption, 28_LVBus504757_consumption, 28_LVBus504759_consumption, 28_LVBus504770_consumption, 28_LVBus504771_consumption, 28_LVBus504775_consumption, 28_LVBus504781_consumption, 28_LVBus504785_consumption, 28_LVBus504787_consumption, 28_LVBus504788_consumption, 28_LVBus504790_consumption, 28_LVBus504791_consumption, 28_LVBus504792_consumption, 28_LVBus504794_consumption, 28_LVBus504795_consumption, 28_LVBus504796_consumption, 28_LVBus504797_consumption, 28_LVBus504801_consumption, 28_LVBus504802_consumption, 28_LVBus504803_consumption, 28_LVBus504804_consumption, 28_LVBus504805_consumption, 28_LVBus504809_consumption, 28_LVBus504813_consumption, 28_LVBus504831_consumption, 28_LVBus504832_consumption, 28_LVBus504833_consumption, 28_LVBus504836_consumption, 28_LVBus504838_consumption, 28_LVBus504843_consumption, 28_LVBus504845_consumption, 28_LVBus504847_consumption, 28_LVBus504848_consumption, 28_LVBus504849_consumption, 28_LVBus504851_consumption, 28_LVBus504858_consumption, 28_LVBus504859_consumption, 28_LVBus504860_consumption, 28_LVBus504861_consumption, 28_LVBus504863_consumption, 28_LVBus504865_consumption, 28_LVBus504867_consumption, 28_LVBus504871_consumption, 28_LVBus504873_consumption, 28_LVBus504874_consumption, 28_LVBus504875_consumption, 28_LVBus504877_consumption, 28_LVBus504878_consumption, 28_LVBus504879_consumption, 28_LVBus504885_consumption, 28_LVBus504888_consumption, 28_LVBus504890_consumption, 28_LVBus504891_consumption, 28_LVBus504896_consumption, 28_LVBus504897_consumption, 28_LVBus504900_consumption, 28_LVBus504901_consumption, 28_LVBus504906_consumption, 28_LVBus504907_consumption, 28_LVBus504914_consumption, 28_LVBus504917_consumption, 28_LVBus504918_consumption, 28_LVBus504926_consumption, 28_LVBus504927_consumption, 28_LVBus504928_consumption, 28_LVBus504930_consumption, 28_LVBus504935_consumption, 28_LVBus504936_consumption, 28_LVBus504940_consumption, 28_LVBus504941_consumption, 28_LVBus504948_consumption, 28_LVBus504949_consumption, 28_LVBus504951_consumption, 28_LVBus504952_consumption, 28_LVBus504954_consumption, 28_LVBus504955_consumption, 28_LVBus504960_consumption, 28_LVBus504961_consumption, 28_LVBus504962_consumption, 28_LVBus504966_consumption, 28_LVBus504975_consumption, 28_LVBus504976_consumption, 28_LVBus504977_consumption, 28_LVBus504979_consumption, 28_LVBus504982_consumption, 28_LVBus504983_consumption, 28_LVBus504987_consumption, 28_LVBus504988_consumption, 28_LVBus504989_consumption, 28_LVBus504990_consumption, 28_LVBus504991_consumption, 28_LVBus504996_consumption, 28_LVBus504997_consumption, 28_LVBus504999_consumption, 28_LVBus505001_consumption, 28_LVBus505005_consumption, 28_LVBus505006_consumption, 28_LVBus505008_consumption, 28_LVBus505009_consumption, 28_LVBus505010_consumption, 28_LVBus505011_consumption, 28_LVBus505013_consumption, 28_LVBus854331_consumption, 28_LVBus854332_consumption, 28_LVBus854333_consumption, 28_LVBus854336_consumption, 28_LVBus854403_consumption, 28_LVBus857840_consumption, 28_LVBus857844_consumption, 28_LVBus857847_consumption, 28_LVBus858434_consumption, 28_LVBus872006_consumption, 28_LVBus886203_consumption, 28_LVBus886204_consumption, 28_LVBus897506_consumption, 28_LVBus897507_consumption, 28_LVBus897508_consumption, 28_LVBus897511_consumption, 28_LVBus897512_consumption, 28_LVBus897513_consumption, 28_LVBus902635_consumption, 28_LVBus907915_consumption, 28_LVBus923559_consumption, 28_LVBus923560_consumption, 28_LVBus923561_consumption, 28_LVBus923562_consumption, 28_LVBus923564_consumption, 28_LVBus923566_consumption, 28_LVBus927181_consumption, 28_LVBus945436_consumption, 28_LVBus947713_consumption, 28_LVBus953232_consumption, 28_LVBus960482_consumption, 28_LVBus960483_consumption, 28_LVBus960484_consumption, 28_LVBus961777_consumption, 28_LVBus961778_consumption, 28_LVBus962850_consumption, 28_LVBus964161_consumption, 28_LVBus964162_consumption, 28_LVBus964163_consumption, 28_LVBus964920_consumption, 28_LVBus965061_consumption, 28_LVBus966446_consumption, 28_LVBus966447_consumption, 28_LVBus975470_consumption, 28_LVBus975471_consumption, 28_LVBus975473_consumption, 28_LVBus977439_consumption.

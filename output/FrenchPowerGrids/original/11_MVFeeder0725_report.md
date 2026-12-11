@@ -1,7 +1,7 @@
 # BMOPF Network Summary: 11_MVFeeder0725
 
-**Generated:** 2026-12-12 07:25:07  
-**Findings:** 0 errors · 4 warnings · 13 info  
+**Generated:** 2026-12-12 08:55:02  
+**Findings:** 0 errors · 5 warnings · 15 info  
 **Convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 10 grounding point(s); symmetric π-only line model
 
 ---
@@ -97,68 +97,144 @@ inapplicable: No switch records.
 
 Bus coordinates: 335/335 complete longitude/latitude pairs; 0 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
 
-**Coordinate reference:** unspecified. Coordinate system is not confirmed as WGS84. Longitude/latitude fields may contain arbitrary x/y; bus meter distances remain indeterminate.
+**Coordinate reference:** declared_wgs84. Network metadata declares a geographic longitude/latitude frame (WGS84); meter distances use valid longitude/latitude pairs only.
 
-Coordinate semantics: frame `nothing`, units `nothing`; 0 metric-eligible buses; 0 with reported accuracy.
+Coordinate semantics: frame `WGS84`, units `degrees`; 335 metric-eligible buses; 0 with reported accuracy.
 
-- `unavailable_network_frame`: 335 buses
 
-**Proximity:** indeterminate (no_eligible_coordinates); radius 1.0 m; unassessed near bus pairs; unassessed clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
-
-Partial observations: 0 near pairs; 0 candidate location pairs checked. Totals are unavailable.
+**Proximity:** assessed (completed); radius 1.0 m; 4 near bus pairs; 2 clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
 
 <details>
 <summary>Proximity inventory — no connectivity claim</summary>
 
+- `11_LVBus0536538` ↔ `11_LVBus0536537`: 0.5647 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `11_LVBus1285784` ↔ `11_LVBus0536537`: 0.5342 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `11_LVBus1285784` ↔ `11_LVBus0536538`: 0.4288 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `11_LVBus1300465` ↔ `11_LVBus1295414`: 0.8152 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
 
 </details>
 
-> **Coordinate coverage:** 0 of 335 buses (0.0%) eligible for metric checks; **335 not eligible** for bus-distance checks.
+> **Coordinate coverage:** 335 of 335 buses (100.0%) eligible for metric checks; **0 not eligible** for bus-distance checks.
 >
-> Frame: unspecified. Reported coordinate accuracy: 0 of 335 buses.
+> Frame: declared\_wgs84. Reported coordinate accuracy: 0 of 335 buses.
 >
 > Queue completeness covers applicable checks within search and capture limits. It does not cover excluded bus geometry or establish model correctness.
 
-Coordinate issue counts (may overlap): unavailable network frame: 335.
-
-**Cleanup review:** indeterminate (incomplete_scan_or_capture); 0 captured items in 0 exact review locations. Queue complete within scope: false.
+**Cleanup review:** assessed (completed_within_declared_scope); 3 captured items in 3 exact review locations. Queue complete within scope: true.
 
 Reviewer dispositions are assertions with provenance, not validation or repairs. Resolved items remain visible. Unknown frames never become map coordinates.
 
-- Coverage `branch_spans`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
-- Coverage `nearby_topology`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `route_defects`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_endpoints`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_overlaps`: inapplicable (no_routes); 0/0 observed candidates captured.
-- Coverage `series_paths`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `source_intervals`: inapplicable (no_explicit_source_intervals); 0/0 observed candidates captured.
 
+- Disposition `unreviewed`: 3
 
 Priority is an inspection order, not error probability. Impact counts refer only to identified subjects and directly attached loads.
 
 | Automated evidence category | Captured observations |
 | --- | ---: |
-| context only | 0 |
+| context only | 2 |
 | needs information | 0 |
 | review candidate | 0 |
-| data inconsistency | 0 |
+| data inconsistency | 1 |
 
 These are observation counts, not error counts. Confirmed issues are recorded separately as reviewer dispositions. Context alone does not imply a required correction.
 
-**Candidate index — 0 of 0 attention observations**
+**Candidate index — 1 of 1 attention observations**
 
 Links lead to the detailed entries below. The display limit applies to both the index and details; JSON retains all captured items. Row numbers are navigation aids, not stable identities.
+
+| # | Priority | Category / code | Primary asset | Details |
+| ---: | --- | --- | --- | --- |
+| 1 | P3 | data inconsistency / R.LINE\_LENGTH\_CONTEXT | line:11\_LVBranch0321017 | [View](#spatial-item-172f3874c3413d41c2bd2fe5ea595687c80c12e202b1e3b4a7c403917ba01c63) |
 
 **Needs inspection or information**
 
 
-Showing 0 of 0 attention observations; JSON retains all captured items.
+**Review location: 2.180702412701418, 48.84677239710493 degrees in WGS84**
+
+<a id="spatial-item-172f3874c3413d41c2bd2fe5ea595687c80c12e202b1e3b4a7c403917ba01c63"></a>
+
+- **data inconsistency · P3** — A length declaration is invalid, below its applicable endpoint bound, or several times above it.
+
+  Subjects: line:11\_LVBranch0321017, bus:11\_LVBus0536632, bus:11\_MVLV73493\_LV.
+
+  Evidence: declared length m: 8.747046629893937; physical length m: unavailable; chord m: 14.842236094393442; stored route length m: unavailable; recomputed route length m: unavailable.
+
+  Interpretation: The declared values conflict with supported length semantics or geometry.
+
+  Uncertainty: The responsible field is unresolved; accuracy and provenance still matter.
+
+  Inspect: Compare physical versus electrical length, units, coordinate accuracy and source records.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 11\_LVBus0536632: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 11\_MVLV73493\_LV: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 2. Code: `R.LINE_LENGTH_CONTEXT`. ID: `review-4b70689845f4eb1904330a11195e5598f50dcd275979e3d087ad7889268b9d24`.
+
+
+Showing 1 of 1 attention observations; JSON retains all captured items.
 
 <details>
 <summary>Contextual observations — overlap alone is not an issue</summary>
 
 
-Showing 0 of 0 context observations; JSON retains all captured items.
+**Review location: 2.192241854177159, 48.85120079793798 degrees in WGS84**
+
+<a id="spatial-item-ad6446167df6ca5038c069c0b45938a32b3b4d9ce3757463d79b5bdd94a63b3e"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:11\_LVBus1295414, bus:11\_LVBus1300465.
+
+  Evidence: separation 0.8152 m; voltage relation: same; 11\_LVBus1300465: LV\_236V, 11\_LVBus1295414: LV\_236V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 11\_LVBus1295414: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 11\_LVBus1300465: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-ad0dd51c30259774ee2c8aee0fbf1be7eb6f9941441e14fefb2beea8c6ba8e2d`.
+
+
+**Review location: 2.156770108130948, 48.84216099075177 degrees in WGS84**
+
+<a id="spatial-item-b1706f896fa8a50b3580878737fcd6b65626e03ecca3c1c21fb7a109dd207903"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:11\_LVBus0536538, bus:11\_LVBus1285784.
+
+  Evidence: separation 0.4288 m; voltage relation: same; 11\_LVBus1285784: LV\_236V, 11\_LVBus0536538: LV\_236V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 11\_LVBus0536538: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 11\_LVBus1285784: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-f9e793a452cebcbd20ceefe7990fcd77c171dcaa3df8378e9ad35b8e1d078070`.
+
+
+Showing 2 of 2 context observations; JSON retains all captured items.
 
 </details>
 
@@ -167,13 +243,15 @@ Showing 0 of 0 context observations; JSON retains all captured items.
 
 Candidates describe geometry and declared bus-level topology, not conductor continuity, duplicate circuits, intended connections or safe repairs. Open switches and transformer isolation may be intentional.
 
-- **branch_spans:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-- **nearby_topology:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-  - Observed component relations: ; 0 endpoint-like pairs.
+- **branch_spans:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
+- **nearby_topology:** assessed (completed); 2 candidates; 2 observed; counts include contextual evidence.
+  - Observed component relations: same_bus_component=2; 2 endpoint-like pairs.
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 11_LVBus1285784 ↔ 11_LVBus0536538: 0.429 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 11_LVBus1300465 ↔ 11_LVBus1295414: 0.815 m; same_bus_component; voltage tiers same
 - **route_defects:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_endpoints:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_overlaps:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
-- **series_paths:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **series_paths:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
 - **source_intervals:** inapplicable (no_explicit_source_intervals); unavailable candidates; 0 observed; counts include contextual evidence.
 
 Full terminal, switch, coordinate and branch evidence is retained in the JSON report. Unassessed: electrical_equivalence, automatic_repair, tolerant_partial_route_overlap, arbitrary_route_crossings.
@@ -202,18 +280,35 @@ Longest lines relative to their voltage-tier 99th percentile:
 - `11_300364` (MV_11.8kV): 1209.1 m (1.0× tier p99)
 - `11_LVBranch0490318` (LV_236V): 173.6 m (1.0× tier p99)
 
-Transformer extents: 0/10 assessed; 10 indeterminate; 0 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
+Metric comparisons: 324 lines with endpoint distances; 1 declared lengths below their endpoint chord by more than max(5 m, 10% of chord). Route endpoint gaps over 5 m: unassessed of 0 compared; route/declaration length mismatches: unassessed of 0 compared.
+
+Transformer extent across all winding buses: median 0.0 m, 99th percentile 0.0 m, maximum 0.0 m.
+
+Farthest transformer bus pairs:
+- `11_MVLV14690_Transformer`: 0.0 m
+- `11_MVLV16194_Transformer`: 0.0 m
+- `11_MVLV22874_Transformer`: 0.0 m
+- `11_MVLV23213_Transformer`: 0.0 m
+- `11_MVLV35159_Transformer`: 0.0 m
+
+**Declared lengths below endpoint distance** (descriptive; see physical/electrical context below):
+- `11_LVBranch0321017`: declared 8.7 m, endpoint chord 14.8 m
+
+Transformer extents: 10/10 assessed; 0 indeterminate; 10 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
 
 **Physical and electrical length context.** Physical length metadata takes precedence over declared electrical length. Regularized electrical length alone has no physical interpretation. Route agreement is internal consistency, not independent confirmation of surveyed geometry.
 
 | Comparison | Passed | Failed | Indeterminate | Inapplicable |
 |---|---:|---:|---:|---:|
-| chord_check | 0 | 0 | 324 | 0 |
+| chord_check | 323 | 1 | 0 | 0 |
 | declared_physical_check | 0 | 0 | 0 | 324 |
 | physical_route_check | 0 | 0 | 0 | 324 |
 | route_length_check | 0 | 0 | 0 | 324 |
 
+- `11_LVBranch0321017`: shorter_than_chord; declared 8.75 m, physical unavailable, endpoint distance 14.84 m, stored route unavailable, recomputed route unavailable; comparison basis `declared_length`.
+
 > 🟡 **[W.CONN.DANGLING]** 1 bus(es) are degree-1 with no attached load, generator, shunt, capacitor, ibr, or source.
+> 🟡 **[W.GEO.LINE_SHORTER_THAN_CHORD]** Line '11_LVBranch0321017' has a length below the distance between its buses; inspect its physical/electrical length basis.
 
 ## 4. Diversity & Variance
 
@@ -419,12 +514,15 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 
 ## 9. Data Quality Summary
 
-**Total findings:** 17 (0 errors, 4 warnings, 13 info)
+**Total findings:** 20 (0 errors, 5 warnings, 15 info)
 
 ### 🟡 Warnings
 
 - **[W.CONN.DANGLING]** `bus`  
   1 bus(es) are degree-1 with no attached load, generator, shunt, capacitor, ibr, or source.
+
+- **[W.GEO.LINE_SHORTER_THAN_CHORD]** `11_LVBranch0321017`  
+  Line '11_LVBranch0321017' has a length below the distance between its buses; inspect its physical/electrical length basis.
 
 - **[W.DIV.LOAD_SYMMETRIC]** `load`  
   626 assessed loads have 196 distinct ordered P/Q tuples and 430 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
@@ -518,6 +616,12 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 
 - **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
   Nominal coil headroom is unassessed for 10 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `meta`  
+  Additional property not defined in schema at [meta].
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `network`  
+  meta has field(s) not in the BMOPF schema: crs.
 
 - **[I.RED.LOAD_SPARSE_PHASES]** `load`  
   109 WYE load(s) have one or more phases with p≈0 and q≈0 while other phases are active — consider splitting into per-phase SINGLE_PHASE loads to reduce model size: 11_LVBus0536349_consumption, 11_LVBus0536352_consumption, 11_LVBus0536356_consumption, 11_LVBus0536394_consumption, 11_LVBus0536396_consumption, 11_LVBus0536397_consumption, 11_LVBus0536398_consumption, 11_LVBus0536399_consumption, 11_LVBus0536401_consumption, 11_LVBus0536413_consumption, 11_LVBus0536417_consumption, 11_LVBus0536422_consumption, 11_LVBus0536425_consumption, 11_LVBus0536426_consumption, 11_LVBus0536428_consumption, 11_LVBus0536429_consumption, 11_LVBus0536434_consumption, 11_LVBus0536436_consumption, 11_LVBus0536437_consumption, 11_LVBus0536440_consumption, 11_LVBus0536441_consumption, 11_LVBus0536442_consumption, 11_LVBus0536443_consumption, 11_LVBus0536444_consumption, 11_LVBus0536445_consumption, 11_LVBus0536447_consumption, 11_LVBus0536449_consumption, 11_LVBus0536450_consumption, 11_LVBus0536451_consumption, 11_LVBus0536457_consumption, 11_LVBus0536458_consumption, 11_LVBus0536459_consumption, 11_LVBus0536460_consumption, 11_LVBus0536463_consumption, 11_LVBus0536468_consumption, 11_LVBus0536469_consumption, 11_LVBus0536483_consumption, 11_LVBus0536484_consumption, 11_LVBus0536489_consumption, 11_LVBus0536500_consumption, 11_LVBus0536509_consumption, 11_LVBus0536511_consumption, 11_LVBus0536512_consumption, 11_LVBus0536514_consumption, 11_LVBus0536515_consumption, 11_LVBus0536516_consumption, 11_LVBus0536520_consumption, 11_LVBus0536523_consumption, 11_LVBus0536524_consumption, 11_LVBus0536525_consumption, 11_LVBus0536530_consumption, 11_LVBus0536532_consumption, 11_LVBus0536533_consumption, 11_LVBus0536534_consumption, 11_LVBus0536535_consumption, 11_LVBus0536536_consumption, 11_LVBus0536537_consumption, 11_LVBus0536540_consumption, 11_LVBus0536554_consumption, 11_LVBus0536560_consumption, 11_LVBus0536561_consumption, 11_LVBus0536565_consumption, 11_LVBus0536568_consumption, 11_LVBus0536570_consumption, 11_LVBus0536573_consumption, 11_LVBus0536574_consumption, 11_LVBus0536576_consumption, 11_LVBus0536577_consumption, 11_LVBus0536578_consumption, 11_LVBus0536581_consumption, 11_LVBus0536582_consumption, 11_LVBus0536583_consumption, 11_LVBus0536588_consumption, 11_LVBus0536591_consumption, 11_LVBus0536593_consumption, 11_LVBus0536595_consumption, 11_LVBus0536597_consumption, 11_LVBus0536598_consumption, 11_LVBus0536602_consumption, 11_LVBus0536610_consumption, 11_LVBus0536612_consumption, 11_LVBus0536616_consumption, 11_LVBus0536622_consumption, 11_LVBus0536623_consumption, 11_LVBus0536624_consumption, 11_LVBus0536625_consumption, 11_LVBus0536626_consumption, 11_LVBus0536635_consumption, 11_LVBus1285134_consumption, 11_LVBus1285782_consumption, 11_LVBus1285783_consumption, 11_LVBus1285784_consumption, 11_LVBus1287196_consumption, 11_LVBus1295366_consumption, 11_LVBus1295369_consumption, 11_LVBus1295371_consumption, 11_LVBus1295372_consumption, 11_LVBus1295373_consumption, 11_LVBus1295410_consumption, 11_LVBus1295414_consumption, 11_LVBus1300461_consumption, 11_LVBus1300462_consumption, 11_LVBus1300463_consumption, 11_LVBus1300464_consumption, 11_LVBus1300466_consumption, 11_LVBus1308717_consumption, 11_LVBus1308718_consumption, 11_LVBus1311664_consumption, 11_LVBus1352410_consumption.

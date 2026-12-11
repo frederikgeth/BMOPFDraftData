@@ -24,11 +24,27 @@ Output per case:
 Nothing is written to the root of output/<dataset>/.
 
 Usage:
-    julia --project scripts/generate_output.jl
+    julia --project scripts/generate_output.jl [DATASET ...]
+
+With dataset names (for example `LV combined ENWL`), only those datasets are
+regenerated; `ENWLvariants` matches all its variants.
+
+Source deck repairs applied at conversion time (the files under test/data stay
+unchanged):
+  - Decks that set the base frequency only after `new circuit` (the CSIRO LV
+    feeders and the combined MV+LV deck) are converted from a temporary copy
+    that sets `defaultbasefrequency=50` first. Otherwise OpenDSS, and PowerIO,
+    build the source at the 60 Hz session default and give it zero EMF.
+  - LV33_1bus is skipped: its deck has a single transformer that is not
+    connected to the source bus, and no lines or loads.
+  - D-Suite bus coordinates are planar kilometres, not longitude/latitude.
+    They are loaded as `x`/`y` with a Cartesian km frame declaration and a
+    `projected` GeoLayer, so Tellegen draws them without a basemap.
 """
 
 using Pkg
-Pkg.activate(joinpath(@__DIR__, ".."))
+# scripts/Project.toml, unless an environment was given with --project.
+Base.JLOptions().project == C_NULL && Pkg.activate(@__DIR__)
 
 using BMOPFTools
 using Logging
@@ -211,7 +227,94 @@ const DSUITE_COORD_CSV = Dict(
     for key in keys(DSUITE_NAMES)
 )
 
+# Source decks known to be unusable (see the header).
+const SKIP_CASES = Set([("LV", "LV33_1bus")])
+filter!(c -> (c[1], c[2]) ∉ SKIP_CASES, cases)
+
+if !isempty(ARGS)
+    filter!(c -> any(a -> c[1] == a || startswith(c[1], a * "/"), ARGS), cases)
+end
+
 sort!(cases; by = c -> (c[1], c[2]))
+
+# ── Base-frequency repair ─────────────────────────────────────────────────────
+# OpenDSS builds the source when `new circuit` runs, at the session default base
+# frequency. A deck that sets `defaultbasefrequency`/`basefrequency` only
+# afterwards gets a source with zero EMF in a fresh 60 Hz session. Convert such
+# decks from a sibling copy (so relative redirects resolve) that sets the
+# deck's own frequency first, and delete the copy afterwards.
+function _late_base_frequency(master)
+    text = lowercase(read(master, String))
+    circ = findfirst(r"^\s*new\s+circuit"m, text)
+    circ === nothing && return nothing
+    m = match(r"^\s*set\s+(?:default)?basefreq(?:uency)?\s*=\s*([0-9.]+)"m, text)
+    (m === nothing || m.offset < first(circ)) && return nothing
+    parse(Float64, m.captures[1])
+end
+
+function convert_deck(master)
+    hz = _late_base_frequency(master)
+    hz === nothing && return (from_dss(master), "")
+    copy_path = joinpath(dirname(master), ".bmopf_basefreq_" * basename(master))
+    try
+        write(copy_path, "set defaultbasefrequency=$(hz)\n" * read(master, String))
+        (from_dss(copy_path; frequency=hz), "  basefreq=$(hz)Hz set before circuit")
+    finally
+        rm(copy_path; force=true)
+    end
+end
+
+# ── Transformer lead/lag repair ───────────────────────────────────────────────
+# PowerIO exports every mixed wye/delta transformer with the ANSI relation
+# (clock 1) and drops OpenDSS `leadlag`. BMOPFTools records an authored
+# `leadlag=euro` (clock 11) as `known_mismatch`: a 60° error in the converted
+# model. Swapping the second and third phase positions on both sides gives
+# clock 11; each repair is checked with `transformer_phase_relation` and
+# recorded under meta.provenance.conversion_repairs.
+function repair_leadlag!(net)
+    rels = get(get(get(net, "_meta", Dict()), "powerio_source_semantics", Dict()),
+               "transformer_phase_relations", [])
+    repaired = String[]
+    for rec in rels
+        get(rec, "status", "") == "known_mismatch" || continue
+        subtype = rec["target_subtype"]; name = split(rec["scope"], ":"; limit=2)[2]
+        t = net["transformer"][subtype][name]
+        trial = deepcopy(t)
+        for side in ("terminal_map_from", "terminal_map_to")
+            tm = trial[side]
+            ph = findall(x -> x in ("a", "b", "c"), tm)
+            length(ph) == 3 || error("transformer $name: $side has no a/b/c phases")
+            tm[ph[2]], tm[ph[3]] = tm[ph[3]], tm[ph[2]]
+        end
+        got = BMOPFTools.transformer_phase_relation(net, subtype, trial)["clock"]
+        got == rec["source_clock"] || error("transformer $name: swapped maps give clock " *
+            "$(got), source clock is $(rec["source_clock"])")
+        net["transformer"][subtype][name] = trial
+        push!(repaired, name)
+    end
+    if !isempty(repaired)
+        prov = get!(get!(net, "meta", Dict{String,Any}()), "provenance", Dict{String,Any}())
+        push!(get!(prov, "conversion_repairs", Any[]), Dict{String,Any}(
+            "kind" => "transformer_leadlag",
+            "transformers" => sort(repaired),
+            "description" => "OpenDSS leadlag=euro (clock 11) restored by ordering both " *
+                "terminal maps a, c, b; PowerIO exports clock 1 (BMOPFTools PSK-000006)."))
+    end
+    length(repaired)
+end
+
+# D-Suite coordinates as a projected GeoLayer for PowerIO readers (Tellegen).
+function add_projected_geolayer!(net)
+    feats = [Dict{String,Any}("type" => "Feature",
+                 "geometry" => Dict{String,Any}("type" => "Point", "coordinates" => [b["x"], b["y"]]),
+                 "properties" => Dict{String,Any}("id" => id, "kind" => "bus"))
+             for (id, b) in sort(collect(net["bus"]); by=first) if haskey(b, "x")]
+    extras = get!(net, "extras", Dict{String,Any}())
+    extras["geojson"] = Dict{String,Any}("type" => "FeatureCollection",
+        "powerio_geo" => Dict{String,Any}("kind" => "source", "space" => "projected"),
+        "features" => feats)
+    net
+end
 
 println("Found $(length(cases)) case(s) across " *
         "$(length(unique(c[1] for c in cases))) dataset(s).\n")
@@ -227,11 +330,13 @@ let ok = 0, failed = 0
         print("  $dataset / $stem … ")
         t0 = time()
         try
-            net_orig = with_logger(NullLogger()) do
-                from_dss(master)
+            net_orig, freq_note = with_logger(NullLogger()) do
+                convert_deck(master)
             end
             net_orig["name"] = name
-            meta !== nothing && (net_orig["meta"] = meta)
+            meta !== nothing && merge!(get!(net_orig, "meta", Dict{String,Any}()), deepcopy(meta))
+            n_ll = repair_leadlag!(net_orig)
+            n_ll > 0 && (freq_note *= "  leadlag repaired on $(n_ll) transformer(s)")
 
             # Sideload bus coordinates for D-Suite cases (the parser ignores Buscoords).
             # Coordinates from the original network propagate automatically to the
@@ -242,7 +347,9 @@ let ok = 0, failed = 0
                 if dsuite_key !== nothing
                     csv = DSUITE_COORD_CSV[dsuite_key]
                     if isfile(csv)
-                        n_matched, n_skipped = sideload_coordinates!(net_orig, csv)
+                        n_matched, n_skipped = sideload_coordinates!(net_orig, csv;
+                            frame=:cartesian, units="km", name="dsuite_local_grid")
+                        add_projected_geolayer!(net_orig)
                         coord_note = "  coords=$(n_matched)+$(n_skipped)skipped"
                     end
                 end
@@ -259,7 +366,7 @@ let ok = 0, failed = 0
             l1 = length(get(net_red,  "line", Dict()))
             dt = round(time() - t0; digits=1)
             println("✓  buses $(b0)→$(b1) (-$(b0-b1))" *
-                    "  lines $(l0)→$(l1) (-$(l0-l1))$(coord_note)  $(dt)s")
+                    "  lines $(l0)→$(l1) (-$(l0-l1))$(coord_note)$(freq_note)  $(dt)s")
             ok += 1
         catch e
             println("✗")

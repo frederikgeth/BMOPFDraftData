@@ -1,7 +1,7 @@
 # BMOPF Network Summary: LV1_14bus
 
-**Generated:** 2026-12-12 07:30:55  
-**Findings:** 0 errors · 2 warnings · 25 info  
+**Generated:** 2026-12-12 08:56:24  
+**Findings:** 0 errors · 1 warnings · 24 info  
 **Convention:** MV_6.4kV: no branch conductors represented; LV_250V: 4-wire; 4 grounding point(s); symmetric π-only line model
 
 ---
@@ -24,7 +24,7 @@
 | shunt | 3 |  |
 | switch | 0 |  |
 | transformer | 1 | Dyn1×1 |
-| ibr | 0 | capacity: 0.0 MVA |
+| ibr | 2 | capacity: 0.016 MVA (PV×2) |
 | control_profile | 0 |  |
 
 ## 2. Voltage Levels
@@ -122,8 +122,8 @@ Load repetitions: 2 assessed loads, 1 distinct P/Q tuples, 1 excess repetitions;
 |--|-------|
 | Total load P | 20.0 kW |
 | Total load Q | 10.0 kvar |
-| Total gen capacity | 10.0 kW |
-| Generation/load ratio | 50.0% |
+| Total gen capacity | 23.6 kW |
+| Generation/load ratio | 118.0% |
 
 
 Transformer nameplate comparison (nominal load estimate):
@@ -227,7 +227,7 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 | Structural integrity | Value |
 |----------------------|------:|
 | Reference issues | 0 |
-| Dimension issues | 1 |
+| Dimension issues | 0 |
 | Galvanic islands | 2 |
 | Islands without voltage reference | 0 |
 | Line impedance spread | 58.3× |
@@ -245,20 +245,16 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 | Same-cost generator pairs (≤1 hop) | 0 |
 | Loads with zero p\_nom | 0 |
 
-> 🟡 **[W.INT.DIM_MISMATCH]** voltage_source 'source': cost does not match the phase indexing contract.
 > 🔵 **[I.INT.UNIFORM_GEN_COST]** 1 group(s) of generators share identical costs — dispatch between them is degenerate (any split is optimal); diversify costs for benchmark use.
 
 ## 9. Data Quality Summary
 
-**Total findings:** 27 (0 errors, 2 warnings, 25 info)
+**Total findings:** 25 (0 errors, 1 warnings, 24 info)
 
 ### 🟡 Warnings
 
 - **[W.CONV.TERMINAL_ROLES_INFERRED]** `network`  
   No terminal_conventions block: legacy bus-name inference is used where terminal names can be assessed.
-
-- **[W.INT.DIM_MISMATCH]** `source`  
-  voltage_source 'source': cost does not match the phase indexing contract.
 
 
 ### 🔵 Info
@@ -352,11 +348,8 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 - **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
   Nominal coil headroom is unassessed for 1 transformer(s): unsupported_transformer_subtype. The screen covers a single single-phase transformer bank.
 
-- **[I.SCHEMA.UNKNOWN_FIELDS]** `network`  
-  Additional property not defined in schema at (top-level).
-
-- **[I.SCHEMA.UNKNOWN_FIELDS]** `top_level`  
-  (top-level) has field(s) not in the BMOPF schema: inverter.
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `b2577`  
+  Additional property not defined in schema at [bus][b2577].
 
 - **[I.SCHEMA.UNKNOWN_FIELDS]** `bus`  
   bus has field(s) not in the BMOPF schema: v_declared.

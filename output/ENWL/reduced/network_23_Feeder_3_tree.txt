@@ -1,10 +1,11 @@
-# Network graph  (5 buses)
+# Network graph  (6 buses)
 
-sourcebus (SRC)
-└── 36
-    └── 56
-        ├── 57 (L1)
-        └── 58 (L2)
+_pio_vsource_source_emf (SRC)
+└── sourcebus
+    └── 36
+        └── 56
+            ├── 57 (L1)
+            └── 58 (L2)
 
 Loads (2 total):
   L1 = load1              1.97 kW  SINGLE_PHASE  terminals: a,n

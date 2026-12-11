@@ -1,7 +1,7 @@
 # BMOPF Network Summary: DSuite_SPM_Rural
 
-**Generated:** 2026-12-12 07:16:03  
-**Findings:** 0 errors · 6 warnings · 23 info  
+**Generated:** 2026-12-12 08:55:00  
+**Findings:** 0 errors · 6 warnings · 26 info  
 **Convention:** MV_6.4kV: 3-wire; LV_242V: 3-wire; no neutral branches represented; mixed line models (63 series + 1 symmetric π)
 
 ---
@@ -93,51 +93,54 @@ inapplicable: No switch records.
 
 ### Geographic evidence
 
-Bus coordinates: 61/63 complete longitude/latitude pairs; 0 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
+Bus coordinates: 0/63 complete longitude/latitude pairs; 61 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
 
-**Coordinate reference:** unspecified. Coordinate system is not confirmed as WGS84. Longitude/latitude fields may contain arbitrary x/y; bus meter distances remain indeterminate.
+**Coordinate reference:** declared_cartesian. Explicit local Cartesian x/y coordinates are converted to meters using declared units; no map projection is inferred.
 
-Coordinate semantics: frame `nothing`, units `nothing`; 0 metric-eligible buses; 0 with reported accuracy.
+Coordinate semantics: frame `cartesian:dsuite_local_grid`, units `km`; 61 metric-eligible buses; 0 with reported accuracy.
 
 - `missing_or_invalid_coordinate_pair`: 2 buses
-- `unavailable_network_frame`: 63 buses
 
-**Proximity:** indeterminate (no_eligible_coordinates); radius 1.0 m; unassessed near bus pairs; unassessed clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
-
-Partial observations: 0 near pairs; 0 candidate location pairs checked. Totals are unavailable.
+**Proximity:** assessed (completed); radius 1.0 m; 8 near bus pairs; 6 clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
 
 <details>
 <summary>Proximity inventory — no connectivity claim</summary>
 
+- `17382312` ↔ `14489680`: 0.7666 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `17382322` ↔ `17382311`: 0.6172 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `17382325` ↔ `14489661`: 0.989 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `17582385` ↔ `17582384`: 0.1 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `17582400` ↔ `14487267`: 0.7159 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `9112626` ↔ `17582388`: 0.24 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `9586139` ↔ `17582388`: 0.192 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `9586139` ↔ `9112626`: 0.048 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
 
 </details>
 
-> **Coordinate coverage:** 0 of 63 buses (0.0%) eligible for metric checks; **63 not eligible** for bus-distance checks.
+> **Coordinate coverage:** 61 of 63 buses (96.8%) eligible for metric checks; **2 not eligible** for bus-distance checks.
 >
-> Frame: unspecified. Reported coordinate accuracy: 0 of 63 buses.
+> Frame: declared\_cartesian. Reported coordinate accuracy: 0 of 63 buses.
 >
 > Queue completeness covers applicable checks within search and capture limits. It does not cover excluded bus geometry or establish model correctness.
 
-Coordinate issue counts (may overlap): missing or invalid coordinate pair: 2; unavailable network frame: 63.
+Coordinate issue counts (may overlap): missing or invalid coordinate pair: 2.
 
-**Cleanup review:** indeterminate (incomplete_scan_or_capture); 0 captured items in 0 exact review locations. Queue complete within scope: false.
+**Cleanup review:** assessed (completed_within_declared_scope); 1 captured items in 1 exact review locations. Queue complete within scope: true.
 
 Reviewer dispositions are assertions with provenance, not validation or repairs. Resolved items remain visible. Unknown frames never become map coordinates.
 
-- Coverage `branch_spans`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
-- Coverage `nearby_topology`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `route_defects`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_endpoints`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_overlaps`: inapplicable (no_routes); 0/0 observed candidates captured.
-- Coverage `series_paths`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `source_intervals`: inapplicable (no_explicit_source_intervals); 0/0 observed candidates captured.
 
+- Disposition `unreviewed`: 1
 
 Priority is an inspection order, not error probability. Impact counts refer only to identified subjects and directly attached loads.
 
 | Automated evidence category | Captured observations |
 | --- | ---: |
-| context only | 0 |
+| context only | 1 |
 | needs information | 0 |
 | review candidate | 0 |
 | data inconsistency | 0 |
@@ -157,7 +160,32 @@ Showing 0 of 0 attention observations; JSON retains all captured items.
 <summary>Contextual observations — overlap alone is not an issue</summary>
 
 
-Showing 0 of 0 context observations; JSON retains all captured items.
+**Review location: 0.0, -0.24000000000000002 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-233f1cddc53dd68c0843115f877f38ed94af160b78f563301d186e47c0f48062"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:17582388, bus:9112626.
+
+  Evidence: separation 0.24 m; voltage relation: same; 9112626: LV\_242V, 17582388: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 17582388: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9112626: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 6. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-0e11321ac8f5338ba806996511b44ae4008de22bf4bfd8c98d0003d2ec04e520`.
+
+
+Showing 1 of 1 context observations; JSON retains all captured items.
 
 </details>
 
@@ -166,13 +194,14 @@ Showing 0 of 0 context observations; JSON retains all captured items.
 
 Candidates describe geometry and declared bus-level topology, not conductor continuity, duplicate circuits, intended connections or safe repairs. Open switches and transformer isolation may be intentional.
 
-- **branch_spans:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-- **nearby_topology:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-  - Observed component relations: ; 0 endpoint-like pairs.
+- **branch_spans:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
+- **nearby_topology:** assessed (completed); 1 candidates; 1 observed; counts include contextual evidence.
+  - Observed component relations: same_bus_component=1; 0 endpoint-like pairs.
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 9112626 ↔ 17582388: 0.24 m; same_bus_component; voltage tiers same
 - **route_defects:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_endpoints:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_overlaps:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
-- **series_paths:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **series_paths:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
 - **source_intervals:** inapplicable (no_explicit_source_intervals); unavailable candidates; 0 observed; counts include contextual evidence.
 
 Full terminal, switch, coordinate and branch evidence is retained in the JSON report. Unassessed: electrical_equivalence, automatic_repair, tolerant_partial_route_overlap, arbitrary_route_crossings.
@@ -195,13 +224,15 @@ Longest lines relative to their voltage-tier 99th percentile:
 - `9241681` (LV_242V): 11.3 m (0.9× tier p99)
 - `469770` (LV_242V): 10.2 m (0.8× tier p99)
 
+Metric comparisons: 60 lines with endpoint distances; 0 declared lengths below their endpoint chord by more than max(5 m, 10% of chord). Route endpoint gaps over 5 m: unassessed of 0 compared; route/declaration length mismatches: unassessed of 0 compared.
+
 Transformer extents: 0/1 assessed; 1 indeterminate; 0 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
 
 **Physical and electrical length context.** Physical length metadata takes precedence over declared electrical length. Regularized electrical length alone has no physical interpretation. Route agreement is internal consistency, not independent confirmation of surveyed geometry.
 
 | Comparison | Passed | Failed | Indeterminate | Inapplicable |
 |---|---:|---:|---:|---:|
-| chord_check | 0 | 0 | 61 | 0 |
+| chord_check | 60 | 0 | 1 | 0 |
 | declared_physical_check | 0 | 0 | 0 | 61 |
 | physical_route_check | 0 | 0 | 0 | 61 |
 | route_length_check | 0 | 0 | 0 | 61 |
@@ -379,7 +410,7 @@ Three-wire linecode patterns (hints, not history): 17 possible Kron reduction, 4
 
 ## 9. Data Quality Summary
 
-**Total findings:** 29 (0 errors, 6 warnings, 23 info)
+**Total findings:** 32 (0 errors, 6 warnings, 26 info)
 
 ### 🟡 Warnings
 
@@ -584,6 +615,15 @@ Three-wire linecode patterns (hints, not history): 17 possible Kron reduction, 4
 
 - **[I.PRE.NO_VOLT_BOUNDS]** `bus`  
   63 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `meta`  
+  Additional property not defined in schema at [meta].
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `bus`  
+  bus has field(s) not in the BMOPF schema: x, y.
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `network`  
+  meta has field(s) not in the BMOPF schema: crs.
 
 - **[I.DOM.LINE_IMPEDANCE_SPREAD]** `line`  
   Adjacent lines '7169888' and '469231' at bus '17582388' have ||Z||_F ratio 15400.0× — large impedance contrasts between neighboring lines cause ill-conditioned KKT Jacobians; consider per-unit scaling or network reformulation.

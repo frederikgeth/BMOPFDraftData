@@ -1,30 +1,35 @@
 # Simplification log: LV1_14bus
 
-**Generated:** 2026-07-01 13:34:58  
-**Buses:** 15 → 7 (−8)  
-**Lines:** 9 → 5 (−4)  
-**Operations:** 10
+**Generated:** 2026-12-12 08:45:56  
+**Buses:** 16 → 10 (−6)  
+**Lines:** 14 → 8 (−6)  
+**Operations:** 16
 
 ## Summary by operation
 
 | Operation | Count |
 |-----------|------:|
-| `collapse_closed_switches` | 4 |
-| `merge_series_lines` | 3 |
-| `remove_dangling_lines` | 3 |
+| `merge_series_lines` | 4 |
+| `remove_dangling_lines` | 12 |
 
 ## Operation log
 
 | # | Operation | Element | Message |
 |--:|-----------|---------|---------|
-| 1 | `collapse_closed_switches` | switch `switch_499_closed` | Collapsed closed switch switch_499_closed: bus b3218 merged into b1149. |
-| 2 | `collapse_closed_switches` | switch `switch_792_closed` | Collapsed closed switch switch_792_closed: bus b2123 merged into b2984. |
-| 3 | `collapse_closed_switches` | switch `switch_4000_closed` | Collapsed closed switch switch_4000_closed: bus b2327 merged into b232. |
-| 4 | `collapse_closed_switches` | switch `switch_1972_closed` | Collapsed closed switch switch_1972_closed: bus b1133 merged into b514. |
-| 5 | `remove_dangling_lines` | line `l_226` | Removed dangling line l_226 and its leaf bus b1989 (leaf has no active elements). |
-| 6 | `remove_dangling_lines` | line `l_597` | Removed dangling line l_597 and its leaf bus b1149 (leaf has no active elements). |
-| 7 | `remove_dangling_lines` | line `l_4124` | Removed dangling line l_4124 and its leaf bus b1977 (leaf has no active elements). |
-| 8 | `merge_series_lines` | bus `b232` | Lines l_378 (linecode ughv_400al_triplex_ug_4w_bundled) and l_3726 (linecode ugsc_16cu_xlpe/nyl/pvc_ug_4w_bundled) at bus b232 have different linecodes — not merged. |
-| 9 | `merge_series_lines` | line `l_4431` | Merged line l_793 (0.255748683198 m) into l_4431 at pass-through bus b2984; new length 0.602521795538 m. |
-| 10 | `merge_series_lines` | bus `b514` | Lines l_3383 (linecode ughv_400al_triplex_ug_4w_bundled) and l_2126 (linecode ugsc_16cu_xlpe/nyl/pvc_ug_4w_bundled) at bus b514 have different linecodes — not merged. |
+| 1 | `remove_dangling_lines` | line `l_226` | Removed dangling line l_226 carried non-zero shunt admittance to earth; dropping it perturbs the nodal balance at surviving bus b179 — the feasible set may change (negligible for LV overhead, material for cable charging). |
+| 2 | `remove_dangling_lines` | line `l_226` | Removed dangling line l_226 and its leaf bus b1989 (leaf has no active elements). |
+| 3 | `remove_dangling_lines` | line `switch_499_closed` | Removed dangling line switch_499_closed carried non-zero shunt admittance to earth; dropping it perturbs the nodal balance at surviving bus b3218 — the feasible set may change (negligible for LV overhead, material for cable charging). |
+| 4 | `remove_dangling_lines` | line `switch_499_closed` | Removed dangling line switch_499_closed and its leaf bus b1149 (leaf has no active elements). |
+| 5 | `remove_dangling_lines` | line `l_597` | Removed dangling line l_597 carried non-zero shunt admittance to earth; dropping it perturbs the nodal balance at surviving bus b2734 — the feasible set may change (negligible for LV overhead, material for cable charging). |
+| 6 | `remove_dangling_lines` | line `l_597` | Removed dangling line l_597 and its leaf bus b3218 (leaf has no active elements). |
+| 7 | `remove_dangling_lines` | line `switch_4000_closed` | Removed dangling line switch_4000_closed carried non-zero shunt admittance to earth; dropping it perturbs the nodal balance at surviving bus b2327 — the feasible set may change (negligible for LV overhead, material for cable charging). |
+| 8 | `remove_dangling_lines` | line `switch_4000_closed` | Removed dangling line switch_4000_closed and its leaf bus b232 (leaf has no active elements). |
+| 9 | `remove_dangling_lines` | line `switch_1972_closed` | Removed dangling line switch_1972_closed carried non-zero shunt admittance to earth; dropping it perturbs the nodal balance at surviving bus b1133 — the feasible set may change (negligible for LV overhead, material for cable charging). |
+| 10 | `remove_dangling_lines` | line `switch_1972_closed` | Removed dangling line switch_1972_closed and its leaf bus b514 (leaf has no active elements). |
+| 11 | `remove_dangling_lines` | line `l_4124` | Removed dangling line l_4124 carried non-zero shunt admittance to earth; dropping it perturbs the nodal balance at surviving bus b2734 — the feasible set may change (negligible for LV overhead, material for cable charging). |
+| 12 | `remove_dangling_lines` | line `l_4124` | Removed dangling line l_4124 and its leaf bus b1977 (leaf has no active elements). |
+| 13 | `merge_series_lines` | bus `b2327` | Lines l_3726 (linecode ugsc_16cu_xlpe/nyl/pvc_ug_4w_bundled) and l_378 (linecode ughv_400al_triplex_ug_4w_bundled) at bus b2327 have different linecodes — not merged. |
+| 14 | `merge_series_lines` | bus `b1133` | Lines l_3383 (linecode ughv_400al_triplex_ug_4w_bundled) and l_2126 (linecode ugsc_16cu_xlpe/nyl/pvc_ug_4w_bundled) at bus b1133 have different linecodes — not merged. |
+| 15 | `merge_series_lines` | bus `b2984` | Lines switch_792_closed (linecode _pio_line_switch_792_closed) and l_4431 (linecode ughv_400al_triplex_ug_4w_bundled) at bus b2984 have different linecodes — not merged. |
+| 16 | `merge_series_lines` | bus `b2123` | Lines switch_792_closed (linecode _pio_line_switch_792_closed) and l_793 (linecode ughv_400al_triplex_ug_4w_bundled) at bus b2123 have different linecodes — not merged. |
 

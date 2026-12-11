@@ -1,9 +1,9 @@
 # BMOPF Solution Profile: Unnamed Network
 
-**Generated:** 2026-12-12 07:18:03  
+**Generated:** 2026-12-12 08:54:37  
 **Status:** `LOCALLY_SOLVED`  
 **Objective:** 43.7445  
-**Solve time:** 0.221 s  
+**Solve time:** 0.203 s  
 **Findings:** 0 errors · 302 warnings · 304 info  
 
 ---
@@ -629,7 +629,7 @@ Per-unit magnitudes are relative to each zone's own voltage base; volts are not 
 | Strict complementarity screen | true |
 | Weakly active inequalities | 0 |
 | Barrier iterations | 15 |
-| Solve time (s) | 0.22060608863830566 |
+| Solve time (s) | 0.20278501510620117 |
 | Max active multiplier elasticity (dimensionless) | 0.05538 |
 
 ## 6. All Findings

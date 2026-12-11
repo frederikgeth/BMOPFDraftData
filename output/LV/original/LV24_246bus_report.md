@@ -1,29 +1,29 @@
 # BMOPF Network Summary: LV24_246bus
 
-**Generated:** 2026-12-12 07:26:46  
-**Findings:** 1 errors · 4 warnings · 23 info  
-**Convention:** MV_6.4kV: no branch conductors represented; LV_250V: 4-wire; 123 grounding point(s); symmetric π-only line model
+**Generated:** 2026-12-12 08:45:56  
+**Findings:** 0 errors · 11 warnings · 22 info  
+**Convention:** MV_6.4kV: 3-wire; LV_250V: 4-wire; 124 grounding point(s); mixed line models (1 series + 12 symmetric π)
 
 ---
 
 
 **Assessment coverage:** 1 assessed, 2 indeterminate, 0 skipped, 3 not applicable (of 6 tracked checks; not a validation score).
-- boundary distance: indeterminate for 2 of 2 galvanic zone(s) — unresolved boundary (2)
-- feeder threshold: indeterminate for 2 of 2 galvanic zone(s) — unresolved boundary (2)
+- boundary distance: indeterminate for 1 of 2 galvanic zone(s) — unresolved boundary (1)
+- feeder threshold: indeterminate for 1 of 2 galvanic zone(s) — unresolved boundary (1)
 
 ## 1. Component Inventory
 
 | Component | Count | Notes |
 |-----------|------:|-------|
-| bus | 246 |  |
-| line | 235 |  |
-| linecode | 22 |  |
+| bus | 247 |  |
+| line | 245 |  |
+| linecode | 13 |  |
 | voltage_source | 1 |  |
-| load | 121 | 1.21 MW, 653.1 kvar |
+| load | 121 | 121.0 kW, 65.3 kvar |
 | generator | 0 | capacity: 0.0 W |
 | shunt | 122 |  |
-| switch | 9 |  |
-| transformer | 1 | Dyn1×1 |
+| switch | 0 |  |
+| transformer | 1 | Dyn11×1 |
 | ibr | 0 | capacity: 0.0 MVA |
 | control_profile | 0 |  |
 
@@ -35,12 +35,12 @@ Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values 
 
 | Level | Nominal | Buses | Lines | Loads | Generators |
 |-------|---------|------:|------:|------:|-----------:|
-| MV_6.4kV | 6.35 kV | 1 | 0 | 0 | 0 |
-| LV_250V | 250.0 V | 245 | 235 | 121 | 0 |
+| MV_6.4kV | 6.35 kV | 2 | 1 | 0 | 0 |
+| LV_250V | 250.0 V | 245 | 244 | 121 | 0 |
 
 **Transformer transitions:**
 
-- `tx2059`: MV_6.4kV → LV_250V (delta_wye, effective Dyn1)
+- `tx2059`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
 
 ## 3. Connectivity & Topology
 
@@ -52,15 +52,15 @@ Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values 
 | Mean degree | 1.99 |
 | Max degree | 8 |
 | Degree-1 buses | 160 |
-| Tree depth (max hops) | 20 |
+| Tree depth (max hops) | 21 |
 
 ### Physical branch structure
 
 | Scope | Buses | Components | Branches | Simple cycles | Parallel excess | Total cycle rank |
 |---|---:|---:|---:|---:|---:|---:|
-| Whole network | 246 | 1 | 245 | 0 | 0 | 0 |
+| Whole network | 247 | 1 | 246 | 0 | 0 | 0 |
 | Tier LV_250V | 245 | 1 | 244 | 0 | 0 | 0 |
-| Tier MV_6.4kV | 1 | 1 | 0 | 0 | 0 | 0 |
+| Tier MV_6.4kV | 2 | 1 | 1 | 0 | 0 | 0 |
 
 Transformer-mediated cycle rank: 0; cross-tier branches: 1; skipped invalid branches: 0.
 
@@ -68,51 +68,28 @@ Galvanic zones: 2; zones with simple cycles: 0; zones incident to multiple isola
 
 ### Mapped conductor paths
 
-984 declared bus terminals; 976 mapped line/closed-switch conductor edges; 8 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
+989 declared bus terminals; 979 mapped line/closed-switch conductor edges; 10 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
 
-Load terminals in paths without a source or transformer port: 0.
+Load terminals in paths without a source or transformer port: 121.
+
+- `ld100_load_b` at b3403:n (path 8)
+- `ld1056_load_a` at b2368:n (path 8)
+- `ld1065_load_b` at b1914:n (path 8)
+- `ld1070_load_c` at b2765:n (path 8)
+- `ld1125_load_a` at b220:n (path 8)
+- `ld1129_load_b` at b723:n (path 8)
+- `ld1137_load_c` at b1961:n (path 8)
+- `ld1139_load_a` at b1672:n (path 8)
+- `ld1167_load_b` at b499:n (path 8)
+- `ld1202_load_c` at b2345:n (path 8)
 
 ### Switch-state bus graph
 
-0 open and 9 closed switches. These views describe bus-graph paths, not energization or feasible operations.
-
-| View | Components | Physical edges | Cycle rank | Parallel excess | Components with source | Buses without source path | Loads without source path |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Declared | 1 | 245 | 0 | 0 | 1 | 0 | 0 |
-| Fixed backbone | 10 | 236 | 0 | 0 | 1 | 241 | 119 |
-| All closed | 1 | 245 | 0 | 0 | 1 | 0 | 0 |
-
-One-switch transitions: alternate_path=0, bridge=9, component_join=0, cycle_closure=0, parallel_closure=0. 0 may add source paths; 9 may remove them; 0 join source-containing components.
-
-| Switch | State | Endpoints | Transition | Δ components | Δ cycle rank | Source-path buses gained/lost |
-|---|---|---|---|---:|---:|---:|
-| switch_1046_closed | closed | b254 ↔ b2497 | bridge | 1 | 0 | 0/55 |
-| switch_1563_closed | closed | b294 ↔ b3281 | bridge | 1 | 0 | 0/59 |
-| switch_2917_closed | closed | b779 ↔ b1607 | bridge | 1 | 0 | 0/56 |
-| switch_2927_closed | closed | b3034 ↔ b1350 | bridge | 1 | 0 | 0/241 |
-| switch_3051_closed | closed | b3328 ↔ b1394 | bridge | 1 | 0 | 0/57 |
+inapplicable: No switch records.
 
 ### Switch-state mapped conductor paths
 
-Source and transformer ports are path boundaries; winding conversion and energization are unassessed.
-
-| View | Terminal paths | Boundary paths | Load terminals without boundary |
-|---|---:|---:|---:|
-| Declared | 8 | 8 | 0 |
-| Fixed backbone | 44 | 8 | 238 |
-| All closed | 8 | 8 | 0 |
-
-One-switch path changes: no_path_change=0, path_merge=0, path_split=9. 0 may add load-terminal boundary paths; 9 may remove them.
-
-Bus/conductor transition pairs: bridge|path_split=9.
-
-| Switch | State | Bus graph | Conductor | Mapped pairs | Δ paths | Load terminals gaining/losing boundary path |
-|---|---|---|---|---:|---:|---:|
-| switch_1046_closed | closed | bridge | path_split | 4 | 4 | 0/62 |
-| switch_1563_closed | closed | bridge | path_split | 4 | 4 | 0/60 |
-| switch_2917_closed | closed | bridge | path_split | 4 | 4 | 0/54 |
-| switch_2927_closed | closed | bridge | path_split | 4 | 4 | 0/238 |
-| switch_3051_closed | closed | bridge | path_split | 4 | 4 | 0/62 |
+inapplicable: No switch records.
 
 > 🟡 **[W.CONN.DANGLING]** 38 bus(es) are degree-1 with no attached load, generator, shunt, capacitor, ibr, or source.
 
@@ -124,25 +101,25 @@ Bus/conductor transition pairs: bridge|path_split=9.
 
 | Parameter | Min | Max | CV | n |
 |-----------|-----|-----|----|---|
-| p_nom | 10000.0 | 10000.0 | 0.0 | 121 |
-| q_nom | 5400.0 | 5400.0 | 0.0 | 121 |
+| p_nom | 1000.0 | 1000.0 | 0.0 | 121 |
+| q_nom | 540.0 | 540.0 | 0.0 | 121 |
 
 ### line
 
 | Parameter | Min | Max | CV | n |
 |-----------|-----|-----|----|---|
-| length | 0.0748 | 179.0 | 1.169 | 235 |
+| length | 0.0748 | 179.0 | 1.207 | 245 |
 
 ### linecode
 
 | Parameter | Min | Max | CV | n |
 |-----------|-----|-----|----|---|
-| R_series_1_1 | 0.000146 | 0.00457 | 1.723 | 22 |
+| R_series_1_1 | 1.21e-6 | 0.00149 | 0.517 | 13 |
 
 
 Load repetitions: 121 assessed loads, 1 distinct P/Q tuples, 120 excess repetitions; largest group 121, 1 repeated groups with 121 members. Excluded invalid/incomplete tuples: 0.
 
-- P=[10000], Q=[5397.428221380873]: 121 loads; examples ld100_load_b, ld1056_load_a, ld1065_load_b, ld1070_load_c, ld1125_load_a (member list truncated)
+- P=[1000], Q=[539.7428221380873]: 121 loads; examples ld100_load_b, ld1056_load_a, ld1065_load_b, ld1070_load_c, ld1125_load_a (member list truncated)
 
 > 🟡 **[W.DIV.LOAD_SYMMETRIC]** 121 assessed loads have 1 distinct ordered P/Q tuples and 120 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
 > 🔵 **[I.DIV.LOAD_CV_LOW]** Load p_nom has very low coefficient of variation (0.0) — all loads nearly identical.
@@ -154,8 +131,8 @@ Load repetitions: 121 assessed loads, 1 distinct P/Q tuples, 120 excess repetiti
 
 | | Value |
 |--|-------|
-| Total load P | 1.21 MW |
-| Total load Q | 653.1 kvar |
+| Total load P | 121.0 kW |
+| Total load Q | 65.3 kvar |
 | Total gen capacity | 0.0 W |
 | Generation/load ratio | 0.0% |
 
@@ -166,12 +143,16 @@ Radial component estimates (1):
 
 | ID | Nameplate | Nominal demand/nameplate (est.) |
 |---|---|---:|
-| tx2059 | 750.0 kVA | 183.3% ⚠ |
+| tx2059 | 750.0 kVA | 18.3% |
 
+
+Farthest bus from the nearest supply boundary (declared line lengths; up to 10 zones):
+- _pio_vsource_source_emf: 1.0 m (from the zone anchor: 1.0 m)
 
 Supply-boundary distance unassessed for 1 zone(s): unresolved boundary (1). Supported boundaries: voltage sources and untapped two-port n-winding, single-phase, wye-delta and delta-wye transformers with consistent voltage bases.
 
-> 🟡 **[W.OPS.XFMR_OVERLOADED]** Transformer 'tx2059' has estimated nominal downstream demand at 183.3% of its nameplate. Inspect load/rating bases and modeled winding limits; this is not solved thermal loading.
+> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1020' has no load connected to phase terminal 'n_ref'.
+> 🔵 **[I.OPS.FEEDER_SHORT]** Zone '_pio_vsource_source_emf': farthest bus 1.0 m from the nearest supply boundary (declared length), short for the MV screen (200.0 m). Likely a stub or interconnect, the OpenDSS default `length=1`, or km values stored as m. Length errors scale line impedance, distorting voltages and losses.
 
 ## 6. Infeasibility Pre-flight
 
@@ -179,7 +160,7 @@ Supply-boundary distance unassessed for 1 zone(s): unresolved boundary (1). Supp
 |-------|--------|
 | Import dependent | true |
 | Constraint conflicts | 0 |
-| Buses without voltage bounds | 246 |
+| Buses without voltage bounds | 247 |
 | Modeled voltage sources | 1 |
 | TPIA status | not_run |
 
@@ -192,64 +173,73 @@ At each load's nominal voltage; losses, mutual coupling and neutral displacement
 | tx2059 | unassessed: unsupported_transformer_subtype | — | — | — |
 
 > 🔵 **[I.PRE.XFMR_COIL_UNASSESSED]** Nominal coil headroom is unassessed for 1 transformer(s): unsupported_transformer_subtype. The screen covers a single single-phase transformer bank.
-> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 246 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
+> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 247 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
 
 ## 7. Provenance & Model Conventions
 
 
-Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. See the matching INFO findings.
+Three-wire linecode patterns (hints, not history): 1 no pattern. See the matching INFO findings.
 
-**Inferred convention:** MV_6.4kV: no branch conductors represented; LV_250V: 4-wire; 123 grounding point(s); symmetric π-only line model
+**Inferred convention:** MV_6.4kV: 3-wire; LV_250V: 4-wire; 124 grounding point(s); mixed line models (1 series + 12 symmetric π)
 
 | Voltage level | Wires | Buses with neutral |
 |---------------|-------|-------------------:|
-| MV_6.4kV | no branch conductors represented | 0 / 1 |
+| MV_6.4kV | 3-wire | 0 / 2 |
 | LV_250V | 4-wire | 245 / 245 |
 
 | Neutral grounding | Value |
 |-------------------|------:|
-| Buses with neutral | 246 |
+| Buses with neutral | 247 |
 | Neutral branches | 244 |
-| Grounding points | 123 |
-| Neutral sections | 2 |
+| Grounding points | 124 |
+| Neutral sections | 3 |
 | Floating sections | 0 |
 
 **Linecode impedance classification:**
 
 | Verdict | Count |
 |---------|------:|
-| distinct | 12 |
-| near_balanced | 9 |
-| not_applicable | 1 |
+| distinct | 3 |
+| decoupled | 10 |
 
 **Line model topology:**
 
 | Topology | Count |
 |----------|------:|
-| symmetric π | 22 |
+| pure series | 1 |
+| symmetric π | 12 |
 
-**OpenDSS default fingerprints:** 121 hit(s) — see findings
+**OpenDSS default fingerprints:** 131 hit(s) — see findings
 
 **Earthing system per galvanic zone:**
 
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
-| 6.35 kV | 1 | no branch conductors represented | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
-| 250.0 V | 245 | 4-wire | |Z|≈0.3 Ω | 121 | multi-earthed neutral; protective-earthing system indeterminate |
+| 6.35 kV | 2 | 3-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 250.0 V | 245 | 4-wire | perfect (0 Ω) | 121 | multi-earthed neutral; protective-earthing system indeterminate |
 
-> 🔵 **[I.PROV.B_OFFDIAG]** Linecode 'abc4x95_lv_oh_4w_bundled' B_from_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
-> 🔵 **[I.PROV.B_OFFDIAG]** Linecode 'abc4x95_lv_oh_4w_bundled' B_to_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
-> 🔵 **[I.PROV.B_OFFDIAG]** Linecode 'uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled' B_from_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
-> 🔵 **[I.PROV.B_OFFDIAG]** Linecode 'uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled' B_to_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
+**PowerIO conversion:** 186 diagnostic record(s) in 9 class(es) — see findings
+
 > 🔵 **[I.PROV.B_OFFDIAG]** Linecode 'uglv_240al_xlpe/nyl/pvc_ug_4w_bundled' B_from_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
 > 🔵 **[I.PROV.B_OFFDIAG]** Linecode 'uglv_240al_xlpe/nyl/pvc_ug_4w_bundled' B_to_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
-> 🔵 **[I.PROV.LINE_MODEL_UNIFORM]** All 22 line-model definition(s) use a single, consistent model: symmetric π. Every branch carries a symmetric π shunt — line charging is represented consistently across the network.
+> 🔵 **[I.PROV.DECOUPLED_PHASES]** 9 linecode(s) have negligible mutual phase coupling, suggesting independent per-phase data. For their nearly uniform phase blocks, Z0 ≈ Z1; review the return path. 9 keep an extra conductor with no coupling to the phases (a placeholder neutral?). Check coordinates and source parameters: _pio_line_switch_1046_closed, _pio_line_switch_1563_closed, _pio_line_switch_2917_closed, _pio_line_switch_2927_closed, _pio_line_switch_3051_closed, _pio_line_switch_3663_closed, _pio_line_switch_368_closed, _pio_line_switch_3704_closed, _pio_line_switch_4228_closed.
+> 🔵 **[I.PROV.LINE_MODEL_MIXED]** The case study mixes 2 line models across 13 definition(s): 1 × pure series impedance, 12 × symmetric π. A series/π mix is legitimate when short spurs are modeled as series impedance and long trunks as π-sections, but a mix should be reviewed for consistency — especially any asymmetric-π or Γ members.
 > 🔵 **[I.PROV.DSS_DEFAULT_PF]** 121 load(s) have power factor exactly 0.88 — the OpenDSS default; reactive demand was likely never specified.
-> 🔵 **[I.PROV.IMPEDANCE_TRANSFORM_KR]** 9 three-wire linecode(s) match neither phase-to-neutral pattern: a weak hint of Kron reduction. 9 are not used by any line. Check the original conductor data: moon_hv_oh_3wire, pluto_lv_oh_3wire, ughv_240al_triplex_ug_3w_bundled, ughv_240cu_hdpe/nyl/pvc_ug_3w_bundled, ughv_240cu_xlpe/nyl/pvc_ug_3w_bundled, ughv_400al_triplex_ug_3w_bundled, ughv_400al_xlpe/nyl/pvc_ug_3w_bundled, ughv_95al_xlpe/nyl/pvc_ug_3w_bundled, uglv_240al_xlpe/nyl/pvc_ug_3w_bundled.
+> 🔵 **[I.PROV.DSS_DEFAULT_LENGTH]** 10 of 245 line(s) have length exactly 1.0 among otherwise varied lengths — the OpenDSS default; these lengths were likely never set. If the linecode values are actually section totals, move them to inline absolute matrices on the line instead.
+> 🟡 **[W.PROV.I_MAX_ABSENT]** 245 line(s) have no `i_max` or `s_max` on the line or its linecode (or no linecode at all) — their series current is left entirely unconstrained in the OPF, so no thermal limit is enforced on the branch.
 > 🔵 **[I.PROV.LINE_SWITCH_LIKE]** Line 'l_1882' has near-zero series impedance and may be modeled more accurately as a switch: effective impedance (Z·length) < 0.0001 Ω on all diagonals.
 > 🔵 **[I.PROV.LINE_SWITCH_LIKE]** Line 'l_2218' has near-zero series impedance and may be modeled more accurately as a switch: effective impedance (Z·length) < 0.0001 Ω on all diagonals.
 > 🔵 **[I.PROV.LINE_SWITCH_LIKE]** Line 'l_3052' has near-zero series impedance and may be modeled more accurately as a switch: effective impedance (Z·length) < 0.0001 Ω on all diagonals.
 > 🔵 **[I.PROV.LINE_SWITCH_LIKE]** Line 'l_4283' has near-zero series impedance and may be modeled more accurately as a switch: effective impedance (Z·length) < 0.0001 Ω on all diagonals.
+> 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 5 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 244 elements
+> 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 3 occurrences, e.g. `kv` has no place in the BMOPF schema; dropped from 121 elements
+> 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 8 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 244 elements
+> 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 2 occurrences, e.g. voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output
+> 🟡 **[EMIT.BMOPF.RECORD_DROPPED]** 22 occurrences, e.g. linecode generic/lv: class is not represented in BMOPF; dropped from the output
+> 🟡 **[EMIT.BMOPF.TRANSFORMER_EXTRA_DROPPED]** transformer Tx2059: `leadlag` has no place in the BMOPF schema; dropped from the output
+> 🟡 **[EMIT.BMOPF.VALUE_SUBSTITUTED]** 121 occurrences, e.g. load Ld74_LOAD_A: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law
+> 🔵 **[READ.DSS.OBJECT_REDEFINED]** 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV24_246bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
+> 🟡 **[READ.DSS.RETAINED_SOURCE_ONLY]** 31 occurrences, e.g. LineCode.generic/lv is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it
 
 ## 8. Spec Conformance & Benchmark Readiness
 
@@ -260,7 +250,7 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 
 | Structural integrity | Value |
 |----------------------|------:|
-| Reference issues | 1 |
+| Reference issues | 0 |
 | Dimension issues | 0 |
 | Galvanic islands | 2 |
 | Islands without voltage reference | 0 |
@@ -273,7 +263,7 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 | Buses with any \|V\| bound | 0.0% |
 | Buses with v\_min/v\_max (phase-to-ground) | 0.0% |
 | Buses with vpn / vpp / vpos bounds | 0 / 0 / 0 |
-| Lines with thermal limits | 100.0% |
+| Lines with thermal limits | 0.0% |
 | Generators with no DOF (p\_min≈p\_max) | 0 |
 | Generators with zero cost (dispatchable) | 0 |
 | Same-cost generator pairs (≤1 hop) | 0 |
@@ -284,20 +274,13 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 - no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs
 - no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground)
 - no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF
+- 245 of 245 lines lack thermal limits — add i_max/s_max (e.g. correlated with conductor cross-section)
 
-> 🔴 **[E.INT.UNKNOWN_TERMINAL]** bus 'b255' perfectly_grounded_terminals references terminal(s) ["5"] not defined at bus 'b255'.
-
-> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF.
+> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF; 245 of 245 lines lack thermal limits — add i_max/s_max (e.g. correlated with conductor cross-section).
 
 ## 9. Data Quality Summary
 
-**Total findings:** 28 (1 errors, 4 warnings, 23 info)
-
-### 🔴 Errors
-
-- **[E.INT.UNKNOWN_TERMINAL]** `b255`  
-  bus 'b255' perfectly_grounded_terminals references terminal(s) ["5"] not defined at bus 'b255'.
-
+**Total findings:** 33 (0 errors, 11 warnings, 22 info)
 
 ### 🟡 Warnings
 
@@ -307,11 +290,32 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 - **[W.DIV.LOAD_SYMMETRIC]** `load`  
   121 assessed loads have 1 distinct ordered P/Q tuples and 120 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
 
-- **[W.OPS.XFMR_OVERLOADED]** `tx2059`  
-  Transformer 'tx2059' has estimated nominal downstream demand at 183.3% of its nameplate. Inspect load/rating bases and modeled winding limits; this is not solved thermal loading.
+- **[W.PROV.I_MAX_ABSENT]** `line`  
+  245 line(s) have no `i_max` or `s_max` on the line or its linecode (or no linecode at all) — their series current is left entirely unconstrained in the OPF, so no thermal limit is enforced on the branch.
 
-- **[W.CONV.TERMINAL_ROLES_INFERRED]** `network`  
-  No terminal_conventions block: legacy bus-name inference is used where terminal names can be assessed.
+- **[EMIT.BMOPF.FIELD_DROPPED]** `line`  
+  5 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 244 elements
+
+- **[EMIT.BMOPF.FIELD_DROPPED]** `load`  
+  3 occurrences, e.g. `kv` has no place in the BMOPF schema; dropped from 121 elements
+
+- **[EMIT.BMOPF.FIELD_DROPPED]** `network`  
+  8 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 244 elements
+
+- **[EMIT.BMOPF.FIELD_DROPPED]** `source`  
+  2 occurrences, e.g. voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output
+
+- **[EMIT.BMOPF.RECORD_DROPPED]** `linecode`  
+  22 occurrences, e.g. linecode generic/lv: class is not represented in BMOPF; dropped from the output
+
+- **[EMIT.BMOPF.TRANSFORMER_EXTRA_DROPPED]** `tx2059`  
+  transformer Tx2059: `leadlag` has no place in the BMOPF schema; dropped from the output
+
+- **[EMIT.BMOPF.VALUE_SUBSTITUTED]** `load`  
+  121 occurrences, e.g. load Ld74_LOAD_A: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law
+
+- **[READ.DSS.RETAINED_SOURCE_ONLY]** `network`  
+  31 occurrences, e.g. LineCode.generic/lv is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it
 
 
 ### 🔵 Info
@@ -328,17 +332,36 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 - **[I.DIV.LOAD_UNIFORM_CONFIG]** `load`  
   All 121 loads share the 'SINGLE_PHASE' configuration — no connection diversity.
 
-- **[I.PROV.B_OFFDIAG]** `abc4x95_lv_oh_4w_bundled`  
-  Linecode 'abc4x95_lv_oh_4w_bundled' B_from_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
+- **[I.OPS.UNLOADED_PHASE]** `network`  
+  Galvanic zone anchored at bus 'b1020' has no load connected to phase terminal 'n_ref'.
 
-- **[I.PROV.B_OFFDIAG]** `abc4x95_lv_oh_4w_bundled`  
-  Linecode 'abc4x95_lv_oh_4w_bundled' B_to_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
+- **[I.OPS.FEEDER_SHORT]** `network`  
+  Zone '_pio_vsource_source_emf': farthest bus 1.0 m from the nearest supply boundary (declared length), short for the MV screen (200.0 m). Likely a stub or interconnect, the OpenDSS default `length=1`, or km values stored as m. Length errors scale line impedance, distorting voltages and losses.
 
-- **[I.PROV.B_OFFDIAG]** `uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled`  
-  Linecode 'uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled' B_from_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
+  <details><summary>How to read this</summary>
 
-- **[I.PROV.B_OFFDIAG]** `uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled`  
-  Linecode 'uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled' B_to_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
+  **Likely meaning:**
+
+  - A service drop, substation bus or short interconnect rather than a feeder.
+  - The OpenDSS default `length=1` left in place, or kilometer values stored as meters without multiplying by 1000.
+
+  **Why it matters:**
+
+  - Too-short lengths make per-length linecode section impedances too small, potentially hiding voltage drops and losses.
+
+  **Other explanations:**
+
+  - A compact industrial or campus site can be genuinely short.
+
+  **What to check:**
+
+  - Compare a few line lengths and linecode units with maps or source data. With bus coordinates, `W.GEO.LINE_SHORTER_THAN_CHORD` compares lengths with endpoint distances.
+
+  **Learn more:** [Absolute impedances: matrices on the line itself](https://frederikgeth.github.io/BMOPFTools.jl/dev/tutorial_line_geometry/) · [OpenDSS default fingerprints](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/)
+
+  *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
+
+  </details>
 
 - **[I.PROV.B_OFFDIAG]** `uglv_240al_xlpe/nyl/pvc_ug_4w_bundled`  
   Linecode 'uglv_240al_xlpe/nyl/pvc_ug_4w_bundled' B_from_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
@@ -346,52 +369,46 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 - **[I.PROV.B_OFFDIAG]** `uglv_240al_xlpe/nyl/pvc_ug_4w_bundled`  
   Linecode 'uglv_240al_xlpe/nyl/pvc_ug_4w_bundled' B_to_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
 
-- **[I.PROV.LINE_MODEL_UNIFORM]** `linecode`  
-  All 22 line-model definition(s) use a single, consistent model: symmetric π. Every branch carries a symmetric π shunt — line charging is represented consistently across the network.
-
-- **[I.PROV.DSS_DEFAULT_PF]** `load`  
-  121 load(s) have power factor exactly 0.88 — the OpenDSS default; reactive demand was likely never specified.
-
-- **[I.PROV.IMPEDANCE_TRANSFORM_KR]** `linecode`  
-  9 three-wire linecode(s) match neither phase-to-neutral pattern: a weak hint of Kron reduction. 9 are not used by any line. Check the original conductor data: moon_hv_oh_3wire, pluto_lv_oh_3wire, ughv_240al_triplex_ug_3w_bundled, ughv_240cu_hdpe/nyl/pvc_ug_3w_bundled, ughv_240cu_xlpe/nyl/pvc_ug_3w_bundled, ughv_400al_triplex_ug_3w_bundled, ughv_400al_xlpe/nyl/pvc_ug_3w_bundled, ughv_95al_xlpe/nyl/pvc_ug_3w_bundled, uglv_240al_xlpe/nyl/pvc_ug_3w_bundled.
+- **[I.PROV.DECOUPLED_PHASES]** `linecode`  
+  9 linecode(s) have negligible mutual phase coupling, suggesting independent per-phase data. For their nearly uniform phase blocks, Z0 ≈ Z1; review the return path. 9 keep an extra conductor with no coupling to the phases (a placeholder neutral?). Check coordinates and source parameters: _pio_line_switch_1046_closed, _pio_line_switch_1563_closed, _pio_line_switch_2917_closed, _pio_line_switch_2927_closed, _pio_line_switch_3051_closed, _pio_line_switch_3663_closed, _pio_line_switch_368_closed, _pio_line_switch_3704_closed, _pio_line_switch_4228_closed.
 
   <details><summary>How to read this</summary>
 
-  **Observed:**
-
-  - `moon_hv_oh_3wire`: R mutual/self 0.15 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 3.1e-7 (need < 0.01); X uniformity residual 0.057 (modified phase-to-neutral needs < 0.01)
-  - `pluto_lv_oh_3wire`: R mutual/self 0.23 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 1.5e-6 (need < 0.01); X uniformity residual 0.059 (modified phase-to-neutral needs < 0.01)
-  - `ughv_240al_triplex_ug_3w_bundled`: R mutual/self 0.24 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 1.3e-5 (need < 0.01); X uniformity residual 4.4e-6 (modified phase-to-neutral needs < 0.01)
-  - `ughv_240cu_hdpe/nyl/pvc_ug_3w_bundled`: R mutual/self 0.34 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 2.5e-5 (need < 0.01); X uniformity residual 4.4e-6 (modified phase-to-neutral needs < 0.01)
-  - `ughv_240cu_xlpe/nyl/pvc_ug_3w_bundled`: R mutual/self 0.34 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 2.2e-5 (need < 0.01); X uniformity residual 4.4e-6 (modified phase-to-neutral needs < 0.01)
-  - `ughv_400al_triplex_ug_3w_bundled`: R mutual/self 0.33 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 2.2e-5 (need < 0.01); X uniformity residual 4.5e-6 (modified phase-to-neutral needs < 0.01)
-  - `ughv_400al_xlpe/nyl/pvc_ug_3w_bundled`: R mutual/self 0.33 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 2.4e-5 (need < 0.01); X uniformity residual 4.5e-6 (modified phase-to-neutral needs < 0.01)
-  - `ughv_95al_xlpe/nyl/pvc_ug_3w_bundled`: R mutual/self 0.11 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 7.3e-6 (need < 0.01); X uniformity residual 4.2e-6 (modified phase-to-neutral needs < 0.01)
-  - `uglv_240al_xlpe/nyl/pvc_ug_3w_bundled`: R mutual/self 0.24 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 9.4e-6 (need < 0.01); X uniformity residual 4.4e-6 (modified phase-to-neutral needs < 0.01)
-
   **Likely meaning:**
 
-  - A four-wire (phases + neutral) matrix had its neutral row and column eliminated (Kron reduction).
+  - Phase impedances may have been supplied independently without mutual series coupling; a positive-sequence-only diagonal is one common uniform case.
 
   **Why it matters:**
 
-  - These templates are not used by a line in this case. Review their original conductor model before reusing them; no voltage tier is inferred from the matrices.
+  - For this nearly uniform diagonal three-conductor block, Z0 and Z1 are approximately equal within the classifier tolerance. Review whether this simplification represents the intended return path; additional conductors and other network factors remain separate.
+  - 9 of these matrices retain conductors outside the inspected phase block. A neutral can remain explicit; inspect its coupling and grounding before drawing conclusions about phase-to-neutral unbalance or recovery.
+  - 9 of these matrices keep an extra conductor with no series coupling to the phases. A real neutral shares flux with the phases, so this may be a placeholder or simplified neutral.
 
   **Other explanations:**
 
-  - The conductor may genuinely be three-wire. This is normal at MV and HV, where Carson's earth return is already folded into the matrix.
-  - A phase-to-neutral transformation, another equivalent or incomplete data can also omit the neutral.
+  - The entries may be sequence values (Z0, Z1, Z2) stored as if they were phase values.
+  - Coupling may be genuinely negligible, e.g. widely spaced single-core cables.
+  - A prior Schur reduction can also yield a diagonal block when its correction cancels the original mutual entries; this signature alone does not exclude Kron history.
 
   **What to check:**
 
-  - Inspect the original conductor model: was a neutral conductor specified? If so, rebuild a four-wire linecode with `compile_linecode` from `line_geometry`.
-  - If neutral rise matters, review the zero-neutral-voltage assumption and use the original four-wire parameters and grounding to re-solve when needed. Current/loss recovery from source blocks describes the reduction's assumed boundary conditions.
+  - Check whether the supplied entries are in phase or sequence coordinates; `compile_linecode` from `line_geometry` gives coupled phase-frame matrices when geometry is known.
+  - Shunts, transformers and connections can still couple phases; inspect them before treating the phases as independent networks.
 
-  **Learn more:** [5. When Kron reduction is exact](https://frederikgeth.github.io/BMOPFTools.jl/dev/tutorial_grounding/#5.-Kron-reduction-is-an-assumption,-not-a-simplification) · [Kron reduction, grounding and earthing zones](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/)
+  **Learn more:** [7. The Fortescue transform vs sequence decoupling](https://frederikgeth.github.io/BMOPFTools.jl/dev/tutorial_grounding/) · [Impedance matrix invariants vs fingerprints](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/)
 
   *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
 
   </details>
+
+- **[I.PROV.LINE_MODEL_MIXED]** `linecode`  
+  The case study mixes 2 line models across 13 definition(s): 1 × pure series impedance, 12 × symmetric π. A series/π mix is legitimate when short spurs are modeled as series impedance and long trunks as π-sections, but a mix should be reviewed for consistency — especially any asymmetric-π or Γ members.
+
+- **[I.PROV.DSS_DEFAULT_PF]** `load`  
+  121 load(s) have power factor exactly 0.88 — the OpenDSS default; reactive demand was likely never specified.
+
+- **[I.PROV.DSS_DEFAULT_LENGTH]** `line`  
+  10 of 245 line(s) have length exactly 1.0 among otherwise varied lengths — the OpenDSS default; these lengths were likely never set. If the linecode values are actually section totals, move them to inline absolute matrices on the line instead.
 
 - **[I.PROV.LINE_SWITCH_LIKE]** `l_1882`  
   Line 'l_1882' has near-zero series impedance and may be modeled more accurately as a switch: effective impedance (Z·length) < 0.0001 Ω on all diagonals.
@@ -405,22 +422,22 @@ Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. Se
 - **[I.PROV.LINE_SWITCH_LIKE]** `l_4283`  
   Line 'l_4283' has near-zero series impedance and may be modeled more accurately as a switch: effective impedance (Z·length) < 0.0001 Ω on all diagonals.
 
+- **[READ.DSS.OBJECT_REDEFINED]** `network`  
+  6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV24_246bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
+
 - **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
   Nominal coil headroom is unassessed for 1 transformer(s): unsupported_transformer_subtype. The screen covers a single single-phase transformer bank.
 
 - **[I.PRE.NO_VOLT_BOUNDS]** `bus`  
-  246 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
+  247 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
 
 - **[I.RED.MERGEABLE_LINES]** `line`  
-  2 group(s) of series lines (4 lines total) can be merged — intermediate buses have no other connections.
-
-- **[I.RED.UNUSED_LINECODES]** `linecode`  
-  19 linecode(s) defined but not referenced by any line.
+  7 group(s) of series lines (27 lines total) can be merged — intermediate buses have no other connections.
 
 - **[I.RED.DUPLICATE_LINECODES]** `linecode`  
-  4 group(s) of linecodes share identical R_series_1_1/X_series_1_1.
+  1 group(s) of linecodes share identical R_series_1_1/X_series_1_1.
 
 - **[I.BENCH.AUGMENTATION]** `network`  
-  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF.
+  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF; 245 of 245 lines lack thermal limits — add i_max/s_max (e.g. correlated with conductor cross-section).
 
 

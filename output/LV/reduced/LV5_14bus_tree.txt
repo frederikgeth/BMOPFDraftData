@@ -1,13 +1,16 @@
-# Network graph  (7 buses)
+# Network graph  (10 buses)
 
-b2439 (SRC)
-└── [tx2458: Dyn1 11.0kV/433V (b2439→b2549)]── b2549
-    └── b31
-        ├── b1885
-        │   └── b1304 (L1)
-        └── b2267
-            └── b765 (L2)
+_pio_vsource_source_emf (SRC)
+└── b2439
+    └── [tx2458: Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1 11.0kV/433V (b2439→b2549)]── b2549
+        └── b2105
+            └── b1248
+                └── b31
+                    ├── b1885
+                    │   └── b1304 (L1)
+                    └── b392
+                        └── b765 (L2)
 
 Loads (2 total):
-  L1 = ld1804_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L2 = ld3812_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
+  L1 = ld1804_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L2 = ld3812_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n

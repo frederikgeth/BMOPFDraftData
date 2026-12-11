@@ -1,7 +1,7 @@
 # BMOPF Network Summary: DSuite_SPM_Suburban
 
-**Generated:** 2026-12-12 07:16:02  
-**Findings:** 0 errors · 8 warnings · 25 info  
+**Generated:** 2026-12-12 08:54:58  
+**Findings:** 0 errors · 8 warnings · 28 info  
 **Convention:** MV_6.4kV: 3-wire; LV_242V: 3-wire; no neutral branches represented; mixed line models (63 series + 1 symmetric π)
 
 ---
@@ -120,51 +120,66 @@ inapplicable: No switch records.
 
 ### Geographic evidence
 
-Bus coordinates: 2852/2854 complete longitude/latitude pairs; 0 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
+Bus coordinates: 0/2854 complete longitude/latitude pairs; 2852 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
 
-**Coordinate reference:** unspecified. Coordinate system is not confirmed as WGS84. Longitude/latitude fields may contain arbitrary x/y; bus meter distances remain indeterminate.
+**Coordinate reference:** declared_cartesian. Explicit local Cartesian x/y coordinates are converted to meters using declared units; no map projection is inferred.
 
-Coordinate semantics: frame `nothing`, units `nothing`; 0 metric-eligible buses; 0 with reported accuracy.
+Coordinate semantics: frame `cartesian:dsuite_local_grid`, units `km`; 2852 metric-eligible buses; 0 with reported accuracy.
 
 - `missing_or_invalid_coordinate_pair`: 2 buses
-- `unavailable_network_frame`: 2854 buses
 
-**Proximity:** indeterminate (no_eligible_coordinates); radius 1.0 m; unassessed near bus pairs; unassessed clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
-
-Partial observations: 0 near pairs; 0 candidate location pairs checked. Totals are unavailable.
+**Proximity:** assessed (completed); radius 1.0 m; 3529 near bus pairs; 637 clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
 
 <details>
 <summary>Proximity inventory — no connectivity claim</summary>
 
+- `10496131` ↔ `10496113`: 0.5657 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10496135` ↔ `10496134`: 0.5 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10498301` ↔ `10473617`: 0.4562 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10498370` ↔ `10498364`: 0.5385 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10500840` ↔ `10473624`: 0.9434 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10503452` ↔ `10498302`: 0.4472 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10507415` ↔ `10503453`: 0.394 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10509033` ↔ `10504367`: 0.2828 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10509059` ↔ `10473650`: 0.2828 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10509081` ↔ `10509080`: 0.8062 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10514701` ↔ `10509055`: 0.6801 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10514763` ↔ `10509057`: 0.8576 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10514764` ↔ `10509097`: 0.7211 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10525001` ↔ `10504370`: 0.9434 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10525010` ↔ `10496137`: 0.8944 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10554076` ↔ `10498390`: 0.7211 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10554712` ↔ `10503463`: 0.8115 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10556586` ↔ `10500837`: 0.8062 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10558956` ↔ `10498371`: 0.9108 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `10558974` ↔ `10509079`: 0.3 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
 
 </details>
 
-> **Coordinate coverage:** 0 of 2854 buses (0.0%) eligible for metric checks; **2854 not eligible** for bus-distance checks.
+> **Coordinate coverage:** 2852 of 2854 buses (99.9%) eligible for metric checks; **2 not eligible** for bus-distance checks.
 >
-> Frame: unspecified. Reported coordinate accuracy: 0 of 2854 buses.
+> Frame: declared\_cartesian. Reported coordinate accuracy: 0 of 2854 buses.
 >
 > Queue completeness covers applicable checks within search and capture limits. It does not cover excluded bus geometry or establish model correctness.
 
-Coordinate issue counts (may overlap): missing or invalid coordinate pair: 2; unavailable network frame: 2854.
+Coordinate issue counts (may overlap): missing or invalid coordinate pair: 2.
 
-**Cleanup review:** indeterminate (incomplete_scan_or_capture); 0 captured items in 0 exact review locations. Queue complete within scope: false.
+**Cleanup review:** assessed (completed_within_declared_scope); 2482 captured items in 1043 exact review locations. Queue complete within scope: true.
 
 Reviewer dispositions are assertions with provenance, not validation or repairs. Resolved items remain visible. Unknown frames never become map coordinates.
 
-- Coverage `branch_spans`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
-- Coverage `nearby_topology`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `route_defects`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_endpoints`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_overlaps`: inapplicable (no_routes); 0/0 observed candidates captured.
-- Coverage `series_paths`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `source_intervals`: inapplicable (no_explicit_source_intervals); 0/0 observed candidates captured.
 
+- Disposition `unreviewed`: 2482
 
 Priority is an inspection order, not error probability. Impact counts refer only to identified subjects and directly attached loads.
 
 | Automated evidence category | Captured observations |
 | --- | ---: |
-| context only | 0 |
+| context only | 2482 |
 | needs information | 0 |
 | review candidate | 0 |
 | data inconsistency | 0 |
@@ -184,7 +199,486 @@ Showing 0 of 0 attention observations; JSON retains all captured items.
 <summary>Contextual observations — overlap alone is not an issue</summary>
 
 
-Showing 0 of 0 context observations; JSON retains all captured items.
+**Review location: -135.0, -133.0 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-cd9354afdff914c0fb7cd4c7a04e0393990032c3002409b27d2d86fccdc24d66"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:14854625, bus:15870547.
+
+  Evidence: separation 0.0 m; voltage relation: same; 14854625: LV\_242V, 15870547: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 14854625: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 15870547: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 6. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-0a1630294ed7399cc4f0de9287a0d740d86fb7d99fa46be30acc35cdcaff9af0`.
+
+<a id="spatial-item-b504b559ba0a3f01f86346a753f3fabc107826f22326b853ffe8eb356a123653"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:15870547, bus:9341302.
+
+  Evidence: separation 0.0 m; voltage relation: same; 15870547: LV\_242V, 9341302: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 15870547: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9341302: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-2880f81e089b4ae25b649deaaaed4a58a50c660cd44a0210678e09f132ac83bb`.
+
+<a id="spatial-item-e07a28ae9aad7d0bbd8d3ad5b52da203c7a85b382c707be664f16ba837322303"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:15870547, bus:17743099.
+
+  Evidence: separation 0.0 m; voltage relation: same; 15870547: LV\_242V, 17743099: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 15870547: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17743099: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-2b7db8da7bb5de2efa85299c2db80aa9c194b78b85040c71ffa88deeb4eb1681`.
+
+
+**Review location: -31.7, -91.7 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-511f38453b82db9559ae6f90edb170ab96733a49f3a855f72e6482eb51268f56"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:17641788, bus:9336563.
+
+  Evidence: separation 0.2236 m; voltage relation: same; 9336563: LV\_242V, 17641788: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 17641788: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9336563: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 6. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-8a29deecf6d08ebf475f7ed49e23869329775374021bdd8514de3e5721088ea2`.
+
+<a id="spatial-item-8dc848bf72c37075bab742ea3489141cdcd2e942b99cf65eb5504acf219a24ed"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:15645039, bus:9336563.
+
+  Evidence: separation 0.6403 m; voltage relation: same; 9336563: LV\_242V, 15645039: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 15645039: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9336563: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-0f5fb11e3562414ecce6cfde63210fd964f2dea0f3affd3d5810d64c232f9d40`.
+
+<a id="spatial-item-d55d7223111eed0faa3e15c8510327fe2d4d00c83454482f5a67d0919114e4df"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:9336563, bus:9336566.
+
+  Evidence: separation 0.4243 m; voltage relation: same; 9336566: LV\_242V, 9336563: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 9336563: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9336566: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-2ee4fc78f3d5947845e82091b81feaf83e166d1a7305fa1970671929475d9b19`.
+
+
+**Review location: -59.1, -101.0 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-6e3f77c4a2539171fe3b4200569c32b6ef16ed3b83f56da9907b28349e4fb20a"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:11027907, bus:13605448.
+
+  Evidence: separation 0.5 m; voltage relation: same; 13605448: LV\_242V, 11027907: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 11027907: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 13605448: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-318b1e772ce432d30553216ddec646e2959e7a5e66cd990d0ef8cbe9fef6baba`.
+
+
+**Review location: -55.800000000000004, -73.3 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-85a4f65d46f29297fb7cd409ca5e1f335a0a0888db5632e0284d1520ac532263"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:17892705, bus:9076215.
+
+  Evidence: separation 0.1414 m; voltage relation: same; 9076215: LV\_242V, 17892705: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 17892705: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9076215: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-0318abd80fa7283b60ac7e3c417f8b1db51f29fc52af99d2f2e672f61c6b8a20`.
+
+
+**Review location: -32.2, -91.5 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-6e737f5443282892506bcf2ebcc74ed45a4744da17f103992a374ea0c768df54"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:15323513, bus:17641788.
+
+  Evidence: separation 0.7211 m; voltage relation: same; 17641788: LV\_242V, 15323513: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 15323513: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17641788: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-0569326ed332b11d1cce210f40eb0625c038bac44e08002eb994ab01b30d535e`.
+
+
+**Review location: -32.099999999999994, -91.39999999999999 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-8c647056c7fe660f0069b9cac91fd6305ca328c591a8d98e1632fbed5c06b6f8"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:13602156, bus:9336563.
+
+  Evidence: separation 0.5 m; voltage relation: same; 9336563: LV\_242V, 13602156: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 13602156: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9336563: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-0cf3ffbcb09c06841f867795096cd87e85a8aae64cb1f3d821667cf389e47243`.
+
+
+**Review location: -32.300000000000004, -91.2 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-3a66884e8f4c4bef0f23d581c1760b9b4a6ddedbb5cf133a3ae230a90401b499"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:13586679, bus:17641788.
+
+  Evidence: separation 0.9899 m; voltage relation: same; 17641788: LV\_242V, 13586679: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 13586679: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17641788: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-11037d680edc126b412470d882de4510343f48e32ef4bffff076f5085b303623`.
+
+
+**Review location: -55.5, -74.39999999999999 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-62fb2400151678f892d5a81fe36195550f3ea639b229b821cb65a55a2e5be1a1"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:15695193, bus:17641782.
+
+  Evidence: separation 1.0 m; voltage relation: same; 17641782: LV\_242V, 15695193: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 15695193: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17641782: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-1a7c29d610c3e05a588dbad7d9dd90420d15a30e39e91bd17c2df32102466892`.
+
+<a id="spatial-item-9567c2a12dcfea0a02cdc6d68d4855d089d24492f7207e0ab84e6445374b6c14"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:15695193, bus:17892706.
+
+  Evidence: separation 1.0 m; voltage relation: same; 17892706: LV\_242V, 15695193: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 15695193: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17892706: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-234ed8c23617547dc7999703407b5822708458faac4ea096de26b702716873f0`.
+
+
+**Review location: -32.4, -91.30000000000001 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-8ef9cf572b4d747747abb464d5eb66f6db5880880292e713e0df66ae378749b4"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:13608595, bus:17641788.
+
+  Evidence: separation 1.0 m; voltage relation: same; 17641788: LV\_242V, 13608595: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 13608595: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17641788: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-1b1b03a3ea7a5168708366d96af8f0dfa82ff77d37730cb9076be4476dab8b41`.
+
+
+**Review location: -31.6, -91.89999999999999 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-757f5fe9fdcfbe99cccc140357889bca502c34d35e4cb20dd23109e07d17e68f"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:14700667, bus:17641788.
+
+  Evidence: separation 0.5831 m; voltage relation: same; 17641788: LV\_242V, 14700667: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 14700667: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17641788: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-1b51a42ac3f3e90b822292c395380ee9c3e6178d0a4fac121e78b17981c9bc2f`.
+
+<a id="spatial-item-e3f2bc8da5b436b834e42b402384ba3a2aa157b37950c87de8ba6e5d5c231956"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:15050093, bus:17641788.
+
+  Evidence: separation 0.5831 m; voltage relation: same; 17641788: LV\_242V, 15050093: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 15050093: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17641788: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-24e0c05d37e986b1e107eb58d2a38ba0dc730afda9bd0064f71a73d1ee5a9bce`.
+
+
+**Review location: -57.4, -104.0 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-f3a0da6e82e5a9f89b71c320f7d79ee00472095c192902a8f24a66196b16e763"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:14534810, bus:17743107.
+
+  Evidence: separation 0.4 m; voltage relation: same; 17743107: LV\_242V, 14534810: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 14534810: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 17743107: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-24062bb1d357be5d74022ffa68eb75d135eefce6ec53f1e8a7d78978999b247f`.
+
+<a id="spatial-item-578b6d1f4be1d00dd9165c8f95a17f14483bc46e32f2fbf77f0dc3c48b224b12"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:14534810, bus:9325808.
+
+  Evidence: separation 0.2 m; voltage relation: same; 9325808: LV\_242V, 14534810: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 14534810: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9325808: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-2700657eb3392d678f5f4f949e3606467acf367706092996e61f2e7b2d2d8d42`.
+
+
+**Review location: -55.7, -73.2 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-c8331c25d15495b1f886b05122ebd9a55b46ca31e757405942b3bc575742319c"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:17641782, bus:9076215.
+
+  Evidence: separation 0.2828 m; voltage relation: same; 9076215: LV\_242V, 17641782: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 17641782: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9076215: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-2f386da4503589898d1fa58b7a99474a3f63bbb6e210022cdf5e85700b0a03af`.
+
+
+**Review location: -135.0, -134.0 m in cartesian:dsuite\_local\_grid**
+
+<a id="spatial-item-0697b885d12bdb53c38c11ec2665f1b1a71421c976cb303f84c2413c1f34d384"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:14854625, bus:9705832.
+
+  Evidence: separation 1.0 m; voltage relation: same; 9705832: LV\_242V, 14854625: LV\_242V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 14854625: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 9705832: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 3. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-374220ee293acd7ce61815550b948771b4b5a0e4f9b6fd4129d06f3f99cbf725`.
+
+
+Showing 20 of 2482 context observations; JSON retains all captured items.
 
 </details>
 
@@ -193,13 +687,33 @@ Showing 0 of 0 context observations; JSON retains all captured items.
 
 Candidates describe geometry and declared bus-level topology, not conductor continuity, duplicate circuits, intended connections or safe repairs. Open switches and transformer isolation may be intentional.
 
-- **branch_spans:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-- **nearby_topology:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-  - Observed component relations: ; 0 endpoint-like pairs.
+- **branch_spans:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
+- **nearby_topology:** assessed (completed); 2482 candidates; 2482 observed; counts include contextual evidence.
+  - Observed component relations: same_bus_component=2482; 1195 endpoint-like pairs.
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10530284 ↔ 10835353: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10534878 ↔ 13655418: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 13655365 ↔ 13655418: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10534882 ↔ 12054748: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10534883 ↔ 12054749: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10534884 ↔ 12054750: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10536405 ↔ 12055137: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10617842 ↔ 11467141: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10617848 ↔ 11467143: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10617935 ↔ 12273586: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10628305 ↔ 11465485: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10630600 ↔ 11465932: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10750785 ↔ 12542829: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10778678 ↔ 12053032: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10778695 ↔ 12757654: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10778695 ↔ 15060416: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 12757654 ↔ 13296678: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 13296678 ↔ 15060416: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10854001 ↔ 11900991: 0.0 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 10894365 ↔ 12751883: 0.0 m; same_bus_component; voltage tiers same
 - **route_defects:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_endpoints:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_overlaps:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
-- **series_paths:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **series_paths:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
 - **source_intervals:** inapplicable (no_explicit_source_intervals); unavailable candidates; 0 observed; counts include contextual evidence.
 
 Full terminal, switch, coordinate and branch evidence is retained in the JSON report. Unassessed: electrical_equivalence, automatic_repair, tolerant_partial_route_overlap, arbitrary_route_crossings.
@@ -233,13 +747,15 @@ Longest lines relative to their voltage-tier 99th percentile:
 - `5080006` (LV_242V): 17.3 m (2.2× tier p99)
 - `3196081` (LV_242V): 16.6 m (2.1× tier p99)
 
+Metric comparisons: 2872 lines with endpoint distances; 0 declared lengths below their endpoint chord by more than max(5 m, 10% of chord). Route endpoint gaps over 5 m: unassessed of 0 compared; route/declaration length mismatches: unassessed of 0 compared.
+
 Transformer extents: 0/10 assessed; 10 indeterminate; 0 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
 
 **Physical and electrical length context.** Physical length metadata takes precedence over declared electrical length. Regularized electrical length alone has no physical interpretation. Route agreement is internal consistency, not independent confirmation of surveyed geometry.
 
 | Comparison | Passed | Failed | Indeterminate | Inapplicable |
 |---|---:|---:|---:|---:|
-| chord_check | 0 | 0 | 2873 | 0 |
+| chord_check | 2872 | 0 | 1 | 0 |
 | declared_physical_check | 0 | 0 | 0 | 2873 |
 | physical_route_check | 0 | 0 | 0 | 2873 |
 | route_length_check | 0 | 0 | 0 | 2873 |
@@ -471,7 +987,7 @@ Three-wire linecode patterns (hints, not history): 17 possible Kron reduction, 4
 
 ## 9. Data Quality Summary
 
-**Total findings:** 33 (0 errors, 8 warnings, 25 info)
+**Total findings:** 36 (0 errors, 8 warnings, 28 info)
 
 ### 🟡 Warnings
 
@@ -691,6 +1207,15 @@ Three-wire linecode patterns (hints, not history): 17 possible Kron reduction, 4
 
 - **[I.PRE.NO_VOLT_BOUNDS]** `bus`  
   2854 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `meta`  
+  Additional property not defined in schema at [meta].
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `bus`  
+  bus has field(s) not in the BMOPF schema: x, y.
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `network`  
+  meta has field(s) not in the BMOPF schema: crs.
 
 - **[I.RED.MERGEABLE_LINES]** `line`  
   456 group(s) of series lines (1095 lines total) can be merged — intermediate buses have no other connections.

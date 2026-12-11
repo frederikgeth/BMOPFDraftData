@@ -1,108 +1,197 @@
-# Network graph  (217 buses, compressed)
+# Network graph  (218 buses, compressed)
 
-b3125 (SRC)
-└── [tx1941: Dyn1 11.0kV/433V (b3125→b1041)]── b1041
-    ├── b1187 (L17)
-    ├── b2214
-    │   ├── b210
-    │   │   └── [SW]── b1442
-    │   └── [SW]── b3197
-    │       └── b3222
-    │           ├── b1426
-    │           │   └── [SW]── b152
-    │           │       └── b3127
-    │           │           └── [SW]── b1109
-    │           │               └── b2220
-    │           │                   ├── b115 (L79)
-    │           │                   ├── b126 (L67)
-    │           │                   ├── b3054
-    │           │                   │   ├── b1918 (L28)
-    │           │                   │   ├── b2035 (L70)
-    │           │                   │   ├── b2186 (L19)
-    │           │                   │   ├── b3220 [+52 buses, 30 loads]
-    │           │                   │   └── b3332
-    │           │                   ├── b3074 (L93)
-    │           │                   └── b3105 (L30)
-    │           ├── b558
-    │           │   └── [SW]── b3055
-    │           │       └── b1052
-    │           │           └── [SW]── b2243
-    │           │               └── b3370
-    │           │                   ├── b1793 (L88)
-    │           │                   ├── b1910
-    │           │                   │   ├── b2280 [+70 buses, 39 loads]
-    │           │                   │   ├── b3064
-    │           │                   │   ├── b685 (L74)
-    │           │                   │   └── b898 (L55)
-    │           │                   ├── b2845
-    │           │                   │   ├── b1245 [+2 buses, 1 loads]
-    │           │                   │   ├── b135
-    │           │                   │   ├── b1960
-    │           │                   │   └── b3148 (L103)
-    │           │                   └── b902
-    │           │                       ├── b1541 (L10)
-    │           │                       ├── b306 (L41)
-    │           │                       └── b41
-    │           └── b782
-    │               └── [SW]── b2300
-    │                   └── b1131
-    │                       └── [SW]── b2121
-    │                           └── b1495
-    │                               ├── b1344
-    │                               └── b1917
-    │                                   ├── b1079 (L90)
-    │                                   └── b716 [+40 buses, 25 loads]
-    └── b367
+_pio_vsource_source_emf (SRC)
+└── b3125
+    └── [tx1941: Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1 11.0kV/433V (b3125→b1041)]── b1041
+        ├── b1187 (L17)
+        ├── b2214
+        │   ├── b210
+        │   │   ⋮  (1 buses)
+        │   └── b3197
+        │       ⋮  (1 buses)
+        │       ├── b1426
+        │       │   ⋮  (4 buses)
+        │       │   ├── b115 (L79)
+        │       │   ├── b126 (L67)
+        │       │   ├── b3054
+        │       │   │   ├── b1918 (L28)
+        │       │   │   ├── b2035 (L70)
+        │       │   │   ├── b2186 (L19)
+        │       │   │   ├── b3220
+        │       │   │   │   ├── b1758
+        │       │   │   │   │   ├── b1680 (L66)
+        │       │   │   │   │   ├── b2642
+        │       │   │   │   │   │   ├── b1399
+        │       │   │   │   │   │   │   ├── b1353 (L76)
+        │       │   │   │   │   │   │   ├── b3096
+        │       │   │   │   │   │   │   ├── b56
+        │       │   │   │   │   │   │   └── b910 (L104)
+        │       │   │   │   │   │   ├── b158 (L48)
+        │       │   │   │   │   │   ├── b2678
+        │       │   │   │   │   │   │   ├── b2229 (L94)
+        │       │   │   │   │   │   │   └── b900 (L54)
+        │       │   │   │   │   │   ├── b268
+        │       │   │   │   │   │   └── b3374
+        │       │   │   │   │   │       └── b1107 (L64)
+        │       │   │   │   │   ├── b2681 (L29)
+        │       │   │   │   │   ├── b3379
+        │       │   │   │   │   │   ├── b134
+        │       │   │   │   │   │   ├── b2221 (L86)
+        │       │   │   │   │   │   └── b3017 (L37)
+        │       │   │   │   │   └── b580
+        │       │   │   │   │       ├── b2235 (L83)
+        │       │   │   │   │       └── b2356 (L71)
+        │       │   │   │   ├── b2319
+        │       │   │   │   │   ├── b1243
+        │       │   │   │   │   ├── b1822 (L5)
+        │       │   │   │   │   ├── b2472 (L105)
+        │       │   │   │   │   ├── b2975
+        │       │   │   │   │   │   ├── b1577 (L60)
+        │       │   │   │   │   │   └── b569 (L110)
+        │       │   │   │   │   └── b3072
+        │       │   │   │   │       ├── b1001
+        │       │   │   │   │       │   ├── b1064 (L31)
+        │       │   │   │   │       │   └── b1664 (L34)
+        │       │   │   │   │       ├── b1919 (L68)
+        │       │   │   │   │       ├── b2141
+        │       │   │   │   │       ├── b838 (L7)
+        │       │   │   │   │       └── b851
+        │       │   │   │   │           ├── b1217
+        │       │   │   │   │           ├── b227 [+6 buses, 5 loads]
+        │       │   │   │   │           ├── b2931 (L80)
+        │       │   │   │   │           └── b585 [+2 buses, 2 loads]
+        │       │   │   │   ├── b469 (L33)
+        │       │   │   │   └── b901 (L11)
+        │       │   │   └── b3332
+        │       │   ├── b3074 (L93)
+        │       │   └── b3105 (L30)
+        │       ├── b558
+        │       │   ⋮  (4 buses)
+        │       │   ├── b1793 (L88)
+        │       │   ├── b1910
+        │       │   │   ├── b2280
+        │       │   │   │   ├── b2896 (L38)
+        │       │   │   │   ├── b3068
+        │       │   │   │   │   ├── b1815 (L85)
+        │       │   │   │   │   └── b2692 (L22)
+        │       │   │   │   └── b344
+        │       │   │   │       ├── b233
+        │       │   │   │       │   ├── b1777 (L12)
+        │       │   │   │       │   ├── b1978
+        │       │   │   │       │   │   ├── b1603
+        │       │   │   │       │   │   ├── b2689 (L50)
+        │       │   │   │       │   │   ├── b2929 [+2 buses, 2 loads]
+        │       │   │   │       │   │   ├── b447 [+44 buses, 24 loads]
+        │       │   │   │       │   │   └── b93 (L15)
+        │       │   │   │       │   ├── b3060 (L65)
+        │       │   │   │       │   └── b43
+        │       │   │   │       │       ├── b1447 (L36)
+        │       │   │   │       │       ├── b1574 (L46)
+        │       │   │   │       │       └── b1750
+        │       │   │   │       ├── b2832
+        │       │   │   │       ├── b2846
+        │       │   │   │       │   ├── b1548 (L69)
+        │       │   │   │       │   └── b2667 (L14)
+        │       │   │   │       ├── b431 (L45)
+        │       │   │   │       └── b68 (L20)
+        │       │   │   ├── b3064
+        │       │   │   ├── b685 (L74)
+        │       │   │   └── b898 (L55)
+        │       │   ├── b2845
+        │       │   │   ├── b1245
+        │       │   │   │   ├── b1943
+        │       │   │   │   └── b2907 (L73)
+        │       │   │   ├── b135
+        │       │   │   ├── b1960
+        │       │   │   └── b3148 (L103)
+        │       │   └── b902
+        │       │       ├── b1541 (L10)
+        │       │       ├── b306 (L41)
+        │       │       └── b41
+        │       └── b782
+        │           ⋮  (4 buses)
+        │           ├── b1344
+        │           └── b1917
+        │               ├── b1079 (L90)
+        │               └── b716
+        │                   ├── b119
+        │                   │   ├── b1056 (L51)
+        │                   │   ├── b3120 (L72)
+        │                   │   └── b831 (L108)
+        │                   ├── b1410
+        │                   ├── b1717 (L2)
+        │                   ├── b1814 (L27)
+        │                   ├── b2498
+        │                   │   ├── b1984
+        │                   │   │   ├── b477 (L39)
+        │                   │   │   ├── b735 (L109)
+        │                   │   │   └── b758
+        │                   │   ├── b2496
+        │                   │   │   ├── b1074 (L87)
+        │                   │   │   ├── b1612 (L78)
+        │                   │   │   ├── b2524
+        │                   │   │   │   ├── b2602 (L23)
+        │                   │   │   │   └── b753 (L81)
+        │                   │   │   └── b584
+        │                   │   │       ├── b2159 (L42)
+        │                   │   │       ├── b2573 [+2 buses, 2 loads]
+        │                   │   │       ├── b3265
+        │                   │   │       ├── b386 [+11 buses, 7 loads]
+        │                   │   │       └── b430 (L61)
+        │                   │   ├── b3045 (L43)
+        │                   │   └── b596 (L106)
+        │                   └── b2915 (L16)
+        └── b367
 
 Loads (110 total):
-  L1 = ld1003_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L2 = ld1039_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L3 = ld1066_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L4 = ld106_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
-  L5 = ld1109_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L6 = ld1140_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L7 = ld118_load_b       10.0 kW  SINGLE_PHASE  terminals: b,n
-  L8 = ld1242_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L9 = ld1258_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L10 = ld1287_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L11 = ld1307_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L12 = ld1370_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L13 = ld1400_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L14 = ld1420_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L15 = ld1439_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L16 = ld1469_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L17 = ld1513_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L18 = ld1522_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L19 = ld1523_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L20 = ld1530_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L21 = ld1543_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L22 = ld1549_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L23 = ld1568_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L24 = ld1641_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L25 = ld1702_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L26 = ld1715_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L27 = ld174_load_c       10.0 kW  SINGLE_PHASE  terminals: c,n
-  L28 = ld1766_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L29 = ld1780_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L30 = ld1783_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L31 = ld1811_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L32 = ld1857_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L33 = ld1891_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L34 = ld1935_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L35 = ld2057_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L36 = ld2061_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L37 = ld2117_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L38 = ld2163_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L39 = ld2214_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L40 = ld2304_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L41 = ld2315_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L42 = ld2326_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L43 = ld2346_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L44 = ld2479_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L45 = ld2510_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L46 = ld2528_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L47 = ld2536_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L48 = ld2544_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L49 = ld2621_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L50 = ld2637_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
+  L1 = ld1003_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L2 = ld1039_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L3 = ld1066_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L4 = ld106_load_a        1.0 kW  SINGLE_PHASE  terminals: a,n
+  L5 = ld1109_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L6 = ld1140_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L7 = ld118_load_b        1.0 kW  SINGLE_PHASE  terminals: b,n
+  L8 = ld1242_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L9 = ld1258_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L10 = ld1287_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L11 = ld1307_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L12 = ld1370_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L13 = ld1400_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L14 = ld1420_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L15 = ld1439_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L16 = ld1469_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L17 = ld1513_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L18 = ld1522_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L19 = ld1523_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L20 = ld1530_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L21 = ld1543_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L22 = ld1549_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L23 = ld1568_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L24 = ld1641_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L25 = ld1702_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L26 = ld1715_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L27 = ld174_load_c        1.0 kW  SINGLE_PHASE  terminals: c,n
+  L28 = ld1766_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L29 = ld1780_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L30 = ld1783_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L31 = ld1811_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L32 = ld1857_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L33 = ld1891_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L34 = ld1935_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L35 = ld2057_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L36 = ld2061_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L37 = ld2117_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L38 = ld2163_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L39 = ld2214_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L40 = ld2304_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L41 = ld2315_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L42 = ld2326_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L43 = ld2346_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L44 = ld2479_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L45 = ld2510_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L46 = ld2528_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L47 = ld2536_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L48 = ld2544_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L49 = ld2621_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L50 = ld2637_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
   … and 60 more (pass legend_limit= to show all)

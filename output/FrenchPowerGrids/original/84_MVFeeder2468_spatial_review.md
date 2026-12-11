@@ -1,7 +1,7 @@
 # Geospatial review: 84_MVFeeder2468
 
 **Case:** `84_MVFeeder2468.bmopf.json`  
-**Coordinate frame:** `EPSG:4326` from `meta.provenance.bus_coordinates.crs`; applied for this review only (not declared in `meta`)  
+**Coordinate frame:** declared in `meta.crs` (EPSG:4326)  
 **Buses with coordinates:** 523 of 523  
 **Extent (longitude, latitude fields):** [3.182982, 3.236770] × [45.732155, 45.755587]  
 **Map evidence:** [`84_MVFeeder2468_spatial_review.geojson`](84_MVFeeder2468_spatial_review.geojson)

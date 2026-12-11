@@ -4,24 +4,35 @@
       "v_magnitude": [
         240.17771198288432,
         240.17771198288432,
-        240.17771198288432,
-        0.0
+        240.17771198288432
       ],
       "terminal_map": [
         "a",
         "b",
-        "c",
-        "n"
+        "c"
       ],
-      "bus": "sourcebus",
+      "bus": "_pio_vsource_source_emf",
       "v_angle": [
-        0,
-        -2.0943951023931953,
-        2.0943951023931957,
-        0
+        3.3801381625591684e-10,
+        -2.094395102167853,
+        2.094395102505867
       ]
     }
   },
+  "terminal_conventions": {
+    "phase": [
+      "a",
+      "b",
+      "c"
+    ],
+    "earth": [
+    ],
+    "neutral": [
+      "n",
+      "n_ref"
+    ]
+  },
+  "name": "network_23 / Feeder_3",
   "line": {
     "line48": {
       "length": 30.512959999999996,
@@ -76,6 +87,22 @@
       ],
       "linecode": "lc5"
     },
+    "_pio_vsource_source_impedance": {
+      "length": 1,
+      "bus_from": "_pio_vsource_source_emf",
+      "bus_to": "sourcebus",
+      "terminal_map_from": [
+        "a",
+        "b",
+        "c"
+      ],
+      "terminal_map_to": [
+        "a",
+        "b",
+        "c"
+      ],
+      "linecode": "_pio_vsource_source_impedance"
+    },
     "line56": {
       "length": 20.1692,
       "bus_from": "56",
@@ -113,22 +140,2916 @@
       "linecode": "lc1"
     }
   },
-  "name": "network_23 / Feeder_3",
   "meta": {
-    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
-    "created": "2026-07-01T03:29:09Z",
-    "case_study_generator": {
-      "version": "0.3.2",
-      "tool": "powerio"
-    },
     "provenance": {
+      "frequency_source": "powerio",
+      "powerio_bmopf_dialect": {
+        "renamed_fields": [
+        ],
+        "schema_version": "0.2.0"
+      },
+      "powerio_source_semantics": {
+        "transformer_phase_relations": [
+        ],
+        "load_voltage_thresholds": [
+          {
+            "interpretation": "load_voltage_behavior_threshold_not_bus_bound",
+            "scope": "load:load1",
+            "status": "observed_ordered",
+            "typed_voltage_model": {
+              "v_nom": [
+                230
+              ],
+              "model": "bounded_zip",
+              "beta_z": [
+                0
+              ],
+              "beta_p": [
+                1
+              ],
+              "alpha_z": [
+                0
+              ],
+              "v_min_pu": 0.95,
+              "alpha_i": [
+                0
+              ],
+              "cutoff_pu": 0,
+              "v_low_pu": 0.5,
+              "v_max_pu": 1.05,
+              "beta_i": [
+                0
+              ],
+              "alpha_p": [
+                1
+              ]
+            },
+            "vmaxpu": 1.05,
+            "vminpu": 0.95,
+            "origin": "powerio_typed_voltage_model"
+          },
+          {
+            "interpretation": "load_voltage_behavior_threshold_not_bus_bound",
+            "scope": "load:load2",
+            "status": "observed_ordered",
+            "typed_voltage_model": {
+              "v_nom": [
+                230
+              ],
+              "model": "bounded_zip",
+              "beta_z": [
+                0
+              ],
+              "beta_p": [
+                1
+              ],
+              "alpha_z": [
+                0
+              ],
+              "v_min_pu": 0.95,
+              "alpha_i": [
+                0
+              ],
+              "cutoff_pu": 0,
+              "v_low_pu": 0.5,
+              "v_max_pu": 1.05,
+              "beta_i": [
+                0
+              ],
+              "alpha_p": [
+                1
+              ]
+            },
+            "vmaxpu": 1.05,
+            "vminpu": 0.95,
+            "origin": "powerio_typed_voltage_model"
+          }
+        ],
+        "voltage_source_models": [
+        ]
+      },
+      "powerio_source": "/Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/ENWL/network_23/Feeder_3/Master.dss",
       "migration_notes": [
         {
-          "code": "W.MIGRATE.DATASET_SCHEMA",
-          "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): meta.$schema https://github.com/frederikgeth/bmopf-report/draft_schema_and_networks -> canonical draft URI; meta.generator -> meta.case_study_generator."
+          "ids": [
+            "LOAD1",
+            "LOAD2"
+          ],
+          "message": "Lowercased load `model` values (the upstream schema moved the enum to uppercase; this package and its bundled schema use lowercase).",
+          "code": "W.MIGRATE.LOAD_MODEL_CASE"
+        }
+      ],
+      "powerio_warnings": [
+        "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.LC1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+        "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.LC5 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+        "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.LC8 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+        "READ.DSS.RETAINED_SOURCE_ONLY: 1 `energymeter` object(s) are outside the static circuit profile (schedules, calculation instructions, and output requests are not interpreted); retained for exact same format writing",
+        "EMIT.BMOPF.VALUE_SUBSTITUTED: load LOAD1: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law",
+        "EMIT.BMOPF.VALUE_SUBSTITUTED: load LOAD2: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law",
+        "EMIT.BMOPF.RECORD_DROPPED: linecode LC1: class is not represented in BMOPF; dropped from the output",
+        "EMIT.BMOPF.RECORD_DROPPED: linecode LC5: class is not represented in BMOPF; dropped from the output",
+        "EMIT.BMOPF.RECORD_DROPPED: linecode LC8: class is not represented in BMOPF; dropped from the output",
+        "EMIT.BMOPF.RECORD_DROPPED: energymeter substation: class is not represented in BMOPF; dropped from the output",
+        "EMIT.BMOPF.FIELD_DROPPED: voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output",
+        "EMIT.BMOPF.FIELD_DROPPED: `dss_flattened_properties` has no place in the BMOPF schema; dropped from 58 elements",
+        "EMIT.BMOPF.FIELD_DROPPED: `dss_source_length` has no place in the BMOPF schema; dropped from 58 elements",
+        "EMIT.BMOPF.FIELD_DROPPED: `dss_source_units` has no place in the BMOPF schema; dropped from 58 elements",
+        "EMIT.BMOPF.FIELD_DROPPED: `dss_switch` has no place in the BMOPF schema; dropped from 58 elements",
+        "EMIT.BMOPF.FIELD_DROPPED: `kv` has no place in the BMOPF schema; dropped from 2 elements",
+        "EMIT.BMOPF.FIELD_DROPPED: voltage source source: `nominal_phase_kv` has no place in the BMOPF schema; dropped from the output",
+        "EMIT.BMOPF.FIELD_DROPPED: `normamps` has no place in the BMOPF schema; dropped from 58 elements",
+        "EMIT.BMOPF.FIELD_DROPPED: `pf` has no place in the BMOPF schema; dropped from 2 elements",
+        "EMIT.BMOPF.FIELD_DROPPED: `phases` has no place in the BMOPF schema; dropped from 2 elements"
+      ],
+      "powerio_source_metadata": {
+        "by_scope": {
+          "source:source": [
+            "basemva",
+            "nominal_phase_kv"
+          ],
+          "line:line4": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line27": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line47": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line50": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line37": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line19": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line11": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line43": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line48": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line16": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line3": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line55": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line15": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line56": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line29": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line40": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line46": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line38": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line2": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line20": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line25": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line22": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line21": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line7": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line13": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line33": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "load:load2": [
+            "kv",
+            "pf",
+            "phases"
+          ],
+          "line:line53": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line8": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line35": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line54": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line24": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line51": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line44": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line45": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line57": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line18": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line10": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line14": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line0": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line52": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line1": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line41": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line26": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line6": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line42": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line9": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line36": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line12": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line17": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line23": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line34": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line39": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line28": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line49": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line5": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "load:load1": [
+            "kv",
+            "pf",
+            "phases"
+          ],
+          "line:line31": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line32": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ],
+          "line:line30": [
+            "dss_flattened_properties",
+            "dss_source_length",
+            "dss_source_units",
+            "dss_switch",
+            "normamps"
+          ]
+        },
+        "field_count": 10,
+        "objects_inspected": 127,
+        "fields": [
+          "basemva",
+          "dss_flattened_properties",
+          "dss_source_length",
+          "dss_source_units",
+          "dss_switch",
+          "kv",
+          "nominal_phase_kv",
+          "normamps",
+          "pf",
+          "phases"
+        ],
+        "extras_status": "available",
+        "objects_with_extras": 127,
+        "source_format": "dss"
+      },
+      "powerio_source_mapping": {
+        "unmapped_fields": [
+          "basemva",
+          "dss_flattened_properties",
+          "dss_source_length",
+          "dss_source_units",
+          "dss_switch",
+          "nominal_phase_kv",
+          "normamps"
+        ],
+        "by_field": {
+          "phases": {
+            "scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "mapped_scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "physical_readiness_blocking": false,
+            "status": "mapped",
+            "target": "load.terminal_map/configuration",
+            "reason": "mapping_covers_every_source_scope",
+            "scope_count": 2,
+            "unmapped_scopes": [
+            ],
+            "impact": "represented",
+            "warned_scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "transform": "source_phase_count_to_terminal_structure"
+          },
+          "dss_source_units": {
+            "scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "mapped_scopes": [
+            ],
+            "physical_readiness_blocking": true,
+            "status": "unmapped",
+            "target": "unmapped",
+            "reason": "source_field_has_no_classified_BMOPF_mapping",
+            "scope_count": 58,
+            "unmapped_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "impact": "unknown",
+            "warned_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "transform": "none"
+          },
+          "dss_switch": {
+            "scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "mapped_scopes": [
+            ],
+            "physical_readiness_blocking": true,
+            "status": "unmapped",
+            "target": "unmapped",
+            "reason": "source_field_has_no_classified_BMOPF_mapping",
+            "scope_count": 58,
+            "unmapped_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "impact": "unknown",
+            "warned_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "transform": "none"
+          },
+          "dss_flattened_properties": {
+            "scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "mapped_scopes": [
+            ],
+            "physical_readiness_blocking": true,
+            "status": "unmapped",
+            "target": "unmapped",
+            "reason": "source_field_has_no_classified_BMOPF_mapping",
+            "scope_count": 58,
+            "unmapped_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "impact": "unknown",
+            "warned_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "transform": "none"
+          },
+          "nominal_phase_kv": {
+            "scopes": [
+              "source:source"
+            ],
+            "mapped_scopes": [
+            ],
+            "physical_readiness_blocking": true,
+            "status": "unmapped",
+            "target": "unmapped",
+            "reason": "source_field_has_no_classified_BMOPF_mapping",
+            "scope_count": 1,
+            "unmapped_scopes": [
+              "source:source"
+            ],
+            "impact": "unknown",
+            "warned_scopes": [
+              "source:source"
+            ],
+            "transform": "none"
+          },
+          "kv": {
+            "scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "mapped_scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "physical_readiness_blocking": false,
+            "status": "mapped",
+            "target": "load.v_nom",
+            "reason": "mapping_covers_every_source_scope",
+            "scope_count": 2,
+            "unmapped_scopes": [
+            ],
+            "impact": "represented",
+            "warned_scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "transform": "kV_to_volts"
+          },
+          "basemva": {
+            "scopes": [
+              "source:source"
+            ],
+            "mapped_scopes": [
+            ],
+            "physical_readiness_blocking": true,
+            "status": "unmapped",
+            "target": "unmapped",
+            "reason": "source_field_has_no_classified_BMOPF_mapping",
+            "scope_count": 1,
+            "unmapped_scopes": [
+              "source:source"
+            ],
+            "impact": "unknown",
+            "warned_scopes": [
+              "source:source"
+            ],
+            "transform": "none"
+          },
+          "dss_source_length": {
+            "scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "mapped_scopes": [
+            ],
+            "physical_readiness_blocking": true,
+            "status": "unmapped",
+            "target": "unmapped",
+            "reason": "source_field_has_no_classified_BMOPF_mapping",
+            "scope_count": 58,
+            "unmapped_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "impact": "unknown",
+            "warned_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "transform": "none"
+          },
+          "pf": {
+            "scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "mapped_scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "physical_readiness_blocking": false,
+            "status": "mapped",
+            "target": "load.p_nom/q_nom",
+            "reason": "mapping_covers_every_source_scope",
+            "scope_count": 2,
+            "unmapped_scopes": [
+            ],
+            "impact": "represented",
+            "warned_scopes": [
+              "load:load1",
+              "load:load2"
+            ],
+            "transform": "active_power_and_power_factor_to_reactive_power"
+          },
+          "normamps": {
+            "scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "mapped_scopes": [
+            ],
+            "physical_readiness_blocking": true,
+            "status": "unmapped",
+            "target": "unmapped",
+            "reason": "source_field_has_no_classified_BMOPF_mapping",
+            "scope_count": 58,
+            "unmapped_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "impact": "unknown",
+            "warned_scopes": [
+              "line:line0",
+              "line:line1",
+              "line:line10",
+              "line:line11",
+              "line:line12",
+              "line:line13",
+              "line:line14",
+              "line:line15",
+              "line:line16",
+              "line:line17",
+              "line:line18",
+              "line:line19",
+              "line:line2",
+              "line:line20",
+              "line:line21",
+              "line:line22",
+              "line:line23",
+              "line:line24",
+              "line:line25",
+              "line:line26",
+              "line:line27",
+              "line:line28",
+              "line:line29",
+              "line:line3",
+              "line:line30",
+              "line:line31",
+              "line:line32",
+              "line:line33",
+              "line:line34",
+              "line:line35",
+              "line:line36",
+              "line:line37",
+              "line:line38",
+              "line:line39",
+              "line:line4",
+              "line:line40",
+              "line:line41",
+              "line:line42",
+              "line:line43",
+              "line:line44",
+              "line:line45",
+              "line:line46",
+              "line:line47",
+              "line:line48",
+              "line:line49",
+              "line:line5",
+              "line:line50",
+              "line:line51",
+              "line:line52",
+              "line:line53",
+              "line:line54",
+              "line:line55",
+              "line:line56",
+              "line:line57",
+              "line:line6",
+              "line:line7",
+              "line:line8",
+              "line:line9"
+            ],
+            "transform": "none"
+          }
+        },
+        "warnings_truncated_upstream": false,
+        "fields": [
+          "kv",
+          "pf",
+          "phases"
+        ],
+        "warning_status": "partially_classified",
+        "blocking_unmapped_fields": [
+          "basemva",
+          "dss_flattened_properties",
+          "dss_source_length",
+          "dss_source_units",
+          "dss_switch",
+          "nominal_phase_kv",
+          "normamps"
+        ],
+        "warnings_seen": 20,
+        "warnings_classified": 10,
+        "unclassified_warnings": [
+          "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.LC1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+          "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.LC5 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+          "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.LC8 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+          "READ.DSS.RETAINED_SOURCE_ONLY: 1 `energymeter` object(s) are outside the static circuit profile (schedules, calculation instructions, and output requests are not interpreted); retained for exact same format writing",
+          "EMIT.BMOPF.VALUE_SUBSTITUTED: load LOAD1: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law",
+          "EMIT.BMOPF.VALUE_SUBSTITUTED: load LOAD2: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law",
+          "EMIT.BMOPF.RECORD_DROPPED: linecode LC1: class is not represented in BMOPF; dropped from the output",
+          "EMIT.BMOPF.RECORD_DROPPED: linecode LC5: class is not represented in BMOPF; dropped from the output",
+          "EMIT.BMOPF.RECORD_DROPPED: linecode LC8: class is not represented in BMOPF; dropped from the output",
+          "EMIT.BMOPF.RECORD_DROPPED: energymeter substation: class is not represented in BMOPF; dropped from the output"
+        ]
+      },
+      "powerio_bmopf": {
+        "schema_commit": "6796394f6a4326b61c7fcf5ab5c0d55181b67d25",
+        "schema_retrieval_url": "https://raw.githubusercontent.com/distribution-system-opt/dsopt-schema/6796394f6a4326b61c7fcf5ab5c0d55181b67d25/schema/bmopf/0.2.0/bmopf.schema.json",
+        "schema_upstream_url": "https://raw.githubusercontent.com/distribution-system-opt/dsopt-schema/6796394f6a4326b61c7fcf5ab5c0d55181b67d25/schema/bmopf/0.2.0/bmopf.schema.json",
+        "schema_id": "https://raw.githubusercontent.com/distribution-system-opt/dsopt-schema/schema-v0.2.0/schema/bmopf/0.2.0/bmopf.schema.json",
+        "schema_status": "proposal",
+        "producer": "powerio",
+        "schema_sha256": "9c9217afe0a62af77506f7d6ce6e0726d03f338f164a1621a7631cb03c638bdc",
+        "producer_version": "0.12.5"
+      },
+      "opendss_ground_references": {
+        "status": "preserved_as_distinct_perfectly_grounded_returns",
+        "by_bus": {
+          "sourcebus": {
+            "physical_neutral_conductor": false,
+            "source_terminal": "5",
+            "target_terminal": "n_ref",
+            "perfectly_grounded": true,
+            "source_node": "0"
+          },
+          "_pio_vsource_source_emf": {
+            "physical_neutral_conductor": false,
+            "source_terminal": "4",
+            "target_terminal": "n_ref",
+            "perfectly_grounded": true,
+            "source_node": "0"
+          }
+        },
+        "knowledge_ids": [
+          "PSK-000002"
+        ]
+      },
+      "powerio_source_mapped_fields": [
+        "kv",
+        "pf",
+        "phases"
+      ],
+      "citation": "Heidarihaei, Geth & Claeys, 2024",
+      "powerio_diagnostic_details": [
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "LineCode.LC1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "READ.DSS.RETAINED_SOURCE_ONLY",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "LineCode.LC5 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "READ.DSS.RETAINED_SOURCE_ONLY",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "LineCode.LC8 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "READ.DSS.RETAINED_SOURCE_ONLY",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "1 `energymeter` object(s) are outside the static circuit profile (schedules, calculation instructions, and output requests are not interpreted); retained for exact same format writing",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "READ.DSS.RETAINED_SOURCE_ONLY",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "load LOAD1: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.VALUE_SUBSTITUTED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "load LOAD2: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.VALUE_SUBSTITUTED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "linecode LC1: class is not represented in BMOPF; dropped from the output",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.RECORD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "linecode LC5: class is not represented in BMOPF; dropped from the output",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.RECORD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "linecode LC8: class is not represented in BMOPF; dropped from the output",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.RECORD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": null,
+          "suggested_action": null,
+          "message": "energymeter substation: class is not represented in BMOPF; dropped from the output",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.RECORD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "voltage source source"
+            ],
+            "count": 1,
+            "field": "basemva"
+          },
+          "suggested_action": null,
+          "message": "voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output",
+          "id": null,
+          "severity": "warning",
+          "target": "voltage source source",
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "line LINE0",
+              "line LINE1",
+              "line LINE2",
+              "line LINE3",
+              "line LINE4",
+              "line LINE5",
+              "line LINE6",
+              "line LINE7",
+              "line LINE8",
+              "line LINE9",
+              "line LINE10",
+              "line LINE11",
+              "line LINE12",
+              "line LINE13",
+              "line LINE14",
+              "line LINE15",
+              "line LINE16",
+              "line LINE17",
+              "line LINE18",
+              "line LINE19",
+              "line LINE20",
+              "line LINE21",
+              "line LINE22",
+              "line LINE23",
+              "line LINE24",
+              "line LINE25",
+              "line LINE26",
+              "line LINE27",
+              "line LINE28",
+              "line LINE29",
+              "line LINE30",
+              "line LINE31",
+              "line LINE32",
+              "line LINE33",
+              "line LINE34",
+              "line LINE35",
+              "line LINE36",
+              "line LINE37",
+              "line LINE38",
+              "line LINE39",
+              "line LINE40",
+              "line LINE41",
+              "line LINE42",
+              "line LINE43",
+              "line LINE44",
+              "line LINE45",
+              "line LINE46",
+              "line LINE47",
+              "line LINE48",
+              "line LINE49",
+              "line LINE50",
+              "line LINE51",
+              "line LINE52",
+              "line LINE53",
+              "line LINE54",
+              "line LINE55",
+              "line LINE56",
+              "line LINE57"
+            ],
+            "count": 58,
+            "field": "dss_flattened_properties"
+          },
+          "suggested_action": null,
+          "message": "`dss_flattened_properties` has no place in the BMOPF schema; dropped from 58 elements",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "line LINE0",
+              "line LINE1",
+              "line LINE2",
+              "line LINE3",
+              "line LINE4",
+              "line LINE5",
+              "line LINE6",
+              "line LINE7",
+              "line LINE8",
+              "line LINE9",
+              "line LINE10",
+              "line LINE11",
+              "line LINE12",
+              "line LINE13",
+              "line LINE14",
+              "line LINE15",
+              "line LINE16",
+              "line LINE17",
+              "line LINE18",
+              "line LINE19",
+              "line LINE20",
+              "line LINE21",
+              "line LINE22",
+              "line LINE23",
+              "line LINE24",
+              "line LINE25",
+              "line LINE26",
+              "line LINE27",
+              "line LINE28",
+              "line LINE29",
+              "line LINE30",
+              "line LINE31",
+              "line LINE32",
+              "line LINE33",
+              "line LINE34",
+              "line LINE35",
+              "line LINE36",
+              "line LINE37",
+              "line LINE38",
+              "line LINE39",
+              "line LINE40",
+              "line LINE41",
+              "line LINE42",
+              "line LINE43",
+              "line LINE44",
+              "line LINE45",
+              "line LINE46",
+              "line LINE47",
+              "line LINE48",
+              "line LINE49",
+              "line LINE50",
+              "line LINE51",
+              "line LINE52",
+              "line LINE53",
+              "line LINE54",
+              "line LINE55",
+              "line LINE56",
+              "line LINE57"
+            ],
+            "count": 58,
+            "field": "dss_source_length"
+          },
+          "suggested_action": null,
+          "message": "`dss_source_length` has no place in the BMOPF schema; dropped from 58 elements",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "line LINE0",
+              "line LINE1",
+              "line LINE2",
+              "line LINE3",
+              "line LINE4",
+              "line LINE5",
+              "line LINE6",
+              "line LINE7",
+              "line LINE8",
+              "line LINE9",
+              "line LINE10",
+              "line LINE11",
+              "line LINE12",
+              "line LINE13",
+              "line LINE14",
+              "line LINE15",
+              "line LINE16",
+              "line LINE17",
+              "line LINE18",
+              "line LINE19",
+              "line LINE20",
+              "line LINE21",
+              "line LINE22",
+              "line LINE23",
+              "line LINE24",
+              "line LINE25",
+              "line LINE26",
+              "line LINE27",
+              "line LINE28",
+              "line LINE29",
+              "line LINE30",
+              "line LINE31",
+              "line LINE32",
+              "line LINE33",
+              "line LINE34",
+              "line LINE35",
+              "line LINE36",
+              "line LINE37",
+              "line LINE38",
+              "line LINE39",
+              "line LINE40",
+              "line LINE41",
+              "line LINE42",
+              "line LINE43",
+              "line LINE44",
+              "line LINE45",
+              "line LINE46",
+              "line LINE47",
+              "line LINE48",
+              "line LINE49",
+              "line LINE50",
+              "line LINE51",
+              "line LINE52",
+              "line LINE53",
+              "line LINE54",
+              "line LINE55",
+              "line LINE56",
+              "line LINE57"
+            ],
+            "count": 58,
+            "field": "dss_source_units"
+          },
+          "suggested_action": null,
+          "message": "`dss_source_units` has no place in the BMOPF schema; dropped from 58 elements",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "line LINE0",
+              "line LINE1",
+              "line LINE2",
+              "line LINE3",
+              "line LINE4",
+              "line LINE5",
+              "line LINE6",
+              "line LINE7",
+              "line LINE8",
+              "line LINE9",
+              "line LINE10",
+              "line LINE11",
+              "line LINE12",
+              "line LINE13",
+              "line LINE14",
+              "line LINE15",
+              "line LINE16",
+              "line LINE17",
+              "line LINE18",
+              "line LINE19",
+              "line LINE20",
+              "line LINE21",
+              "line LINE22",
+              "line LINE23",
+              "line LINE24",
+              "line LINE25",
+              "line LINE26",
+              "line LINE27",
+              "line LINE28",
+              "line LINE29",
+              "line LINE30",
+              "line LINE31",
+              "line LINE32",
+              "line LINE33",
+              "line LINE34",
+              "line LINE35",
+              "line LINE36",
+              "line LINE37",
+              "line LINE38",
+              "line LINE39",
+              "line LINE40",
+              "line LINE41",
+              "line LINE42",
+              "line LINE43",
+              "line LINE44",
+              "line LINE45",
+              "line LINE46",
+              "line LINE47",
+              "line LINE48",
+              "line LINE49",
+              "line LINE50",
+              "line LINE51",
+              "line LINE52",
+              "line LINE53",
+              "line LINE54",
+              "line LINE55",
+              "line LINE56",
+              "line LINE57"
+            ],
+            "count": 58,
+            "field": "dss_switch"
+          },
+          "suggested_action": null,
+          "message": "`dss_switch` has no place in the BMOPF schema; dropped from 58 elements",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "load LOAD1",
+              "load LOAD2"
+            ],
+            "count": 2,
+            "field": "kv"
+          },
+          "suggested_action": null,
+          "message": "`kv` has no place in the BMOPF schema; dropped from 2 elements",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "voltage source source"
+            ],
+            "count": 1,
+            "field": "nominal_phase_kv"
+          },
+          "suggested_action": null,
+          "message": "voltage source source: `nominal_phase_kv` has no place in the BMOPF schema; dropped from the output",
+          "id": null,
+          "severity": "warning",
+          "target": "voltage source source",
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "line LINE0",
+              "line LINE1",
+              "line LINE2",
+              "line LINE3",
+              "line LINE4",
+              "line LINE5",
+              "line LINE6",
+              "line LINE7",
+              "line LINE8",
+              "line LINE9",
+              "line LINE10",
+              "line LINE11",
+              "line LINE12",
+              "line LINE13",
+              "line LINE14",
+              "line LINE15",
+              "line LINE16",
+              "line LINE17",
+              "line LINE18",
+              "line LINE19",
+              "line LINE20",
+              "line LINE21",
+              "line LINE22",
+              "line LINE23",
+              "line LINE24",
+              "line LINE25",
+              "line LINE26",
+              "line LINE27",
+              "line LINE28",
+              "line LINE29",
+              "line LINE30",
+              "line LINE31",
+              "line LINE32",
+              "line LINE33",
+              "line LINE34",
+              "line LINE35",
+              "line LINE36",
+              "line LINE37",
+              "line LINE38",
+              "line LINE39",
+              "line LINE40",
+              "line LINE41",
+              "line LINE42",
+              "line LINE43",
+              "line LINE44",
+              "line LINE45",
+              "line LINE46",
+              "line LINE47",
+              "line LINE48",
+              "line LINE49",
+              "line LINE50",
+              "line LINE51",
+              "line LINE52",
+              "line LINE53",
+              "line LINE54",
+              "line LINE55",
+              "line LINE56",
+              "line LINE57"
+            ],
+            "count": 58,
+            "field": "normamps"
+          },
+          "suggested_action": null,
+          "message": "`normamps` has no place in the BMOPF schema; dropped from 58 elements",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "load LOAD1",
+              "load LOAD2"
+            ],
+            "count": 2,
+            "field": "pf"
+          },
+          "suggested_action": null,
+          "message": "`pf` has no place in the BMOPF schema; dropped from 2 elements",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        },
+        {
+          "details": {
+            "elements": [
+              "load LOAD1",
+              "load LOAD2"
+            ],
+            "count": 2,
+            "field": "phases"
+          },
+          "suggested_action": null,
+          "message": "`phases` has no place in the BMOPF schema; dropped from 2 elements",
+          "id": null,
+          "severity": "warning",
+          "target": null,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "related": [
+          ],
+          "spans": [
+          ]
+        }
+      ],
+      "powerio_diagnostics": [
+        {
+          "source_records": [
+            12,
+            13,
+            14,
+            15,
+            18
+          ],
+          "messages": [
+            "`dss_flattened_properties` has no place in the BMOPF schema; dropped from 58 elements",
+            "`dss_source_length` has no place in the BMOPF schema; dropped from 58 elements",
+            "`dss_source_units` has no place in the BMOPF schema; dropped from 58 elements",
+            "`dss_switch` has no place in the BMOPF schema; dropped from 58 elements",
+            "`normamps` has no place in the BMOPF schema; dropped from 58 elements"
+          ],
+          "elements": [
+            "line line0",
+            "line line1",
+            "line line10",
+            "line line11",
+            "line line12",
+            "line line13",
+            "line line14",
+            "line line15",
+            "line line16",
+            "line line17",
+            "line line18",
+            "line line19",
+            "line line2",
+            "line line20",
+            "line line21",
+            "line line22",
+            "line line23",
+            "line line24",
+            "line line25",
+            "line line26",
+            "line line27",
+            "line line28",
+            "line line29",
+            "line line3",
+            "line line30",
+            "line line31",
+            "line line32",
+            "line line33",
+            "line line34",
+            "line line35",
+            "line line36",
+            "line line37",
+            "line line38",
+            "line line39",
+            "line line4",
+            "line line40",
+            "line line41",
+            "line line42",
+            "line line43",
+            "line line44",
+            "line line45",
+            "line line46",
+            "line line47",
+            "line line48",
+            "line line49",
+            "line line5",
+            "line line50",
+            "line line51",
+            "line line52",
+            "line line53",
+            "line line54",
+            "line line55",
+            "line line56",
+            "line line57",
+            "line line6",
+            "line line7",
+            "line line8",
+            "line line9"
+          ],
+          "message": "5 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 58 elements",
+          "severity": "WARNING",
+          "count": 5,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "attributions": [
+            {
+              "elements_truncated": false,
+              "elements": [
+                "line line0",
+                "line line1",
+                "line line2",
+                "line line3",
+                "line line4",
+                "line line5",
+                "line line6",
+                "line line7",
+                "line line8",
+                "line line9",
+                "line line10",
+                "line line11",
+                "line line12",
+                "line line13",
+                "line line14",
+                "line line15",
+                "line line16",
+                "line line17",
+                "line line18",
+                "line line19",
+                "line line20",
+                "line line21",
+                "line line22",
+                "line line23",
+                "line line24",
+                "line line25",
+                "line line26",
+                "line line27",
+                "line line28",
+                "line line29",
+                "line line30",
+                "line line31",
+                "line line32",
+                "line line33",
+                "line line34",
+                "line line35",
+                "line line36",
+                "line line37",
+                "line line38",
+                "line line39",
+                "line line40",
+                "line line41",
+                "line line42",
+                "line line43",
+                "line line44",
+                "line line45",
+                "line line46",
+                "line line47",
+                "line line48",
+                "line line49",
+                "line line50",
+                "line line51",
+                "line line52",
+                "line line53",
+                "line line54",
+                "line line55",
+                "line line56",
+                "line line57"
+              ],
+              "source_element_count": 58,
+              "source_record": 12,
+              "field": "dss_flattened_properties"
+            },
+            {
+              "elements_truncated": false,
+              "elements": [
+                "line line0",
+                "line line1",
+                "line line2",
+                "line line3",
+                "line line4",
+                "line line5",
+                "line line6",
+                "line line7",
+                "line line8",
+                "line line9",
+                "line line10",
+                "line line11",
+                "line line12",
+                "line line13",
+                "line line14",
+                "line line15",
+                "line line16",
+                "line line17",
+                "line line18",
+                "line line19",
+                "line line20",
+                "line line21",
+                "line line22",
+                "line line23",
+                "line line24",
+                "line line25",
+                "line line26",
+                "line line27",
+                "line line28",
+                "line line29",
+                "line line30",
+                "line line31",
+                "line line32",
+                "line line33",
+                "line line34",
+                "line line35",
+                "line line36",
+                "line line37",
+                "line line38",
+                "line line39",
+                "line line40",
+                "line line41",
+                "line line42",
+                "line line43",
+                "line line44",
+                "line line45",
+                "line line46",
+                "line line47",
+                "line line48",
+                "line line49",
+                "line line50",
+                "line line51",
+                "line line52",
+                "line line53",
+                "line line54",
+                "line line55",
+                "line line56",
+                "line line57"
+              ],
+              "source_element_count": 58,
+              "source_record": 13,
+              "field": "dss_source_length"
+            },
+            {
+              "elements_truncated": false,
+              "elements": [
+                "line line0",
+                "line line1",
+                "line line2",
+                "line line3",
+                "line line4",
+                "line line5",
+                "line line6",
+                "line line7",
+                "line line8",
+                "line line9",
+                "line line10",
+                "line line11",
+                "line line12",
+                "line line13",
+                "line line14",
+                "line line15",
+                "line line16",
+                "line line17",
+                "line line18",
+                "line line19",
+                "line line20",
+                "line line21",
+                "line line22",
+                "line line23",
+                "line line24",
+                "line line25",
+                "line line26",
+                "line line27",
+                "line line28",
+                "line line29",
+                "line line30",
+                "line line31",
+                "line line32",
+                "line line33",
+                "line line34",
+                "line line35",
+                "line line36",
+                "line line37",
+                "line line38",
+                "line line39",
+                "line line40",
+                "line line41",
+                "line line42",
+                "line line43",
+                "line line44",
+                "line line45",
+                "line line46",
+                "line line47",
+                "line line48",
+                "line line49",
+                "line line50",
+                "line line51",
+                "line line52",
+                "line line53",
+                "line line54",
+                "line line55",
+                "line line56",
+                "line line57"
+              ],
+              "source_element_count": 58,
+              "source_record": 14,
+              "field": "dss_source_units"
+            },
+            {
+              "elements_truncated": false,
+              "elements": [
+                "line line0",
+                "line line1",
+                "line line2",
+                "line line3",
+                "line line4",
+                "line line5",
+                "line line6",
+                "line line7",
+                "line line8",
+                "line line9",
+                "line line10",
+                "line line11",
+                "line line12",
+                "line line13",
+                "line line14",
+                "line line15",
+                "line line16",
+                "line line17",
+                "line line18",
+                "line line19",
+                "line line20",
+                "line line21",
+                "line line22",
+                "line line23",
+                "line line24",
+                "line line25",
+                "line line26",
+                "line line27",
+                "line line28",
+                "line line29",
+                "line line30",
+                "line line31",
+                "line line32",
+                "line line33",
+                "line line34",
+                "line line35",
+                "line line36",
+                "line line37",
+                "line line38",
+                "line line39",
+                "line line40",
+                "line line41",
+                "line line42",
+                "line line43",
+                "line line44",
+                "line line45",
+                "line line46",
+                "line line47",
+                "line line48",
+                "line line49",
+                "line line50",
+                "line line51",
+                "line line52",
+                "line line53",
+                "line line54",
+                "line line55",
+                "line line56",
+                "line line57"
+              ],
+              "source_element_count": 58,
+              "source_record": 15,
+              "field": "dss_switch"
+            },
+            {
+              "elements_truncated": false,
+              "elements": [
+                "line line0",
+                "line line1",
+                "line line2",
+                "line line3",
+                "line line4",
+                "line line5",
+                "line line6",
+                "line line7",
+                "line line8",
+                "line line9",
+                "line line10",
+                "line line11",
+                "line line12",
+                "line line13",
+                "line line14",
+                "line line15",
+                "line line16",
+                "line line17",
+                "line line18",
+                "line line19",
+                "line line20",
+                "line line21",
+                "line line22",
+                "line line23",
+                "line line24",
+                "line line25",
+                "line line26",
+                "line line27",
+                "line line28",
+                "line line29",
+                "line line30",
+                "line line31",
+                "line line32",
+                "line line33",
+                "line line34",
+                "line line35",
+                "line line36",
+                "line line37",
+                "line line38",
+                "line line39",
+                "line line40",
+                "line line41",
+                "line line42",
+                "line line43",
+                "line line44",
+                "line line45",
+                "line line46",
+                "line line47",
+                "line line48",
+                "line line49",
+                "line line50",
+                "line line51",
+                "line line52",
+                "line line53",
+                "line line54",
+                "line line55",
+                "line line56",
+                "line line57"
+              ],
+              "source_element_count": 58,
+              "source_record": 18,
+              "field": "normamps"
+            }
+          ],
+          "component_type": "line"
+        },
+        {
+          "source_records": [
+            16,
+            19,
+            20
+          ],
+          "messages": [
+            "`kv` has no place in the BMOPF schema; dropped from 2 elements",
+            "`pf` has no place in the BMOPF schema; dropped from 2 elements",
+            "`phases` has no place in the BMOPF schema; dropped from 2 elements"
+          ],
+          "elements": [
+            "load load1",
+            "load load2"
+          ],
+          "message": "3 occurrences, e.g. `kv` has no place in the BMOPF schema; dropped from 2 elements",
+          "severity": "WARNING",
+          "count": 3,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "attributions": [
+            {
+              "elements_truncated": false,
+              "elements": [
+                "load load1",
+                "load load2"
+              ],
+              "source_element_count": 2,
+              "source_record": 16,
+              "field": "kv"
+            },
+            {
+              "elements_truncated": false,
+              "elements": [
+                "load load1",
+                "load load2"
+              ],
+              "source_element_count": 2,
+              "source_record": 19,
+              "field": "pf"
+            },
+            {
+              "elements_truncated": false,
+              "elements": [
+                "load load1",
+                "load load2"
+              ],
+              "source_element_count": 2,
+              "source_record": 20,
+              "field": "phases"
+            }
+          ],
+          "component_type": "load"
+        },
+        {
+          "component_id": "source",
+          "source_records": [
+            11,
+            17
+          ],
+          "messages": [
+            "voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output",
+            "voltage source source: `nominal_phase_kv` has no place in the BMOPF schema; dropped from the output"
+          ],
+          "elements": [
+            "voltage_source source"
+          ],
+          "message": "2 occurrences, e.g. voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output",
+          "severity": "WARNING",
+          "count": 2,
+          "code": "EMIT.BMOPF.FIELD_DROPPED",
+          "attributions": [
+            {
+              "elements_truncated": false,
+              "elements": [
+                "voltage_source source"
+              ],
+              "source_element_count": 1,
+              "source_record": 11,
+              "field": "basemva"
+            },
+            {
+              "elements_truncated": false,
+              "elements": [
+                "voltage_source source"
+              ],
+              "source_element_count": 1,
+              "source_record": 17,
+              "field": "nominal_phase_kv"
+            }
+          ],
+          "component_type": "voltage_source"
+        },
+        {
+          "source_records": [
+            7,
+            8,
+            9
+          ],
+          "messages": [
+            "linecode LC1: class is not represented in BMOPF; dropped from the output",
+            "linecode LC5: class is not represented in BMOPF; dropped from the output",
+            "linecode LC8: class is not represented in BMOPF; dropped from the output"
+          ],
+          "elements": [
+            "linecode lc1",
+            "linecode lc5",
+            "linecode lc8"
+          ],
+          "message": "3 occurrences, e.g. linecode LC1: class is not represented in BMOPF; dropped from the output",
+          "severity": "WARNING",
+          "count": 3,
+          "code": "EMIT.BMOPF.RECORD_DROPPED",
+          "component_type": "linecode"
+        },
+        {
+          "source_records": [
+            10
+          ],
+          "message": "energymeter substation: class is not represented in BMOPF; dropped from the output",
+          "severity": "WARNING",
+          "count": 1,
+          "code": "EMIT.BMOPF.RECORD_DROPPED",
+          "component_type": "network"
+        },
+        {
+          "source_records": [
+            5,
+            6
+          ],
+          "messages": [
+            "load LOAD1: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law",
+            "load LOAD2: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law"
+          ],
+          "elements": [
+            "load load1",
+            "load load2"
+          ],
+          "message": "2 occurrences, e.g. load LOAD1: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law",
+          "severity": "WARNING",
+          "count": 2,
+          "code": "EMIT.BMOPF.VALUE_SUBSTITUTED",
+          "component_type": "load"
+        },
+        {
+          "source_records": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "messages": [
+            "LineCode.LC1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+            "LineCode.LC5 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+            "LineCode.LC8 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+            "1 `energymeter` object(s) are outside the static circuit profile (schedules, calculation instructions, and output requests are not interpreted); retained for exact same format writing"
+          ],
+          "message": "4 occurrences, e.g. LineCode.LC1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
+          "severity": "WARNING",
+          "count": 4,
+          "code": "READ.DSS.RETAINED_SOURCE_ONLY",
+          "component_type": "network"
         }
       ]
-    }
+    },
+    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
+    "case_study_generator": {
+      "version": "0.12.5",
+      "tool": "powerio"
+    },
+    "created": "2026-12-11T22:45:25Z",
+    "frequency": 50,
+    "license": "CC-BY-4.0",
+    "data_sources": [
+      {
+        "name": "Four-wire low voltage power network dataset (CSIRO)",
+        "format": "OpenDSS",
+        "doi": "10.25919/jaae-vc35"
+      }
+    ]
   },
   "shunt": {
     "grounding": {
@@ -138,36 +3059,6 @@
       "terminal_map": [
         "n"
       ]
-    }
-  },
-  "load": {
-    "load2": {
-      "p_nom": [
-        306
-      ],
-      "q_nom": [
-        100.57733618473213
-      ],
-      "terminal_map": [
-        "b",
-        "n"
-      ],
-      "bus": "58",
-      "configuration": "SINGLE_PHASE"
-    },
-    "load1": {
-      "p_nom": [
-        1968
-      ],
-      "q_nom": [
-        646.8503189920027
-      ],
-      "terminal_map": [
-        "a",
-        "n"
-      ],
-      "bus": "57",
-      "configuration": "SINGLE_PHASE"
     }
   },
   "_simplification_log": [
@@ -836,6 +3727,20 @@
       "element_id": "36"
     },
     {
+      "message": "Merge blocked: intermediate bus sourcebus has non-line elements attached.",
+      "detail": {
+        "lines": [
+          "line0",
+          "_pio_vsource_source_impedance"
+        ]
+      },
+      "severity": "info",
+      "operation": "merge_series_lines",
+      "code": "NON_LINE_ON_BUS",
+      "element_type": "bus",
+      "element_id": "sourcebus"
+    },
+    {
       "message": "Merged line line38 (9.525559999999999 m) into line48 at pass-through bus 48; new length 30.512959999999996 m.",
       "detail": {
         "new_length": 30.512959999999996,
@@ -888,15 +3793,83 @@
       "element_id": "line8"
     }
   ],
+  "load": {
+    "load2": {
+      "v_nom": [
+        230
+      ],
+      "p_nom": [
+        306
+      ],
+      "model": "constant_power",
+      "q_nom": [
+        100.57733618473213
+      ],
+      "terminal_map": [
+        "b",
+        "n"
+      ],
+      "bus": "58",
+      "configuration": "SINGLE_PHASE"
+    },
+    "load1": {
+      "v_nom": [
+        230
+      ],
+      "p_nom": [
+        1968
+      ],
+      "model": "constant_power",
+      "q_nom": [
+        646.8503189920027
+      ],
+      "terminal_map": [
+        "a",
+        "n"
+      ],
+      "bus": "57",
+      "configuration": "SINGLE_PHASE"
+    }
+  },
   "bus": {
+    "36": {
+      "terminal_names": [
+        "a",
+        "b",
+        "c",
+        "n"
+      ]
+    },
+    "sourcebus": {
+      "perfectly_grounded_terminals": [
+        "n_ref"
+      ],
+      "terminal_names": [
+        "a",
+        "b",
+        "c",
+        "n",
+        "n_ref"
+      ]
+    },
     "58": {
       "terminal_names": [
         "a",
         "b",
         "c",
         "n"
+      ]
+    },
+    "_pio_vsource_source_emf": {
+      "perfectly_grounded_terminals": [
+        "n_ref"
       ],
-      "neutral_terminal": "n"
+      "terminal_names": [
+        "a",
+        "b",
+        "c",
+        "n_ref"
+      ]
     },
     "57": {
       "terminal_names": [
@@ -904,8 +3877,7 @@
         "b",
         "c",
         "n"
-      ],
-      "neutral_terminal": "n"
+      ]
     },
     "56": {
       "terminal_names": [
@@ -913,32 +3885,67 @@
         "b",
         "c",
         "n"
-      ],
-      "neutral_terminal": "n"
-    },
-    "36": {
-      "terminal_names": [
-        "a",
-        "b",
-        "c",
-        "n"
-      ],
-      "neutral_terminal": "n"
-    },
-    "sourcebus": {
-      "perfectly_grounded_terminals": [
-        "5"
-      ],
-      "terminal_names": [
-        "a",
-        "b",
-        "c",
-        "n"
-      ],
-      "neutral_terminal": "n"
+      ]
     }
   },
   "linecode": {
+    "_pio_vsource_source_impedance": {
+      "X_series_2_3": -1.5686200678180814e-5,
+      "R_series_1_3": 5.949532365790109e-5,
+      "R_series_1_2": 5.949532365790109e-5,
+      "R_series_2_2": 0.0006420118386135532,
+      "G_to_1_3": 0,
+      "G_from_2_2": 0,
+      "B_from_3_3": 0,
+      "G_to_2_1": 0,
+      "B_from_2_2": 0,
+      "B_from_3_2": 0,
+      "G_from_1_3": 0,
+      "B_from_1_2": 0,
+      "B_from_3_1": 0,
+      "X_series_2_1": -1.5686200678180814e-5,
+      "B_from_1_3": 0,
+      "B_from_1_1": 0,
+      "B_to_2_3": 0,
+      "G_to_3_3": 0,
+      "R_series_2_1": 5.949532365790109e-5,
+      "R_series_3_1": 5.949532365790109e-5,
+      "G_from_3_3": 0,
+      "X_series_3_3": 0.002314379859144428,
+      "G_to_2_3": 0,
+      "B_to_1_2": 0,
+      "B_to_2_1": 0,
+      "B_to_2_2": 0,
+      "G_from_3_1": 0,
+      "B_from_2_1": 0,
+      "R_series_1_1": 0.0006420118386135532,
+      "G_to_3_1": 0,
+      "G_from_3_2": 0,
+      "B_to_1_1": 0,
+      "X_series_2_2": 0.002314379859144428,
+      "G_to_2_2": 0,
+      "G_to_3_2": 0,
+      "X_series_1_2": -1.5686200678180814e-5,
+      "R_series_3_2": 5.949532365790109e-5,
+      "B_from_2_3": 0,
+      "G_from_1_1": 0,
+      "G_to_1_2": 0,
+      "X_series_1_3": -1.5686200678180814e-5,
+      "G_from_2_3": 0,
+      "R_series_3_3": 0.0006420118386135532,
+      "B_to_3_2": 0,
+      "X_series_3_2": -1.5686200678180814e-5,
+      "B_to_1_3": 0,
+      "source": "OpenDSS Vsource.source Thevenin impedance",
+      "R_series_2_3": 5.949532365790109e-5,
+      "G_from_1_2": 0,
+      "X_series_1_1": 0.002314379859144428,
+      "G_to_1_1": 0,
+      "B_to_3_1": 0,
+      "B_to_3_3": 0,
+      "G_from_2_1": 0,
+      "X_series_3_1": -1.5686200678180814e-5
+    },
     "lc8": {
       "X_series_2_3": 5.543006747007207e-5,
       "R_series_1_3": 0.00015199066219448172,
@@ -972,7 +3979,7 @@
       "G_from_3_3": 0,
       "G_from_3_4": 0,
       "X_series_4_3": 5.543006747007207e-5,
-      "X_series_3_3": 0.00011602806747007211,
+      "X_series_3_3": 0.0001160280674700721,
       "G_to_2_3": 0,
       "G_from_4_2": 0,
       "B_to_1_2": 0,
@@ -984,12 +3991,12 @@
       "R_series_4_3": 0.00015199066219448172,
       "R_series_1_1": 0.0002586466621944817,
       "G_to_1_4": 0,
-      "X_series_4_4": 0.00011602806747007211,
+      "X_series_4_4": 0.0001160280674700721,
       "G_to_3_1": 0,
       "G_from_3_2": 0,
       "G_to_3_4": 0,
       "B_to_1_1": 0,
-      "X_series_2_2": 0.00011602806747007211,
+      "X_series_2_2": 0.0001160280674700721,
       "G_to_2_2": 0,
       "G_to_3_2": 0,
       "X_series_1_2": 5.543006747007207e-5,
@@ -1020,11 +4027,12 @@
       "B_from_4_3": 0,
       "B_to_2_4": 0,
       "G_from_1_4": 0,
+      "source": "OpenDSS LineCode.LC8 effective snapshot, first fetched by Line.LINE36",
       "R_series_2_3": 0.00015199066219448172,
       "G_from_1_2": 0,
       "B_to_4_2": 0,
       "R_series_1_4": 0.00015199066219448172,
-      "X_series_1_1": 0.00011602806747007211,
+      "X_series_1_1": 0.0001160280674700721,
       "G_to_1_1": 0,
       "B_to_1_4": 0,
       "B_to_3_1": 0,
@@ -1034,12 +4042,6 @@
       "G_to_4_4": 0,
       "R_series_4_1": 0.00015199066219448172,
       "X_series_4_1": 5.543006747007207e-5,
-      "i_max": [
-        600,
-        600,
-        600,
-        600
-      ],
       "G_from_2_1": 0,
       "X_series_3_1": 3.3463067470072106e-5
     },
@@ -1062,7 +4064,7 @@
       "B_from_1_2": 0,
       "B_from_3_1": 0,
       "B_to_3_4": 0,
-      "X_series_3_4": 0.0007014021531485136,
+      "X_series_3_4": 0.0007014021531485135,
       "X_series_2_1": 0.0007013971531485135,
       "B_from_1_3": 0,
       "B_from_1_1": 0,
@@ -1075,7 +4077,7 @@
       "R_series_3_1": 0.0001960530575502449,
       "G_from_3_3": 0,
       "G_from_3_4": 0,
-      "X_series_4_3": 0.0007014021531485136,
+      "X_series_4_3": 0.0007014021531485135,
       "X_series_3_3": 0.0007813721531485135,
       "G_to_2_3": 0,
       "G_from_4_2": 0,
@@ -1124,6 +4126,7 @@
       "B_from_4_3": 0,
       "B_to_2_4": 0,
       "G_from_1_4": 0,
+      "source": "OpenDSS LineCode.LC1 effective snapshot, first fetched by Line.LINE56",
       "R_series_2_3": 0.0001962160575502449,
       "G_from_1_2": 0,
       "B_to_4_2": 0,
@@ -1138,12 +4141,6 @@
       "G_to_4_4": 0,
       "R_series_4_1": 0.0001962290575502449,
       "X_series_4_1": 0.0007014261531485134,
-      "i_max": [
-        600,
-        600,
-        600,
-        600
-      ],
       "G_from_2_1": 0,
       "X_series_3_1": 0.0006774311531485134
     },
@@ -1152,7 +4149,7 @@
       "R_series_1_3": 0.00059085046100395,
       "B_from_4_2": 0,
       "R_series_1_2": 0.00059603846100395,
-      "R_series_2_4": 0.00059084946100395,
+      "R_series_2_4": 0.0005908494610039499,
       "B_to_4_1": 0,
       "R_series_2_2": 0.0007559004610039501,
       "G_to_1_3": 0,
@@ -1187,7 +4184,7 @@
       "B_to_2_1": 0,
       "B_to_2_2": 0,
       "G_from_3_1": 0,
-      "R_series_4_2": 0.00059084946100395,
+      "R_series_4_2": 0.0005908494610039499,
       "B_from_2_1": 0,
       "R_series_4_3": 0.0005960444610039501,
       "R_series_1_1": 0.0007558994610039501,
@@ -1228,11 +4225,12 @@
       "B_from_4_3": 0,
       "B_to_2_4": 0,
       "G_from_1_4": 0,
+      "source": "OpenDSS LineCode.LC5 effective snapshot, first fetched by Line.LINE0",
       "R_series_2_3": 0.00059604146100395,
       "G_from_1_2": 0,
       "B_to_4_2": 0,
       "R_series_1_4": 0.00059604046100395,
-      "X_series_1_1": 0.00039846989035248356,
+      "X_series_1_1": 0.0003984698903524835,
       "G_to_1_1": 0,
       "B_to_1_4": 0,
       "B_to_3_1": 0,
@@ -1242,12 +4240,6 @@
       "G_to_4_4": 0,
       "R_series_4_1": 0.00059604046100395,
       "X_series_4_1": 0.0003320488903524835,
-      "i_max": [
-        600,
-        600,
-        600,
-        600
-      ],
       "G_from_2_1": 0,
       "X_series_3_1": 0.00030294389035248354
     }

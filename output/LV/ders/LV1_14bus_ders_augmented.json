@@ -313,7 +313,6 @@
             "cost": [
                 1,
                 1,
-                1,
                 1
             ],
             "_pmd": {
@@ -616,6 +615,12 @@
             "code": "W.MIGRATE.DATASET_SCHEMA",
             "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): meta.$schema https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json -> canonical draft URI; meta.generator -> meta.case_study_generator."
           }
+        ],
+        "conversion_repairs": [
+          {
+            "kind": "ders_inverter_as_ibr",
+            "description": "Top-level 'inverter' table renamed to 'ibr' so the two PV units are modelled (BMOPFTools does not read 'inverter'); voltage_source.cost reduced to one entry per phase."
+          }
         ]
       }
     },
@@ -781,7 +786,7 @@
             }
         }
     },
-    "inverter": {
+    "ibr": {
         "pv_b2656": {
             "p_avail": 6800,
             "s_max": [

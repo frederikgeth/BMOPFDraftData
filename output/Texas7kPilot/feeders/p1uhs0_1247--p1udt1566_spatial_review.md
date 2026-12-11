@@ -1,7 +1,7 @@
 # Geospatial review: Texas7k p1uhs0_1247--p1udt1566 extracted nominal snapshot
 
 **Case:** `p1uhs0_1247--p1udt1566.bmopf.json`  
-**Coordinate frame:** EPSG:4326 from `meta.provenance.bus_coordinates.coordinate_space` ("geographic longitude/latitude in degrees"); applied for this review only (not declared in `meta`)  
+**Coordinate frame:** declared in `meta.crs` (EPSG:4326)  
 **Buses with coordinates:** 6004 of 6004  
 **Extent (longitude, latitude fields):** [-100.499977, -100.471667] × [28.699229, 28.754928]  
 **Map evidence:** [`p1uhs0_1247--p1udt1566_spatial_review.geojson`](p1uhs0_1247--p1udt1566_spatial_review.geojson)

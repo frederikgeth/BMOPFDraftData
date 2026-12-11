@@ -911,6 +911,7 @@
   },
   "name": "DSuite_SPD_Rural",
   "meta": {
+    "crs": {"type": "cartesian", "name": "dsuite_local_grid", "units": "km"},
     "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
     "created": "2026-07-01T03:27:44Z",
     "license": "CC-BY-4.0",
@@ -1786,7 +1787,7 @@
   ],
   "bus": {
     "11056295": {
-      "latitude": -0.00739,
+      "y": -0.00739,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1796,20 +1797,20 @@
         "c",
         "n"
       ],
-      "longitude": -0.0191,
+      "x": -0.0191,
       "neutral_terminal": "n"
     },
     "14522892": {
-      "latitude": -0.00799,
+      "y": -0.00799,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.00488
+      "x": 0.00488
     },
     "9089776": {
-      "latitude": 9.6e-5,
+      "y": 9.6e-5,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1819,20 +1820,20 @@
         "c",
         "n"
       ],
-      "longitude": 0,
+      "x": 0,
       "neutral_terminal": "n"
     },
     "13226998": {
-      "latitude": -0.0113,
+      "y": -0.0113,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": -0.0159
+      "x": -0.0159
     },
     "10637594": {
-      "latitude": -0.00989,
+      "y": -0.00989,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1842,7 +1843,7 @@
         "c",
         "n"
       ],
-      "longitude": 0.0139,
+      "x": 0.0139,
       "neutral_terminal": "n"
     },
     "sourcebusz": {
@@ -1853,7 +1854,7 @@
       ]
     },
     "11056946": {
-      "latitude": -0.0108,
+      "y": -0.0108,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1863,11 +1864,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.00323,
+      "x": 0.00323,
       "neutral_terminal": "n"
     },
     "13212201": {
-      "latitude": -0.00473,
+      "y": -0.00473,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1877,20 +1878,20 @@
         "c",
         "n"
       ],
-      "longitude": 0.0307,
+      "x": 0.0307,
       "neutral_terminal": "n"
     },
     "14522883": {
-      "latitude": -0.006,
+      "y": -0.006,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.00467
+      "x": 0.00467
     },
     "12219819": {
-      "latitude": -0.0144,
+      "y": -0.0144,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1900,11 +1901,11 @@
         "c",
         "n"
       ],
-      "longitude": -0.0244,
+      "x": -0.0244,
       "neutral_terminal": "n"
     },
     "11089750": {
-      "latitude": -0.00643,
+      "y": -0.00643,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1914,11 +1915,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.0258,
+      "x": 0.0258,
       "neutral_terminal": "n"
     },
     "13221537": {
-      "latitude": -0.00842,
+      "y": -0.00842,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1928,29 +1929,29 @@
         "c",
         "n"
       ],
-      "longitude": -0.00892,
+      "x": -0.00892,
       "neutral_terminal": "n"
     },
     "13215643": {
-      "latitude": -0.0134,
+      "y": -0.0134,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": -0.000536
+      "x": -0.000536
     },
     "13221574": {
-      "latitude": -0.00542,
+      "y": -0.00542,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.0347
+      "x": 0.0347
     },
     "12004807": {
-      "latitude": -0.00118,
+      "y": -0.00118,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1960,11 +1961,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.0021,
+      "x": 0.0021,
       "neutral_terminal": "n"
     },
     "13284933": {
-      "latitude": -0.00403,
+      "y": -0.00403,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1974,11 +1975,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.0423,
+      "x": 0.0423,
       "neutral_terminal": "n"
     },
     "17439336": {
-      "latitude": 9.6e-5,
+      "y": 9.6e-5,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -1988,20 +1989,20 @@
         "c",
         "n"
       ],
-      "longitude": 0.000137,
+      "x": 0.000137,
       "neutral_terminal": "n"
     },
     "13353837": {
-      "latitude": -0.00437,
+      "y": -0.00437,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.0138
+      "x": 0.0138
     },
     "11834427": {
-      "latitude": -0.000216,
+      "y": -0.000216,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2011,11 +2012,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.0204,
+      "x": 0.0204,
       "neutral_terminal": "n"
     },
     "10987351": {
-      "latitude": -0.00921,
+      "y": -0.00921,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2025,20 +2026,20 @@
         "c",
         "n"
       ],
-      "longitude": 0.00712,
+      "x": 0.00712,
       "neutral_terminal": "n"
     },
     "14499306": {
-      "latitude": -0.00989,
+      "y": -0.00989,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.00209
+      "x": 0.00209
     },
     "12491308": {
-      "latitude": -0.00199,
+      "y": -0.00199,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2048,11 +2049,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.0136,
+      "x": 0.0136,
       "neutral_terminal": "n"
     },
     "12447746": {
-      "latitude": -0.00197,
+      "y": -0.00197,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2062,20 +2063,20 @@
         "c",
         "n"
       ],
-      "longitude": -0.00417,
+      "x": -0.00417,
       "neutral_terminal": "n"
     },
     "13226996": {
-      "latitude": -0.00744,
+      "y": -0.00744,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": -0.0172
+      "x": -0.0172
     },
     "10960343": {
-      "latitude": -0.00405,
+      "y": -0.00405,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2085,74 +2086,74 @@
         "c",
         "n"
       ],
-      "longitude": 0.0314,
+      "x": 0.0314,
       "neutral_terminal": "n"
     },
     "17439335": {
-      "latitude": 0,
+      "y": 0,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0
+      "x": 0
     },
     "17439334": {
-      "latitude": 7.2e-5,
+      "y": 7.2e-5,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": -0.00011
+      "x": -0.00011
     },
     "13221607": {
-      "latitude": -0.00641,
+      "y": -0.00641,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.0422
+      "x": 0.0422
     },
     "13221541": {
-      "latitude": -2.4e-5,
+      "y": -2.4e-5,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.00323
+      "x": 0.00323
     },
     "14522911": {
-      "latitude": -0.00571,
+      "y": -0.00571,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.00406
+      "x": 0.00406
     },
     "16078809": {
-      "latitude": -0.00444,
+      "y": -0.00444,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.0133
+      "x": 0.0133
     },
     "13221539": {
-      "latitude": -0.00684,
+      "y": -0.00684,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": -0.00419
+      "x": -0.00419
     },
     "12295316": {
-      "latitude": -0.00703,
+      "y": -0.00703,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2162,29 +2163,29 @@
         "c",
         "n"
       ],
-      "longitude": 0.0455,
+      "x": 0.0455,
       "neutral_terminal": "n"
     },
     "14522881": {
-      "latitude": -0.00557,
+      "y": -0.00557,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.0344
+      "x": 0.0344
     },
     "9461181": {
-      "latitude": 4.8e-5,
+      "y": 4.8e-5,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0
+      "x": 0
     },
     "11526642": {
-      "latitude": -0.00269,
+      "y": -0.00269,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2194,38 +2195,38 @@
         "c",
         "n"
       ],
-      "longitude": 0.0394,
+      "x": 0.0394,
       "neutral_terminal": "n"
     },
     "13221578": {
-      "latitude": 7.2e-5,
+      "y": 7.2e-5,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.00197
+      "x": 0.00197
     },
     "17439337": {
-      "latitude": -0.00501,
+      "y": -0.00501,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.0129
+      "x": 0.0129
     },
     "13353838": {
-      "latitude": -0.00444,
+      "y": -0.00444,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.0136
+      "x": 0.0136
     },
     "10952569": {
-      "latitude": -0.00621,
+      "y": -0.00621,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2235,11 +2236,11 @@
         "c",
         "n"
       ],
-      "longitude": -0.0167,
+      "x": -0.0167,
       "neutral_terminal": "n"
     },
     "11434169": {
-      "latitude": -0.00873,
+      "y": -0.00873,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2249,11 +2250,11 @@
         "c",
         "n"
       ],
-      "longitude": -0.021,
+      "x": -0.021,
       "neutral_terminal": "n"
     },
     "11754850": {
-      "latitude": -0.00499,
+      "y": -0.00499,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2263,11 +2264,11 @@
         "c",
         "n"
       ],
-      "longitude": -0.0136,
+      "x": -0.0136,
       "neutral_terminal": "n"
     },
     "12121550": {
-      "latitude": -0.0139,
+      "y": -0.0139,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2277,11 +2278,11 @@
         "c",
         "n"
       ],
-      "longitude": -0.00033,
+      "x": -0.00033,
       "neutral_terminal": "n"
     },
     "10952568": {
-      "latitude": -0.00264,
+      "y": -0.00264,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2291,11 +2292,11 @@
         "c",
         "n"
       ],
-      "longitude": -0.00703,
+      "x": -0.00703,
       "neutral_terminal": "n"
     },
     "10983375": {
-      "latitude": -0.000816,
+      "y": -0.000816,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2305,29 +2306,29 @@
         "c",
         "n"
       ],
-      "longitude": 0.0255,
+      "x": 0.0255,
       "neutral_terminal": "n"
     },
     "13221540": {
-      "latitude": -0.00149,
+      "y": -0.00149,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": -0.00212
+      "x": -0.00212
     },
     "13215642": {
-      "latitude": -0.00749,
+      "y": -0.00749,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.00487
+      "x": 0.00487
     },
     "10952551": {
-      "latitude": -0.000984,
+      "y": -0.000984,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2337,11 +2338,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.00733,
+      "x": 0.00733,
       "neutral_terminal": "n"
     },
     "14522889": {
-      "latitude": -0.00593,
+      "y": -0.00593,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2351,11 +2352,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.00418,
+      "x": 0.00418,
       "neutral_terminal": "n"
     },
     "11022643": {
-      "latitude": -0.00809,
+      "y": -0.00809,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2365,11 +2366,11 @@
         "c",
         "n"
       ],
-      "longitude": 0.0467,
+      "x": 0.0467,
       "neutral_terminal": "n"
     },
     "12298311": {
-      "latitude": -0.00216,
+      "y": -0.00216,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2379,26 +2380,26 @@
         "c",
         "n"
       ],
-      "longitude": -0.00224,
+      "x": -0.00224,
       "neutral_terminal": "n"
     },
     "14522887": {
-      "latitude": -0.00168,
+      "y": -0.00168,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": -0.00418
+      "x": -0.00418
     },
     "14499302": {
-      "latitude": -0.00319,
+      "y": -0.00319,
       "terminal_names": [
         "a",
         "b",
         "c"
       ],
-      "longitude": 0.0249
+      "x": 0.0249
     },
     "sourcebus": {
       "perfectly_grounded_terminals": [
@@ -2413,7 +2414,7 @@
       "neutral_terminal": "n"
     },
     "10987352": {
-      "latitude": -0.00379,
+      "y": -0.00379,
       "perfectly_grounded_terminals": [
         "n"
       ],
@@ -2423,7 +2424,7 @@
         "c",
         "n"
       ],
-      "longitude": -0.01,
+      "x": -0.01,
       "neutral_terminal": "n"
     }
   },
@@ -6332,5 +6333,6 @@
       "G_from_2_1": 0,
       "X_series_3_1": 0
     }
-  }
+  },
+  "extras": {"geojson":{"type":"FeatureCollection","powerio_geo":{"kind":"source","space":"projected"},"features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0139,-0.00989]},"properties":{"id":"10637594","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00733,-0.000984]},"properties":{"id":"10952551","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00703,-0.00264]},"properties":{"id":"10952568","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0167,-0.00621]},"properties":{"id":"10952569","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0314,-0.00405]},"properties":{"id":"10960343","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0255,-0.000816]},"properties":{"id":"10983375","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00712,-0.00921]},"properties":{"id":"10987351","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.01,-0.00379]},"properties":{"id":"10987352","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0467,-0.00809]},"properties":{"id":"11022643","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0191,-0.00739]},"properties":{"id":"11056295","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00323,-0.0108]},"properties":{"id":"11056946","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0258,-0.00643]},"properties":{"id":"11089750","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.021,-0.00873]},"properties":{"id":"11434169","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0394,-0.00269]},"properties":{"id":"11526642","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0136,-0.00499]},"properties":{"id":"11754850","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0204,-0.000216]},"properties":{"id":"11834427","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0021,-0.00118]},"properties":{"id":"12004807","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00033,-0.0139]},"properties":{"id":"12121550","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0244,-0.0144]},"properties":{"id":"12219819","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0455,-0.00703]},"properties":{"id":"12295316","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00224,-0.00216]},"properties":{"id":"12298311","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00417,-0.00197]},"properties":{"id":"12447746","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0136,-0.00199]},"properties":{"id":"12491308","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0307,-0.00473]},"properties":{"id":"13212201","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00487,-0.00749]},"properties":{"id":"13215642","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.000536,-0.0134]},"properties":{"id":"13215643","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00892,-0.00842]},"properties":{"id":"13221537","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00419,-0.00684]},"properties":{"id":"13221539","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00212,-0.00149]},"properties":{"id":"13221540","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00323,-2.4e-05]},"properties":{"id":"13221541","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0347,-0.00542]},"properties":{"id":"13221574","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00197,7.2e-05]},"properties":{"id":"13221578","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0422,-0.00641]},"properties":{"id":"13221607","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0172,-0.00744]},"properties":{"id":"13226996","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.0159,-0.0113]},"properties":{"id":"13226998","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0423,-0.00403]},"properties":{"id":"13284933","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0138,-0.00437]},"properties":{"id":"13353837","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0136,-0.00444]},"properties":{"id":"13353838","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0249,-0.00319]},"properties":{"id":"14499302","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00209,-0.00989]},"properties":{"id":"14499306","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0344,-0.00557]},"properties":{"id":"14522881","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00467,-0.006]},"properties":{"id":"14522883","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00418,-0.00168]},"properties":{"id":"14522887","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00418,-0.00593]},"properties":{"id":"14522889","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00488,-0.00799]},"properties":{"id":"14522892","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.00406,-0.00571]},"properties":{"id":"14522911","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0133,-0.00444]},"properties":{"id":"16078809","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[-0.00011,7.2e-05]},"properties":{"id":"17439334","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0,0]},"properties":{"id":"17439335","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.000137,9.6e-05]},"properties":{"id":"17439336","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0.0129,-0.00501]},"properties":{"id":"17439337","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0,9.6e-05]},"properties":{"id":"9089776","kind":"bus"}},{"type":"Feature","geometry":{"type":"Point","coordinates":[0,4.8e-05]},"properties":{"id":"9461181","kind":"bus"}}]}}
 }

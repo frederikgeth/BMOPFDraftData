@@ -1,15 +1,15 @@
 # Simplification log: Network_14 / Feeder_5
 
-**Generated:** 2026-07-01 13:27:51  
-**Buses:** 145 → 47 (−98)  
-**Lines:** 144 → 46 (−98)  
-**Operations:** 98
+**Generated:** 2026-12-12 08:44:23  
+**Buses:** 146 → 48 (−98)  
+**Lines:** 145 → 47 (−98)  
+**Operations:** 99
 
 ## Summary by operation
 
 | Operation | Count |
 |-----------|------:|
-| `merge_series_lines` | 50 |
+| `merge_series_lines` | 51 |
 | `remove_dangling_lines` | 48 |
 
 ## Operation log
@@ -111,7 +111,8 @@
 | 93 | `merge_series_lines` | line `line45` | Merged line line31 (0.160322 m) into line45 at pass-through bus 36; new length 10.655897 m. |
 | 94 | `merge_series_lines` | line `line75` | Merged line line65 (15.74726 m) into line75 at pass-through bus 66; new length 35.030860000000004 m. |
 | 95 | `merge_series_lines` | line `line75` | Merged line line81 (15.911930000000002 m) into line75 at pass-through bus 76; new length 50.94279 m. |
-| 96 | `merge_series_lines` | line `line75` | Merged line line45 (10.655897 m) into line75 at pass-through bus 48; new length 61.598687 m. |
-| 97 | `merge_series_lines` | line `line15` | Merged line line27 (3.181543 m) into line15 at pass-through bus 18; new length 5.008008 m. |
-| 98 | `merge_series_lines` | line `line75` | Merged line line15 (5.008008 m) into line75 at pass-through bus 30; new length 66.606695 m. |
+| 96 | `merge_series_lines` | bus `sourcebus` | Merge blocked: intermediate bus sourcebus has non-line elements attached. |
+| 97 | `merge_series_lines` | line `line75` | Merged line line45 (10.655897 m) into line75 at pass-through bus 48; new length 61.598687 m. |
+| 98 | `merge_series_lines` | line `line15` | Merged line line27 (3.181543 m) into line15 at pass-through bus 18; new length 5.008008 m. |
+| 99 | `merge_series_lines` | line `line75` | Merged line line15 (5.008008 m) into line75 at pass-through bus 30; new length 66.606695 m. |
 

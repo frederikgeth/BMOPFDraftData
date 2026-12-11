@@ -1,13 +1,14 @@
-# Network graph  (8 buses)
+# Network graph  (9 buses)
 
-sourcebus (SRC)
-└── 77
-    ├── 172
-    │   └── 214 (L3)
-    └── 85
-        └── 164
-            ├── 169 (L1)
-            └── 170 (L2)
+_pio_vsource_source_emf (SRC)
+└── sourcebus
+    └── 77
+        ├── 172
+        │   └── 214 (L3)
+        └── 85
+            └── 164
+                ├── 169 (L1)
+                └── 170 (L2)
 
 Loads (3 total):
   L1 = load1              1.97 kW  SINGLE_PHASE  terminals: a,n

@@ -1,7 +1,7 @@
 # BMOPF Network Summary: 76_MVFeeder1974
 
-**Generated:** 2026-12-12 07:26:07  
-**Findings:** 0 errors · 4 warnings · 15 info  
+**Generated:** 2026-12-12 08:55:59  
+**Findings:** 0 errors · 4 warnings · 17 info  
 **Convention:** MV_11.8kV: 3-wire; LV_236V: 4-wire; 28 grounding point(s); symmetric π-only line model
 
 ---
@@ -115,48 +115,47 @@ inapplicable: No switch records.
 
 Bus coordinates: 924/924 complete longitude/latitude pairs; 0 buses with x/y fields; 0 partial, 0 invalid, 0 outside WGS84 numeric ranges.
 
-**Coordinate reference:** unspecified. Coordinate system is not confirmed as WGS84. Longitude/latitude fields may contain arbitrary x/y; bus meter distances remain indeterminate.
+**Coordinate reference:** declared_wgs84. Network metadata declares a geographic longitude/latitude frame (WGS84); meter distances use valid longitude/latitude pairs only.
 
-Coordinate semantics: frame `nothing`, units `nothing`; 0 metric-eligible buses; 0 with reported accuracy.
+Coordinate semantics: frame `WGS84`, units `degrees`; 924 metric-eligible buses; 0 with reported accuracy.
 
-- `unavailable_network_frame`: 924 buses
 
-**Proximity:** indeterminate (no_eligible_coordinates); radius 1.0 m; unassessed near bus pairs; unassessed clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
-
-Partial observations: 0 near pairs; 0 candidate location pairs checked. Totals are unavailable.
+**Proximity:** assessed (completed); radius 1.0 m; 6 near bus pairs; 6 clusters. Proximity does not establish electrical connectivity or duplicate assets. A cluster is a chain of radius links; its diameter can exceed the radius. Reported accuracy does not change the search radius or certify an error bound.
 
 <details>
 <summary>Proximity inventory — no connectivity claim</summary>
 
+- `76_LVBus0104406` ↔ `76_LVBus0104391`: 0.8945 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `76_LVBus0104567` ↔ `76_LVBus0104545`: 0.8772 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `76_LVBus0104653` ↔ `76_LVBus0104632`: 0.8366 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `76_LVBus0104675` ↔ `76_LVBus0104672`: 0.8992 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `76_LVBus0104779` ↔ `76_LVBus0104771`: 0.9973 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
+- `76_LVBus0105140` ↔ `76_LVBus0104685`: 0.9736 m; accuracy_unreported for these representatives; 1 bus pairs at these locations.
 
 </details>
 
-> **Coordinate coverage:** 0 of 924 buses (0.0%) eligible for metric checks; **924 not eligible** for bus-distance checks.
+> **Coordinate coverage:** 924 of 924 buses (100.0%) eligible for metric checks; **0 not eligible** for bus-distance checks.
 >
-> Frame: unspecified. Reported coordinate accuracy: 0 of 924 buses.
+> Frame: declared\_wgs84. Reported coordinate accuracy: 0 of 924 buses.
 >
 > Queue completeness covers applicable checks within search and capture limits. It does not cover excluded bus geometry or establish model correctness.
 
-Coordinate issue counts (may overlap): unavailable network frame: 924.
-
-**Cleanup review:** indeterminate (incomplete_scan_or_capture); 0 captured items in 0 exact review locations. Queue complete within scope: false.
+**Cleanup review:** assessed (completed_within_declared_scope); 6 captured items in 6 exact review locations. Queue complete within scope: true.
 
 Reviewer dispositions are assertions with provenance, not validation or repairs. Resolved items remain visible. Unknown frames never become map coordinates.
 
-- Coverage `branch_spans`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
-- Coverage `nearby_topology`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `route_defects`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_endpoints`: inapplicable (no_routes); 0/0 observed candidates captured.
 - Coverage `route_overlaps`: inapplicable (no_routes); 0/0 observed candidates captured.
-- Coverage `series_paths`: indeterminate (no_eligible_coordinates); 0/0 observed candidates captured.
 - Coverage `source_intervals`: inapplicable (no_explicit_source_intervals); 0/0 observed candidates captured.
 
+- Disposition `unreviewed`: 6
 
 Priority is an inspection order, not error probability. Impact counts refer only to identified subjects and directly attached loads.
 
 | Automated evidence category | Captured observations |
 | --- | ---: |
-| context only | 0 |
+| context only | 6 |
 | needs information | 0 |
 | review candidate | 0 |
 | data inconsistency | 0 |
@@ -176,7 +175,157 @@ Showing 0 of 0 attention observations; JSON retains all captured items.
 <summary>Contextual observations — overlap alone is not an issue</summary>
 
 
-Showing 0 of 0 context observations; JSON retains all captured items.
+**Review location: 1.088806479122789, 44.09997111697939 degrees in WGS84**
+
+<a id="spatial-item-2d63ca4ebae4a980013853275f9e091890eccf153101fd423a5cab46bf8c5cf2"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:76\_LVBus0104771, bus:76\_LVBus0104779.
+
+  Evidence: separation 0.9973 m; voltage relation: same; 76\_LVBus0104779: LV\_236V, 76\_LVBus0104771: LV\_236V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 76\_LVBus0104771: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 76\_LVBus0104779: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-5b568dfdc62516bfdc54b8dc327eb99bea6297de4b7b98ac0b0fb51bf7e12205`.
+
+
+**Review location: 1.09548079059131, 44.104516272248006 degrees in WGS84**
+
+<a id="spatial-item-5ff8c5528f4cc0faae17bf91fc08e04351b47f2d76f3897f6877723f31914133"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:76\_LVBus0104685, bus:76\_LVBus0105140.
+
+  Evidence: separation 0.9736 m; voltage relation: same; 76\_LVBus0105140: LV\_236V, 76\_LVBus0104685: LV\_236V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 76\_LVBus0104685: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 76\_LVBus0105140: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-69ef97fa776771d1551148a44008c84c0209b814a26539467fb07b94a835ddfe`.
+
+
+**Review location: 1.090640929005793, 44.10426301870347 degrees in WGS84**
+
+<a id="spatial-item-8ade7bb618b137028b8eddc30102304e498b70bf66db6120f4f831541d04f90c"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:76\_LVBus0104632, bus:76\_LVBus0104653.
+
+  Evidence: separation 0.8366 m; voltage relation: same; 76\_LVBus0104653: LV\_236V, 76\_LVBus0104632: LV\_236V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 76\_LVBus0104632: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 76\_LVBus0104653: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-7aa22d994aa44607b67d4175af52fc41eada678e061b6402e09a1f1b8d37cdc7`.
+
+
+**Review location: 1.093725065816458, 44.09904524574175 degrees in WGS84**
+
+<a id="spatial-item-1d55a668ae78265e51d2eb3e30f0e64b1203cefd1bc2c2384a5646372d510f98"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:76\_LVBus0104391, bus:76\_LVBus0104406.
+
+  Evidence: separation 0.8945 m; voltage relation: same; 76\_LVBus0104406: LV\_236V, 76\_LVBus0104391: LV\_236V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 76\_LVBus0104391: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 76\_LVBus0104406: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-8a9d4f60c72be7e5dbf72fc400773e4db17459e6048dfe919b2ce8bae34300dc`.
+
+
+**Review location: 1.09065250386243, 44.10424742361446 degrees in WGS84**
+
+<a id="spatial-item-b2da450d332f91927bd13579607348d5c6ab371c1a309d47fa9a433a9dc11b83"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:76\_LVBus0104672, bus:76\_LVBus0104675.
+
+  Evidence: separation 0.8992 m; voltage relation: same; 76\_LVBus0104675: LV\_236V, 76\_LVBus0104672: LV\_236V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 76\_LVBus0104672: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 76\_LVBus0104675: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-914dd2122f06bfb5d9af2c56310ae94416997ec59c6de9fa57a9c5d2a9fcd745`.
+
+
+**Review location: 1.084918352195387, 44.10157690641443 degrees in WGS84**
+
+<a id="spatial-item-c5524e0cb26952333ebda0985f081965fa2be258e3c4eb0404a744daa65703fc"></a>
+
+- **context only · P1** — Nearby buses have no direct branch between them.
+
+  Subjects: bus:76\_LVBus0104545, bus:76\_LVBus0104567.
+
+  Evidence: separation 0.8772 m; voltage relation: same; 76\_LVBus0104567: LV\_236V, 76\_LVBus0104545: LV\_236V.
+
+  Interpretation: They belong to the same declared bus component; proximity alone does not require another connection.
+
+  Uncertainty: Bus-level connectivity does not establish conductor continuity or shared poles.
+
+  Inspect: No connection or bus merge is indicated by proximity alone.
+
+  Geometry basis: eligible\_referenced\_bus\_locations; 2/2 identified buses located; subject list complete: true.
+
+  Coordinates for 76\_LVBus0104545: provenance unspecified; reported accuracy unavailable m.
+
+  Coordinates for 76\_LVBus0104567: provenance unspecified; reported accuracy unavailable m.
+
+  Review: unreviewed (unreviewed). Directly attached loads: 4. Code: `S.NEARBY_WITHOUT_DIRECT_BRANCH`. ID: `review-c95e442a974e7b68a77ddb645350bdc50aaf575b6b8a9cf9c4baff0ffb49b98c`.
+
+
+Showing 6 of 6 context observations; JSON retains all captured items.
 
 </details>
 
@@ -185,13 +334,19 @@ Showing 0 of 0 context observations; JSON retains all captured items.
 
 Candidates describe geometry and declared bus-level topology, not conductor continuity, duplicate circuits, intended connections or safe repairs. Open switches and transformer isolation may be intentional.
 
-- **branch_spans:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-- **nearby_topology:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
-  - Observed component relations: ; 0 endpoint-like pairs.
+- **branch_spans:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
+- **nearby_topology:** assessed (completed); 6 candidates; 6 observed; counts include contextual evidence.
+  - Observed component relations: same_bus_component=6; 1 endpoint-like pairs.
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 76_LVBus0104406 ↔ 76_LVBus0104391: 0.894 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 76_LVBus0104567 ↔ 76_LVBus0104545: 0.877 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 76_LVBus0104653 ↔ 76_LVBus0104632: 0.837 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 76_LVBus0104675 ↔ 76_LVBus0104672: 0.899 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 76_LVBus0104779 ↔ 76_LVBus0104771: 0.997 m; same_bus_component; voltage tiers same
+  - `S.NEARBY_WITHOUT_DIRECT_BRANCH`: 76_LVBus0105140 ↔ 76_LVBus0104685: 0.974 m; same_bus_component; voltage tiers same
 - **route_defects:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_endpoints:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
 - **route_overlaps:** inapplicable (no_routes); unavailable candidates; 0 observed; counts include contextual evidence.
-- **series_paths:** indeterminate (no_eligible_coordinates); unavailable candidates; 0 observed; counts include contextual evidence.
+- **series_paths:** assessed (completed); 0 candidates; 0 observed; counts include contextual evidence.
 - **source_intervals:** inapplicable (no_explicit_source_intervals); unavailable candidates; 0 observed; counts include contextual evidence.
 
 Full terminal, switch, coordinate and branch evidence is retained in the JSON report. Unassessed: electrical_equivalence, automatic_repair, tolerant_partial_route_overlap, arbitrary_route_crossings.
@@ -220,13 +375,24 @@ Longest lines relative to their voltage-tier 99th percentile:
 - `76_LVBranch0956524` (LV_236V): 231.5 m (1.4× tier p99)
 - `76_LVBranch1663361` (LV_236V): 226.5 m (1.4× tier p99)
 
-Transformer extents: 0/28 assessed; 28 indeterminate; 0 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
+Metric comparisons: 895 lines with endpoint distances; 0 declared lengths below their endpoint chord by more than max(5 m, 10% of chord). Route endpoint gaps over 5 m: unassessed of 0 compared; route/declaration length mismatches: unassessed of 0 compared.
+
+Transformer extent across all winding buses: median 0.0 m, 99th percentile 0.0 m, maximum 0.0 m.
+
+Farthest transformer bus pairs:
+- `76_MVLV002040_Transformer`: 0.0 m
+- `76_MVLV002041_Transformer`: 0.0 m
+- `76_MVLV002046_Transformer`: 0.0 m
+- `76_MVLV002103_Transformer`: 0.0 m
+- `76_MVLV002161_Transformer`: 0.0 m
+
+Transformer extents: 28/28 assessed; 0 indeterminate; 28 with zero extent. Extent is the maximum separation of all winding buses. Coincident ports can represent equipment at one location; zero extent alone is not an anomaly.
 
 **Physical and electrical length context.** Physical length metadata takes precedence over declared electrical length. Regularized electrical length alone has no physical interpretation. Route agreement is internal consistency, not independent confirmation of surveyed geometry.
 
 | Comparison | Passed | Failed | Indeterminate | Inapplicable |
 |---|---:|---:|---:|---:|
-| chord_check | 0 | 0 | 895 | 0 |
+| chord_check | 895 | 0 | 0 | 0 |
 | declared_physical_check | 0 | 0 | 0 | 895 |
 | physical_route_check | 0 | 0 | 0 | 895 |
 | route_length_check | 0 | 0 | 0 | 895 |
@@ -493,7 +659,7 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 
 ## 9. Data Quality Summary
 
-**Total findings:** 19 (0 errors, 4 warnings, 15 info)
+**Total findings:** 21 (0 errors, 4 warnings, 17 info)
 
 ### 🟡 Warnings
 
@@ -598,6 +764,12 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 
 - **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
   Nominal coil headroom is unassessed for 28 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `meta`  
+  Additional property not defined in schema at [meta].
+
+- **[I.SCHEMA.UNKNOWN_FIELDS]** `network`  
+  meta has field(s) not in the BMOPF schema: crs.
 
 - **[I.RED.LOAD_SPARSE_PHASES]** `load`  
   325 WYE load(s) have one or more phases with p≈0 and q≈0 while other phases are active — consider splitting into per-phase SINGLE_PHASE loads to reduce model size: 76_LVBus0104184_consumption, 76_LVBus0104186_consumption, 76_LVBus0104187_consumption, 76_LVBus0104188_consumption, 76_LVBus0104195_consumption, 76_LVBus0104197_consumption, 76_LVBus0104207_consumption, 76_LVBus0104213_consumption, 76_LVBus0104216_consumption, 76_LVBus0104218_consumption, 76_LVBus0104219_consumption, 76_LVBus0104220_consumption, 76_LVBus0104222_consumption, 76_LVBus0104251_consumption, 76_LVBus0104252_consumption, 76_LVBus0104253_consumption, 76_LVBus0104265_consumption, 76_LVBus0104266_consumption, 76_LVBus0104267_consumption, 76_LVBus0104287_consumption, 76_LVBus0104288_consumption, 76_LVBus0104289_consumption, 76_LVBus0104294_consumption, 76_LVBus0104295_consumption, 76_LVBus0104297_consumption, 76_LVBus0104300_consumption, 76_LVBus0104305_consumption, 76_LVBus0104310_consumption, 76_LVBus0104311_consumption, 76_LVBus0104317_consumption, 76_LVBus0104327_consumption, 76_LVBus0104334_consumption, 76_LVBus0104336_consumption, 76_LVBus0104337_consumption, 76_LVBus0104338_consumption, 76_LVBus0104339_consumption, 76_LVBus0104342_consumption, 76_LVBus0104343_consumption, 76_LVBus0104353_consumption, 76_LVBus0104354_consumption, 76_LVBus0104355_consumption, 76_LVBus0104358_consumption, 76_LVBus0104361_consumption, 76_LVBus0104362_consumption, 76_LVBus0104372_consumption, 76_LVBus0104375_consumption, 76_LVBus0104376_consumption, 76_LVBus0104377_consumption, 76_LVBus0104378_consumption, 76_LVBus0104381_consumption, 76_LVBus0104383_consumption, 76_LVBus0104385_consumption, 76_LVBus0104387_consumption, 76_LVBus0104388_consumption, 76_LVBus0104389_consumption, 76_LVBus0104391_consumption, 76_LVBus0104392_consumption, 76_LVBus0104395_consumption, 76_LVBus0104397_consumption, 76_LVBus0104399_consumption, 76_LVBus0104401_consumption, 76_LVBus0104402_consumption, 76_LVBus0104403_consumption, 76_LVBus0104404_consumption, 76_LVBus0104407_consumption, 76_LVBus0104417_consumption, 76_LVBus0104420_consumption, 76_LVBus0104428_consumption, 76_LVBus0104429_consumption, 76_LVBus0104444_consumption, 76_LVBus0104450_consumption, 76_LVBus0104457_consumption, 76_LVBus0104459_consumption, 76_LVBus0104460_consumption, 76_LVBus0104462_consumption, 76_LVBus0104465_consumption, 76_LVBus0104466_consumption, 76_LVBus0104467_consumption, 76_LVBus0104469_consumption, 76_LVBus0104472_consumption, 76_LVBus0104473_consumption, 76_LVBus0104475_consumption, 76_LVBus0104476_consumption, 76_LVBus0104477_consumption, 76_LVBus0104479_consumption, 76_LVBus0104481_consumption, 76_LVBus0104492_consumption, 76_LVBus0104493_consumption, 76_LVBus0104496_consumption, 76_LVBus0104498_consumption, 76_LVBus0104500_consumption, 76_LVBus0104503_consumption, 76_LVBus0104505_consumption, 76_LVBus0104506_consumption, 76_LVBus0104507_consumption, 76_LVBus0104508_consumption, 76_LVBus0104510_consumption, 76_LVBus0104511_consumption, 76_LVBus0104512_consumption, 76_LVBus0104514_consumption, 76_LVBus0104523_consumption, 76_LVBus0104527_consumption, 76_LVBus0104534_consumption, 76_LVBus0104536_consumption, 76_LVBus0104537_consumption, 76_LVBus0104545_consumption, 76_LVBus0104546_consumption, 76_LVBus0104547_consumption, 76_LVBus0104549_consumption, 76_LVBus0104552_consumption, 76_LVBus0104554_consumption, 76_LVBus0104558_consumption, 76_LVBus0104561_consumption, 76_LVBus0104567_consumption, 76_LVBus0104568_consumption, 76_LVBus0104570_consumption, 76_LVBus0104580_consumption, 76_LVBus0104583_consumption, 76_LVBus0104586_consumption, 76_LVBus0104587_consumption, 76_LVBus0104614_consumption, 76_LVBus0104618_consumption, 76_LVBus0104620_consumption, 76_LVBus0104622_consumption, 76_LVBus0104625_consumption, 76_LVBus0104626_consumption, 76_LVBus0104627_consumption, 76_LVBus0104630_consumption, 76_LVBus0104634_consumption, 76_LVBus0104639_consumption, 76_LVBus0104640_consumption, 76_LVBus0104646_consumption, 76_LVBus0104648_consumption, 76_LVBus0104651_consumption, 76_LVBus0104656_consumption, 76_LVBus0104661_consumption, 76_LVBus0104662_consumption, 76_LVBus0104663_consumption, 76_LVBus0104664_consumption, 76_LVBus0104665_consumption, 76_LVBus0104667_consumption, 76_LVBus0104668_consumption, 76_LVBus0104673_consumption, 76_LVBus0104682_consumption, 76_LVBus0104683_consumption, 76_LVBus0104684_consumption, 76_LVBus0104686_consumption, 76_LVBus0104689_consumption, 76_LVBus0104694_consumption, 76_LVBus0104698_consumption, 76_LVBus0104700_consumption, 76_LVBus0104704_consumption, 76_LVBus0104707_consumption, 76_LVBus0104710_consumption, 76_LVBus0104711_consumption, 76_LVBus0104712_consumption, 76_LVBus0104715_consumption, 76_LVBus0104719_consumption, 76_LVBus0104727_consumption, 76_LVBus0104730_consumption, 76_LVBus0104739_consumption, 76_LVBus0104740_consumption, 76_LVBus0104741_consumption, 76_LVBus0104744_consumption, 76_LVBus0104745_consumption, 76_LVBus0104748_consumption, 76_LVBus0104751_consumption, 76_LVBus0104754_consumption, 76_LVBus0104759_consumption, 76_LVBus0104760_consumption, 76_LVBus0104761_consumption, 76_LVBus0104764_consumption, 76_LVBus0104777_consumption, 76_LVBus0104781_consumption, 76_LVBus0104782_consumption, 76_LVBus0104783_consumption, 76_LVBus0104784_consumption, 76_LVBus0104785_consumption, 76_LVBus0104786_consumption, 76_LVBus0104788_consumption, 76_LVBus0104789_consumption, 76_LVBus0104809_consumption, 76_LVBus0104810_consumption, 76_LVBus0104811_consumption, 76_LVBus0104812_consumption, 76_LVBus0104814_consumption, 76_LVBus0104826_consumption, 76_LVBus0104829_consumption, 76_LVBus0104832_consumption, 76_LVBus0104833_consumption, 76_LVBus0104834_consumption, 76_LVBus0104836_consumption, 76_LVBus0104840_consumption, 76_LVBus0104846_consumption, 76_LVBus0104849_consumption, 76_LVBus0104850_consumption, 76_LVBus0104854_consumption, 76_LVBus0104869_consumption, 76_LVBus0104879_consumption, 76_LVBus0104884_consumption, 76_LVBus0104885_consumption, 76_LVBus0104886_consumption, 76_LVBus0104894_consumption, 76_LVBus0104895_consumption, 76_LVBus0104897_consumption, 76_LVBus0104898_consumption, 76_LVBus0104899_consumption, 76_LVBus0104900_consumption, 76_LVBus0104901_consumption, 76_LVBus0104902_consumption, 76_LVBus0104903_consumption, 76_LVBus0104904_consumption, 76_LVBus0104905_consumption, 76_LVBus0104908_consumption, 76_LVBus0104909_consumption, 76_LVBus0104910_consumption, 76_LVBus0104911_consumption, 76_LVBus0104912_consumption, 76_LVBus0104913_consumption, 76_LVBus0104915_consumption, 76_LVBus0104916_consumption, 76_LVBus0104917_consumption, 76_LVBus0104920_consumption, 76_LVBus0104924_consumption, 76_LVBus0104925_consumption, 76_LVBus0104926_consumption, 76_LVBus0104928_consumption, 76_LVBus0104929_consumption, 76_LVBus0104939_consumption, 76_LVBus0104942_consumption, 76_LVBus0104954_consumption, 76_LVBus0104960_consumption, 76_LVBus0104963_consumption, 76_LVBus0104965_consumption, 76_LVBus0104966_consumption, 76_LVBus0104968_consumption, 76_LVBus0104970_consumption, 76_LVBus0104978_consumption, 76_LVBus0104986_consumption, 76_LVBus0104988_consumption, 76_LVBus0104992_consumption, 76_LVBus0104993_consumption, 76_LVBus0104995_consumption, 76_LVBus0104998_consumption, 76_LVBus0105000_consumption, 76_LVBus0105006_consumption, 76_LVBus0105007_consumption, 76_LVBus0105009_consumption, 76_LVBus0105011_consumption, 76_LVBus0105013_consumption, 76_LVBus0105014_consumption, 76_LVBus0105015_consumption, 76_LVBus0105016_consumption, 76_LVBus0105018_consumption, 76_LVBus0105020_consumption, 76_LVBus0105021_consumption, 76_LVBus0105024_consumption, 76_LVBus0105025_consumption, 76_LVBus0105026_consumption, 76_LVBus0105027_consumption, 76_LVBus0105029_consumption, 76_LVBus0105034_consumption, 76_LVBus0105038_consumption, 76_LVBus0105039_consumption, 76_LVBus0105040_consumption, 76_LVBus0105043_consumption, 76_LVBus0105044_consumption, 76_LVBus0105045_consumption, 76_LVBus0105049_consumption, 76_LVBus0105051_consumption, 76_LVBus0105055_consumption, 76_LVBus0105059_consumption, 76_LVBus0105060_consumption, 76_LVBus0105073_consumption, 76_LVBus0105074_consumption, 76_LVBus0105078_consumption, 76_LVBus0105082_consumption, 76_LVBus0105083_consumption, 76_LVBus0105084_consumption, 76_LVBus0105085_consumption, 76_LVBus0105086_consumption, 76_LVBus0105087_consumption, 76_LVBus0105088_consumption, 76_LVBus0105089_consumption, 76_LVBus0105090_consumption, 76_LVBus0105091_consumption, 76_LVBus0105092_consumption, 76_LVBus0105093_consumption, 76_LVBus0105102_consumption, 76_LVBus0105103_consumption, 76_LVBus0105104_consumption, 76_LVBus0105106_consumption, 76_LVBus0105113_consumption, 76_LVBus0105116_consumption, 76_LVBus0105117_consumption, 76_LVBus0105118_consumption, 76_LVBus0105119_consumption, 76_LVBus0105122_consumption, 76_LVBus0105123_consumption, 76_LVBus0105124_consumption, 76_LVBus0105125_consumption, 76_LVBus0105126_consumption, 76_LVBus0105128_consumption, 76_LVBus0105131_consumption, 76_LVBus0105133_consumption, 76_LVBus0105134_consumption, 76_LVBus0105137_consumption, 76_LVBus0105139_consumption, 76_LVBus0105141_consumption, 76_LVBus0105142_consumption, 76_LVBus0105144_consumption, 76_LVBus0105149_consumption, 76_LVBus0105155_consumption, 76_LVBus0105160_consumption, 76_LVBus0105161_consumption, 76_LVBus0105162_consumption, 76_LVBus0105163_consumption, 76_LVBus0105164_consumption, 76_LVBus0105166_consumption, 76_LVBus2065455_consumption, 76_LVBus2065456_consumption, 76_LVBus2065458_consumption, 76_LVBus2103782_consumption, 76_LVBus2103783_consumption, 76_LVBus2115048_consumption.
