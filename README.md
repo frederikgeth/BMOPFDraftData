@@ -118,6 +118,13 @@ Texas7k pilot from the PowerIO BMOPF 0.2.0 proposal it was generated in.
 per-case reports, trees and existing solution reports from the committed JSON
 with the installed BMOPFTools.
 
+Cases with bus coordinates (DSuite, FrenchPowerGrids, SAPN, Texas7k) also carry
+a geospatial review, `<case>_spatial_review.md` with map evidence in
+`<case>_spatial_review.geojson`, written by
+[`scripts/geospatial_reports.jl`](scripts/geospatial_reports.jl) from BMOPFTools'
+spatial cleanup queue. Each review states where its coordinate frame came from.
+Its observations are prompts for inspection, not confirmed errors.
+
 ## How to use it
 
 1. **Pick a case** — browse `benchmarks/` for OPF instances or `output/` for
