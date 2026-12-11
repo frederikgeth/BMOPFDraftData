@@ -1,6 +1,6 @@
 {
   "meta": {
-    "$schema": "https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json",
+    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
     "case_study_generator": {
       "tool": "Texas7k extract_feeders.py",
       "version": "1"
@@ -60,9 +60,27 @@
             "p1uhs0_1247--p1udt1878"
           ]
         }
-      }
+      },
+      "powerio_bmopf_dialect": {
+        "schema_version": "0.2.0",
+        "source_schema_uri": "https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json",
+        "source_sha256": "49ada0ef55a3c48545e6d020f2c271f1fa3cae8a704ea9f2eea8eb182165b367",
+        "renamed_fields": [
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1232-p1udt3910)p1ud4_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1232-p1udt3910)p1ud4_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1232-p1udt3910)p1ud4_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3910-p1udt4209)p1ud4_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3910-p1udt4209)p1ud4_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3910-p1udt4209)p1ud4_3.tap_ratio"
+        ]
+      },
+      "migration_notes": [
+        {
+          "code": "W.MIGRATE.DATASET_SCHEMA",
+          "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): PowerIO BMOPF 0.2.0 -> draft dialect (6 fields renamed); meta.$schema https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json -> canonical draft URI."
+        }
+      ]
     },
-    "schema_version": "0.2.0",
     "license": "CC-BY-3.0-US"
   },
   "terminal_conventions": {
@@ -100608,7 +100626,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "1",
           "4"
@@ -100628,7 +100646,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "2",
           "4"
@@ -100648,7 +100666,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "3",
           "4"
@@ -100668,7 +100686,7 @@
         "r_series_from": 0.023892836698412707,
         "r_series_to": 0.023892836698412707,
         "s_rating": 5250000.0,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "1",
           "4"
@@ -100688,7 +100706,7 @@
         "r_series_from": 0.023892836698412707,
         "r_series_to": 0.023892836698412707,
         "s_rating": 5250000.0,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "2",
           "4"
@@ -100708,7 +100726,7 @@
         "r_series_from": 0.023892836698412707,
         "r_series_to": 0.023892836698412707,
         "s_rating": 5250000.0,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "3",
           "4"

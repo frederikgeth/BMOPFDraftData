@@ -28,7 +28,10 @@ parent case for studies requiring that response. No OPF objectives or voltage bo
 | [p1udt3807](p1uhs0_1247--p1udt3807.bmopf.json) | 2,872 | 2,364 | 2 | 1.581e-07 |
 | [p1udt64](p1uhs0_1247--p1udt64.bmopf.json) | 3,060 | 2,161 | 3 | 6.250e-07 |
 
-All six electrical projections pass the pinned BMOPF 0.2.0 proposal schema.
+All six electrical projections passed the pinned BMOPF 0.2.0 proposal schema as extracted.
+The committed files were then migrated to BMOPFTools' draft dialect and pass its bundled
+draft schema; see [Schema format](../README.md#schema-format). `parent_sha256` and every
+validation result refer to the extracted 0.2.0 files (git commit `376379b`).
 Direct bus coordinate extensions are checked separately against the retained GeoJSON points;
 coordinates and geographic metadata are unchanged. Each case converges in native Tellegen
 and is compared at every original electrical node against a fresh, fixed-boundary OpenDSS solve
@@ -52,12 +55,14 @@ are copied to `tellegen_options.json`. `artifact_manifest.json` pins the deliver
 
 ## Reproduce
 
-Install the pinned Python dependencies in `scripts/Texas7k/requirements.txt`, then run from
-the BMOPFDraftData root with a native Tellegen `mc_pf` executable and the pinned schema:
+Install the pinned Python dependencies in `scripts/Texas7k/requirements.txt`. The script
+checks the parent's hash and 0.2.0 schema, so give it the pre-migration parent. From the
+BMOPFDraftData root, with a native Tellegen `mc_pf` executable and the pinned schema:
 
 ```sh
+git show 376379b:output/Texas7kPilot/p1uhs0_1247.bmopf.json > /tmp/p1uhs0_1247.bmopf.json
 python scripts/Texas7k/extract_feeders.py \
-  --parent output/Texas7kPilot/p1uhs0_1247.bmopf.json \
+  --parent /tmp/p1uhs0_1247.bmopf.json \
   --source test/data/Texas7k/p1uhs0_1247 \
   --schema /path/to/powerio/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json \
   --tellegen /path/to/tellegen/target/release/examples/mc_pf \
@@ -65,6 +70,8 @@ python scripts/Texas7k/extract_feeders.py \
   --workdir /tmp/texas7k-feeders-new-work
 ```
 
-Both destination directories must be fresh. The script verifies all original source hashes and
+Both destination directories must be fresh. Run
+`python scripts/migrate_schema.py --powerio-020 --root /tmp/texas7k-feeders-new` to get the
+committed form. The script verifies all original source hashes and
 the parent/reference artifact hashes before extraction. It preserves the parent model's license
 and provenance; see [License.md](License.md) and [the upstream notice](../SOURCE_NOTICE.md).

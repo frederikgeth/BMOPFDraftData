@@ -4250,15 +4250,25 @@
   },
   "name": "DSuite_SPD_Suburban",
   "meta": {
-    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json",
-    "source": "D-Suite Alpha v1.1",
-    "reference": "M. Deakin, DOI: 10.25405/data.ncl.27175317",
+    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
     "created": "2026-07-01T03:27:44Z",
-    "generator": {
+    "license": "CC-BY-4.0",
+    "case_study_generator": {
       "version": "0.1.0",
       "tool": "BMOPFTools.jl"
     },
-    "license": "CC-BY-4.0"
+    "provenance": {
+      "legacy_meta": {
+        "source": "D-Suite Alpha v1.1",
+        "reference": "M. Deakin, DOI: 10.25405/data.ncl.27175317"
+      },
+      "migration_notes": [
+        {
+          "code": "W.MIGRATE.DATASET_SCHEMA",
+          "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): meta.$schema https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json -> canonical draft URI; meta.generator -> meta.case_study_generator; meta.reference, meta.source -> meta.provenance.legacy_meta."
+        }
+      ]
+    }
   },
   "transformer": {
     "delta_wye": {

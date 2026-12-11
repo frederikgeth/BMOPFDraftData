@@ -104,6 +104,17 @@ bounds, objectives and — where available — **reference solutions**.
 `run_benchmark.jl`, …) that produced the OpenDSS-sourced cases — your reference for how
 cases are generated and how to regenerate or extend them.
 
+### Schema version
+
+Cases follow the BMOPF draft dialect that BMOPFTools reads and writes (PowerIO
+0.12 series). `meta.$schema` names the draft schema's own `$id`, and `meta`
+uses `case_study_generator` and `data_sources`. Older cases were brought to this
+form by [`scripts/migrate_schema.py`](scripts/migrate_schema.py). It edits only
+`meta`, keeps any legacy keys under `meta.provenance.legacy_meta`, and records a
+`W.MIGRATE.DATASET_SCHEMA` note. With `--powerio-020` it also translates the
+Texas7k pilot from the PowerIO BMOPF 0.2.0 proposal it was generated in.
+`output/SAPN/` holds byte-identical copies and is skipped.
+
 ## How to use it
 
 1. **Pick a case** — browse `benchmarks/` for OPF instances or `output/` for
@@ -167,7 +178,9 @@ and shared interfaces. All six converge in Tellegen and agree with fresh
 OpenDSS feeder solves within 1.524e-6 pu.
 
 
-The electrical model passes the pinned BMOPF 0.2.0 proposal schema; direct bus
+The electrical model was generated against the pinned BMOPF 0.2.0 proposal schema
+and migrated to the BMOPFTools draft dialect
+([details](output/Texas7kPilot/README.md#schema-format)); direct bus
 coordinate fields are separately checked extensions. All 38,218 original voltage
 nodes agree with OpenDSS within 2.24e-6 pu. This nominal-load PF snapshot has
 voltage and equipment-loading violations, and has no OPF objective or added

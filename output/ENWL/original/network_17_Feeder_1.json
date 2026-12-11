@@ -51182,11 +51182,19 @@
   },
   "name": "network_17 / Feeder_1",
   "meta": {
-    "$schema": "https://github.com/frederikgeth/bmopf-report/draft_schema_and_networks",
+    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
     "created": "2026-07-01T03:28:43Z",
-    "generator": {
+    "case_study_generator": {
       "version": "0.3.2",
       "tool": "powerio"
+    },
+    "provenance": {
+      "migration_notes": [
+        {
+          "code": "W.MIGRATE.DATASET_SCHEMA",
+          "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): meta.$schema https://github.com/frederikgeth/bmopf-report/draft_schema_and_networks -> canonical draft URI; meta.generator -> meta.case_study_generator."
+        }
+      ]
     }
   },
   "shunt": {

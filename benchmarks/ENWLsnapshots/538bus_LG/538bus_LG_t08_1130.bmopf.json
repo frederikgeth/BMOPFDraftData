@@ -15166,19 +15166,27 @@
     }
   },
   "meta": {
-    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json",
+    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
     "created": "2026-06-28T07:02:57Z",
     "title": "VVWO reduced ENWL feeder 538bus",
-    "generator": {
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "case_study_generator": {
       "tool": "VVWO to_bmopf.jl"
     },
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "sources": [
+    "data_sources": [
       {
         "name": "ENWL LVNS dataset (reduced via PMD reduce_lines!)",
         "format": "OpenDSS"
       }
-    ]
+    ],
+    "provenance": {
+      "migration_notes": [
+        {
+          "code": "W.MIGRATE.DATASET_SCHEMA",
+          "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): meta.$schema https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json -> canonical draft URI; meta.generator -> meta.case_study_generator; meta.sources -> meta.data_sources."
+        }
+      ]
+    }
   },
   "load": {
     "load95": {

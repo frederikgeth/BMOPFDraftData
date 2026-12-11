@@ -1192926,7 +1192926,7 @@
     }
   },
   "meta": {
-    "$schema": "https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json",
+    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
     "case_study_generator": {
       "tool": "powerio",
       "version": "0.11.2"
@@ -1192961,9 +1192961,51 @@
         "coordinate_space": "geographic longitude/latitude in degrees",
         "source": "extras.geojson bus Point features from OpenDSS Buscoords.dss",
         "internal_bus_locations": "Copied from a connected original bus; derived locations remain marked in GeoJSON"
-      }
+      },
+      "powerio_bmopf_dialect": {
+        "schema_version": "0.2.0",
+        "source_schema_uri": "https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json",
+        "source_sha256": "9d6ed48d0734522bc69a62e98f2d5bfc8c79a25f872ac998b7b8b769504c01b5",
+        "renamed_fields": [
+          "transformer.delta_wye.sb9_p1uhs0_1247_trans_263.tap_ratio",
+          "transformer.delta_wye.sb9_p1uhs0_1247_trans_264.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1178-p1udt710).tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1232-p1udt3910)p1ud4_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1232-p1udt3910)p1ud4_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1232-p1udt3910)p1ud4_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1322-p1udt64)_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1322-p1udt64)_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1322-p1udt64)_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1566-p1uhs0_1247)_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1566-p1uhs0_1247)_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1566-p1uhs0_1247)_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1878-p1udt2480)_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1878-p1udt2480)_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1878-p1udt2480)_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt2462-p1udt762)_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt2462-p1udt762)_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt2462-p1udt762)_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt2580-p1uhs0_1247)_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt2580-p1uhs0_1247)_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt2580-p1uhs0_1247)_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3766-p1udt664)_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3766-p1udt664)_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3766-p1udt664)_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3807-p1udt3808)_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3807-p1udt3808)_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3807-p1udt3808)_3.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3910-p1udt4209)p1ud4_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3910-p1udt4209)p1ud4_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt3910-p1udt4209)p1ud4_3.tap_ratio"
+        ]
+      },
+      "migration_notes": [
+        {
+          "code": "W.MIGRATE.DATASET_SCHEMA",
+          "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): PowerIO BMOPF 0.2.0 -> draft dialect (30 fields renamed); meta.$schema https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json -> canonical draft URI."
+        }
+      ]
     },
-    "schema_version": "0.2.0",
     "license": "CC-BY-3.0-US"
   },
   "name": "Texas7k p1uhs0_1247 nominal snapshot",
@@ -1192984,7 +1193026,7 @@
         "bus_to": "sb9_p1uhs0_1247_node_9_17",
         "r_series": 0.014500057950379258,
         "s_rating": 80000000.0,
-        "tap_ratio": 0.9523809523809523,
+        "tap": 0.9523809523809523,
         "terminal_map_from": [
           "1",
           "2",
@@ -1193005,7 +1193047,7 @@
         "bus_to": "sb9_p1uhs0_1247_node_9_18",
         "r_series": 0.03004508181172335,
         "s_rating": 40000000.0,
-        "tap_ratio": 0.935672514619883,
+        "tap": 0.935672514619883,
         "terminal_map_from": [
           "1",
           "2",
@@ -1378733,7 +1378775,7 @@
         "r_series_from": 0.03469735316328125,
         "r_series_to": 0.03469735316328125,
         "s_rating": 10000000.0,
-        "tap_ratio": 0.9467455621301776,
+        "tap": 0.9467455621301776,
         "terminal_map_from": [
           "1",
           "4"
@@ -1378753,7 +1378795,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "1",
           "4"
@@ -1378773,7 +1378815,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "2",
           "4"
@@ -1378793,7 +1378835,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "3",
           "4"
@@ -1378813,7 +1378855,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "1",
           "4"
@@ -1378833,7 +1378875,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "2",
           "4"
@@ -1378853,7 +1378895,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "3",
           "4"
@@ -1378873,7 +1378915,7 @@
         "r_series_from": 0.00836910703203125,
         "r_series_to": 0.00836910703203125,
         "s_rating": 13333333.333333334,
-        "tap_ratio": 0.9638554216867471,
+        "tap": 0.9638554216867471,
         "terminal_map_from": [
           "1",
           "4"
@@ -1378893,7 +1378935,7 @@
         "r_series_from": 0.00836910703203125,
         "r_series_to": 0.00836910703203125,
         "s_rating": 13333333.333333334,
-        "tap_ratio": 0.9638554216867471,
+        "tap": 0.9638554216867471,
         "terminal_map_from": [
           "2",
           "4"
@@ -1378913,7 +1378955,7 @@
         "r_series_from": 0.00836910703203125,
         "r_series_to": 0.00836910703203125,
         "s_rating": 13333333.333333334,
-        "tap_ratio": 0.9638554216867471,
+        "tap": 0.9638554216867471,
         "terminal_map_from": [
           "3",
           "4"
@@ -1378933,7 +1378975,7 @@
         "r_series_from": 0.03469735316328125,
         "r_series_to": 0.03469735316328125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301776,
+        "tap": 0.9467455621301776,
         "terminal_map_from": [
           "1",
           "4"
@@ -1378953,7 +1378995,7 @@
         "r_series_from": 0.03469735316328125,
         "r_series_to": 0.03469735316328125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301776,
+        "tap": 0.9467455621301776,
         "terminal_map_from": [
           "2",
           "4"
@@ -1378973,7 +1379015,7 @@
         "r_series_from": 0.03469735316328125,
         "r_series_to": 0.03469735316328125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301776,
+        "tap": 0.9467455621301776,
         "terminal_map_from": [
           "3",
           "4"
@@ -1378993,7 +1379035,7 @@
         "r_series_from": 0.03763121780000001,
         "r_series_to": 0.03763121780000001,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "1",
           "4"
@@ -1379013,7 +1379055,7 @@
         "r_series_from": 0.03763121780000001,
         "r_series_to": 0.03763121780000001,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "2",
           "4"
@@ -1379033,7 +1379075,7 @@
         "r_series_from": 0.03763121780000001,
         "r_series_to": 0.03763121780000001,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "3",
           "4"
@@ -1379053,7 +1379095,7 @@
         "r_series_from": 0.008168656653125004,
         "r_series_to": 0.008168656653125004,
         "s_rating": 13333333.333333334,
-        "tap_ratio": 0.9756097560975608,
+        "tap": 0.9756097560975608,
         "terminal_map_from": [
           "1",
           "4"
@@ -1379073,7 +1379115,7 @@
         "r_series_from": 0.008168656653125004,
         "r_series_to": 0.008168656653125004,
         "s_rating": 13333333.333333334,
-        "tap_ratio": 0.9756097560975608,
+        "tap": 0.9756097560975608,
         "terminal_map_from": [
           "2",
           "4"
@@ -1379093,7 +1379135,7 @@
         "r_series_from": 0.008168656653125004,
         "r_series_to": 0.008168656653125004,
         "s_rating": 13333333.333333334,
-        "tap_ratio": 0.9756097560975608,
+        "tap": 0.9756097560975608,
         "terminal_map_from": [
           "3",
           "4"
@@ -1379113,7 +1379155,7 @@
         "r_series_from": 0.03307431251953125,
         "r_series_to": 0.03307431251953125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9696969696969697,
+        "tap": 0.9696969696969697,
         "terminal_map_from": [
           "1",
           "4"
@@ -1379133,7 +1379175,7 @@
         "r_series_from": 0.03307431251953125,
         "r_series_to": 0.03307431251953125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9696969696969697,
+        "tap": 0.9696969696969697,
         "terminal_map_from": [
           "2",
           "4"
@@ -1379153,7 +1379195,7 @@
         "r_series_from": 0.03307431251953125,
         "r_series_to": 0.03307431251953125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9696969696969697,
+        "tap": 0.9696969696969697,
         "terminal_map_from": [
           "3",
           "4"
@@ -1379173,7 +1379215,7 @@
         "r_series_from": 0.03388097343828125,
         "r_series_to": 0.03388097343828125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9580838323353293,
+        "tap": 0.9580838323353293,
         "terminal_map_from": [
           "1",
           "4"
@@ -1379193,7 +1379235,7 @@
         "r_series_from": 0.03388097343828125,
         "r_series_to": 0.03388097343828125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9580838323353293,
+        "tap": 0.9580838323353293,
         "terminal_map_from": [
           "2",
           "4"
@@ -1379213,7 +1379255,7 @@
         "r_series_from": 0.03388097343828125,
         "r_series_to": 0.03388097343828125,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9580838323353293,
+        "tap": 0.9580838323353293,
         "terminal_map_from": [
           "3",
           "4"
@@ -1379233,7 +1379275,7 @@
         "r_series_from": 0.023892836698412707,
         "r_series_to": 0.023892836698412707,
         "s_rating": 5250000.0,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "1",
           "4"
@@ -1379253,7 +1379295,7 @@
         "r_series_from": 0.023892836698412707,
         "r_series_to": 0.023892836698412707,
         "s_rating": 5250000.0,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "2",
           "4"
@@ -1379273,7 +1379315,7 @@
         "r_series_from": 0.023892836698412707,
         "r_series_to": 0.023892836698412707,
         "s_rating": 5250000.0,
-        "tap_ratio": 0.9090909090909091,
+        "tap": 0.9090909090909091,
         "terminal_map_from": [
           "3",
           "4"

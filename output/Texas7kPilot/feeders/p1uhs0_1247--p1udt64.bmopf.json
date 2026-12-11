@@ -1,6 +1,6 @@
 {
   "meta": {
-    "$schema": "https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json",
+    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
     "case_study_generator": {
       "tool": "Texas7k extract_feeders.py",
       "version": "1"
@@ -60,9 +60,24 @@
             "p1uhs0_1247--p1udt64"
           ]
         }
-      }
+      },
+      "powerio_bmopf_dialect": {
+        "schema_version": "0.2.0",
+        "source_schema_uri": "https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json",
+        "source_sha256": "7431467a4337eefd6450cc6a1b8f71a67914f65b1b453fc47a3b476ac8419955",
+        "renamed_fields": [
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1322-p1udt64)_1.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1322-p1udt64)_2.tap_ratio",
+          "transformer.single_phase.trans_reg_creguladortension(r:p1udt1322-p1udt64)_3.tap_ratio"
+        ]
+      },
+      "migration_notes": [
+        {
+          "code": "W.MIGRATE.DATASET_SCHEMA",
+          "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): PowerIO BMOPF 0.2.0 -> draft dialect (3 fields renamed); meta.$schema https://raw.githubusercontent.com/eigenergy/powerio/5234df55cd13ad31455697cffbdc16ca50662667/powerio-dist/schemas/bmopf/0.2.0/bmopf.schema.json -> canonical draft URI."
+        }
+      ]
     },
-    "schema_version": "0.2.0",
     "license": "CC-BY-3.0-US"
   },
   "terminal_conventions": {
@@ -106371,7 +106386,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "1",
           "4"
@@ -106391,7 +106406,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "2",
           "4"
@@ -106411,7 +106426,7 @@
         "r_series_from": 0.034697353163281264,
         "r_series_to": 0.034697353163281264,
         "s_rating": 3333333.3333333335,
-        "tap_ratio": 0.9467455621301774,
+        "tap": 0.9467455621301774,
         "terminal_map_from": [
           "3",
           "4"
