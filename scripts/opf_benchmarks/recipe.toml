@@ -64,11 +64,18 @@ al_factor = 0.78              # aluminium / copper ampacity ratio
 abc_al_a = { 16 = 80.0, 25 = 105.0, 50 = 150.0, 95 = 225.0, 150 = 290.0 }   # LV aerial bundled cable, "abc4x<mm²>"
 
 [calibration]
-# The fixed part of a scenario (customer demand, flexible devices off) must be
+# First a local repair: in every LV zone (the buses fed by one or more
+# transformers), connected customer demand |S| is capped at
+# `zone_demand_cap` × the zone's total transformer rating, by scaling that
+# zone's loads only. Some source models put more demand behind a transformer
+# than it can carry (the SAPN Norwood model has a recorded transformer-rating
+# hold); a zone-wide cut would distort every other zone. Then the global check:
+# the fixed part of a scenario (customer demand, flexible devices off) must be
 # feasible with margin. If the base power flow violates a limit, all customer
 # demand is scaled by `step` until it does not (at most `max_steps` times); the
 # factor is recorded in the manifest. Flexible devices then take the network
 # to its limits.
+zone_demand_cap = 0.9
 thermal_margin = 0.95         # max loading allowed in the base case
 voltage_margin_v = 1.0        # base-case Vpn must lie inside [216+m, 253-m]
 step = 0.9
@@ -90,6 +97,7 @@ peak_clip_w = [300.0, 7000.0]
 id = "mvlvmeshed"
 source = "output/MVLVmeshed/original/MVLVmeshed.json"
 load_mode = "resample_single_phase"   # 1 kW placeholders -> drawn customer demand
+bond_lv_neutral_g = 0.2               # source leaves LV neutrals unbonded to the star point; bond + 5 ohm earth
 license = "CC-BY-NC-SA-4.0"
 
 [[network]]
@@ -153,3 +161,127 @@ kind = "evening_peak"
 load_factor = [1.0, 1.0]
 ev_share = 0.30
 ev_max_w = 7200.0               # 32 A single-phase charger, unity power factor
+
+# ── Variants: harder or different problems on the same networks ──
+# `seed_as` reuses the parent scenario's random draws (demand, PV/EV placement,
+# prices), so a variant differs from its parent only in the feature it adds.
+# `networks` limits a variant to the networks where it is meaningful.
+
+# Every single-phase customer has PV, larger inverters: deep curtailment, a
+# large binding set (most voltage limits and many line limits active).
+[[scenario]]
+id = "pv_export_p100"
+kind = "pv_export"
+load_factor = [0.2, 0.45]
+pv_share = 1.0
+pv_sizes_va = [6600.0, 8000.0, 10000.0, 13000.0, 15000.0]
+pv_size_weights = [0.25, 0.25, 0.25, 0.15, 0.10]
+irradiance = 0.85
+
+# 70 % of customers with a flexible EV charger.
+[[scenario]]
+id = "evening_peak_ev70"
+kind = "evening_peak"
+load_factor = [1.0, 1.0]
+ev_share = 0.70
+ev_max_w = 7200.0
+
+# Voltage unbalance factor limit (|V-|/|V+| <= 2 %, EN 50160 / AS 61000.3.100
+# style) on every three-phase bus: a nonconvex ratio constraint family.
+[[scenario]]
+id = "pv_vuf_p60"
+kind = "pv_export"
+seed_as = "pv_export_p60"
+load_factor = [0.2, 0.45]
+pv_share = 0.60
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.85
+vuf_max = 0.02
+
+[[scenario]]
+id = "evening_vuf_ev30"
+kind = "evening_peak"
+seed_as = "evening_peak_ev30"
+load_factor = [1.0, 1.0]
+ev_share = 0.30
+ev_max_w = 7200.0
+vuf_max = 0.02
+
+# Distribution-transformer taps as continuous decisions in [0.9, 1.1]: couples
+# the MV and LV zones through a bilinear tap model (planning-style off-load
+# tap selection).
+[[scenario]]
+id = "pv_taps_p60"
+kind = "pv_export"
+seed_as = "pv_export_p60"
+load_factor = [0.2, 0.45]
+pv_share = 0.60
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.85
+free_taps = [0.9, 1.1]
+
+# Normally-open ties closed where the standing voltage across them is small: meshed LV/MV operation (as in meshed urban LV
+# networks), with several transformers in parallel through the LV mesh.
+[[scenario]]
+id = "pv_meshed_p60"
+kind = "pv_export"
+seed_as = "pv_export_p60"
+networks = ["mvlvmeshed", "sapn_campbelltown"]
+load_factor = [0.2, 0.45]
+pv_share = 0.60
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.85
+close_ties = true
+close_ties_max_dv_pu = 0.05     # close a tie only if |ΔV| across it < 5 % of 230 V in the base case
+
+# AS/NZS 4777.2 "Australia A" volt-var and volt-watt curves on every PV
+# inverter (smooth droop encoding): nonlinear equality rows, outside the
+# global-bound domain.
+[[scenario]]
+id = "pv_voltvar_p60"
+kind = "pv_export"
+seed_as = "pv_export_p60"
+load_factor = [0.2, 0.45]
+pv_share = 0.60
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.85
+voltvar_region = "Aus_A"
+
+# Combined variants: several nonconvex features at once on the deepest
+# penetration levels (each reuses its parent's draws).
+[[scenario]]
+id = "pv_stack_p100"
+kind = "pv_export"
+seed_as = "pv_export_p100"
+load_factor = [0.2, 0.45]
+pv_share = 1.0
+pv_sizes_va = [6600.0, 8000.0, 10000.0, 13000.0, 15000.0]
+pv_size_weights = [0.25, 0.25, 0.25, 0.15, 0.10]
+irradiance = 0.85
+vuf_max = 0.02
+free_taps = [0.9, 1.1]
+
+[[scenario]]
+id = "evening_stack_ev70"
+kind = "evening_peak"
+seed_as = "evening_peak_ev70"
+load_factor = [1.0, 1.0]
+ev_share = 0.70
+ev_max_w = 7200.0
+vuf_max = 0.02
+free_taps = [0.9, 1.1]
+
+[[scenario]]
+id = "pv_voltvar_p100"
+kind = "pv_export"
+seed_as = "pv_export_p100"
+load_factor = [0.2, 0.45]
+pv_share = 1.0
+pv_sizes_va = [6600.0, 8000.0, 10000.0, 13000.0, 15000.0]
+pv_size_weights = [0.25, 0.25, 0.25, 0.15, 0.10]
+irradiance = 0.85
+voltvar_region = "Aus_A"

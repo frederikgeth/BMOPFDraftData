@@ -16,6 +16,7 @@ Usage (from the repository root):
 
     julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/build.jl
     julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/build.jl mvlvmeshed
+    julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/build.jl --scenario=pv_vuf_p60 sapn_harrow
 """
 
 include(joinpath(@__DIR__, "common.jl"))
@@ -33,6 +34,7 @@ function prepare_network(recipe, nw)
     mode == "disaggregate_balanced" ? disaggregate_balanced!(net, recipe, nid, log) :
     mode == "resample_single_phase" ? resample_single_phase!(net, recipe, nid, log) :
         error("unknown load_mode $mode")
+    haskey(nw, "bond_lv_neutral_g") && bond_lv_neutrals!(net, nw["bond_lv_neutral_g"], log)
     add_linecode_ratings!(net, recipe, log)
     net, log
 end
@@ -47,11 +49,19 @@ function summarise_manifest(m)
          "findings_after" => sort!(unique([f.code for f in m.findings_after])))
 end
 
-function base_check(net)
+function base_pf(net)
     base = deepcopy(net)
     delete!(base, "ibr")
+    for (_, group) in get(base, "transformer", Dict()), (_, t) in group   # a PF needs fixed taps
+        delete!(t, "tap_min"); delete!(t, "tap_max")
+    end
     filter!(((id, _),) -> !startswith(id, "ev_"), get!(base, "generator", Dict{String,Any}()))
     t = @elapsed res = BMOPFTools.solve_pf(base; optimizer=ipopt())
+    base, res, t
+end
+
+function base_check(net)
+    base, res, t = base_pf(net)
     s = operating_summary(base, res)
     s["status"] = string(res["termination_status"]); s["wall_s"] = t
     s
@@ -92,13 +102,26 @@ function build_scenario(recipe, nw, sc, prepared, prep_log)
     nid, sid = nw["id"], sc["id"]
     net = deepcopy(prepared)
     log = deepcopy(prep_log)
-    rng = case_rng(recipe, nid, sid, "load_factor")
+    rng = case_rng(recipe, nid, seed_id(sc), "load_factor")
     scale_loads!(net, rng, sc["load_factor"]...)
     log["load_factor"] = Dict("range" => sc["load_factor"], "total_p_w" => total_load(net))
+    cap_zone_demand!(net, recipe["calibration"]["zone_demand_cap"], log)
     sc["kind"] == "pv_export"    ? add_pv!(net, recipe, sc, nid, log) :
     sc["kind"] == "evening_peak" ? add_ev!(net, recipe, sc, nid, log) :
         error("unknown scenario kind $(sc["kind"])")
-    net, m = BMOPFTools.augment_case(net; recipe=augmentation_recipe(recipe))
+    if get(sc, "close_ties", false)
+        _, res, _ = base_pf(net)
+        close_ties!(net, res, sc["close_ties_max_dv_pu"] * recipe["voltage"]["declared_lv"], log)
+    end
+    haskey(sc, "free_taps") && free_taps!(net, sc["free_taps"]..., log)
+    if haskey(sc, "voltvar_region")      # blank curves, filled by augment_case from the regional preset
+        net["control_profile"] = Dict{String,Any}("vvw" => Dict{String,Any}(
+            "volt_var" => Dict{String,Any}(), "volt_watt" => Dict{String,Any}()))
+        for (_, inv) in get(net, "ibr", Dict()); inv["control_profile"] = "vvw"; end
+        log["voltvar"] = Dict("region" => sc["voltvar_region"], "ibrs" => length(get(net, "ibr", Dict())))
+    end
+    net, m = BMOPFTools.augment_case(net; recipe=augmentation_recipe(recipe, sc),
+                                     config=augmentation_config(sc))
     log["augmentation"] = summarise_manifest(m)
     log["base_pf_devices_off"] = calibrate!(net, recipe, log)
     net, log
@@ -106,6 +129,11 @@ end
 
 function main(args)
     recipe = load_recipe()
+    only_sc = String[]
+    for a in filter(startswith("--scenario="), args)
+        append!(only_sc, split(a[12:end], ","))
+    end
+    args = filter(!startswith("--"), args)
     nets = filter(nw -> isempty(args) || nw["id"] in args, recipe["network"])
     isempty(nets) && error("no network matches $(args)")
     outdir = joinpath(REPO, recipe["output_dir"])
@@ -115,6 +143,8 @@ function main(args)
         @printf("[%s] prepared in %.1f s: %d buses, %d loads\n", nw["id"], time() - t0,
                 length(prepared["bus"]), length(prepared["load"]))
         for sc in recipe["scenario"]
+            isempty(only_sc) || sc["id"] in only_sc || continue
+            haskey(sc, "networks") && !(nw["id"] in sc["networks"]) && continue
             t1 = time()
             name = "$(nw["id"])__$(sc["id"])"
             net, log = build_scenario(recipe, nw, sc, prepared, prep_log)
@@ -134,8 +164,8 @@ function main(args)
                                  "generator" => length(get(net, "generator", Dict()))),
                 "log" => log))
             b = log["base_pf_devices_off"]
-            @printf("  %-20s %6.1f s  demand×%.3f  base PF %s  Vpn %.1f–%.1f V  xfmr %.2f  line %.2f  %s\n", sc["id"],
-                    time() - t1, log["calibration"]["demand_factor"], b["status"], b["vpn_min_V"], b["vpn_max_V"],
+            @printf("  %-20s %6.1f s  zones capped %d  demand×%.3f  base PF %s  Vpn %.1f–%.1f V  xfmr %.2f  line %.2f  %s\n", sc["id"],
+                    time() - t1, log["zone_demand_cap"]["zones_capped"], log["calibration"]["demand_factor"], b["status"], b["vpn_min_V"], b["vpn_max_V"],
                     b["max_transformer_loading"], b["max_line_loading"],
                     b["violation"] === nothing ? "ok" : "STILL INFEASIBLE: " * b["violation"])
         end

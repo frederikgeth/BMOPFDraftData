@@ -1,0 +1,47 @@
+{
+    "ipopt_options": {
+        "tol": 1.0e-10,
+        "bound_relax_factor": 0,
+        "max_wall_time": 900,
+        "constr_viol_tol": 1.0e-10,
+        "acceptable_iter": 0
+    },
+    "method": "estimate",
+    "min_reduced_eigenvalue": null,
+    "max_candidate_violation": null,
+    "bound_s": 69.698781084,
+    "status": "indeterminate",
+    "buses": 3410,
+    "lower_bound": null,
+    "tight_solve": {
+        "iterations": 43,
+        "status": "LOCALLY_SOLVED",
+        "objective": 293.83712937248276,
+        "wall_s": 17.3454915
+    },
+    "started_at": "2026-12-12T23:35:35.537",
+    "scaling": "zonal",
+    "case": "mvlvmeshed__evening_peak_ev30",
+    "candidate_gap": null,
+    "rigor": "estimate",
+    "findings": [
+        "W.GLOBAL.BASIS_UNVERIFIED"
+    ],
+    "finding_messages": [
+        "W.GLOBAL.BASIS_UNVERIFIED: No lower bound: the proposed basic columns are numerically dependent."
+    ],
+    "bmopftools_version": "0.1.0",
+    "Sys.maxrss_GB": 15.007171630859375,
+    "diagnostics": {
+        "rank": 53902,
+        "nullity": 3484,
+        "equality_rows": 53902,
+        "nonfinite_duals": 0,
+        "eliminated_slacks": 0,
+        "n_variables": 57386,
+        "workspace_bytes": 3375214976
+    },
+    "terms": {
+    },
+    "candidate_objective": 293.83712937248316
+}

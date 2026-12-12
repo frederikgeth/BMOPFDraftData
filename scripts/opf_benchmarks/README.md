@@ -10,7 +10,8 @@ then solves them with plain Ipopt. The design and its reasoning are in
 | [`recipe.toml`](recipe.toml) | Every parameter that shapes a case: networks, prices, voltage limits, thermal tables, customer model, scenarios, seed salt. |
 | [`common.jl`](common.jl) | Shared preparation, scenario, check and scaling functions. |
 | [`build.jl`](build.jl) | `output/` → `benchmarks/ScalingOPF/<network>/<case>.json.gz` + `.manifest.json`. |
-| [`solve.jl`](solve.jl) | Ipopt solves in classic and zone-local per-unit → `results/<case>__<scaling>.json`. |
+| [`solve.jl`](solve.jl) | Ipopt solves in classic, zone-local (`zonal`) or `zonalmax` per-unit → `results/<case>__<scaling>.json`. |
+| [`global_bound.jl`](global_bound.jl) | Tight Ipopt re-solve + BMOPFTools' experimental `bound_opf_global_optimum` → `results/<case>__<scaling>__gbound.json`. |
 | [`summarize.jl`](summarize.jl) | `results/` → `RESULTS.md` and `results.csv`. |
 
 ## Setup
@@ -41,7 +42,7 @@ julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/summarize.jl
 ```
 
 `build.jl` and `solve.jl` take network ids (from `recipe.toml`) to limit the
-run. Run `solve.jl` once per network, one process at a time, so the timings
+run; `build.jl --scenario=a,b` builds only the named scenarios. Run `solve.jl` once per network, one process at a time, so the timings
 are not distorted by other work. Its options (`--scaling=`, `--wall=`,
 `--max-iter=`, `--no-verify`) are described in its docstring.
 
@@ -75,3 +76,22 @@ are not distorted by other work. Its options (`--scaling=`, `--wall=`,
 
 All random choices come from `StableRNG(crc32c(seed_salt|network|scenario|purpose))`,
 so a case is reproducible from the recipe and the source file.
+
+## Variant scenarios
+
+Scenarios in `recipe.toml` can carry these keys on top of a parent's
+parameters:
+
+| Key | Effect |
+|---|---|
+| `seed_as = "<id>"` | Draw PV/EV placement and sizes as scenario `<id>` does, so the variant differs from its parent only in the named change. |
+| `networks = [...]` | Build the scenario only for these network ids. |
+| `vuf_max` | Voltage unbalance factor limit on every three-phase bus (BMOPFTools `vneg_max_pu`). |
+| `free_taps = [lo, hi]` | Every rated transformer's tap becomes a continuous decision in `[lo, hi]`. |
+| `close_ties`, `close_ties_max_dv_pu` | Close normally-open switches whose two ends differ by less than `close_ties_max_dv_pu` × nominal voltage in the base power flow (devices off), skipping any switch whose ends are already joined by closed switches (a zero-impedance loop). The closed/kept counts are in the manifest. |
+| `voltvar_region` | Every PV inverter gets the AS/NZS 4777.2 volt-var and volt-watt curves of this region (BMOPFTools `smart_ibr`). |
+
+A network can carry `bond_lv_neutral_g`: at each distribution transformer
+whose LV star point is an ideal ground not connected to the LV neutral, the
+neutral is bonded to the star point and earthed with this conductance
+(siemens). MVLVmeshed needs it (see the benchmark README).

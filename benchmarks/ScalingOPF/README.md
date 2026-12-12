@@ -35,6 +35,31 @@ cases by hand; change the recipe and rebuild. Plan and literature:
 Device prices carry a seeded ±10 % spread, so no two devices are
 interchangeable and the optimum is unique.
 
+### Variants
+
+Each variant changes one thing on a parent scenario (or stacks two). Variants
+marked "same draws" reuse the parent's PV/EV placement and sizes (`seed_as`),
+so only the named change differs.
+
+| Variant id | Parent | Change | Networks |
+|---|---|---|---|
+| `pv_export_p100` | `pv_export`, own draws | PV on every single-phase customer, 6.6–15 kVA | all |
+| `evening_peak_ev70` | `evening_peak`, own draws | EV chargers on 70 % of customers | all |
+| `pv_vuf_p60` | `pv_export_p60`, same draws | voltage unbalance factor ≤ 2 % on every three-phase bus | all |
+| `evening_vuf_ev30` | `evening_peak_ev30`, same draws | VUF ≤ 2 % | all |
+| `pv_taps_p60` | `pv_export_p60`, same draws | every rated transformer's tap is a continuous decision in [0.9, 1.1] | all |
+| `pv_meshed_p60` | `pv_export_p60`, same draws | normally-open ties closed where the base power flow shows < 5 % voltage across them and closing does not create a zero-impedance loop | `mvlvmeshed` (28 closed), `sapn_campbelltown` (791 closed) |
+| `pv_voltvar_p60` | `pv_export_p60`, same draws | every PV inverter follows the AS/NZS 4777.2 region A volt-var and volt-watt curves (smoothed droop) | all |
+| `pv_stack_p100` | `pv_export_p100`, same draws | VUF ≤ 2 % + free taps | all |
+| `evening_stack_ev70` | `evening_peak_ev70`, same draws | VUF ≤ 2 % + free taps | all |
+| `pv_voltvar_p100` | `pv_export_p100`, same draws | volt-var / volt-watt curves | all |
+
+On MVLVmeshed the LV neutral at each distribution transformer is bonded to
+the transformer star point and earthed through 5 Ω (`bond_lv_neutral_g`): in
+the source deck the star point is an ideal ground that is not connected to the
+LV neutral conductor, so return current had to flow through the 10 Ω customer
+earths. That defect made the volt-var variant infeasible.
+
 ## Files
 
 - `<network>/<network>__<scenario>.json.gz` — the OPF case, gzipped BMOPF JSON.
@@ -43,7 +68,7 @@ interchangeable and the optimum is unique.
   rule applied, with counts: customer model, ratings per linecode, PV/EV
   placement, BMOPFTools augmentation entries by rule, demand calibration, and
   the base power flow with the flexible devices off.
-- `results/<case>__<scaling>.json` — one Ipopt solve.
+- `results/<case>__<scaling>.json` — one Ipopt solve; `results/<case>__<scaling>__gbound.json` — one global-bound attempt.
 - [`RESULTS.md`](RESULTS.md), `results.csv` — summary of all solves.
 
 ## Solving
@@ -55,6 +80,14 @@ cap, in two coordinate systems:
 - `zonal` — zone-local per-unit: classic voltage bases, and a power base per
   galvanic zone equal to the total rating of the transformers feeding it
   (1 MVA for the MV zone).
+- `zonalmax` — as `zonal`, but a zone fed by several transformers takes the
+  largest single rating. Identical to `zonal` on radial networks; it matters
+  only for the meshed variants, where `zonal` gives a 30 MVA base to 230 V
+  meshes and Ipopt fails (see RESULTS.md).
+
+`scripts/opf_benchmarks/global_bound.jl` also runs BMOPFTools' experimental
+global-optimality bound (`bound_opf_global_optimum`) after a tight re-solve and
+writes `results/<case>__<scaling>__gbound.json`.
 
 For solved classic runs, the optimal PV/EV dispatch is pinned into a power
 flow as an independent check of the optimum.

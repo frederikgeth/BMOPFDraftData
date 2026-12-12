@@ -10,7 +10,7 @@
             1
         ]
     },
-    "generated_at": "2026-12-12T18:05:59.489",
+    "generated_at": "2026-12-12T20:18:58.190",
     "counts": {
         "line": 9532,
         "ibr": 0,
@@ -59,30 +59,46 @@
     "log": {
         "lines": 9532,
         "calibration": {
-            "demand_factor": 0.81,
+            "demand_factor": 0.9,
             "steps": [
                 {
                     "violation": "power flow LOCALLY_INFEASIBLE",
                     "factor": 1
-                },
-                {
-                    "violation": "transformer loading 0.99",
-                    "factor": 0.9
                 }
             ],
-            "total_p_w": 9.008665765755516e6,
+            "total_p_w": 9.996502819511866e6,
             "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 2,
+            "lv_zones": 117,
+            "worst": [
+                {
+                    "rating_va": 100000,
+                    "factor": 0.9154233400892369,
+                    "demand_va": 98315.16857678838,
+                    "zone_bus": "sapn:harrow:bus:b2371d58644eba741001"
+                },
+                {
+                    "rating_va": 100000,
+                    "factor": 0.9311524198815342,
+                    "demand_va": 96654.4231410044,
+                    "zone_bus": "sapn:harrow:bus:7424e6f47df6ef83886d"
+                }
+            ],
+            "total_p_w": 1.1107225355013235e7,
+            "cap": 0.9
         },
         "buses": 9373,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.8909374034392925,
-            "vpn_max_V": 245.61454623394573,
+            "max_transformer_loading": 0.9072848289214005,
+            "vpn_max_V": 245.6427983067671,
             "n_customer_phases": 8538,
-            "max_line_loading": 0.5605299899419027,
+            "max_line_loading": 0.6237759991358098,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 222.7251968075318,
+            "vpn_min_V": 219.90733168482265,
             "violation": null,
-            "wall_s": 6.93599375
+            "wall_s": 7.1616255
         },
         "thermal": {
             "unrated_by_pattern": 2,
@@ -125,7 +141,7 @@
         },
         "source": "output/SAPN/harrow.bmopf.json",
         "augmentation": {
-            "created_at": "2026-12-12T18:05:34.705",
+            "created_at": "2026-12-12T20:18:40.216",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 9373,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 8480,

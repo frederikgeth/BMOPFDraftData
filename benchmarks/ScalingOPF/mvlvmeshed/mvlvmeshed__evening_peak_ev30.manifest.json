@@ -10,7 +10,7 @@
             1
         ]
     },
-    "generated_at": "2026-12-12T18:02:11.504",
+    "generated_at": "2026-12-12T23:34:41.266",
     "counts": {
         "line": 3382,
         "ibr": 0,
@@ -59,42 +59,47 @@
     "log": {
         "lines": 3382,
         "calibration": {
-            "demand_factor": 0.5904900000000002,
+            "demand_factor": 0.7290000000000001,
             "steps": [
                 {
-                    "violation": "line loading 1.214",
+                    "violation": "line loading 1.206",
                     "factor": 1
                 },
                 {
-                    "violation": "line loading 1.085",
+                    "violation": "line loading 1.079",
                     "factor": 0.9
                 },
                 {
-                    "violation": "line loading 0.971",
+                    "violation": "line loading 0.967",
                     "factor": 0.81
-                },
-                {
-                    "violation": "Vpn max 252.4 V",
-                    "factor": 0.7290000000000001
-                },
-                {
-                    "violation": "Vpn max 252.1 V",
-                    "factor": 0.6561000000000001
                 }
             ],
-            "total_p_w": 1.6504087780974852e6,
+            "total_p_w": 2.0375417013549192e6,
             "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 33,
+            "worst": [
+            ],
+            "total_p_w": 2.794981757688503e6,
+            "cap": 0.9
         },
         "buses": 3410,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.4472094352512327,
-            "vpn_max_V": 251.91773407936168,
+            "max_transformer_loading": 0.5535240895674474,
+            "vpn_max_V": 249.83260593664042,
             "n_customer_phases": 1255,
-            "max_line_loading": 0.6981322470314062,
+            "max_line_loading": 0.8659425395245456,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 226.91994164933527,
+            "vpn_min_V": 224.9111035375414,
             "violation": null,
-            "wall_s": 2.204295542
+            "wall_s": 2.260951583
+        },
+        "bond_lv_neutral": {
+            "earth_conductance_S": 0.2,
+            "rule": "star terminal moved from the perfectly grounded n_ref to the LV neutral n; n earthed at the transformer",
+            "transformers": 33
         },
         "thermal": {
             "unrated_by_pattern": 285,
@@ -197,7 +202,7 @@
         },
         "source": "output/MVLVmeshed/original/MVLVmeshed.json",
         "augmentation": {
-            "created_at": "2026-12-12T18:01:58.315",
+            "created_at": "2026-12-12T23:34:31.545",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 3410,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 3082,

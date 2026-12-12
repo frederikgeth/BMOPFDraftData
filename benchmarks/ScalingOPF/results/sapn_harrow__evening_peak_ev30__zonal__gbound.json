@@ -1,0 +1,47 @@
+{
+    "ipopt_options": {
+        "tol": 1.0e-10,
+        "bound_relax_factor": 0,
+        "max_wall_time": 1800,
+        "constr_viol_tol": 1.0e-10,
+        "acceptable_iter": 0
+    },
+    "method": "estimate",
+    "min_reduced_eigenvalue": null,
+    "max_candidate_violation": null,
+    "bound_s": 318.672200042,
+    "status": "indeterminate",
+    "buses": 9373,
+    "lower_bound": null,
+    "tight_solve": {
+        "iterations": 61,
+        "status": "LOCALLY_SOLVED",
+        "objective": 1494.7361824288055,
+        "wall_s": 55.570571291
+    },
+    "started_at": "2026-12-12T22:59:56.443",
+    "scaling": "zonal",
+    "case": "sapn_harrow__evening_peak_ev30",
+    "candidate_gap": null,
+    "rigor": "estimate",
+    "findings": [
+        "W.GLOBAL.BASIS_UNVERIFIED"
+    ],
+    "finding_messages": [
+        "W.GLOBAL.BASIS_UNVERIFIED: No lower bound: the estimated dense workspace (58.3 GiB) exceeds max_workspace_bytes (8.0 GiB)."
+    ],
+    "bmopftools_version": "0.1.0",
+    "Sys.maxrss_GB": 22.526382446289062,
+    "diagnostics": {
+        "rank": 149270,
+        "nullity": 22576,
+        "equality_rows": 149270,
+        "nonfinite_duals": 0,
+        "eliminated_slacks": 0,
+        "n_variables": 171846,
+        "workspace_bytes": 62601435648
+    },
+    "terms": {
+    },
+    "candidate_objective": 1494.736182428805
+}

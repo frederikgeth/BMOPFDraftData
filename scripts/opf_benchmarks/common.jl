@@ -16,6 +16,8 @@ load_recipe(path=RECIPE_PATH) = TOML.parsefile(path)
 case_rng(recipe, parts...) =
     StableRNG(crc32c(join((recipe["seed_salt"], parts...), "|")))
 
+seed_id(sc) = get(sc, "seed_as", sc["id"])   # variants reuse their parent scenario's draws
+
 spread(rng, x, s) = x * (1 + s * (2rand(rng) - 1))
 
 # ── I/O ─────────────────────────────────────────────────────────────────────
@@ -192,7 +194,7 @@ function weighted_choice(rng, xs, w)
 end
 
 function add_pv!(net, recipe, sc, nid, log)
-    rng = case_rng(recipe, nid, sc["id"], "pv")
+    rng = case_rng(recipe, nid, seed_id(sc), "pv")
     pr = recipe["prices"]
     ibr = get!(net, "ibr", Dict{String,Any}())
     n = 0; s_tot = 0.0
@@ -212,7 +214,7 @@ function add_pv!(net, recipe, sc, nid, log)
 end
 
 function add_ev!(net, recipe, sc, nid, log)
-    rng = case_rng(recipe, nid, sc["id"], "ev")
+    rng = case_rng(recipe, nid, seed_id(sc), "ev")
     pr = recipe["prices"]
     gen = get!(net, "generator", Dict{String,Any}())
     n = 0
@@ -231,14 +233,134 @@ function add_ev!(net, recipe, sc, nid, log)
                   "(positive cost on negative P = value of charging)")
 end
 
-function augmentation_recipe(recipe)
+function augmentation_recipe(recipe, sc=Dict())
     v = recipe["voltage"]; pr = recipe["prices"]
+    vuf = get(sc, "vuf_max", nothing)
     BMOPFTools.AugmentationRecipe(
         v_declared_lv = v["declared_lv"], v_declared_mv = v["declared_mv"],
         vpn_lv_pu = Tuple(v["vpn_lv_pu"]), vpp_mv_pu = Tuple(v["vpp_mv_pu"]),
-        apply_vneg_bounds = v["unbalance_bounds"],
+        apply_vneg_bounds = vuf !== nothing || v["unbalance_bounds"],
+        vneg_max_pu = something(vuf, 0.02),
         apply_thermal = false,            # ratings come from add_linecode_ratings!
         slack_cost = pr["slack_import"])
+end
+
+"""BMOPFTools config for augment_case: AS/NZS 4777.2 volt-var/volt-watt when the scenario asks for it."""
+function augmentation_config(sc)
+    cfg = deepcopy(BMOPFTools.load_config())
+    region = get(sc, "voltvar_region", nothing)
+    if region !== nothing
+        cfg["augment"]["smart_ibr"]["enabled"] = true
+        cfg["augment"]["smart_ibr"]["region"] = region
+    end
+    cfg
+end
+
+# ── Scenario network edits ──────────────────────────────────────────────────
+"""
+Close the normally-open ties whose standing voltage difference in the base
+power flow `res` is below `max_dv_pu` × declared LV voltage on every conductor
+(the usual condition for closing an open point). Ties across a large
+difference (a phase-shift or supply mismatch in the source model) stay open,
+and so do ties whose two ends are already joined by closed switches (closing
+them would make a loop of ideal conductors, which has no unique current).
+"""
+function close_ties!(net, res, max_dv_v, log)
+    closed = String[]; kept = Dict{String,Float64}(); loops = String[]
+    # Buses joined by closed (ideal, zero-impedance) switches: closing a tie
+    # inside one such group would make a loop of ideal conductors.
+    parent = Dict{String,String}()
+    root(x) = (p = get!(parent, x, x); p == x ? x : (parent[x] = root(p)))
+    for s in values(get(net, "switch", Dict()))
+        get(s, "open_switch", false) || (parent[root(s["bus_from"])] = root(s["bus_to"]))
+    end
+    for id in sort!(collect(keys(get(net, "switch", Dict()))))
+        s = net["switch"][id]
+        get(s, "open_switch", false) || continue
+        if root(s["bus_from"]) == root(s["bus_to"])
+            push!(loops, id); continue
+        end
+        bf = res["bus"][s["bus_from"]]; bt = res["bus"][s["bus_to"]]
+        d = [abs(complex(bf[a]["vr"], bf[a]["vi"]) - complex(bt[b]["vr"], bt[b]["vi"]))
+             for (a, b) in zip(string.(s["terminal_map_from"]), string.(s["terminal_map_to"]))
+             if haskey(bf, a) && haskey(bt, b)]
+        dv = isempty(d) ? Inf : maximum(d)
+        if dv < max_dv_v
+            s["open_switch"] = false; push!(closed, id)
+            parent[root(s["bus_from"])] = root(s["bus_to"])
+        else
+            kept[id] = isfinite(dv) ? dv : -1.0   # -1: no common conductors
+        end
+    end
+    log["close_ties"] = Dict("closed" => length(closed), "kept_open" => kept, "max_dv_V" => max_dv_v,
+        "kept_open_ideal_loop" => loops,
+        "rule" => "close a normally-open tie when the base-case voltage difference across it is below max_dv_V on every conductor")
+end
+
+"""
+Bond each distribution transformer's star point to the LV neutral it feeds.
+
+Some source models give the transformer secondary its own perfectly grounded
+star terminal (`n_ref`) and leave the LV network neutral (`n`) earthed only by
+the customers' earth electrodes: neutral current then returns through earth,
+and the phase-to-neutral voltage moves with the load, which no real
+distribution network does. This connects the winding's star terminal to `n`
+instead and earths `n` at the transformer through a conductance `g` (S), the
+way the SAPN cases model the MEN earth.
+"""
+function bond_lv_neutrals!(net, g, log)
+    n = 0
+    for (_, group) in get(net, "transformer", Dict()), (tid, t) in group
+        bus = net["bus"][t["bus_to"]]
+        grounded = string.(get(bus, "perfectly_grounded_terminals", String[]))
+        tm = string.(t["terminal_map_to"])
+        k = findfirst(in(grounded), tm)
+        (k === nothing || !("n" in string.(bus["terminal_names"]))) && continue
+        t["terminal_map_to"][k] = "n"
+        net["shunt"]["neutral_earth_" * tid] = Dict{String,Any}("bus" => t["bus_to"],
+            "terminal_map" => ["n"], "G_1_1" => g, "B_1_1" => 0)
+        n += 1
+    end
+    log["bond_lv_neutral"] = Dict("transformers" => n, "earth_conductance_S" => g,
+        "rule" => "star terminal moved from the perfectly grounded n_ref to the LV neutral n; n earthed at the transformer")
+end
+
+"""Make every two-winding transformer tap a continuous decision in [lo, hi] (off-load taps as a planning decision)."""
+function free_taps!(net, lo, hi, log)
+    n = 0
+    for (_, group) in get(net, "transformer", Dict()), (_, t) in group
+        haskey(t, "s_rating") || continue
+        t["tap_min"] = lo; t["tap_max"] = hi
+        haskey(t, "tap") || (t["tap"] = 1.0)
+        n += 1
+    end
+    log["free_taps"] = Dict("transformers" => n, "range" => [lo, hi])
+end
+
+"""Scale down the loads of every LV zone whose connected |S| exceeds cap × its transformer rating."""
+function cap_zone_demand!(net, cap, log)
+    zone = galvanic_zones(net)
+    rating = Dict{String,Float64}()
+    for (_, t) in transformers(net)
+        z = zone[t["bus_to"]]
+        rating[z] = get(rating, z, 0.0) + Float64(get(t, "s_rating", 0.0))
+    end
+    demand = Dict{String,Float64}()
+    for l in values(net["load"])
+        z = zone[l["bus"]]
+        haskey(rating, z) || continue
+        demand[z] = get(demand, z, 0.0) + sum(abs.(complex.(Float64.(l["p_nom"]), Float64.(l["q_nom"]))))
+    end
+    factor = Dict(z => cap * rating[z] / d for (z, d) in demand if rating[z] > 0 && d > cap * rating[z])
+    for l in values(net["load"])
+        f = get(factor, zone[l["bus"]], 1.0)
+        f == 1.0 && continue
+        l["p_nom"] = Float64.(l["p_nom"]) .* f; l["q_nom"] = Float64.(l["q_nom"]) .* f
+    end
+    worst = sort!(collect(factor), by=last)[1:min(end, 10)]
+    log["zone_demand_cap"] = Dict("cap" => cap, "lv_zones" => length(rating), "zones_capped" => length(factor),
+        "worst" => [Dict("zone_bus" => z, "factor" => f, "rating_va" => rating[z], "demand_va" => demand[z]) for (z, f) in worst],
+        "total_p_w" => total_load(net))
 end
 
 # ── Checks ──────────────────────────────────────────────────────────────────
@@ -278,15 +400,20 @@ function operating_summary(net, res)
          "max_transformer_loading" => xload, "max_line_loading" => lload)
 end
 
-"""Classic per-unit voltage bases and zone power bases seeded from transformer ratings."""
-function zonal_scaling(net)
+"""Classic per-unit voltage bases and zone power bases seeded from transformer ratings.
+
+`rule=:sum` (default) gives a zone the summed rating of the transformers feeding it;
+`rule=:max` the largest single rating, which stays local in meshed LV zones fed by many
+transformers."""
+function zonal_scaling(net; rule::Symbol=:sum)
     ctx = BMOPFTools.build_opf_model(net; scaling_policy=BMOPFTools.OpfScaling(:classic))
     vb = Dict(String(k) => Float64(v) for (k, v) in BMOPFTools.opf_bases(ctx).v_base)
     zone = galvanic_zones(net)
     zbase = Dict{String,Float64}()
+    combine = rule === :sum ? (+) : rule === :max ? max : error("zonal rule must be :sum or :max")
     for (_, t) in transformers(net)
         z = zone[t["bus_to"]]
-        zbase[z] = get(zbase, z, 0.0) + Float64(get(t, "s_rating", 0.0))
+        zbase[z] = combine(get(zbase, z, 0.0), Float64(get(t, "s_rating", 0.0)))
     end
     pb = Dict(b => (s = get(zbase, zone[b], 0.0); s > 0 ? s : 1e6) for b in keys(vb))
     BMOPFTools.OpfScaling(name=:transformer_zone, voltage_bases=vb, power_bases=pb)

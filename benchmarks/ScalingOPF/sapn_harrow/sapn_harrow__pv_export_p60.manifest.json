@@ -22,7 +22,7 @@
             10000
         ]
     },
-    "generated_at": "2026-12-12T18:05:30.271",
+    "generated_at": "2026-12-12T20:18:35.702",
     "counts": {
         "line": 9532,
         "ibr": 4767,
@@ -77,6 +77,14 @@
             "total_p_w": 3.6615957522731842e6,
             "feasible": true
         },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 117,
+            "worst": [
+            ],
+            "total_p_w": 3.6615957522731842e6,
+            "cap": 0.9
+        },
         "pv": {
             "total_s_va": 31865200,
             "count": 4767,
@@ -92,7 +100,7 @@
             "status": "LOCALLY_SOLVED",
             "vpn_min_V": 236.1499892306355,
             "violation": null,
-            "wall_s": 6.458342125
+            "wall_s": 6.502804167
         },
         "thermal": {
             "unrated_by_pattern": 2,
@@ -135,7 +143,7 @@
         },
         "source": "output/SAPN/harrow.bmopf.json",
         "augmentation": {
-            "created_at": "2026-12-12T18:05:23.176",
+            "created_at": "2026-12-12T20:18:28.614",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 4767,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 4767,

@@ -370,6 +370,120 @@ v2), to be implemented in `scripts/tag_cases.jl` together with the doc:
 Start with MVLVmeshed because it is small enough to iterate quickly and has the
 most real equipment data; move to SAPN once the recipes are stable.
 
+## 10. Findings so far (2026-12-13)
+
+All runs: BMOPFTools `b37658f84`, Ipopt 3.14 + MUMPS, default options apart
+from a 3600 s / 3000-iteration cap. Full table:
+[`benchmarks/ScalingOPF/RESULTS.md`](../benchmarks/ScalingOPF/RESULTS.md).
+
+### Classic vs zone-local per-unit (parent scenarios)
+
+- Zone-local per-unit solves every parent case. On the PV scenarios it needs
+  1.2–3× fewer iterations than classic, usually about 2× (Golden Grove p60:
+  237 → 90 iterations, 1094 → 170 s). On the evening scenarios the two are
+  similar (47–83 iterations either way).
+- Classic hit the time limit on Hackham `pv_export_p30` (2369 iterations).
+  Campbelltown classic PV runs were stopped and not repeated: per the
+  2026-12-13 decision, only zone-local is run from there on.
+- Where both solve, the objectives agree to 6–7 significant digits.
+
+### Objective scaling (BMOPFTools main `0a003d62b`)
+
+The new automatic objective scaling chooses `objective_scale = 1` on these
+cases, with identical iterations and objectives (MVLV ×3 in both scalings,
+Harrow and Hackham `pv_export_p30` zonal). It makes no difference here, so the
+runs stay on `b37658f84`.
+
+### Variants under zone-local per-unit
+
+Most variants are easy. Out of the 10 variants on each of 6 networks:
+
+| Variant family | Outcome |
+|---|---|
+| 100 % PV, 70 % EV, VUF ≤ 2 %, free taps, volt-var / volt-watt (p60 and p100), evening stack | all solve, 31–306 iterations; the largest (Campbelltown `pv_export_p100`, 306 iterations, 39 min) is the slowest |
+| `pv_stack_p100` (100 % PV + VUF ≤ 2 % + free taps) | **fails** on Golden Grove (TIME_LIMIT, 1206 iterations) and Campbelltown (TIME_LIMIT, 739); solves on the four smaller networks |
+| `pv_meshed_p60` (normally-open ties closed) | **fails** on Campbelltown with `zonal` (restoration failed, 89 iterations); solves with `zonalmax` (442 iterations, 31 min); MVLVmeshed solves in both (118 / 65 iterations) |
+
+**Why `pv_stack_p100` fails.** The pairs on their own are fine on Golden Grove:
+
+| Pair | Result |
+|---|---|
+| p100 + VUF | 130 iterations, same objective as p100 alone (VUF does not bind) |
+| p100 + taps | 278 iterations |
+| p100 + VUF + taps | fails |
+
+Free taps let the LV voltage drop so more PV can export, and that pushes the
+VUF limit into the active set. A 700-iteration Ipopt log shows the failure is
+in the endgame, not the approach:
+
+1. By iteration ~209 Ipopt is at objective −10026.44, 0.007 % from the no-VUF
+   optimum, with μ ≈ 2.5·10⁻⁹ and primal infeasibility below 10⁻⁶.
+2. Over the next 30 iterations the search directions grow, the step sizes
+   collapse and the primal infeasibility creeps up to 4·10⁻⁴.
+3. Ipopt enters restoration at iteration 240. Restoration discards the point
+   (the objective goes back to −8148), and the solve crawls back down without
+   converging.
+
+Ipopt's acceptable-termination test never fires, because the dual
+infeasibility oscillates around 10⁻³. This is a genuine degeneracy in the
+endgame, the kind a benchmark set should contain.
+
+**Why `pv_meshed_p60` fails with `zonal`.** Closing 791 ties merges
+Campbelltown's 826 LV zones into 221. Seven meshes are fed by 86–96
+transformers each. The `zonal` rule sums the feeding transformers' ratings, so
+each mesh gets a 30 MVA power base for 230 V conductors carrying around 100 A:
+the current base is about 130 kA, and currents scale to about 10⁻³ per unit.
+Ipopt's Hessian regularisation climbs from 10⁴ to 10²⁰ within 80 iterations
+and restoration fails. Taking the largest single rating per zone (`zonalmax`)
+fixes it. Classic per-unit is no better: it hits the 3000-iteration limit on
+this case after 3.7 h, at objective −9192 against −9204.6. The meshed
+Campbelltown case is therefore the hardest instance so far, and the only one
+where the zone power-base rule decides success.
+
+### Two case defects found and fixed
+
+- **MVLVmeshed unbonded LV neutral.** In the overlay deck the LV star point is
+  an ideal ground with no connection to the LV neutral conductor. Return
+  current had to flow through the 10 Ω customer earths. The volt-var variant
+  was infeasible because of it: Ipopt hit the iteration limit, and BMOPFTools'
+  feasibility diagnosis put all of the slack in one LV zone. Now each LV
+  neutral is bonded at the transformer and earthed through 5 Ω. Volt-var then
+  solves in 59 iterations. All MVLV cases were rebuilt, and the evening
+  calibration changed from 0.59 to 0.729.
+- **Tie closing.** Closing all 34 MVLV ties makes the power flow infeasible:
+  one tie has 247 V across it. Closing Campbelltown's ties also forms loops of
+  zero-impedance switches (`E.INT.IDEAL_LOOP`). Rule used: close a tie only if
+  the base power flow shows less than 5 % of nominal voltage across it, and
+  skip any tie whose ends are already joined by closed switches.
+
+### Global-optimality bound (`bound_opf_global_optimum`, `:estimate`)
+
+It certified nothing on any case. Each refusal is a BMOPFTools limitation, not
+a property of the cases:
+
+- **SAPN scale.** The dense workspace needs 58 GiB on Harrow (rank 149k,
+  nullity 22.6k) against 48 GB of RAM. The method does not scale past about
+  5k buses with its dense null-space step.
+- **MVLVmeshed without PV** (evening scenarios). `W.GLOBAL.BASIS_UNVERIFIED`.
+  The partition QR claims full rank, but an equilibrated recheck finds 4–8
+  exactly dependent rows: delta-wye winding/sum rows of some LV transformers,
+  plus KCL rows coupled only through 10⁻¹⁰ line charging. Two different rank
+  decisions inside the method disagree.
+- **MVLVmeshed with PV.** `W.GLOBAL.UNBOXED_COORDINATE`: 1536 nonbasic
+  coordinates have no finite box. They are all `umag` variables, the IBR
+  voltage-magnitude auxiliaries `u ≥ 0` with `u² = |ΔV|²`, whose upper bound
+  is implied by the voltage bounds but not declared. Giving `umag` an explicit
+  upper bound from the voltage limits, or letting the box inference propagate
+  it, would remove this refusal.
+- **Volt-var cases.** Inapplicable (nonlinear droop rows).
+- **MVLV `pv_stack_p100`.** The tight re-solve itself (tol 10⁻¹⁰,
+  `bound_relax_factor = 0`, `acceptable_iter = 0`) reports LOCALLY_INFEASIBLE.
+  Each option on its own solves to the same objective, so this is fragility at
+  tight tolerances, not infeasibility.
+
+So the global question ("are these local optima global?") stays open for every
+case. That is itself a result for the bound's roadmap.
+
 ## Open decisions
 
 - Should the largest instance later go beyond a full zone (28k buses), e.g.

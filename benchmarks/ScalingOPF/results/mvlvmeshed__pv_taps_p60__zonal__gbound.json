@@ -1,0 +1,73 @@
+{
+    "ipopt_options": {
+        "tol": 1.0e-10,
+        "bound_relax_factor": 0,
+        "max_wall_time": 1800,
+        "constr_viol_tol": 1.0e-10,
+        "acceptable_iter": 0
+    },
+    "method": "estimate",
+    "min_reduced_eigenvalue": null,
+    "unboxed_examples": [
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag",
+        "umag"
+    ],
+    "max_candidate_violation": null,
+    "bound_s": 37.827234583,
+    "status": "indeterminate",
+    "buses": 3410,
+    "lower_bound": null,
+    "tight_solve": {
+        "iterations": 62,
+        "status": "LOCALLY_SOLVED",
+        "objective": -728.4259466486136,
+        "wall_s": 19.547114875
+    },
+    "started_at": "2026-12-13T02:39:45.001",
+    "scaling": "zonal",
+    "case": "mvlvmeshed__pv_taps_p60",
+    "candidate_gap": null,
+    "rigor": "estimate",
+    "unboxed_count": 1536,
+    "findings": [
+        "W.GLOBAL.UNBOXED_COORDINATE"
+    ],
+    "finding_messages": [
+        "W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point."
+    ],
+    "bmopftools_version": "0.1.0",
+    "Sys.maxrss_GB": 6.74188232421875,
+    "diagnostics": {
+        "rank": 53506,
+        "nullity": 7778,
+        "equality_rows": 53506,
+        "eliminated_slacks": 0,
+        "n_variables": 61284
+    },
+    "terms": {
+    },
+    "candidate_objective": -728.4259466486146
+}

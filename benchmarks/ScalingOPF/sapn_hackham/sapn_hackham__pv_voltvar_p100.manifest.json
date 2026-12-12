@@ -1,0 +1,183 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.15,
+            0.1
+        ],
+        "irradiance": 0.85,
+        "id": "pv_voltvar_p100",
+        "voltvar_region": "Aus_A",
+        "seed_as": "pv_export_p100",
+        "load_factor": [
+            0.2,
+            0.45
+        ],
+        "pv_share": 1,
+        "pv_sizes_va": [
+            6600,
+            8000,
+            10000,
+            13000,
+            15000
+        ]
+    },
+    "generated_at": "2026-12-13T01:37:19.012",
+    "counts": {
+        "line": 11174,
+        "ibr": 9188,
+        "load": 9429,
+        "generator": 0,
+        "bus": 10907
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_hackham__pv_voltvar_p100",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_hackham",
+    "log": {
+        "lines": 11174,
+        "voltvar": {
+            "region": "Aus_A",
+            "ibrs": 9188
+        },
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 2.4315846120499773e6,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 215,
+            "worst": [
+            ],
+            "total_p_w": 2.4315846120499773e6,
+            "cap": 0.9
+        },
+        "pv": {
+            "total_s_va": 88137800,
+            "count": 9188,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "buses": 10907,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.26194554493718414,
+            "vpn_max_V": 245.78119174636504,
+            "n_customer_phases": 9911,
+            "max_line_loading": 0.18501911293427645,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 237.43916032401964,
+            "violation": null,
+            "wall_s": 9.8033265
+        },
+        "thermal": {
+            "unrated_by_pattern": 2,
+            "unrated_other": {
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "load_factor": {
+            "range": [
+                0.2,
+                0.45
+            ],
+            "total_p_w": 2.4315846120499773e6
+        },
+        "loads_in": 9429,
+        "customers": {
+            "single_phase": 9188,
+            "three_phase_unbalanced": 241,
+            "mode": "disaggregate_balanced",
+            "total_p_w": 7.522516531481313e6,
+            "rule": "balanced load -> one single-phase customer on a seeded phase (total P kept); above single_phase_max_w -> three-phase with seeded unbalanced shares; Q from a seeded lagging power factor"
+        },
+        "source": "output/SAPN/hackham.bmopf.json",
+        "augmentation": {
+            "created_at": "2026-12-13T01:37:08.303",
+            "entries_by_rule": {
+                "control_profile.volt_var.q_unit [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "ibr.p_max [ibr_p_bound, standard]": 9188,
+                "control_profile.volt_watt.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 9188,
+                "control_profile.volt_watt.p_ref [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.v_min [solver_regularisation, heuristic]": 10907,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 9756,
+                "control_profile.volt_var.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 9188,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 9188,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 9756,
+                "control_profile.volt_var.q_limits [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_var.q_ref [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 10906,
+                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 10906,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.v_max [solver_regularisation, heuristic]": 10907
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        }
+    }
+}

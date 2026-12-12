@@ -3,60 +3,60 @@
         "max_iter": 3000,
         "max_wall_time": 3600
     },
-    "objective": 1168.8097800513324,
+    "objective": 1494.735466185521,
     "threads": 1,
     "status": "LOCALLY_SOLVED",
     "buses": 9373,
     "solver": "Ipopt (MUMPS)",
-    "wall_s": 48.408051209,
-    "started_at": "2026-12-12T18:06:27.402",
+    "wall_s": 49.766671125,
+    "started_at": "2026-12-12T20:35:43.895",
     "scaling": "classic",
-    "policy_setup_s": 0,
+    "policy_setup_s": 8.4e-8,
     "at_optimum": {
-        "max_transformer_loading": 0.9862885244186804,
-        "vpn_max_V": 247.03174023653892,
+        "max_transformer_loading": 0.9995721513166783,
+        "vpn_max_V": 246.52725017742657,
         "n_customer_phases": 8538,
-        "max_line_loading": 1.0000000048306419,
-        "vpn_min_V": 215.99999068805545
+        "max_line_loading": 1.0000000048450788,
+        "vpn_min_V": 215.99999067692025
     },
     "case": "sapn_harrow__evening_peak_ev30",
-    "solver_time_s": 41.25458312034607,
-    "allocated_GB": 7.5191138088703156,
+    "solver_time_s": 42.527843952178955,
+    "allocated_GB": 7.497462019324303,
     "bmopftools_version": "0.1.0",
     "julia": "1.12.6",
     "profile": {
         "degrees_of_freedom": 2399,
         "n_ineq_constraints": 271309,
-        "solve_time_s": 41.25458312034607,
+        "solve_time_s": 42.527843952178955,
         "n_weakly_active": 0,
         "n_eq_constraints": 169447,
-        "n_active": 2400,
-        "barrier_iterations": 56,
+        "n_active": 2366,
+        "barrier_iterations": 57,
         "strict_complementarity": true,
         "n_variables": 171846
     },
-    "Sys.maxrss_GB": 4.0683746337890625,
+    "Sys.maxrss_GB": 4.074066162109375,
     "verify_pinned_pf": {
-        "max_transformer_loading": 0.9862885244186326,
-        "vpn_max_V": 247.031740236597,
+        "max_transformer_loading": 0.9995721513149205,
+        "vpn_max_V": 246.52725017756234,
         "n_customer_phases": 8538,
-        "max_line_loading": 1.0000000048276079,
+        "max_line_loading": 1.0000000048022877,
         "status": "LOCALLY_SOLVED",
-        "vpn_min_V": 215.9999906954867,
-        "wall_s": 7.697484958
+        "vpn_min_V": 215.99999072254465,
+        "wall_s": 7.598691375
     },
-    "gc_s": 2.194615169,
+    "gc_s": 2.352536459,
     "dispatch": {
         "pv": {
             "total_p_w": 0,
             "n": 0
         },
         "source": {
-            "total_p_w": 1.71915416062289e7,
+            "total_p_w": 1.766500496839097e7,
             "n": 1
         },
         "ev": {
-            "total_p_w": -7.555904849049847e6,
+            "total_p_w": -7.04087533746322e6,
             "n": 2399
         }
     }

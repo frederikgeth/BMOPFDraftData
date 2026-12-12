@@ -1,5 +1,5 @@
 """
-    solve.jl [--scaling=classic,zonal] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
+    solve.jl [--scaling=classic,zonal,zonalmax] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
 
 Solve ScalingOPF cases with plain Ipopt (MUMPS, default options apart from the
 wall-time and iteration caps) in two coordinate systems:
@@ -9,6 +9,9 @@ wall-time and iteration caps) in two coordinate systems:
   with the classic voltage bases and one power base per galvanic zone: the sum
   of the ratings of the transformers feeding the zone, or 1 MVA for zones not
   fed by a transformer (the MV zone).
+- `zonalmax`: as `zonal`, but a zone fed by several transformers (a meshed LV
+  zone after closing ties) takes the largest single rating instead of the sum.
+  Identical to `zonal` on radial networks.
 
 For each case and scaling it writes `benchmarks/ScalingOPF/results/<case>__<scaling>.json`
 with the status, objective, timings, allocations, model size, solution profile,
@@ -27,7 +30,7 @@ const SOLVED = ("LOCALLY_SOLVED", "OPTIMAL", "ALMOST_LOCALLY_SOLVED")
 
 function parse_args(args)
     opts = Dict{String,Any}("scaling" => ["classic", "zonal"], "wall" => 3600.0, "max-iter" => 3000,
-                            "verify" => true)
+                            "verify" => true, "results-dir" => "results")
     cases = String[]
     recipe = load_recipe()
     outdir = joinpath(REPO, recipe["output_dir"])
@@ -36,6 +39,7 @@ function parse_args(args)
         elseif startswith(a, "--wall="); opts["wall"] = parse(Float64, a[8:end])
         elseif startswith(a, "--max-iter="); opts["max-iter"] = parse(Int, a[12:end])
         elseif a == "--no-verify"; opts["verify"] = false
+        elseif startswith(a, "--results-dir="); opts["results-dir"] = a[15:end]
         elseif isfile(a); push!(cases, abspath(a))
         elseif isdir(joinpath(outdir, a))
             append!(cases, sort!(filter(f -> endswith(f, ".json.gz"), readdir(joinpath(outdir, a); join=true))))
@@ -46,7 +50,8 @@ function parse_args(args)
 end
 
 policy_for(net, s) = s == "classic" ? BMOPFTools.OpfScaling(:classic) :
-                     s == "zonal"   ? zonal_scaling(net) : error("unknown scaling $s")
+                     s == "zonal"   ? zonal_scaling(net) :
+                     s == "zonalmax" ? zonal_scaling(net; rule=:max) : error("unknown scaling $s")
 
 # Sum active power over a device result block (per-phase dicts carrying "pg"/"p").
 function dispatch_total(res, block, prefix)
@@ -68,7 +73,7 @@ function profile_subset(res)
     p = get(res, "opt_profile", Dict())
     Dict(k => get(p, k, nothing) for k in ("n_variables", "n_eq_constraints", "n_ineq_constraints",
         "degrees_of_freedom", "n_active", "n_weakly_active", "strict_complementarity",
-        "barrier_iterations", "solve_time_s"))
+        "barrier_iterations", "solve_time_s", "objective_scale", "objective_scale_mode"))
 end
 
 """Pin the OPF dispatch into a power flow: an independent feasibility check of the optimum."""
@@ -124,7 +129,7 @@ function solve_case(path, scaling, opts, outdir)
         rec["error"] = sprint(showerror, err)[1:min(end, 2000)]
     end
     rec["Sys.maxrss_GB"] = Sys.maxrss() / 2^30
-    write_json(joinpath(outdir, "results", "$(name)__$(scaling).json"), rec)
+    write_json(joinpath(outdir, opts["results-dir"], "$(name)__$(scaling).json"), rec)
     @printf("%-40s %-8s %-22s obj=%-12s iters=%-5s wall=%7.1f s\n", name, scaling, rec["status"],
             string(something(rec["objective"] === nothing ? nothing : round(rec["objective"], sigdigits=7), "-")),
             string(get(get(rec, "profile", Dict()), "barrier_iterations", "-")), get(rec, "wall_s", NaN))
