@@ -141,7 +141,7 @@ conversion had merged each wye winding's solidly earthed star point (OpenDSS
 node 0) into the network neutral, which is earthed only through a 0.3 Ω
 reactor, and left a stray grounded terminal `"5"`. The re-converted cases keep
 the star point as a separate, perfectly grounded `n_ref`. The script also
-repairs two source-deck issues at conversion time, without editing
+repairs three source-deck issues at conversion time, without editing
 `test/data`:
 
 - The CSIRO LV decks and the combined MV+LV deck set `basefrequency=50` only
@@ -150,10 +150,20 @@ repairs two source-deck issues at conversion time, without editing
 - Their delta–wye transformers are `leadlag=euro` (Dyn11), which PowerIO exports
   as Dyn1, 60° off. Both terminal maps are ordered a, c, b to restore clock 11,
   and the change is recorded under `meta.provenance.conversion_repairs`.
+- Their LV wye windings are written `bus=B1862`, which OpenDSS reads as
+  `.1.2.3.0`: the star point is solidly grounded but not connected to the LV
+  neutral (node 4), which is earthed only through the 0.3 Ω transformer reactor
+  and the 10 Ω customer earths. Neutral return current then flows through earth
+  and shifts the neutral by about I_n × 0.3 Ω. Each LV star point is moved onto
+  the neutral `n` (the MEN bond) and the unused `n_ref` is removed (issue #4,
+  `lv_neutral_bond` under `meta.provenance.conversion_repairs`). This applies to
+  `output/LV`, `output/combined` and `output/MVLVmeshed`.
 
 Bus voltages from BMOPFTools' power flow match OpenDSS to within 2e-7 of the
 nominal voltage on all 32 LV feeders, the combined network and a sample of 12
-ENWL feeders. The exception is ENWL `network_17_Feeder_7` (0.8%), where one load
+ENWL feeders. Since the neutral bond, the CSIRO cases are compared against
+the decks with the LV windings patched to `bus=<lv>.1.2.3.4`: within 2e-5 V on
+every LV node and 7e-8 of nominal on the MV nodes. The exception is ENWL `network_17_Feeder_7` (0.8%), where one load
 falls below OpenDSS's `vminpu` and OpenDSS switches it to constant impedance.
 `output/MVLVmeshed` was rebuilt the same way from its overlay deck, which was
 checked against the original CSIRO release (see

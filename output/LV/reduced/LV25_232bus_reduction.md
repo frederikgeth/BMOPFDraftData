@@ -1,6 +1,6 @@
 # Simplification log: LV25_232bus
 
-**Generated:** 2026-12-12 08:45:57  
+**Generated:** 2026-12-13 06:57:51  
 **Buses:** 234 → 188 (−46)  
 **Lines:** 232 → 186 (−46)  
 **Operations:** 109

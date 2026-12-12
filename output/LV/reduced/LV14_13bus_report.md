@@ -1,6 +1,6 @@
 # BMOPF Network Summary: LV14_13bus
 
-**Generated:** 2026-12-12 08:45:55  
+**Generated:** 2026-12-13 06:57:50  
 **Findings:** 0 errors · 6 warnings · 8 info  
 **Convention:** MV_6.4kV: 3-wire; LV_250V: no branch conductors represented; no neutral branches represented; mixed line models (1 series + 6 symmetric π)
 
@@ -40,7 +40,7 @@ Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values 
 
 **Transformer transitions:**
 
-- `tx381`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
+- `tx381`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
 
 ## 3. Connectivity & Topology
 
@@ -68,7 +68,7 @@ Galvanic zones: 2; zones with simple cycles: 0; zones incident to multiple isola
 
 ### Mapped conductor paths
 
-13 declared bus terminals; 3 mapped line/closed-switch conductor edges; 10 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
+12 declared bus terminals; 3 mapped line/closed-switch conductor edges; 9 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
 
 Load terminals in paths without a source or transformer port: 0.
 
@@ -172,7 +172,7 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
 | 6.35 kV | 2 | 3-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
-| 250.0 V | 1 | no branch conductors represented | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
+| 250.0 V | 1 | no branch conductors represented | |Z|≈0.3 Ω | 0 | impedance-earthed infeed; protective-earthing system indeterminate |
 
 **PowerIO conversion:** 58 diagnostic record(s) in 6 class(es) — see findings
 
@@ -183,7 +183,7 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 > 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 2 occurrences, e.g. voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output
 > 🟡 **[EMIT.BMOPF.RECORD_DROPPED]** 22 occurrences, e.g. linecode generic/lv: class is not represented in BMOPF; dropped from the output
 > 🟡 **[EMIT.BMOPF.TRANSFORMER_EXTRA_DROPPED]** transformer Tx381: `leadlag` has no place in the BMOPF schema; dropped from the output
-> 🔵 **[READ.DSS.OBJECT_REDEFINED]** 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV14_13bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
+> 🔵 **[READ.DSS.OBJECT_REDEFINED]** 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV14_13bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
 > 🟡 **[READ.DSS.RETAINED_SOURCE_ONLY]** 27 occurrences, e.g. LineCode.generic/lv is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it
 
 ## 8. Spec Conformance & Benchmark Readiness
@@ -285,7 +285,7 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
   The case study mixes 2 line models across 7 definition(s): 1 × pure series impedance, 6 × symmetric π. A series/π mix is legitimate when short spurs are modeled as series impedance and long trunks as π-sections, but a mix should be reviewed for consistency — especially any asymmetric-π or Γ members.
 
 - **[READ.DSS.OBJECT_REDEFINED]** `network`  
-  6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV14_13bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
+  6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV14_13bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
 
 - **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
   Nominal coil headroom is unassessed for 1 transformer(s): unsupported_transformer_subtype. The screen covers a single single-phase transformer bank.

@@ -1,6 +1,6 @@
 # Simplification log: LV15_137bus
 
-**Generated:** 2026-12-12 08:45:55  
+**Generated:** 2026-12-13 06:57:50  
 **Buses:** 139 → 85 (−54)  
 **Lines:** 137 → 83 (−54)  
 **Operations:** 121
