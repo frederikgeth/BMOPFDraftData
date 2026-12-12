@@ -95,4 +95,7 @@ A network can carry `bond_lv_neutral_g`: at each distribution transformer
 whose LV star point is an ideal ground not connected to the LV neutral (the
 neutral earthed only through resistors), the star terminal is moved onto the
 neutral, and an earth of this conductance is added at the neutral
-(siemens). MVLVmeshed needs it (see the benchmark README).
+(siemens). The committed MVLVmeshed cases use it. Once the source repair in
+#5 is merged, `output/MVLVmeshed` already has the bond, this option finds
+nothing to bond, and it can be removed from the recipe (see the benchmark
+README).

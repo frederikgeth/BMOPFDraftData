@@ -60,9 +60,24 @@ in parallel with the source's 0.3 Ω). In the CSIRO deck the wye winding's
 star point goes to ideal ground (OpenDSS default node 0) and the neutral
 conductor is earthed through a 0.3 Ω reactor, so neutral return current flows
 through that resistance and shifts the neutral voltage with the load
-(I_n × 0.3 Ω, about 15 V at 50 A). `output/MVLVmeshed` reproduces the deck
-faithfully; the bond is applied only here. Without it the volt-var variant
+(I_n × 0.3 Ω, about 15 V at 50 A). Without the bond the volt-var variant
 was infeasible.
+
+The committed MVLVmeshed cases were built from `output/MVLVmeshed` before the
+source repairs of #5. That PR fixes two defects in the CSIRO-derived source
+files themselves:
+
+- The same neutral bond, made at conversion. On the repaired source
+  `bond_lv_neutral_g` finds nothing to bond and only its extra 5 Ω earth
+  would differ, so it can be dropped from `recipe.toml`.
+- Tx3170 (feeding `LV1_14bus`) was the only LV transformer without
+  `leadlag=euro`: Dyn1 among Dyn11. In the cases here it is still Dyn1. On
+  the radial cases that only rotates that feeder's LV angles by 60°. In
+  `pv_meshed_p60` it is why tie `switch_4072` (246 V across it) stays open.
+  After the repair it shows 6 V and would be closed.
+
+Rebuilding MVLVmeshed from the repaired source is a follow-up once #5 is
+merged.
 
 ## Files
 

@@ -440,7 +440,7 @@ this case after 3.7 h, at objective −9192 against −9204.6. The meshed
 Campbelltown case is therefore the hardest instance so far, and the only one
 where the zone power-base rule decides success.
 
-### Two case defects found and fixed
+### Two source defects found (fixed at the source in #5)
 
 - **MVLVmeshed unbonded LV neutral.** In the CSIRO deck (and so in
   `output/MVLVmeshed`, which matches OpenDSS) each LV transformer's wye
@@ -452,14 +452,28 @@ where the zone power-base rule decides success.
   was infeasible because of it: Ipopt hit the iteration limit, and BMOPFTools'
   feasibility diagnosis put all of the slack in one LV zone. Now each LV
   neutral is bonded to the star point in the benchmark build (with an extra
-  5 Ω earth in parallel with the 0.3 Ω); `output/` is unchanged. Volt-var then
-  solves in 59 iterations. All MVLV cases were rebuilt, and the evening
-  calibration changed from 0.59 to 0.729.
-- **Tie closing.** Closing all 34 MVLV ties makes the power flow infeasible:
-  one tie has 247 V across it. Closing Campbelltown's ties also forms loops of
+  5 Ω earth in parallel with the 0.3 Ω). Volt-var then solves in 59
+  iterations. All MVLV cases were rebuilt, and the evening calibration changed
+  from 0.59 to 0.729. #5 makes the same bond in `scripts/generate_output.jl`
+  for every CSIRO-derived case (`output/LV`, `output/combined`,
+  `output/MVLVmeshed`), so on the repaired source the benchmark-side bond is a
+  no-op.
+- **The 247 V MVLV tie.** Closing all 34 MVLV ties makes the benchmark's base
+  power flow infeasible: tie `switch_4072` has 246 V across it. Its two ends
+  are at the same magnitude but 60° apart. Tx3170, which feeds `LV1_14bus`, is
+  the only one of the 33 LV transformers without `leadlag=euro` in the CSIRO
+  deck, so it is Dyn1 among Dyn11 units. Closed, the tie carries about 9.5 kA
+  per phase, effectively a phase-to-phase fault. #5 sets Tx3170 to Dyn11 at
+  conversion: the tie then shows 6 V, and with all ties closed it carries
+  about 80 A. The cases committed here predate that repair.
+- **Tie-closing rule.** Closing Campbelltown's ties also forms loops of
   zero-impedance switches (`E.INT.IDEAL_LOOP`). Rule used: close a tie only if
   the base power flow shows less than 5 % of nominal voltage across it, and
-  skip any tie whose ends are already joined by closed switches.
+  skip any tie whose ends are already joined by closed switches. On MVLVmeshed
+  this closes 28 of 34. `switch_4072` is kept open because of the Tx3170
+  defect, and five more because they show 12–16 V, just above the 11.5 V
+  threshold. On the repaired source `switch_4072` would close as well (29 of
+  34).
 
 ### Global-optimality bound (`bound_opf_global_optimum`, `:estimate`)
 
