@@ -2568,6 +2568,13 @@
           "transformers": [
             "tx3170"
           ]
+        },
+        {
+          "kind": "transformer_missing_leadlag",
+          "description": "The deck omits leadlag=euro on this transformer only, making it Dyn1 among Dyn11 units; the tie Switch_4072_OPEN then spans a 60° rotation. Set to clock 11 (terminal maps a, c, b). Power flow matches the deck with leadlag=euro added to it.",
+          "transformers": [
+            "tx3170"
+          ]
         }
       ]
     },
@@ -2576,7 +2583,7 @@
       "version": "0.12.5",
       "tool": "powerio"
     },
-    "created": "2026-12-12T20:57:50Z",
+    "created": "2026-12-12T21:08:34Z",
     "frequency": 50,
     "license": "CC-BY-NC-SA-4.0",
     "data_sources": [
@@ -2620,8 +2627,8 @@
         "s_rating": 100000,
         "terminal_map_to": [
           "a",
-          "b",
           "c",
+          "b",
           "n"
         ],
         "b_no_load": 0,
@@ -2633,8 +2640,8 @@
         "bus_from": "b2577",
         "terminal_map_from": [
           "a",
-          "b",
-          "c"
+          "c",
+          "b"
         ],
         "r_series_to": 0.01499912,
         "bus_to": "b179"
