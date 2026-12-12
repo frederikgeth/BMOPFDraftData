@@ -2,15 +2,15 @@
 
 sourcebus (SRC)
 └── sourcebusz
-    ├── [dist_transformer_20098160_9044497: Dyn0 11.0kV/415V]── → Section 1: dist_transformer_20098160_9044497  (158 buses, 39 loads)
-    ├── [dist_transformer_11532030_9067026: Dyn0 11.0kV/415V]── → Section 2: dist_transformer_11532030_9067026  (523 buses, 147 loads)
-    ├── [dist_transformer_11534398_9067036: Dyn0 11.0kV/415V]── → Section 3: dist_transformer_11534398_9067036  (412 buses, 140 loads)
-    ├── [dist_transformer_10432314_9067607: Dyn0 11.0kV/415V]── → Section 4: dist_transformer_10432314_9067607  (44 buses, 22 loads)
-    ├── [dist_transformer_14078068_9067610: Dyn0 11.0kV/415V]── → Section 5: dist_transformer_14078068_9067610  (32 buses, 0 loads)
-    └── [dist_transformer_20108487_9071358: Dyn0 11.0kV/415V]── → Section 6: dist_transformer_20108487_9071358  (58 buses, 8 loads)
+    ├── [dist_transformer_20098160_9044497: Dyn1 11.0kV/415V (sourcebusz→9044497)]── → Section 1: dist_transformer_20098160_9044497  (158 buses, 39 loads)
+    ├── [dist_transformer_11532030_9067026: Dyn1 11.0kV/415V (sourcebusz→9067026)]── → Section 2: dist_transformer_11532030_9067026  (523 buses, 147 loads)
+    ├── [dist_transformer_11534398_9067036: Dyn1 11.0kV/415V (sourcebusz→9067036)]── → Section 3: dist_transformer_11534398_9067036  (412 buses, 140 loads)
+    ├── [dist_transformer_10432314_9067607: Dyn1 11.0kV/415V (sourcebusz→9067607)]── → Section 4: dist_transformer_10432314_9067607  (44 buses, 22 loads)
+    ├── [dist_transformer_14078068_9067610: Dyn1 11.0kV/415V (sourcebusz→9067610)]── → Section 5: dist_transformer_14078068_9067610  (32 buses, 0 loads)
+    └── [dist_transformer_20108487_9071358: Dyn1 11.0kV/415V (sourcebusz→9071358)]── → Section 6: dist_transformer_20108487_9071358  (58 buses, 8 loads)
 
 ────────────────────────────────────────────────────────────
-# Section 1: dist_transformer_20098160_9044497  (dist_transformer_20098160_9044497: Dyn0 11.0kV/415V,  158 buses)
+# Section 1: dist_transformer_20098160_9044497  (dist_transformer_20098160_9044497: Dyn1 11.0kV/415V (sourcebusz→9044497),  158 buses)
 
 9044497
 └── 9459277
@@ -213,7 +213,7 @@ Loads (39 total):
   L39 = statcom_16939712_3    0.0 kW  SINGLE_PHASE  terminals: c,n
 
 ────────────────────────────────────────────────────────────
-# Section 2: dist_transformer_11532030_9067026  (dist_transformer_11532030_9067026: Dyn0 11.0kV/415V,  523 buses)
+# Section 2: dist_transformer_11532030_9067026  (dist_transformer_11532030_9067026: Dyn1 11.0kV/415V (sourcebusz→9067026),  523 buses)
 
 9067026 (L145,L146,L147)
 ├── 9493837
@@ -439,7 +439,7 @@ Loads (147 total):
   … and 97 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 3: dist_transformer_11534398_9067036  (dist_transformer_11534398_9067036: Dyn0 11.0kV/415V,  412 buses)
+# Section 3: dist_transformer_11534398_9067036  (dist_transformer_11534398_9067036: Dyn1 11.0kV/415V (sourcebusz→9067036),  412 buses)
 
 9067036
 ├── 9493833
@@ -595,7 +595,7 @@ Loads (140 total):
   … and 90 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 4: dist_transformer_10432314_9067607  (dist_transformer_10432314_9067607: Dyn0 11.0kV/415V,  44 buses)
+# Section 4: dist_transformer_10432314_9067607  (dist_transformer_10432314_9067607: Dyn1 11.0kV/415V (sourcebusz→9067607),  44 buses)
 
 9067607
 └── 9497796
@@ -667,7 +667,7 @@ Loads (22 total):
   L22 = load_10755970       1.0 kW  SINGLE_PHASE  terminals: b,n
 
 ────────────────────────────────────────────────────────────
-# Section 5: dist_transformer_14078068_9067610  (dist_transformer_14078068_9067610: Dyn0 11.0kV/415V,  32 buses)
+# Section 5: dist_transformer_14078068_9067610  (dist_transformer_14078068_9067610: Dyn1 11.0kV/415V (sourcebusz→9067610),  32 buses)
 
 9067610
 └── 9495398
@@ -703,7 +703,7 @@ Loads (22 total):
                                             └── 17806538
 
 ────────────────────────────────────────────────────────────
-# Section 6: dist_transformer_20108487_9071358  (dist_transformer_20108487_9071358: Dyn0 11.0kV/415V,  58 buses)
+# Section 6: dist_transformer_20108487_9071358  (dist_transformer_20108487_9071358: Dyn1 11.0kV/415V (sourcebusz→9071358),  58 buses)
 
 9071358
 └── 9429390

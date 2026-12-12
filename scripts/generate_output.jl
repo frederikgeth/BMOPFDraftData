@@ -24,11 +24,30 @@ Output per case:
 Nothing is written to the root of output/<dataset>/.
 
 Usage:
-    julia --project scripts/generate_output.jl
+    julia --project scripts/generate_output.jl [DATASET ...]
+
+With dataset names (for example `LV combined ENWL`), only those datasets are
+regenerated; `ENWLvariants` matches all its variants.
+
+Source deck repairs applied at conversion time (the files under test/data stay
+unchanged):
+  - Decks that set the base frequency only after `new circuit` (the CSIRO LV
+    feeders and the combined MV+LV deck) are converted from a temporary copy
+    that sets `defaultbasefrequency=50` first. Otherwise OpenDSS, and PowerIO,
+    build the source at the 60 Hz session default and give it zero EMF.
+  - LV33_1bus is skipped: its deck has a single transformer that is not
+    connected to the source bus, and no lines or loads.
+  - The MVLVmeshed overlay redirects into ../MV and ../LV, which PowerIO
+    refuses; it is converted from a copy of its master in test/data with the
+    redirects rebased. Its `open line.<tie> term=1` commands are honoured.
+  - D-Suite bus coordinates are planar kilometres, not longitude/latitude.
+    They are loaded as `x`/`y` with a Cartesian km frame declaration and a
+    `projected` GeoLayer, so Tellegen draws them without a basemap.
 """
 
 using Pkg
-Pkg.activate(joinpath(@__DIR__, ".."))
+# scripts/Project.toml, unless an environment was given with --project.
+Base.JLOptions().project == C_NULL && Pkg.activate(@__DIR__)
 
 using BMOPFTools
 using Logging
@@ -121,16 +140,19 @@ end
 # licence is inherited from the upstream dataset — see the License.md next to
 # each source directory. NOTE: the CSIRO MV/LV set is NonCommercial-ShareAlike;
 # derivatives must carry the same licence.
-const META_CSIRO_MVLV = Dict{String,Any}(
-    "source"    => "Realistic Australian Medium Voltage Feeder with Associated LV Feeders (CSIRO)",
-    "reference" => "Geth, Heidari, Clark, Lucas & Nimalsiri, 2025, DOI: 10.25919/ghnz-bk28",
-    "license"   => "CC-BY-NC-SA-4.0",
+# Uses only fields the draft schema declares for `meta` (it sets
+# `additionalProperties: false`); the citation is kept under `provenance`.
+_dataset_meta(name, doi, citation, license) = Dict{String,Any}(
+    "data_sources" => [Dict{String,Any}("name" => name, "doi" => doi, "format" => "OpenDSS")],
+    "provenance"   => Dict{String,Any}("citation" => citation),
+    "license"      => license,
 )
-const META_CSIRO_ENWL = Dict{String,Any}(
-    "source"    => "Four-wire low voltage power network dataset (CSIRO)",
-    "reference" => "Heidarihaei, Geth & Claeys, 2024, DOI: 10.25919/jaae-vc35",
-    "license"   => "CC-BY-4.0",
-)
+const META_CSIRO_MVLV = _dataset_meta(
+    "Realistic Australian Medium Voltage Feeder with Associated LV Feeders (CSIRO)",
+    "10.25919/ghnz-bk28", "Geth, Heidari, Clark, Lucas & Nimalsiri, 2025", "CC-BY-NC-SA-4.0")
+const META_CSIRO_ENWL = _dataset_meta(
+    "Four-wire low voltage power network dataset (CSIRO)",
+    "10.25919/jaae-vc35", "Heidarihaei, Geth & Claeys, 2024", "CC-BY-4.0")
 
 # ── LV: test/data/LV/<name>/Master.dss ───────────────────────────────────────
 lv_dir = joinpath(DATA_DIR, "LV")
@@ -146,6 +168,13 @@ end
 combined_master = joinpath(DATA_DIR, "Master.dss")
 if isfile(combined_master)
     add_case!("combined", "MV_LV_combined", combined_master, "MV_LV_combined";
+              meta=META_CSIRO_MVLV)
+end
+
+# ── Meshed MV+LV: test/data/MVLVmeshed/Master.dss (overlay on the combined deck)
+mvlv_meshed = joinpath(DATA_DIR, "MVLVmeshed", "Master.dss")
+if isfile(mvlv_meshed)
+    add_case!("MVLVmeshed", "MVLVmeshed", mvlv_meshed, "MVLVmeshed";
               meta=META_CSIRO_MVLV)
 end
 
@@ -195,11 +224,8 @@ if isdir(dsuite_dir)
         master = joinpath(dsuite_dir, key, "master_scaled.dss")
         isfile(master) || continue
         name = DSUITE_NAMES[key]
-        meta = Dict{String,Any}(
-            "source"    => "D-Suite Alpha v1.1",
-            "reference" => "M. Deakin, DOI: 10.25405/data.ncl.27175317",
-            "license"   => "CC-BY-4.0",
-        )
+        meta = _dataset_meta("D-Suite Alpha v1.1", "10.25405/data.ncl.27175317",
+                             "M. Deakin", "CC-BY-4.0")
         add_case!("DSuite", name, master, name; meta=meta)
     end
 end
@@ -211,7 +237,159 @@ const DSUITE_COORD_CSV = Dict(
     for key in keys(DSUITE_NAMES)
 )
 
+# Source decks known to be unusable (see the header).
+const SKIP_CASES = Set([("LV", "LV33_1bus")])
+filter!(c -> (c[1], c[2]) ∉ SKIP_CASES, cases)
+
+if !isempty(ARGS)
+    filter!(c -> any(a -> c[1] == a || startswith(c[1], a * "/"), ARGS), cases)
+end
+
 sort!(cases; by = c -> (c[1], c[2]))
+
+# ── Base-frequency repair ─────────────────────────────────────────────────────
+# OpenDSS builds the source when `new circuit` runs, at the session default base
+# frequency. A deck that sets `defaultbasefrequency`/`basefrequency` only
+# afterwards gets a source with zero EMF in a fresh 60 Hz session. Convert such
+# decks from a sibling copy (so relative redirects resolve) that sets the
+# deck's own frequency first, and delete the copy afterwards.
+function _late_base_frequency(master)
+    text = lowercase(read(master, String))
+    circ = findfirst(r"^\s*new\s+circuit"m, text)
+    circ === nothing && return nothing
+    m = match(r"^\s*set\s+(?:default)?basefreq(?:uency)?\s*=\s*([0-9.]+)"m, text)
+    (m === nothing || m.offset < first(circ)) && return nothing
+    parse(Float64, m.captures[1])
+end
+
+# PowerIO refuses includes that leave the deck's folder. The MVLVmeshed overlay
+# redirects into ../MV and ../LV, so it is converted from a sibling copy of its
+# master placed in test/data, with the redirects rebased there.
+function _rebased_master(master)
+    dir = dirname(abspath(master)); root = abspath(DATA_DIR)
+    occursin(r"(?im)^\s*redirect\s+\.\./", read(master, String)) || return nothing
+    rel = relpath(dir, root)
+    text = replace(read(master, String), r"(?im)^(\s*redirect\s+)(\S+)" => s -> begin
+        m = match(r"(?i)^(\s*redirect\s+)(\S+)", s)
+        m.captures[1] * relpath(normpath(joinpath(dir, m.captures[2])), root)
+    end)
+    copy_path = joinpath(root, ".bmopf_rebased_" * replace(rel, r"[\\/]" => "_") * "_" * basename(master))
+    write(copy_path, text)
+    copy_path
+end
+
+function convert_deck(master)
+    rebased = _rebased_master(master)
+    if rebased !== nothing
+        try
+            net, note = convert_deck(rebased)
+            return (net, note * "  redirects rebased to test/data")
+        finally
+            rm(rebased; force=true)
+        end
+    end
+    hz = _late_base_frequency(master)
+    hz === nothing && return (from_dss(master), "")
+    copy_path = joinpath(dirname(master), ".bmopf_basefreq_" * basename(master))
+    try
+        write(copy_path, "set defaultbasefrequency=$(hz)\n" * read(master, String))
+        (from_dss(copy_path; frequency=hz), "  basefreq=$(hz)Hz set before circuit")
+    finally
+        rm(copy_path; force=true)
+    end
+end
+
+# ── Transformer lead/lag repair ───────────────────────────────────────────────
+# PowerIO exports every mixed wye/delta transformer with the ANSI relation
+# (clock 1) and drops OpenDSS `leadlag`. BMOPFTools records an authored
+# `leadlag=euro` (clock 11) as `known_mismatch`: a 60° error in the converted
+# model. Swapping the second and third phase positions on both sides gives
+# clock 11; each repair is checked with `transformer_phase_relation` and
+# recorded under meta.provenance.conversion_repairs.
+function repair_leadlag!(net)
+    rels = get(get(get(net, "_meta", Dict()), "powerio_source_semantics", Dict()),
+               "transformer_phase_relations", [])
+    repaired = String[]
+    for rec in rels
+        get(rec, "status", "") == "known_mismatch" || continue
+        subtype = rec["target_subtype"]; name = split(rec["scope"], ":"; limit=2)[2]
+        t = net["transformer"][subtype][name]
+        trial = deepcopy(t)
+        for side in ("terminal_map_from", "terminal_map_to")
+            tm = trial[side]
+            ph = findall(x -> x in ("a", "b", "c"), tm)
+            length(ph) == 3 || error("transformer $name: $side has no a/b/c phases")
+            tm[ph[2]], tm[ph[3]] = tm[ph[3]], tm[ph[2]]
+        end
+        got = BMOPFTools.transformer_phase_relation(net, subtype, trial)["clock"]
+        got == rec["source_clock"] || error("transformer $name: swapped maps give clock " *
+            "$(got), source clock is $(rec["source_clock"])")
+        net["transformer"][subtype][name] = trial
+        push!(repaired, name)
+    end
+    if !isempty(repaired)
+        prov = get!(get!(net, "meta", Dict{String,Any}()), "provenance", Dict{String,Any}())
+        push!(get!(prov, "conversion_repairs", Any[]), Dict{String,Any}(
+            "kind" => "transformer_leadlag",
+            "transformers" => sort(repaired),
+            "description" => "OpenDSS leadlag=euro (clock 11) restored by ordering both " *
+                "terminal maps a, c, b; PowerIO exports clock 1 (BMOPFTools PSK-000006)."))
+    end
+    length(repaired)
+end
+
+# ── Open tie lines ────────────────────────────────────────────────────────────
+# PowerIO models `open line.<name> term=1` as a port bus joined to both line ends
+# by closed switches, with the line's remaining capacitive coupling as an 8×8
+# shunt between the ports (about 1e-10 S for these 1 m switch lines). BMOPFTools'
+# terminal-role checks reject that port bus. Replace each with a native BMOPF
+# switch, `open_switch = true`, between the two original buses, dropping the
+# negligible coupling. Recorded under meta.provenance.conversion_repairs.
+function collapse_open_lines!(net)
+    prefix = "_pio_open_line_"
+    ports = sort([k for k in keys(get(net, "bus", Dict())) if startswith(k, prefix) && endswith(k, "_ports")])
+    names = String[]
+    for pb in ports
+        name = pb[length(prefix)+1:end-length("_ports")]
+        a = net["switch"][prefix * name * "_from"]; b = net["switch"][prefix * name * "_to"]
+        (a["bus_to"] == pb && b["bus_to"] == pb) || error("open line $name: unexpected port wiring")
+        sh = net["shunt"][prefix * name]
+        maxy = maximum(abs(v) for (k, v) in sh if v isa Real && occursin(r"^[GB]_", k); init=0.0)
+        maxy < 1e-6 || error("open line $name: port coupling $(maxy) S is not negligible")
+        haskey(net["switch"], name) && error("switch $name already exists")
+        net["switch"][name] = Dict{String,Any}(
+            "bus_from" => a["bus_from"], "bus_to" => b["bus_from"],
+            "terminal_map_from" => a["terminal_map_from"], "terminal_map_to" => b["terminal_map_from"],
+            "open_switch" => true)
+        delete!(net["switch"], prefix * name * "_from"); delete!(net["switch"], prefix * name * "_to")
+        delete!(net["shunt"], prefix * name); delete!(net["bus"], pb)
+        lc = "_pio_line_" * name
+        any(l -> get(l, "linecode", "") == lc, values(net["line"])) || delete!(get(net, "linecode", Dict()), lc)
+        push!(names, name)
+    end
+    if !isempty(names)
+        prov = get!(get!(net, "meta", Dict{String,Any}()), "provenance", Dict{String,Any}())
+        push!(get!(prov, "conversion_repairs", Any[]), Dict{String,Any}(
+            "kind" => "open_line_as_switch", "switches" => names,
+            "description" => "OpenDSS `open line.<name> term=1` ties: PowerIO's port-bus " *
+                "construct replaced by a switch with open_switch=true between the two buses; " *
+                "the dropped capacitive coupling is below 1e-6 S."))
+    end
+    length(names)
+end
+
+# D-Suite coordinates as a projected GeoLayer for PowerIO readers (Tellegen).
+function add_projected_geolayer!(net)
+    feats = [Dict{String,Any}("type" => "Feature",
+                 "geometry" => Dict{String,Any}("type" => "Point", "coordinates" => [b["x"], b["y"]]),
+                 "properties" => Dict{String,Any}("id" => id, "kind" => "bus"))
+             for (id, b) in sort(collect(net["bus"]); by=first) if haskey(b, "x")]
+    extras = get!(net, "extras", Dict{String,Any}())
+    extras["geojson"] = Dict{String,Any}("type" => "FeatureCollection",
+        "powerio_geo" => Dict{String,Any}("kind" => "source", "space" => "projected"),
+        "features" => feats)
+    net
+end
 
 println("Found $(length(cases)) case(s) across " *
         "$(length(unique(c[1] for c in cases))) dataset(s).\n")
@@ -227,11 +405,15 @@ let ok = 0, failed = 0
         print("  $dataset / $stem … ")
         t0 = time()
         try
-            net_orig = with_logger(NullLogger()) do
-                from_dss(master)
+            net_orig, freq_note = with_logger(NullLogger()) do
+                convert_deck(master)
             end
             net_orig["name"] = name
-            meta !== nothing && (net_orig["meta"] = meta)
+            meta !== nothing && merge!(get!(net_orig, "meta", Dict{String,Any}()), deepcopy(meta))
+            n_ll = repair_leadlag!(net_orig)
+            n_ll > 0 && (freq_note *= "  leadlag repaired on $(n_ll) transformer(s)")
+            n_open = collapse_open_lines!(net_orig)
+            n_open > 0 && (freq_note *= "  $(n_open) open tie(s) as open switches")
 
             # Sideload bus coordinates for D-Suite cases (the parser ignores Buscoords).
             # Coordinates from the original network propagate automatically to the
@@ -242,7 +424,9 @@ let ok = 0, failed = 0
                 if dsuite_key !== nothing
                     csv = DSUITE_COORD_CSV[dsuite_key]
                     if isfile(csv)
-                        n_matched, n_skipped = sideload_coordinates!(net_orig, csv)
+                        n_matched, n_skipped = sideload_coordinates!(net_orig, csv;
+                            frame=:cartesian, units="km", name="dsuite_local_grid")
+                        add_projected_geolayer!(net_orig)
                         coord_note = "  coords=$(n_matched)+$(n_skipped)skipped"
                     end
                 end
@@ -259,7 +443,7 @@ let ok = 0, failed = 0
             l1 = length(get(net_red,  "line", Dict()))
             dt = round(time() - t0; digits=1)
             println("✓  buses $(b0)→$(b1) (-$(b0-b1))" *
-                    "  lines $(l0)→$(l1) (-$(l0-l1))$(coord_note)  $(dt)s")
+                    "  lines $(l0)→$(l1) (-$(l0-l1))$(coord_note)$(freq_note)  $(dt)s")
             ok += 1
         catch e
             println("✗")

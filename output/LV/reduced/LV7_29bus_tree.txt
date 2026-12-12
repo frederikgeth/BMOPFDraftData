@@ -1,23 +1,32 @@
-# Network graph  (14 buses)
+# Network graph  (23 buses)
 
-b2407 (SRC)
-└── [tx848: Dyn0 11.0kV/433V]── b2581
-    └── b1115
-        ├── b2796
-        │   └── b2091
-        │       ├── b150 (L4)
-        │       └── b2263
-        │           ├── b408
-        │           │   ├── b1789 (L3)
-        │           │   └── b1970 (L1)
-        │           └── b934 (L2)
-        └── b627
-            └── b1013
-                └── b751 (L5)
+_pio_vsource_source_emf (SRC)
+└── b2407
+    └── [tx848: Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1 11.0kV/433V (b2407→b2581)]── b2581
+        └── b3
+            └── b2730
+                └── b1115
+                    ├── b2342
+                    │   └── b3283
+                    │       └── b3377
+                    │           └── b627
+                    │               └── b1013
+                    │                   └── b751 (L5)
+                    └── b401
+                        └── b1847
+                            └── b1201
+                                └── b2796
+                                    └── b2091
+                                        ├── b150 (L4)
+                                        └── b2263
+                                            ├── b408
+                                            │   ├── b1789 (L3)
+                                            │   └── b1970 (L1)
+                                            └── b934 (L2)
 
 Loads (5 total):
-  L1 = ld2706_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L2 = ld275_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
-  L3 = ld3180_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
-  L4 = ld3723_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L5 = ld4569_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
+  L1 = ld2706_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L2 = ld275_load_a        1.0 kW  SINGLE_PHASE  terminals: a,n
+  L3 = ld3180_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n
+  L4 = ld3723_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L5 = ld4569_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n

@@ -1,11 +1,16 @@
-# Network graph  (6 buses)
+# Network graph  (11 buses)
 
-b784 (SRC)
-└── [tx4258: Dyn0 11.0kV/433V]── b855
-    └── b801
-        └── b2629
-            └── b3206
-                └── b1952 (L1)
+_pio_vsource_source_emf (SRC)
+└── b784
+    └── [tx4258: Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1 11.0kV/433V (b784→b855)]── b855
+        └── b1955
+            └── b2850
+                └── b1659
+                    └── b1498
+                        └── b801
+                            └── b2629
+                                └── b3206
+                                    └── b1952 (L1)
 
 Loads (1 total):
-  L1 = ld833_load_a       10.0 kW  SINGLE_PHASE  terminals: a,n
+  L1 = ld833_load_a        1.0 kW  SINGLE_PHASE  terminals: a,n

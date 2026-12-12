@@ -1,15 +1,15 @@
 # Simplification log: network_9 / Feeder_2
 
-**Generated:** 2026-07-01 13:29:34  
-**Buses:** 112 → 24 (−88)  
-**Lines:** 111 → 23 (−88)  
-**Operations:** 89
+**Generated:** 2026-12-12 08:45:50  
+**Buses:** 113 → 25 (−88)  
+**Lines:** 112 → 24 (−88)  
+**Operations:** 90
 
 ## Summary by operation
 
 | Operation | Count |
 |-----------|------:|
-| `merge_series_lines` | 89 |
+| `merge_series_lines` | 90 |
 
 ## Operation log
 
@@ -100,8 +100,9 @@
 | 83 | `merge_series_lines` | line `line24` | Merged line line38 (7.39652 m) into line24 at pass-through bus 36; new length 11.724533999999998 m. |
 | 84 | `merge_series_lines` | line `line68` | Merged line line48 (9.831067999999998 m) into line68 at pass-through bus 66; new length 17.755257999999998 m. |
 | 85 | `merge_series_lines` | line `line68` | Merged line line81 (1.665866 m) into line68 at pass-through bus 76; new length 19.421124 m. |
-| 86 | `merge_series_lines` | line `line68` | Merged line line86 (2.46187 m) into line68 at pass-through bus 85; new length 21.882994 m. |
-| 87 | `merge_series_lines` | line `line68` | Merged line line24 (11.724533999999998 m) into line68 at pass-through bus 48; new length 33.607528 m. |
-| 88 | `merge_series_lines` | line `line68` | Merged line line8 (7.161899999999999 m) into line68 at pass-through bus 18; new length 40.769428000000005 m. |
-| 89 | `merge_series_lines` | line `line68` | Merged line line0 (1.4143729999999999 m) into line68 at pass-through bus 3; new length 42.183801 m. |
+| 86 | `merge_series_lines` | bus `sourcebus` | Merge blocked: intermediate bus sourcebus has non-line elements attached. |
+| 87 | `merge_series_lines` | line `line68` | Merged line line86 (2.46187 m) into line68 at pass-through bus 85; new length 21.882994 m. |
+| 88 | `merge_series_lines` | line `line68` | Merged line line24 (11.724533999999998 m) into line68 at pass-through bus 48; new length 33.607528 m. |
+| 89 | `merge_series_lines` | line `line68` | Merged line line8 (7.161899999999999 m) into line68 at pass-through bus 18; new length 40.769428000000005 m. |
+| 90 | `merge_series_lines` | line `line68` | Merged line line0 (1.4143729999999999 m) into line68 at pass-through bus 3; new length 42.183801 m. |
 

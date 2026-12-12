@@ -1,12 +1,49 @@
 # BMOPF Solution Profile: Unnamed Network
 
-**Generated:** 2026-07-04 11:48:33  
+**Generated:** 2026-12-12 08:54:09  
 **Status:** `LOCALLY_SOLVED`  
-**Objective:** -959812.4997  
-**Solve time:** 1.406 s  
-**Findings:** 11 errors · 175 warnings · 3 info  
+**Objective:** -959.8125  
+**Solve time:** 0.48 s  
+**Findings:** 11 errors · 175 warnings · 489 info  
 
 ---
+
+## Verdict
+
+**failed.** Primal feasibility: checks fail (E.SOL.IBR_VIOLATION); objective: passed; optimality evidence: local screens; case binding: matched. 2152 of 2152 terminal balances assessed; 4296 of 4296 line end currents assessed; 609 of 609 device coil powers assessed.
+
+- IBR 'pv_168' phase 'a': pg=1.725 kW violates [0.0 W, 1.688 kW].
+- IBR 'pv_18' phase 'a': pg=1.78 kW violates [0.0 W, 1.75 kW].
+- IBR 'pv_23' phase 'a': pg=1.836 kW violates [0.0 W, 1.811 kW].
+
+Solver's claim: `LOCALLY_SOLVED`, primal status `FEASIBLE_POINT`.
+
+| Check | Outcome | Rows assessed | Worst location | Residual | Tolerance |
+|-------|---------|---------------|----------------|---------:|----------:|
+| declared bounds and ratings | failed (`E.SOL.IBR_VIOLATION`) |  |  |  |  |
+| source and ground references | passed |  |  |  |  |
+| result consistency | passed |  |  |  |  |
+| load setpoints and models | passed |  |  |  |  |
+| aggregate power balance | passed |  |  |  |  |
+| dc network | not applicable |  |  |  |  |
+| terminal kcl | passed | 2152 of 2152 | bus '3337' terminal 'c' | 8.82e-10 A | 1.79 A |
+| ideal connections | not applicable |  |  |  |  |
+| open switches | not applicable |  |  |  |  |
+| line end currents | passed | 4296 of 4296 | line 'line927' conductor 'c' (fr end) | 6.96e-11 A | 0.447 A |
+| device power | passed | 609 of 609 | load 'load109' coil 'b' | 0.0 VA | 1.0 VA |
+| objective value | passed |  | objective | 0.0 objective units | 0.00096 objective units |
+
+- *dc network*: the case has nothing for this check
+- *ideal connections*: the case has no ideal connections
+- *open switches*: the case has no open switch conductors
+
+Optimality evidence: local screens.
+Case binding: matched.
+
+**Not assessed:** reported_transformer_winding_currents, independent_loss_reconstruction, complete_limit_coverage, stationarity, global_optimality  
+**Not applicable:** dc_network, ideal_connections, open_switches  
+
+No entry here is a certificate: each check holds at the tolerances of `results[:verdict]["tolerances"]`, and the candidate is not proved feasible.
 
 ## 1. Solution Summary
 
@@ -16,7 +53,7 @@
 | Total generation | 286.976 kW |
 | Total load | 66.514 kW |
 | Total network losses (P) | 220.462 kW |
-| Total network losses (Q) | 122.227 kW var |
+| Total network losses (Q) | 122.226 kW var |
 | Loss fraction | 331.5% |
 | Active power balance error | 0.0 W |
 | Reactive power balance error | 0.0 W var |
@@ -345,11 +382,11 @@ Per-unit magnitudes are relative to each zone's own voltage base; volts are not 
 | ✅ | `3371` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
 | ✅ | `3372` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
 | ✅ | `3373` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
-| ✅ | `3374` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
+| ✅ | `3374` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.32 V |
 | ✅ | `3375` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
 | ✅ | `3376` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.32 V |
 | ✅ | `3377` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
-| ✅ | `3378` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
+| ✅ | `3378` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.32 V |
 | ✅ | `3379` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.34 V |
 | ✅ | `3380` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
 | ✅ | `3381` | 240.8 | 253.9 | 1.047 | 1.104 | 5.7 % | 21.33 V |
@@ -587,394 +624,1366 @@ Per-unit magnitudes are relative to each zone's own voltage base; volts are not 
 
 | Metric | Value |
 |--------|-------|
-| Variables | 10424 |
-| Equality constraints | 10122 |
-| Inequality constraints | 1208 |
-| Degrees of freedom | 302 |
-| Active (binding) constraints | 248 |
-| Genuine OPF (something binds) | true |
-| Strictly complementary | false |
-| Weakly-active (degenerate) | 9 |
-| Barrier iterations | 85 |
-| Solve time (s) | 1.4063940048217773 |
-| Max shadow price (SI) | 0.9616 |
+| Variables | 11028 |
+| Equality constraints | 10726 |
+| Inequality constraints | 2416 |
+| Variables minus equalities (count proxy) | 302 |
+| Active (binding) constraints | 177 |
+| Any assessed inequality binds | true |
+| Strict complementarity screen | true |
+| Weakly active inequalities | 0 |
+| Barrier iterations | 36 |
+| Solve time (s) | 0.48029518127441406 |
+| Max active multiplier elasticity (dimensionless) | 0.004705 |
 
 ## 6. All Findings
 
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_261`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_261`  
+  IBR 'pv_261' coil 1 gives up 64.39 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_92`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_92`  
+  IBR 'pv_92' coil 1 produces 4386.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_31`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_31`  
   IBR 'pv_31' phase 'c': pg=4.937 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_263`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_263`  
   IBR 'pv_263' phase 'b': pg=4.973 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_262`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_262`  
+  IBR 'pv_262' coil 1 gives up 26.89 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_262`  
   IBR 'pv_262' phase 'b': pg=5.223 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_11`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_11`  
   IBR 'pv_11' phase 'b': pg=4.298 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_54`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_54`  
+  IBR 'pv_54' coil 1 gives up 63.63 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_54`  
+  IBR 'pv_54' coil 1 produces 1275.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_163`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_163`  
+  IBR 'pv_163' coil 1 gives up 66.93 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_163`  
+  IBR 'pv_163' coil 1 produces 843.1 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_227`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_227`  
+  IBR 'pv_227' coil 1 gives up 131.7 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_58`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_58`  
   IBR 'pv_58' phase 'a': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_75`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_75`  
+  IBR 'pv_75' coil 1 gives up 149.3 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_14`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_14`  
+  IBR 'pv_14' coil 1 gives up 29.55 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_14`  
   IBR 'pv_14' phase 'c': pg=5.128 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_214`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_214`  
+  IBR 'pv_214' coil 1 gives up 64.46 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_214`  
+  IBR 'pv_214' coil 1 produces 1268.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_197`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_197`  
   IBR 'pv_197' phase 'b': pg=4.693 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_156`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_156`  
   IBR 'pv_156' phase 'a': pg=2.549 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_48`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_48`  
   IBR 'pv_48' phase 'c': pg=4.926 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_225`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_225`  
+  IBR 'pv_225' coil 1 gives up 64.42 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_225`  
+  IBR 'pv_225' coil 1 produces 1275.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_168`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_168`  
   IBR 'pv_168' phase 'a': pg=1.725 kW violates [0.0 W, 1.688 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_300`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_300`  
   IBR 'pv_300' phase 'b': pg=4.369 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_94`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_94`  
+  IBR 'pv_94' coil 1 gives up 446.3 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_2`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_2`  
   IBR 'pv_2' phase 'b': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_18`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_18`  
   IBR 'pv_18' phase 'a': pg=1.78 kW violates [0.0 W, 1.75 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_144`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_144`  
   IBR 'pv_144' phase 'a': pg=4.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_281`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_281`  
   IBR 'pv_281' phase 'c': pg=4.71 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_153`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_153`  
   IBR 'pv_153' phase 'c': pg=3.087 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_167`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_167`  
+  IBR 'pv_167' coil 1 gives up 261.3 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_178`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_178`  
   IBR 'pv_178' phase 'c': pg=5.013 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_69`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_69`  
   IBR 'pv_69' phase 'b': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_34`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_34`  
   IBR 'pv_34' phase 'c': pg=5.135 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_172`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_172`  
+  IBR 'pv_172' coil 1 gives up 171.3 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_224`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_224`  
   IBR 'pv_224' phase 'b': pg=4.847 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_298`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_298`  
   IBR 'pv_298' phase 'c': pg=2.165 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_191`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_191`  
   IBR 'pv_191' phase 'b': pg=4.716 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_134`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_134`  
   IBR 'pv_134' phase 'c': pg=5.126 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_175`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_175`  
+  IBR 'pv_175' coil 1 gives up 46.57 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_175`  
   IBR 'pv_175' phase 'c': pg=5.203 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_26`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_26`  
+  IBR 'pv_26' coil 1 gives up 8.074 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_26`  
   IBR 'pv_26' phase 'c': pg=5.242 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_129`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_129`  
   IBR 'pv_129' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_269`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_269`  
   IBR 'pv_269' phase 'c': pg=5.079 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_295`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_295`  
+  IBR 'pv_295' coil 1 gives up 179.0 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_265`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_265`  
+  IBR 'pv_265' coil 1 produces 4374.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_245`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_245`  
   IBR 'pv_245' phase 'c': pg=5.065 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_56`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_56`  
+  IBR 'pv_56' coil 1 gives up 64.49 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_56`  
+  IBR 'pv_56' coil 1 produces 1263.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_154`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_154`  
   IBR 'pv_154' phase 'c': pg=4.832 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_122`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_122`  
   IBR 'pv_122' phase 'c': pg=3.205 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_181`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_181`  
+  IBR 'pv_181' coil 1 gives up 391.9 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_81`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_81`  
+  IBR 'pv_81' coil 1 gives up 247.1 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_101`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_101`  
+  IBR 'pv_101' coil 1 gives up 68.62 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_208`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_208`  
   IBR 'pv_208' phase 'c': pg=5.124 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_192`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_192`  
   IBR 'pv_192' phase 'b': pg=4.532 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_89`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_89`  
+  IBR 'pv_89' coil 1 gives up 66.91 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_89`  
+  IBR 'pv_89' coil 1 produces 839.1 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_80`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_80`  
   IBR 'pv_80' phase 'a': pg=2.661 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_36`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_36`  
   IBR 'pv_36' phase 'c': pg=4.741 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_118`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_118`  
   IBR 'pv_118' phase 'a': pg=4.783 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_23`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_23`  
   IBR 'pv_23' phase 'a': pg=1.836 kW violates [0.0 W, 1.811 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_232`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_232`  
+  IBR 'pv_232' coil 1 gives up 401.2 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_201`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_201`  
   IBR 'pv_201' phase 'a': pg=2.445 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_287`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_287`  
   IBR 'pv_287' phase 'c': pg=4.829 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_164`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_164`  
   IBR 'pv_164' phase 'a': pg=5.145 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_60`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_60`  
+  IBR 'pv_60' coil 1 gives up 63.12 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_133`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_133`  
   IBR 'pv_133' phase 'a': pg=3.838 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_138`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_138`  
   IBR 'pv_138' phase 'a': pg=2.433 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_187`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_187`  
+  IBR 'pv_187' coil 1 gives up 64.39 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_187`  
+  IBR 'pv_187' coil 1 produces 1282.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_155`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_155`  
+  IBR 'pv_155' coil 1 produces 4896.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_236`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_236`  
   IBR 'pv_236' phase 'a': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_47`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_47`  
   IBR 'pv_47' phase 'a': pg=2.768 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_270`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_270`  
+  IBR 'pv_270' coil 1 gives up 356.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_251`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_251`  
+  IBR 'pv_251' coil 1 gives up 64.4 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_251`  
+  IBR 'pv_251' coil 1 produces 1281.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_248`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_248`  
   IBR 'pv_248' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_24`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_24`  
   IBR 'pv_24' phase 'a': pg=4.743 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_15`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_15`  
   IBR 'pv_15' phase 'c': pg=4.769 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_250`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_250`  
+  IBR 'pv_250' coil 1 gives up 16.11 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_250`  
   IBR 'pv_250' phase 'c': pg=5.234 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_190`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_190`  
   IBR 'pv_190' phase 'c': pg=4.832 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_220`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_220`  
   IBR 'pv_220' phase 'a': pg=1.963 kW violates [0.0 W, 1.947 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_271`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_271`  
   IBR 'pv_271' phase 'c': pg=4.567 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_198`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_198`  
+  IBR 'pv_198' coil 1 gives up 141.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_73`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_73`  
   IBR 'pv_73' phase 'a': pg=1.746 kW violates [0.0 W, 1.712 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_162`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_162`  
   IBR 'pv_162' phase 'a': pg=2.41 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_43`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_43`  
   IBR 'pv_43' phase 'b': pg=4.827 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_126`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_126`  
   IBR 'pv_126' phase 'b': pg=5.178 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_194`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_194`  
   IBR 'pv_194' phase 'c': pg=5.249 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_77`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_77`  
+  IBR 'pv_77' coil 1 gives up 47.75 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_77`  
+  IBR 'pv_77' coil 1 produces 1274.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_240`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_240`  
   IBR 'pv_240' phase 'b': pg=5.047 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_196`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_196`  
   IBR 'pv_196' phase 'a': pg=2.6 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_286`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_286`  
   IBR 'pv_286' phase 'a': pg=4.472 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_294`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_294`  
   IBR 'pv_294' phase 'b': pg=4.722 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_93`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_93`  
   IBR 'pv_93' phase 'a': pg=4.998 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_87`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_87`  
+  IBR 'pv_87' coil 1 gives up 46.92 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_87`  
   IBR 'pv_87' phase 'c': pg=5.203 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_102`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_102`  
+  IBR 'pv_102' coil 1 gives up 486.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_128`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_128`  
   IBR 'pv_128' phase 'a': pg=5.227 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_241`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_241`  
   IBR 'pv_241' phase 'a': pg=4.361 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_59`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_59`  
+  IBR 'pv_59' coil 1 gives up 64.38 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_59`  
+  IBR 'pv_59' coil 1 produces 1282.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_189`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_189`  
   IBR 'pv_189' phase 'c': pg=4.773 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_200`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_200`  
+  IBR 'pv_200' coil 1 gives up 47.25 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_200`  
+  IBR 'pv_200' coil 1 produces 565.8 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_165`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_165`  
   IBR 'pv_165' phase 'c': pg=4.906 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_30`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_30`  
+  IBR 'pv_30' coil 1 gives up 165.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_30`  
+  IBR 'pv_30' coil 1 produces 5084.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_176`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_176`  
   IBR 'pv_176' phase 'c': pg=4.918 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_218`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_218`  
+  IBR 'pv_218' coil 1 gives up 64.34 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_218`  
+  IBR 'pv_218' coil 1 produces 1291.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_130`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_130`  
+  IBR 'pv_130' coil 1 gives up 47.38 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_212`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_212`  
+  IBR 'pv_212' coil 1 gives up 41.61 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_212`  
   IBR 'pv_212' phase 'c': pg=5.084 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_96`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_96`  
   IBR 'pv_96' phase 'c': pg=4.737 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_117`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_117`  
+  IBR 'pv_117' coil 1 gives up 126.4 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_38`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_38`  
   IBR 'pv_38' phase 'b': pg=4.432 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_111`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_111`  
   IBR 'pv_111' phase 'c': pg=4.167 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_51`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_51`  
   IBR 'pv_51' phase 'b': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_254`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_254`  
   IBR 'pv_254' phase 'a': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_239`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_239`  
+  IBR 'pv_239' coil 1 gives up 64.35 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_239`  
+  IBR 'pv_239' coil 1 produces 1292.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_27`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_27`  
   IBR 'pv_27' phase 'a': pg=2.572 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_292`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_292`  
   IBR 'pv_292' phase 'b': pg=4.481 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_33`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_33`  
   IBR 'pv_33' phase 'b': pg=4.967 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_78`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_78`  
+  IBR 'pv_78' coil 1 gives up 113.3 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_32`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_32`  
   IBR 'pv_32' phase 'a': pg=4.345 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_7`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_7`  
   IBR 'pv_7' phase 'b': pg=4.806 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_21`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_21`  
+  IBR 'pv_21' coil 1 gives up 401.2 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_210`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_210`  
   IBR 'pv_210' phase 'a': pg=2.762 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_207`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_207`  
+  IBR 'pv_207' coil 1 gives up 171.8 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_115`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_115`  
+  IBR 'pv_115' coil 1 gives up 329.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_115`  
+  IBR 'pv_115' coil 1 produces 4700.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_79`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_79`  
+  IBR 'pv_79' coil 1 gives up 223.9 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_109`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_109`  
   IBR 'pv_109' phase 'a': pg=4.794 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_195`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_195`  
+  IBR 'pv_195' coil 1 gives up 100.9 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_297`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_297`  
   IBR 'pv_297' phase 'a': pg=1.832 kW violates [0.0 W, 1.807 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_99`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_99`  
+  IBR 'pv_99' coil 1 gives up 49.31 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_99`  
   IBR 'pv_99' phase 'c': pg=5.201 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_204`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_204`  
+  IBR 'pv_204' coil 1 gives up 64.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_204`  
+  IBR 'pv_204' coil 1 produces 1266.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_289`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_289`  
   IBR 'pv_289' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_10`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_10`  
   IBR 'pv_10' phase 'a': pg=2.405 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_40`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_40`  
   IBR 'pv_40' phase 'a': pg=4.406 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_125`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_125`  
   IBR 'pv_125' phase 'a': pg=2.673 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_222`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_222`  
+  IBR 'pv_222' coil 1 gives up 64.44 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_222`  
+  IBR 'pv_222' coil 1 produces 1271.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_104`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_104`  
+  IBR 'pv_104' coil 1 gives up 156.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_70`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_70`  
+  IBR 'pv_70' coil 1 gives up 363.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_237`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_237`  
+  IBR 'pv_237' coil 1 gives up 408.3 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_282`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_282`  
   IBR 'pv_282' phase 'c': pg=5.043 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_256`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_256`  
+  IBR 'pv_256' coil 1 gives up 66.78 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_256`  
+  IBR 'pv_256' coil 1 produces 864.5 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_61`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_61`  
+  IBR 'pv_61' coil 1 gives up 378.8 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_49`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_49`  
+  IBR 'pv_49' coil 1 gives up 67.02 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_49`  
+  IBR 'pv_49' coil 1 produces 821.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_285`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_285`  
   IBR 'pv_285' phase 'b': pg=4.548 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_53`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_53`  
+  IBR 'pv_53' coil 1 gives up 39.98 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_53`  
   IBR 'pv_53' phase 'c': pg=5.21 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_231`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_231`  
+  IBR 'pv_231' coil 1 gives up 50.87 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_90`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_90`  
   IBR 'pv_90' phase 'a': pg=2.646 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_17`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_17`  
+  IBR 'pv_17' coil 1 gives up 361.7 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_64`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_64`  
+  IBR 'pv_64' coil 1 gives up 192.2 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_64`  
+  IBR 'pv_64' coil 1 produces 5058.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_103`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_103`  
   IBR 'pv_103' phase 'a': pg=4.096 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_91`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_91`  
+  IBR 'pv_91' coil 1 gives up 220.1 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_259`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_259`  
+  IBR 'pv_259' coil 1 gives up 68.58 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_66`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_66`  
   IBR 'pv_66' phase 'b': pg=5.076 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_108`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_108`  
+  IBR 'pv_108' coil 1 gives up 118.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_152`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_152`  
   IBR 'pv_152' phase 'b': pg=4.698 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_119`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_119`  
   IBR 'pv_119' phase 'a': pg=3.135 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_157`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_157`  
   IBR 'pv_157' phase 'c': pg=5.121 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_302`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_302`  
+  IBR 'pv_302' coil 1 gives up 176.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_29`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_29`  
   IBR 'pv_29' phase 'b': pg=4.811 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_199`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_199`  
+  IBR 'pv_199' coil 1 gives up 42.01 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_199`  
   IBR 'pv_199' phase 'c': pg=4.654 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_266`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_266`  
   IBR 'pv_266' phase 'c': pg=3.285 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_228`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_228`  
   IBR 'pv_228' phase 'c': pg=3.377 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_143`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_143`  
+  IBR 'pv_143' coil 1 gives up 213.0 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_3`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_3`  
+  IBR 'pv_3' coil 1 gives up 134.7 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_160`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_160`  
   IBR 'pv_160' phase 'a': pg=2.415 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_272`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_272`  
   IBR 'pv_272' phase 'a': pg=5.205 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_137`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_137`  
+  IBR 'pv_137' coil 1 gives up 257.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_233`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_233`  
+  IBR 'pv_233' coil 1 gives up 23.14 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_233`  
+  IBR 'pv_233' coil 1 produces 3814.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_107`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_107`  
   IBR 'pv_107' phase 'a': pg=2.572 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_65`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_65`  
   IBR 'pv_65' phase 'c': pg=5.125 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_4`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_4`  
+  IBR 'pv_4' coil 1 gives up 64.42 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_4`  
+  IBR 'pv_4' coil 1 produces 1274.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_291`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_291`  
   IBR 'pv_291' phase 'a': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_123`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_123`  
   IBR 'pv_123' phase 'a': pg=4.128 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_290`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_290`  
+  IBR 'pv_290' coil 1 gives up 5.071 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_290`  
   IBR 'pv_290' phase 'c': pg=5.245 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_301`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_301`  
+  IBR 'pv_301' coil 1 gives up 47.38 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_113`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_113`  
+  IBR 'pv_113' coil 1 gives up 54.64 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_229`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_229`  
+  IBR 'pv_229' coil 1 gives up 64.37 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_229`  
+  IBR 'pv_229' coil 1 produces 1283.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_235`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_235`  
+  IBR 'pv_235' coil 1 gives up 64.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_235`  
+  IBR 'pv_235' coil 1 produces 1264.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_55`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_55`  
+  IBR 'pv_55' coil 1 gives up 313.1 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_284`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_284`  
+  IBR 'pv_284' coil 1 gives up 346.7 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_268`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_268`  
+  IBR 'pv_268' coil 1 gives up 64.15 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_268`  
+  IBR 'pv_268' coil 1 produces 1322.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_57`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_57`  
+  IBR 'pv_57' coil 1 gives up 71.09 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_183`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_183`  
   IBR 'pv_183' phase 'a': pg=2.565 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_68`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_68`  
   IBR 'pv_68' phase 'c': pg=4.227 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_213`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_213`  
+  IBR 'pv_213' coil 1 gives up 64.35 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_213`  
+  IBR 'pv_213' coil 1 produces 1288.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_62`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_62`  
+  IBR 'pv_62' coil 1 gives up 66.88 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_62`  
+  IBR 'pv_62' coil 1 produces 847.8 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_252`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_252`  
+  IBR 'pv_252' coil 1 gives up 64.43 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_252`  
+  IBR 'pv_252' coil 1 produces 1273.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_170`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_170`  
+  IBR 'pv_170' coil 1 gives up 12.09 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_170`  
   IBR 'pv_170' phase 'b': pg=5.238 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_112`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_112`  
   IBR 'pv_112' phase 'c': pg=4.698 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_88`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_88`  
+  IBR 'pv_88' coil 1 gives up 236.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_139`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_139`  
+  IBR 'pv_139' coil 1 gives up 85.99 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_149`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_149`  
   IBR 'pv_149' phase 'a': pg=5.225 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_136`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_136`  
+  IBR 'pv_136' coil 1 gives up 282.9 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_140`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_140`  
   IBR 'pv_140' phase 'a': pg=2.768 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_41`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_41`  
+  IBR 'pv_41' coil 1 gives up 64.36 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_41`  
+  IBR 'pv_41' coil 1 produces 1288.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_12`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_12`  
   IBR 'pv_12' phase 'c': pg=4.955 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_193`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_193`  
   IBR 'pv_193' phase 'b': pg=4.983 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_85`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_85`  
   IBR 'pv_85' phase 'c': pg=4.711 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_188`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_188`  
   IBR 'pv_188' phase 'a': pg=1.733 kW violates [0.0 W, 1.698 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_203`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_203`  
+  IBR 'pv_203' coil 1 gives up 68.19 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_203`  
+  IBR 'pv_203' coil 1 produces 627.6 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_257`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_257`  
   IBR 'pv_257' phase 'c': pg=4.347 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_264`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_264`  
+  IBR 'pv_264' coil 1 gives up 262.4 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_83`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_83`  
   IBR 'pv_83' phase 'a': pg=5.16 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_243`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_243`  
   IBR 'pv_243' phase 'b': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_253`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_253`  
+  IBR 'pv_253' coil 1 gives up 150.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_253`  
+  IBR 'pv_253' coil 1 produces 5099.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_74`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_74`  
+  IBR 'pv_74' coil 1 gives up 56.75 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_1`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_1`  
+  IBR 'pv_1' coil 1 gives up 64.44 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_1`  
+  IBR 'pv_1' coil 1 produces 1273.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_249`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_249`  
+  IBR 'pv_249' coil 1 gives up 489.8 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_127`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_127`  
+  IBR 'pv_127' coil 1 gives up 64.4 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_127`  
+  IBR 'pv_127' coil 1 produces 1281.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_110`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_110`  
   IBR 'pv_110' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_158`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_158`  
   IBR 'pv_158' phase 'b': pg=4.899 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_16`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_16`  
+  IBR 'pv_16' coil 1 gives up 67.9 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_16`  
+  IBR 'pv_16' coil 1 produces 673.8 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_267`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_267`  
   IBR 'pv_267' phase 'a': pg=4.742 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_9`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_9`  
+  IBR 'pv_9' coil 1 gives up 64.35 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_9`  
+  IBR 'pv_9' coil 1 produces 1287.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_45`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_45`  
+  IBR 'pv_45' coil 1 gives up 51.88 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_45`  
   IBR 'pv_45' phase 'c': pg=5.198 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_226`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_226`  
+  IBR 'pv_226' coil 1 gives up 183.7 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_121`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_121`  
   IBR 'pv_121' phase 'b': pg=4.767 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_8`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_8`  
   IBR 'pv_8' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_185`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_185`  
   IBR 'pv_185' phase 'c': pg=4.86 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_177`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_177`  
   IBR 'pv_177' phase 'c': pg=5.089 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_97`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_97`  
+  IBR 'pv_97' coil 1 gives up 5.846 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_97`  
   IBR 'pv_97' phase 'b': pg=4.608 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_296`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_296`  
   IBR 'pv_296' phase 'a': pg=3.787 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_169`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_169`  
   IBR 'pv_169' phase 'c': pg=4.751 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_209`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_209`  
   IBR 'pv_209' phase 'a': pg=1.702 kW violates [0.0 W, 1.662 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_20`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_20`  
+  IBR 'pv_20' coil 1 gives up 64.42 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_20`  
+  IBR 'pv_20' coil 1 produces 1276.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_95`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_95`  
   IBR 'pv_95' phase 'b': pg=4.39 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_205`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_205`  
   IBR 'pv_205' phase 'c': pg=4.71 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_288`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_288`  
   IBR 'pv_288' phase 'b': pg=4.902 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_146`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_146`  
   IBR 'pv_146' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_19`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_19`  
   IBR 'pv_19' phase 'a': pg=2.725 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_186`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_186`  
+  IBR 'pv_186' coil 1 gives up 64.52 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_186`  
+  IBR 'pv_186' coil 1 produces 1261.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_82`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_82`  
   IBR 'pv_82' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_124`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_124`  
   IBR 'pv_124' phase 'c': pg=3.264 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_132`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_132`  
   IBR 'pv_132' phase 'c': pg=3.314 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_67`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_67`  
   IBR 'pv_67' phase 'a': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_142`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_142`  
   IBR 'pv_142' phase 'c': pg=4.696 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_63`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_63`  
+  IBR 'pv_63' coil 1 gives up 243.9 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_145`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_145`  
   IBR 'pv_145' phase 'c': pg=5.189 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_216`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_216`  
   IBR 'pv_216' phase 'a': pg=4.72 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_223`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_223`  
+  IBR 'pv_223' coil 1 gives up 10.34 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_223`  
   IBR 'pv_223' phase 'c': pg=5.24 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_244`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_244`  
   IBR 'pv_244' phase 'b': pg=4.769 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_151`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_151`  
   IBR 'pv_151' phase 'a': pg=4.891 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_141`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_141`  
   IBR 'pv_141' phase 'b': pg=4.787 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_279`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_279`  
   IBR 'pv_279' phase 'c': pg=4.745 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_179`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_179`  
+  IBR 'pv_179' coil 1 gives up 156.7 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_206`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_206`  
+  IBR 'pv_206' coil 1 gives up 192.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_206`  
+  IBR 'pv_206' coil 1 produces 5057.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_275`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_275`  
   IBR 'pv_275' phase 'b': pg=4.69 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_180`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_180`  
   IBR 'pv_180' phase 'a': pg=2.62 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_171`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_171`  
   IBR 'pv_171' phase 'a': pg=2.595 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_114`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_114`  
   IBR 'pv_114' phase 'a': pg=4.342 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_86`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_86`  
   IBR 'pv_86' phase 'c': pg=4.827 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_37`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_37`  
   IBR 'pv_37' phase 'c': pg=3.175 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_147`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_147`  
   IBR 'pv_147' phase 'a': pg=4.31 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_22`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_22`  
   IBR 'pv_22' phase 'a': pg=2.645 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_238`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_238`  
+  IBR 'pv_238' coil 1 gives up 190.0 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_238`  
+  IBR 'pv_238' coil 1 produces 3211.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_150`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_150`  
   IBR 'pv_150' phase 'a': pg=1.849 kW violates [0.0 W, 1.825 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_247`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_247`  
+  IBR 'pv_247' coil 1 gives up 2.212 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_247`  
   IBR 'pv_247' phase 'b': pg=4.604 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_120`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_120`  
+  IBR 'pv_120' coil 1 gives up 191.9 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_260`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_260`  
+  IBR 'pv_260' coil 1 gives up 460.2 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_211`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_211`  
   IBR 'pv_211' phase 'c': pg=5.147 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_46`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_46`  
+  IBR 'pv_46' coil 1 gives up 65.86 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_46`  
+  IBR 'pv_46' coil 1 produces 1021.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_39`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_39`  
   IBR 'pv_39' phase 'a': pg=2.378 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_100`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_100`  
+  IBR 'pv_100' coil 1 gives up 511.2 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_274`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_274`  
+  IBR 'pv_274' coil 1 gives up 108.2 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_25`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_25`  
+  IBR 'pv_25' coil 1 gives up 17.62 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_25`  
   IBR 'pv_25' phase 'c': pg=5.232 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_131`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_131`  
   IBR 'pv_131' phase 'c': pg=4.314 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_277`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_277`  
+  IBR 'pv_277' coil 1 produces 4852.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_71`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_71`  
   IBR 'pv_71' phase 'a': pg=2.672 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_276`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_276`  
   IBR 'pv_276' phase 'b': pg=4.408 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_283`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_283`  
   IBR 'pv_283' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_293`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_293`  
+  IBR 'pv_293' coil 1 gives up 157.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_242`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_242`  
   IBR 'pv_242' phase 'c': pg=4.828 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_6`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_6`  
   IBR 'pv_6' phase 'b': pg=4.831 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_234`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_234`  
+  IBR 'pv_234' coil 1 gives up 64.37 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_234`  
+  IBR 'pv_234' coil 1 produces 1283.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_173`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_173`  
   IBR 'pv_173' phase 'c': pg=5.133 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_44`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_44`  
+  IBR 'pv_44' coil 1 gives up 65.47 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_44`  
+  IBR 'pv_44' coil 1 produces 1089.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_166`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_166`  
+  IBR 'pv_166' coil 1 gives up 154.3 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_215`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_215`  
+  IBR 'pv_215' coil 1 gives up 15.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_215`  
   IBR 'pv_215' phase 'c': pg=5.234 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_278`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_278`  
+  IBR 'pv_278' coil 1 gives up 64.42 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_278`  
+  IBR 'pv_278' coil 1 produces 1274.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_13`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_13`  
   IBR 'pv_13' phase 'a': pg=4.321 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_299`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_299`  
+  IBR 'pv_299' coil 1 gives up 53.67 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_5`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_5`  
+  IBR 'pv_5' coil 1 gives up 66.22 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_184`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_184`  
   IBR 'pv_184' phase 'a': pg=3.263 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_219`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_219`  
   IBR 'pv_219' phase 'c': pg=4.918 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_42`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_42`  
   IBR 'pv_42' phase 'a': pg=5.181 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_202`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_202`  
   IBR 'pv_202' phase 'c': pg=4.591 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_273`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_273`  
+  IBR 'pv_273' coil 1 gives up 64.35 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_273`  
+  IBR 'pv_273' coil 1 produces 1288.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_50`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_50`  
   IBR 'pv_50' phase 'b': pg=4.285 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_52`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_52`  
+  IBR 'pv_52' coil 1 gives up 293.6 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_35`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_35`  
   IBR 'pv_35' phase 'a': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_246`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_246`  
+  IBR 'pv_246' coil 1 produces 4792.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_116`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_116`  
   IBR 'pv_116' phase 'c': pg=5.127 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_106`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_106`  
+  IBR 'pv_106' coil 1 gives up 163.8 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_106`  
+  IBR 'pv_106' coil 1 produces 5086.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_258`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_258`  
   IBR 'pv_258' phase 'a': pg=2.624 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_135`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_135`  
   IBR 'pv_135' phase 'b': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_148`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_148`  
   IBR 'pv_148' phase 'b': pg=4.841 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_28`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_28`  
   IBR 'pv_28' phase 'a': pg=1.781 kW violates [0.0 W, 1.751 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_159`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_159`  
+  IBR 'pv_159' coil 1 gives up 295.0 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_84`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_84`  
+  IBR 'pv_84' coil 1 gives up 40.15 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_84`  
   IBR 'pv_84' phase 'b': pg=4.828 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_217`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_217`  
+  IBR 'pv_217' coil 1 gives up 65.19 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_217`  
+  IBR 'pv_217' coil 1 produces 1139.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_230`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_230`  
   IBR 'pv_230' phase 'a': pg=2.474 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_98`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_98`  
+  IBR 'pv_98' coil 1 gives up 128.1 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_255`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_255`  
+  IBR 'pv_255' coil 1 gives up 140.3 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_255`  
+  IBR 'pv_255' coil 1 produces 5110.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_72`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_72`  
+  IBR 'pv_72' coil 1 gives up 277.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_221`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_221`  
+  IBR 'pv_221' coil 1 gives up 64.42 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_221`  
+  IBR 'pv_221' coil 1 produces 1277.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_174`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_174`  
+  IBR 'pv_174' coil 1 gives up 435.5 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_105`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_105`  
   IBR 'pv_105' phase 'a': pg=4.268 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_76`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_76`  
   IBR 'pv_76' phase 'c': pg=5.25 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_182`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **WARN** `W.SOL.IBR_ACTIVE` — ibr/`pv_182`  
   IBR 'pv_182' phase 'b': pg=4.977 kW is within 1 % of its P bound.
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_161`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
 - **ERROR** `E.SOL.IBR_VIOLATION` — ibr/`pv_161`  
   IBR 'pv_161' phase 'a': pg=2.031 kW violates [0.0 W, 2.018 kW].
+- INFO `I.SOL.CONTROLLER_COMPLIANCE` — ibr/`pv_280`  
+  Exact Volt-watt profile compliance and declared modeled-cap feasibility are assessed separately.
+- INFO `I.SOL.VOLT_VAR_ACTIVE_CURTAILMENT` — ibr/`pv_280`  
+  IBR 'pv_280' coil 1 gives up 64.42 W of active power to deliver its Volt-var reactive power (s_max binds; reactive power priority).
+- INFO `I.SOL.IBR_BELOW_AUTONOMOUS` — ibr/`pv_280`  
+  IBR 'pv_280' coil 1 produces 1279.0 W less than its modeled law allows at this voltage: the dispatch curtails it further. The OPF writes P ≤ min(available, Volt-watt cap, rating room), so this is a dispatch decision, not the autonomous law.
 - INFO `I.SOL.BINDING_SUMMARY`  
-  Solution bound summary: 0 violation(s), 0 active constraint(s). Voltage: 0V / 0A. Thermal: 0V / 0A. Generator: 0V / 0A.
+  Solution bound summary: 11 violation(s), 175 active constraint(s). Voltage: 0V / 0A. Thermal: 0V / 0A. Generator: 0V / 0A. IBR: 11V / 175A.
 - INFO `I.SOL.LOSS_FRACTION`  
   Line losses are 331.5 % of total load — unusually high; verify impedance scaling and operating point.
 - INFO `I.SOL.NEUTRAL_SHIFT`  

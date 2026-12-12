@@ -313,7 +313,6 @@
             "cost": [
                 1,
                 1,
-                1,
                 1
             ],
             "_pmd": {
@@ -604,12 +603,26 @@
         ]
     },
     "meta": {
-        "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json",
-        "created": "2026-06-21T04:59:29Z",
-        "generator": {
-            "version": "0.1.0",
-            "tool": "BMOPFTools.jl"
-        }
+      "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
+      "created": "2026-06-21T04:59:29Z",
+      "case_study_generator": {
+        "version": "0.1.0",
+        "tool": "BMOPFTools.jl"
+      },
+      "provenance": {
+        "migration_notes": [
+          {
+            "code": "W.MIGRATE.DATASET_SCHEMA",
+            "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): meta.$schema https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json -> canonical draft URI; meta.generator -> meta.case_study_generator."
+          }
+        ],
+        "conversion_repairs": [
+          {
+            "kind": "ders_inverter_as_ibr",
+            "description": "Top-level 'inverter' table renamed to 'ibr' so the two PV units are modelled (BMOPFTools does not read 'inverter'); voltage_source.cost reduced to one entry per phase."
+          }
+        ]
+      }
     },
     "shunt": {
         "loadbusgrounding_b3230": {
@@ -773,7 +786,7 @@
             }
         }
     },
-    "inverter": {
+    "ibr": {
         "pv_b2656": {
             "p_avail": 6800,
             "s_max": [

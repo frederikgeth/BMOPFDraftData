@@ -93,6 +93,20 @@ bounds, objectives and — where available — **reference solutions**.
   (`original` and network-`reduced` variants), plus `opf_comparison.md`
   reporting solved objectives and timings in both SI and per-unit, so you can
   sanity-check your own solver against a known reference.
+- **Objective and cost units.** `cost` on voltage sources, generators and IBRs
+  is a per-phase energy price in currency/kWh, and a snapshot objective is a
+  cost *rate* in currency/h: the sum of `cost[k] · P_k / 1000` with `P_k` in W.
+  This is the BMOPFTools convention since July 2026 (commit 2005042cf, "Fix
+  objective units"); before that `cost` was a linear coefficient in \$/W.
+  The stored `cost` values were authored under the older convention and have
+  been kept as they are, so objectives are 1/1000 of those in earlier reports
+  for the same dispatch (for example −0.349 instead of −349.28 for
+  `Network_14_Feeder_1`); read them as currency/h at these small coefficients.
+  Solve in per-unit (the `solve_opf` default): in SI the resulting objective is
+  so small relative to the voltage and current scales that Ipopt can stall
+  (27 of the 128 reduced ENWL cases hit the iteration limit in SI, and 26 of
+  the SI "successes" stop at non-optimal points; all solve to the optimum in
+  per-unit). See [`docs/si_objective_scaling/`](docs/si_objective_scaling/README.md).
 - **`benchmarks/ENWLsnapshots/`** — time-series *snapshots* of selected
   networks (e.g. `30bus`, `99bus`, `538bus` at line-to-ground / line-to-neutral
   variants) with per-timestep BMOPF cases, solved results (`*_result_si.json`,
@@ -103,6 +117,68 @@ bounds, objectives and — where available — **reference solutions**.
 `scripts/` contains the Julia pipeline (`generate_output.jl`,
 `run_benchmark.jl`, …) that produced the OpenDSS-sourced cases — your reference for how
 cases are generated and how to regenerate or extend them.
+
+### Schema version
+
+Cases follow the BMOPF draft dialect that BMOPFTools reads and writes (PowerIO
+0.12 series). `meta.$schema` names the draft schema's own `$id`, and `meta`
+uses `case_study_generator` and `data_sources`. Older cases were brought to this
+form by [`scripts/migrate_schema.py`](scripts/migrate_schema.py). It edits only
+`meta`, keeps any legacy keys under `meta.provenance.legacy_meta`, and records a
+`W.MIGRATE.DATASET_SCHEMA` note. With `--powerio-020` it also translates the
+Texas7k pilot from the PowerIO BMOPF 0.2.0 proposal it was generated in.
+`output/SAPN/` holds byte-identical copies and is skipped.
+[`scripts/regenerate_reports.jl`](scripts/regenerate_reports.jl) re-renders the
+per-case reports, trees and existing solution reports from the committed JSON
+with the installed BMOPFTools.
+
+### Conversion repairs (December 2026)
+
+The OpenDSS-sourced `output/LV`, `output/combined` and `output/ENWL` cases were
+re-converted with the current `from_dss` by
+[`scripts/generate_output.jl`](scripts/generate_output.jl). The earlier
+conversion had merged each wye winding's solidly earthed star point (OpenDSS
+node 0) into the network neutral, which is earthed only through a 0.3 Ω
+reactor, and left a stray grounded terminal `"5"`. The re-converted cases keep
+the star point as a separate, perfectly grounded `n_ref`. The script also
+repairs two source-deck issues at conversion time, without editing
+`test/data`:
+
+- The CSIRO LV decks and the combined MV+LV deck set `basefrequency=50` only
+  after `new circuit`; from a fresh OpenDSS session that leaves the source at
+  0 V. They are converted from a copy that sets the frequency first.
+- Their delta–wye transformers are `leadlag=euro` (Dyn11), which PowerIO exports
+  as Dyn1, 60° off. Both terminal maps are ordered a, c, b to restore clock 11,
+  and the change is recorded under `meta.provenance.conversion_repairs`.
+
+Bus voltages from BMOPFTools' power flow match OpenDSS to within 2e-7 of the
+nominal voltage on all 32 LV feeders, the combined network and a sample of 12
+ENWL feeders. The exception is ENWL `network_17_Feeder_7` (0.8%), where one load
+falls below OpenDSS's `vminpu` and OpenDSS switches it to constant impedance.
+`output/MVLVmeshed` was rebuilt the same way from its overlay deck, which was
+checked against the original CSIRO release (see
+[`test/data/MVLVmeshed/README.md`](test/data/MVLVmeshed/README.md)). Its 34
+normally-open ties are now open BMOPF switches, so it is meshed only through
+the 4 closed switches and 2 restored lines, and it matches OpenDSS to within
+1e-7 of nominal.
+`LV33_1bus` was dropped: its deck has one transformer, no lines or loads, and
+no connection to the source bus. The re-converted files are larger because
+BMOPFTools now stores PowerIO's source evidence under `meta.provenance`.
+
+Bus coordinate frames are declared in `meta.crs`
+([`scripts/fix_coordinates.py`](scripts/fix_coordinates.py)). FrenchPowerGrids
+and Texas7k use `"EPSG:4326"`. The D-Suite source coordinates are planar
+kilometres, not longitude/latitude, so D-Suite buses carry `x`/`y` with a
+Cartesian km frame and a `projected` GeoLayer in `extras.geojson`. Tellegen then
+draws them without a basemap, instead of placing them near 0°N 0°E. SAPN
+already declares `meta.coordinate_reference_system`.
+
+Cases with bus coordinates (DSuite, FrenchPowerGrids, SAPN, Texas7k) also carry
+a geospatial review, `<case>_spatial_review.md` with map evidence in
+`<case>_spatial_review.geojson`, written by
+[`scripts/geospatial_reports.jl`](scripts/geospatial_reports.jl) from BMOPFTools'
+spatial cleanup queue. Each review states where its coordinate frame came from.
+Its observations are prompts for inspection, not confirmed errors.
 
 ## How to use it
 
@@ -167,7 +243,9 @@ and shared interfaces. All six converge in Tellegen and agree with fresh
 OpenDSS feeder solves within 1.524e-6 pu.
 
 
-The electrical model passes the pinned BMOPF 0.2.0 proposal schema; direct bus
+The electrical model was generated against the pinned BMOPF 0.2.0 proposal schema
+and migrated to the BMOPFTools draft dialect
+([details](output/Texas7kPilot/README.md#schema-format)); direct bus
 coordinate fields are separately checked extensions. All 38,218 original voltage
 nodes agree with OpenDSS within 2.24e-6 pu. This nominal-load PF snapshot has
 voltage and equipment-loading violations, and has no OPF objective or added

@@ -43,39 +43,56 @@ ties were each cross-listed in both feeders they bridge, i.e. 68 raw entries) an
 The 4 closed switches: `Switch_4167_CLOSED` (LV12), `Switch_3192_CLOSED` (LV30),
 `Switch_3773_CLOSED` and `Switch_4284_CLOSED` (LV9).
 
-## ⚠️ Open-switch status and PowerIO
+## Source check
 
-[`Master.dss`](Master.dss) issues OpenDSS `open line.<name> term=1` commands for
-the 34 `_OPEN` ties, so in a **real OpenDSS** run those ties are open and only the
-4 closed switches (+ 2 lines) mesh the network.
+The overlay was checked against the original CSIRO DAP release (collection
+65408 v1, DOI 10.25919/ghnz-bk28; all files match its SHA-256 list). The
+commented-out `new line.` statements in its `LV*/Switches.dss` and
+`LV*/lines.dss` are exactly the 40 objects here: 38 switches and 2 lines, the
+same definitions, none missing or extra, and none also defined uncommented. The
+only differences between that release and `../` are the deliberate load edits
+in LV9, LV25 and LV30 (`batchedit` replaced by explicit kW).
 
-**However, PowerIO (the parser behind `from_dss`) does not carry open-switch
-status** — neither `open` commands nor `enabled=no` round-trip. Through
-`from_dss`, **all 38 re-added switches come back closed** (`open_switch=false`),
-so the parsed BMOPF network is *fully* meshed: every tie also closes a loop. If
-you need the ties open in BMOPF, set `open_switch=true` on the switches whose id
-ends in `_OPEN` after parsing.
+## Conversion to BMOPF
+
+`scripts/generate_output.jl MVLVmeshed` writes
+`output/MVLVmeshed/{original,reduced}/` with the current BMOPFTools `from_dss`:
+
+- PowerIO refuses includes that leave the deck's folder, so the master is
+  converted from a temporary copy in `test/data` with the `../` redirects
+  rebased; this folder is not changed.
+- The deck sets the 50 Hz base frequency after `new circuit`, which leaves the
+  source at 0 V in a fresh OpenDSS session; the copy sets it first.
+- PowerIO honours the `open line.<tie> term=1` commands. Its open-end
+  construct (a port bus and a ~1e-10 S coupling shunt) is replaced by a BMOPF
+  switch with `open_switch = true` between the two buses, so the 34 `_OPEN`
+  ties are normally-open switches.
+- `leadlag=euro` delta–wye transformers are restored to Dyn11 (PowerIO
+  exports Dyn1).
+- `batchedit load..* kw=1` is applied, as in OpenDSS.
+
+These repairs are recorded under `meta.provenance.conversion_repairs`. Bus
+voltages from BMOPFTools' power flow match OpenDSS on this deck to within 1e-7
+of nominal on all 13,308 nodes. The reduced variant removes the open ties
+(`simplify_network` default; see its `_reduction.md`).
 
 ## Topology at a glance
 
-See [`ANALYSIS.md`](ANALYSIS.md) for the full BMOPFTools report. Headline from
-the connectivity section: topology **Meshed**, `40` extra edges forming cycles
-(38 switches + 2 lines, all closing loops across the otherwise-radial base).
+Meshed, with 6 independent loops (the 4 closed switches and the 2 lines) and 34
+open tie switches. See
+[`output/MVLVmeshed/original/MVLVmeshed_report.md`](../../../output/MVLVmeshed/original/MVLVmeshed_report.md)
+for the BMOPFTools report.
 
-## How to load & regenerate the report
+## How to regenerate
 
-```julia
-using BMOPFTools
-net = from_dss(joinpath("test", "data", "MVLVmeshed", "Master.dss"))
-report = analyze(net)                                              # run all analyses
-render(report, joinpath("test", "data", "MVLVmeshed", "ANALYSIS.md"))  # regenerate ANALYSIS.md
+```bash
+julia --project=scripts scripts/generate_output.jl MVLVmeshed
 ```
 
 ## Files
 
 | File | Contents |
 |------|----------|
-| [`Master.dss`](Master.dss) | Derived master: base redirects (`../MV`, `../LV`) + overlay redirects + `open` commands for the ties. |
+| [`Master.dss`](Master.dss) | Derived master: base redirects (`../MV`, `../LV`) + overlay redirects + `open` commands for the ties (it runs as is in OpenDSS). |
 | [`readded_switches.dss`](readded_switches.dss) | The 38 restored switches (34 `_OPEN` + 4 `_CLOSED`), deduplicated. |
 | [`readded_lines.dss`](readded_lines.dss) | The 2 restored lines (`L_1299`, `L_4689`). |
-| [`ANALYSIS.md`](ANALYSIS.md) | Full BMOPFTools report (`analyze` → `render`) for the parsed network. |

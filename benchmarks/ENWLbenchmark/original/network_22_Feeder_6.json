@@ -10880,11 +10880,19 @@
     }
   },
   "meta": {
-    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json",
+    "$schema": "https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/draft_schema_and_networks/draft_bmopf_schema.json",
     "created": "2026-06-15T02:57:20Z",
-    "generator": {
+    "case_study_generator": {
       "version": "0.1.0",
       "tool": "BMOPFTools.jl"
+    },
+    "provenance": {
+      "migration_notes": [
+        {
+          "code": "W.MIGRATE.DATASET_SCHEMA",
+          "message": "BMOPFDraftData scripts/migrate_schema.py (BMOPFTools PowerIO 0.12 dialect): meta.$schema https://raw.githubusercontent.com/frederikgeth/bmopf-report/main/schema/bmopf.json -> canonical draft URI; meta.generator -> meta.case_study_generator."
+        }
+      ]
     }
   },
   "shunt": {

@@ -1,15 +1,15 @@
 # Simplification log: network_13 / Feeder_3
 
-**Generated:** 2026-07-01 13:28:18  
-**Buses:** 108 → 6 (−102)  
-**Lines:** 107 → 5 (−102)  
-**Operations:** 104
+**Generated:** 2026-12-12 08:44:41  
+**Buses:** 109 → 7 (−102)  
+**Lines:** 108 → 6 (−102)  
+**Operations:** 105
 
 ## Summary by operation
 
 | Operation | Count |
 |-----------|------:|
-| `merge_series_lines` | 94 |
+| `merge_series_lines` | 95 |
 | `remove_dangling_lines` | 10 |
 
 ## Operation log
@@ -115,9 +115,10 @@
 | 97 | `merge_series_lines` | line `line58` | Merged line line55 (12.642880000000002 m) into line58 at pass-through bus 56; new length 15.765480000000002 m. |
 | 98 | `merge_series_lines` | line `line68` | Merged line line48 (8.48832 m) into line68 at pass-through bus 66; new length 11.5104 m. |
 | 99 | `merge_series_lines` | line `line73` | Merged line line95 (6.84395 m) into line73 at pass-through bus 95; new length 19.473309999999998 m. |
-| 100 | `merge_series_lines` | line `line45` | Merged line line58 (15.765480000000002 m) into line45 at pass-through bus 48; new length 33.693647000000006 m. |
-| 101 | `merge_series_lines` | line `line73` | Merged line line104 (0.31613 m) into line73 at pass-through bus 103; new length 19.78944 m. |
-| 102 | `merge_series_lines` | line `line8` | Merged line line24 (29.599259999999994 m) into line8 at pass-through bus 18; new length 41.13046 m. |
-| 103 | `merge_series_lines` | line `line106` | Merged line line73 (19.78944 m) into line106 at pass-through bus 105; new length 36.314139999999995 m. |
-| 104 | `merge_series_lines` | line `line8` | Merged line line0 (1.65999 m) into line8 at pass-through bus 3; new length 42.79045 m. |
+| 100 | `merge_series_lines` | bus `sourcebus` | Merge blocked: intermediate bus sourcebus has non-line elements attached. |
+| 101 | `merge_series_lines` | line `line45` | Merged line line58 (15.765480000000002 m) into line45 at pass-through bus 48; new length 33.693647000000006 m. |
+| 102 | `merge_series_lines` | line `line73` | Merged line line104 (0.31613 m) into line73 at pass-through bus 103; new length 19.78944 m. |
+| 103 | `merge_series_lines` | line `line8` | Merged line line24 (29.599259999999994 m) into line8 at pass-through bus 18; new length 41.13046 m. |
+| 104 | `merge_series_lines` | line `line106` | Merged line line73 (19.78944 m) into line106 at pass-through bus 105; new length 36.314139999999995 m. |
+| 105 | `merge_series_lines` | line `line8` | Merged line line0 (1.65999 m) into line8 at pass-through bus 3; new length 42.79045 m. |
 

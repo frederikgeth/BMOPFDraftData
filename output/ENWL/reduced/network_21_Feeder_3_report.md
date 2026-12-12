@@ -1,18 +1,21 @@
 # BMOPF Network Summary: network_21 / Feeder_3
 
-**Generated:** 2026-07-01 13:29:06  
-**Findings:** 0 errors · 2 warnings · 10 info  
-**Convention:** LV_240V: 4-wire; 1 grounding point(s)
+**Generated:** 2026-12-12 08:45:20  
+**Findings:** 0 errors · 9 warnings · 10 info  
+**Convention:** LV_240V: mixed (3/4 conductors); 2 grounding point(s); series-only line model
 
 ---
+
+
+**Assessment coverage:** 3 assessed, 0 indeterminate, 0 skipped, 3 not applicable (of 6 tracked checks; not a validation score).
 
 ## 1. Component Inventory
 
 | Component | Count | Notes |
 |-----------|------:|-------|
-| bus | 131 |  |
-| line | 130 |  |
-| linecode | 7 |  |
+| bus | 132 |  |
+| line | 131 |  |
+| linecode | 8 |  |
 | voltage_source | 1 |  |
 | load | 67 | 59.429 kW, 19.5 kvar |
 | generator | 0 | capacity: 0.0 W |
@@ -26,9 +29,11 @@
 
 **Voltage levels identified:** 1
 
+Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values are √3 times these values.
+
 | Level | Nominal | Buses | Lines | Loads | Generators |
 |-------|---------|------:|------:|------:|-----------:|
-| LV_240V | 240.0 V | 131 | 130 | 67 | 0 |
+| LV_240V | 240.0 V | 132 | 131 | 67 | 0 |
 
 ## 3. Connectivity & Topology
 
@@ -40,7 +45,43 @@
 | Mean degree | 1.98 |
 | Max degree | 4 |
 | Degree-1 buses | 67 |
-| Tree depth (max hops) | 21 |
+| Tree depth (max hops) | 22 |
+
+### Physical branch structure
+
+| Scope | Buses | Components | Branches | Simple cycles | Parallel excess | Total cycle rank |
+|---|---:|---:|---:|---:|---:|---:|
+| Whole network | 132 | 1 | 131 | 0 | 0 | 0 |
+| Tier LV_240V | 132 | 1 | 131 | 0 | 0 | 0 |
+
+Transformer-mediated cycle rank: 0; cross-tier branches: 0; skipped invalid branches: 0.
+
+Galvanic zones: 1; zones with simple cycles: 0; zones incident to multiple isolating transformers: 0.
+
+### Mapped conductor paths
+
+529 declared bus terminals; 523 mapped line/closed-switch conductor edges; 6 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
+
+Load terminals in paths without a source or transformer port: 67.
+
+- `load1` at 50:n (path 4)
+- `load10` at 264:n (path 4)
+- `load11` at 271:n (path 4)
+- `load12` at 390:n (path 4)
+- `load13` at 430:n (path 4)
+- `load14` at 431:n (path 4)
+- `load15` at 439:n (path 4)
+- `load16` at 440:n (path 4)
+- `load17` at 466:n (path 4)
+- `load18` at 481:n (path 4)
+
+### Switch-state bus graph
+
+inapplicable: No switch records.
+
+### Switch-state mapped conductor paths
+
+inapplicable: No switch records.
 
 ## 4. Diversity & Variance
 
@@ -57,15 +98,24 @@
 
 | Parameter | Min | Max | CV | n |
 |-----------|-----|-----|----|---|
-| length | 0.24 | 41.1 | 0.794 | 130 |
+| length | 0.24 | 41.1 | 0.799 | 131 |
 
 ### linecode
 
 | Parameter | Min | Max | CV | n |
 |-----------|-----|-----|----|---|
-| R_series_1_1 | 0.000259 | 0.00228 | 0.665 | 7 |
+| R_series_1_1 | 0.000259 | 0.00228 | 0.657 | 8 |
 
-> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 67 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
+
+Load repetitions: 67 assessed loads, 42 distinct P/Q tuples, 25 excess repetitions; largest group 6, 14 repeated groups with 39 members. Excluded invalid/incomplete tuples: 0.
+
+- P=[288.00000000000006], Q=[94.66102229151262]: 6 loads; examples load17, load33, load40, load41, load54 (member list truncated)
+- P=[318], Q=[104.5215454468785]: 4 loads; examples load36, load43, load50, load67
+- P=[330], Q=[108.46575470902486]: 3 loads; examples load11, load12, load51
+- P=[324], Q=[106.49365007795168]: 3 loads; examples load18, load4, load49
+- P=[264], Q=[86.77260376721989]: 3 loads; examples load20, load30, load59
+
+> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 67 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
 > 🔵 **[I.DIV.LOAD_UNIFORM_CONFIG]** All 67 loads share the 'SINGLE_PHASE' configuration — no connection diversity.
 
 ## 5. Loading & Operational Summary
@@ -77,7 +127,11 @@
 | Total gen capacity | 0.0 W |
 | Generation/load ratio | 0.0% |
 
-> 🟡 **[W.OPS.IMPORT_DEPENDENT]** Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (0.06 MW).
+
+Farthest bus from the nearest supply boundary (declared line lengths; up to 10 zones):
+- _pio_vsource_source_emf: 213.1 m (from the zone anchor: 213.1 m)
+
+> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus '_pio_vsource_source_emf' has no load connected to phase terminal 'n_ref'.
 
 ## 6. Infeasibility Pre-flight
 
@@ -85,27 +139,29 @@
 |-------|--------|
 | Import dependent | true |
 | Constraint conflicts | 0 |
-| Buses without voltage bounds | 131 |
-| Single point of failure | true |
+| Buses without voltage bounds | 132 |
+| Modeled voltage sources | 1 |
 | TPIA status | not_run |
 
-> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 131 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-> 🔵 **[I.PRE.SINGLE_SOURCE]** Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
+> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 132 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
 
 ## 7. Provenance & Model Conventions
 
-**Inferred convention:** LV_240V: 4-wire; 1 grounding point(s)
+
+Three-wire linecode patterns (hints, not history): none flagged; 1 source equivalent(s) not flagged. See the matching INFO findings.
+
+**Inferred convention:** LV_240V: mixed (3/4 conductors); 2 grounding point(s); series-only line model
 
 | Voltage level | Wires | Buses with neutral |
 |---------------|-------|-------------------:|
-| LV_240V | 4-wire | 131 / 131 |
+| LV_240V | mixed (3/4 conductors) | 131 / 132 |
 
 | Neutral grounding | Value |
 |-------------------|------:|
-| Buses with neutral | 131 |
+| Buses with neutral | 132 |
 | Neutral branches | 130 |
-| Grounding points | 1 |
-| Neutral sections | 1 |
+| Grounding points | 2 |
+| Neutral sections | 2 |
 | Floating sections | 0 |
 
 **Linecode impedance classification:**
@@ -113,17 +169,36 @@
 | Verdict | Count |
 |---------|------:|
 | distinct | 7 |
+| exactly_balanced | 1 |
 
-**OpenDSS default fingerprints:** none detected ✓
+**Line model topology:**
+
+| Topology | Count |
+|----------|------:|
+| pure series | 8 |
+
+**OpenDSS default fingerprints:** 1 hit(s) — see findings
 
 **Earthing system per galvanic zone:**
 
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
-| 240.0 V | 131 | 4-wire | solid | 0 | TN-S or TT (source-earthed only — protective-earth side not representable in the data model) |
+| 240.0 V | 132 | mixed (3/4 conductors) | perfect (0 Ω) | 1 | multi-earthed neutral; protective-earthing system indeterminate |
 
-> 🔵 **[I.PROV.NO_PI_SHUNT]** All 7 linecode(s) have no π-shunt admittance (G_from/B_from/G_to/B_to absent or zero) — the line model reduces to a series impedance only. Shunt capacitance is typically negligible for short LV cables but may be significant for long MV/HV lines.
+**PowerIO conversion:** 93 diagnostic record(s) in 8 class(es) — see findings
+
+> 🔵 **[I.PROV.LINE_MODEL_UNIFORM]** All 8 line-model definition(s) use a single, consistent model: pure series impedance. Shunt charging is neglected network-wide — expected for LV / short-cable networks, but worth confirming for feeders with long MV/HV overhead or underground-cable sections.
+> 🔵 **[I.PROV.DSS_DEFAULT_LENGTH]** 1 of 131 line(s) have length exactly 1.0 among otherwise varied lengths — the OpenDSS default; these lengths were likely never set. If the linecode values are actually section totals, move them to inline absolute matrices on the line instead.
 > 🔵 **[I.PROV.SHUNT_LIKELY_REACTOR]** Shunt 'grounding' is purely inductive (no conductance, negative diagonal susceptance) — it looks like a shunt reactor, a distinct asset from a capacitor bank or a generic shunt. Keep its identity explicit and verify the sign convention.
+> 🟡 **[W.PROV.I_MAX_ABSENT]** 131 line(s) have no `i_max` or `s_max` on the line or its linecode (or no linecode at all) — their series current is left entirely unconstrained in the OPF, so no thermal limit is enforced on the branch.
+> 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 5 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 843 elements
+> 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 3 occurrences, e.g. `kv` has no place in the BMOPF schema; dropped from 67 elements
+> 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 5 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 843 elements
+> 🟡 **[EMIT.BMOPF.FIELD_DROPPED]** 2 occurrences, e.g. voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output
+> 🟡 **[EMIT.BMOPF.RECORD_DROPPED]** 7 occurrences, e.g. linecode LC1: class is not represented in BMOPF; dropped from the output
+> 🟡 **[EMIT.BMOPF.RECORD_DROPPED]** energymeter substation: class is not represented in BMOPF; dropped from the output
+> 🟡 **[EMIT.BMOPF.VALUE_SUBSTITUTED]** 67 occurrences, e.g. load LOAD1: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law
+> 🟡 **[READ.DSS.RETAINED_SOURCE_ONLY]** 8 occurrences, e.g. LineCode.LC1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it
 
 ## 8. Spec Conformance & Benchmark Readiness
 
@@ -144,9 +219,10 @@
 |---------------------|------:|
 | Objective well-posed | false |
 | Only slack generation | false |
-| Buses with \|V\| bounds | 0.0% |
+| Buses with any \|V\| bound | 0.0% |
+| Buses with v\_min/v\_max (phase-to-ground) | 0.0% |
 | Buses with vpn / vpp / vpos bounds | 0 / 0 / 0 |
-| Lines with thermal limits | 100.0% |
+| Lines with thermal limits | 0.0% |
 | Generators with no DOF (p\_min≈p\_max) | 0 |
 | Generators with zero cost (dispatchable) | 0 |
 | Same-cost generator pairs (≤1 hop) | 0 |
@@ -157,40 +233,74 @@
 - no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs
 - no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground)
 - no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF
+- 131 of 131 lines lack thermal limits — add i_max/s_max (e.g. correlated with conductor cross-section)
 
-> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF.
+> 🔵 **[I.BENCH.AUGMENTATION]** Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF; 131 of 131 lines lack thermal limits — add i_max/s_max (e.g. correlated with conductor cross-section).
 
 ## 9. Data Quality Summary
 
-**Total findings:** 12 (0 errors, 2 warnings, 10 info)
+**Total findings:** 19 (0 errors, 9 warnings, 10 info)
 
 ### 🟡 Warnings
 
-- **[W.OPS.IMPORT_DEPENDENT]** `network`  
-  Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (0.06 MW).
-- **[W.DOM.SHUNT_ON_GROUNDED]** `grounding`  
-  Shunt 'grounding' is connected to terminal 'n' of bus 'sourcebus', which is perfectly grounded (V = 0) — the shunt draws G·V = 0 current and is inert. Drop the redundant shunt, or remove the perfect ground if impedance grounding was intended.
+- **[W.PROV.I_MAX_ABSENT]** `line`  
+  131 line(s) have no `i_max` or `s_max` on the line or its linecode (or no linecode at all) — their series current is left entirely unconstrained in the OPF, so no thermal limit is enforced on the branch.
+
+- **[EMIT.BMOPF.FIELD_DROPPED]** `line`  
+  5 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 843 elements
+
+- **[EMIT.BMOPF.FIELD_DROPPED]** `load`  
+  3 occurrences, e.g. `kv` has no place in the BMOPF schema; dropped from 67 elements
+
+- **[EMIT.BMOPF.FIELD_DROPPED]** `network`  
+  5 occurrences, e.g. `dss_flattened_properties` has no place in the BMOPF schema; dropped from 843 elements
+
+- **[EMIT.BMOPF.FIELD_DROPPED]** `source`  
+  2 occurrences, e.g. voltage source source: `basemva` has no place in the BMOPF schema; dropped from the output
+
+- **[EMIT.BMOPF.RECORD_DROPPED]** `linecode`  
+  7 occurrences, e.g. linecode LC1: class is not represented in BMOPF; dropped from the output
+
+- **[EMIT.BMOPF.RECORD_DROPPED]** `network`  
+  energymeter substation: class is not represented in BMOPF; dropped from the output
+
+- **[EMIT.BMOPF.VALUE_SUBSTITUTED]** `load`  
+  67 occurrences, e.g. load LOAD1: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law
+
+- **[READ.DSS.RETAINED_SOURCE_ONLY]** `network`  
+  8 occurrences, e.g. LineCode.LC1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it
+
 
 ### 🔵 Info
 
 - **[I.DIV.LOAD_UNIFORM_MODEL]** `load`  
-  All 67 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
+  All 67 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
+
 - **[I.DIV.LOAD_UNIFORM_CONFIG]** `load`  
   All 67 loads share the 'SINGLE_PHASE' configuration — no connection diversity.
-- **[I.PROV.NO_PI_SHUNT]** `linecode`  
-  All 7 linecode(s) have no π-shunt admittance (G_from/B_from/G_to/B_to absent or zero) — the line model reduces to a series impedance only. Shunt capacitance is typically negligible for short LV cables but may be significant for long MV/HV lines.
+
+- **[I.OPS.UNLOADED_PHASE]** `network`  
+  Galvanic zone anchored at bus '_pio_vsource_source_emf' has no load connected to phase terminal 'n_ref'.
+
+- **[I.PROV.LINE_MODEL_UNIFORM]** `linecode`  
+  All 8 line-model definition(s) use a single, consistent model: pure series impedance. Shunt charging is neglected network-wide — expected for LV / short-cable networks, but worth confirming for feeders with long MV/HV overhead or underground-cable sections.
+
+- **[I.PROV.DSS_DEFAULT_LENGTH]** `line`  
+  1 of 131 line(s) have length exactly 1.0 among otherwise varied lengths — the OpenDSS default; these lengths were likely never set. If the linecode values are actually section totals, move them to inline absolute matrices on the line instead.
+
 - **[I.PROV.SHUNT_LIKELY_REACTOR]** `grounding`  
   Shunt 'grounding' is purely inductive (no conductance, negative diagonal susceptance) — it looks like a shunt reactor, a distinct asset from a capacitor bank or a generic shunt. Keep its identity explicit and verify the sign convention.
+
 - **[I.PRE.NO_VOLT_BOUNDS]** `bus`  
-  131 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-- **[I.PRE.SINGLE_SOURCE]** `network`  
-  Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
-- **[I.SCHEMA.VERSION_UNKNOWN]** `network`  
-  Spec version 'unknown' has no bundled JSON Schema; structural validation skipped. Unknown-field catalogue still runs.
+  132 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
+
 - **[I.RED.MERGEABLE_LINES]** `line`  
   6 group(s) of series lines (12 lines total) can be merged — intermediate buses have no other connections.
+
 - **[I.RED.UNUSED_LINECODES]** `linecode`  
   2 linecode(s) defined but not referenced by any line.
+
 - **[I.BENCH.AUGMENTATION]** `network`  
-  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF.
+  Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF; 131 of 131 lines lack thermal limits — add i_max/s_max (e.g. correlated with conductor cross-section).
+
 

@@ -1,15 +1,15 @@
 # Simplification log: network_11 / Feeder_3
 
-**Generated:** 2026-07-01 13:28:11  
-**Buses:** 1078 → 53 (−1025)  
-**Lines:** 1077 → 52 (−1025)  
-**Operations:** 1033
+**Generated:** 2026-12-12 08:44:34  
+**Buses:** 1079 → 54 (−1025)  
+**Lines:** 1078 → 53 (−1025)  
+**Operations:** 1034
 
 ## Summary by operation
 
 | Operation | Count |
 |-----------|------:|
-| `merge_series_lines` | 445 |
+| `merge_series_lines` | 446 |
 | `remove_dangling_lines` | 588 |
 
 ## Operation log
@@ -912,141 +912,142 @@
 | 894 | `merge_series_lines` | line `line197` | Merged line line187 (0.528532 m) into line197 at pass-through bus 188; new length 1.7702769999999999 m. |
 | 895 | `merge_series_lines` | line `line188` | Merged line line200 (0.46523000000000003 m) into line188 at pass-through bus 199; new length 1.45193 m. |
 | 896 | `merge_series_lines` | line `line762` | Merged line line770 (0.55064 m) into line762 at pass-through bus 763; new length 0.83327 m. |
-| 897 | `merge_series_lines` | line `line460` | Merged line line478 (2.9907 m) into line460 at pass-through bus 468; new length 11.5531 m. |
-| 898 | `merge_series_lines` | bus `477` | Lines line485 (linecode lc1) and line476 (linecode lc8) at bus 477 have different linecodes — not merged. |
-| 899 | `merge_series_lines` | line `line529` | Merged line line559 (0.64916 m) into line529 at pass-through bus 548; new length 1.67835 m. |
-| 900 | `merge_series_lines` | line `line237` | Merged line line235 (0.18908 m) into line237 at pass-through bus 236; new length 0.34655 m. |
-| 901 | `merge_series_lines` | line `line343` | Merged line line338 (3.1071 m) into line343 at pass-through bus 339; new length 4.9241 m. |
-| 902 | `merge_series_lines` | line `line712` | Merged line line673 (1.2355 m) into line712 at pass-through bus 674; new length 20.328500000000005 m. |
-| 903 | `merge_series_lines` | line `line201` | Merged line line207 (1.2694 m) into line201 at pass-through bus 206; new length 3.97334 m. |
-| 904 | `merge_series_lines` | bus `595` | Lines line594 (linecode lc4) and line607 (linecode lc6) at bus 595 have different linecodes — not merged. |
-| 905 | `merge_series_lines` | line `line289` | Merged line line278 (0.6284 m) into line289 at pass-through bus 279; new length 0.9879899999999999 m. |
-| 906 | `merge_series_lines` | line `line580` | Merged line line594 (7.1332 m) into line580 at pass-through bus 581; new length 8.5601 m. |
-| 907 | `merge_series_lines` | line `line242` | Merged line line260 (3.7464999999999997 m) into line242 at pass-through bus 259; new length 19.38295 m. |
-| 908 | `merge_series_lines` | line `line129` | Merged line line126 (0.82403 m) into line129 at pass-through bus 129; new length 1.3005 m. |
-| 909 | `merge_series_lines` | line `line465` | Merged line line429 (0.44514 m) into line465 at pass-through bus 430; new length 2.8203 m. |
-| 910 | `merge_series_lines` | line `line206` | Merged line line208 (1.662 m) into line206 at pass-through bus 207; new length 1.77383 m. |
-| 911 | `merge_series_lines` | line `line45` | Merged line line54 (39.9235 m) into line45 at pass-through bus 47; new length 46.11597999999999 m. |
-| 912 | `merge_series_lines` | line `line213` | Merged line line217 (6.42084 m) into line213 at pass-through bus 216; new length 15.83364 m. |
-| 913 | `merge_series_lines` | line `line502` | Merged line line529 (1.67835 m) into line502 at pass-through bus 511; new length 7.484140000000001 m. |
-| 914 | `merge_series_lines` | line `line237` | Merged line line239 (0.16965 m) into line237 at pass-through bus 238; new length 0.5162 m. |
-| 915 | `merge_series_lines` | line `line206` | Merged line line216 (13.125699999999998 m) into line206 at pass-through bus 209; new length 14.899529999999999 m. |
-| 916 | `merge_series_lines` | line `line978` | Merged line line985 (0.19067 m) into line978 at pass-through bus 979; new length 0.57186 m. |
-| 917 | `merge_series_lines` | line `line213` | Merged line line223 (1.7214 m) into line213 at pass-through bus 222; new length 17.55504 m. |
-| 918 | `merge_series_lines` | line `line632` | Merged line line607 (0.26407 m) into line632 at pass-through bus 608; new length 0.71152 m. |
-| 919 | `merge_series_lines` | line `line64` | Merged line line45 (46.11597999999999 m) into line64 at pass-through bus 60; new length 62.78188999999999 m. |
-| 920 | `merge_series_lines` | line `line159` | Merged line line157 (0.185545 m) into line159 at pass-through bus 158; new length 1.5331439999999998 m. |
-| 921 | `merge_series_lines` | line `line242` | Merged line line228 (1.25133 m) into line242 at pass-through bus 229; new length 20.63428 m. |
-| 922 | `merge_series_lines` | line `line13` | Merged line line7 (0.685147 m) into line13 at pass-through bus 11; new length 4.459647 m. |
-| 923 | `merge_series_lines` | line `line330` | Merged line line335 (1.2886 m) into line330 at pass-through bus 331; new length 4.72 m. |
-| 924 | `merge_series_lines` | line `line97` | Merged line line94 (0.6611 m) into line97 at pass-through bus 95; new length 3.9669600000000003 m. |
-| 925 | `merge_series_lines` | line `line978` | Merged line line949 (15.05772 m) into line978 at pass-through bus 965; new length 15.62958 m. |
-| 926 | `merge_series_lines` | line `line158` | Merged line line160 (0.038897 m) into line158 at pass-through bus 159; new length 0.229375 m. |
-| 927 | `merge_series_lines` | line `line224` | Merged line line222 (1.0128 m) into line224 at pass-through bus 223; new length 2.7207999999999997 m. |
-| 928 | `merge_series_lines` | line `line27` | Merged line line25 (0.10679 m) into line27 at pass-through bus 26; new length 0.5075700000000001 m. |
-| 929 | `merge_series_lines` | line `line231` | Merged line line227 (0.39051 m) into line231 at pass-through bus 230; new length 1.7526799999999998 m. |
-| 930 | `merge_series_lines` | line `line247` | Merged line line261 (18.2065 m) into line247 at pass-through bus 258; new length 31.063499999999998 m. |
-| 931 | `merge_series_lines` | line `line149` | Merged line line144 (0.6720299999999999 m) into line149 at pass-through bus 149; new length 0.7726 m. |
-| 932 | `merge_series_lines` | line `line665` | Merged line line676 (0.25305 m) into line665 at pass-through bus 666; new length 1.0473599999999998 m. |
-| 933 | `merge_series_lines` | line `line120` | Merged line line122 (0.14567 m) into line120 at pass-through bus 122; new length 0.60127 m. |
-| 934 | `merge_series_lines` | line `line301` | Merged line line306 (0.32432 m) into line301 at pass-through bus 302; new length 3.2368 m. |
-| 935 | `merge_series_lines` | line `line172` | Merged line line180 (0.26330600000000004 m) into line172 at pass-through bus 175; new length 0.43959600000000004 m. |
-| 936 | `merge_series_lines` | line `line142` | Merged line line143 (0.5277 m) into line142 at pass-through bus 143; new length 0.73813 m. |
-| 937 | `merge_series_lines` | line `line829` | Merged line line824 (1.6209 m) into line829 at pass-through bus 825; new length 1.82645 m. |
-| 938 | `merge_series_lines` | line `line314` | Merged line line321 (3.6368 m) into line314 at pass-through bus 318; new length 11.680900000000001 m. |
-| 939 | `merge_series_lines` | line `line13` | Merged line line21 (0.62368 m) into line13 at pass-through bus 20; new length 5.083327000000001 m. |
-| 940 | `merge_series_lines` | line `line707` | Merged line line717 (9.1839 m) into line707 at pass-through bus 708; new length 9.43508 m. |
-| 941 | `merge_series_lines` | line `line120` | Merged line line123 (0.34514 m) into line120 at pass-through bus 123; new length 0.94641 m. |
-| 942 | `merge_series_lines` | line `line428` | Merged line line412 (6.961499999999999 m) into line428 at pass-through bus 423; new length 23.22594 m. |
-| 943 | `merge_series_lines` | line `line319` | Merged line line316 (1.8276 m) into line319 at pass-through bus 317; new length 3.1016 m. |
-| 944 | `merge_series_lines` | line `line640` | Merged line line616 (2.6907 m) into line640 at pass-through bus 617; new length 21.4816 m. |
-| 945 | `merge_series_lines` | line `line242` | Merged line line266 (2.85748 m) into line242 at pass-through bus 263; new length 23.49176 m. |
-| 946 | `merge_series_lines` | line `line305` | Merged line line294 (2.35705 m) into line305 at pass-through bus 295; new length 6.631950000000001 m. |
-| 947 | `merge_series_lines` | line `line1039` | Merged line line1037 (0.13373 m) into line1039 at pass-through bus 1038; new length 0.26658 m. |
-| 948 | `merge_series_lines` | line `line188` | Merged line line172 (0.43959600000000004 m) into line188 at pass-through bus 181; new length 1.891526 m. |
-| 949 | `merge_series_lines` | line `line367` | Merged line line374 (0.63563 m) into line367 at pass-through bus 368; new length 13.783230000000001 m. |
-| 950 | `merge_series_lines` | line `line1015` | Merged line line1020 (0.51823 m) into line1015 at pass-through bus 1016; new length 1.4039899999999998 m. |
-| 951 | `merge_series_lines` | line `line580` | Merged line line567 (0.57682 m) into line580 at pass-through bus 568; new length 9.13692 m. |
-| 952 | `merge_series_lines` | line `line29` | Merged line line30 (0.23536 m) into line29 at pass-through bus 30; new length 0.6088370000000001 m. |
-| 953 | `merge_series_lines` | line `line201` | Merged line line209 (2.1428 m) into line201 at pass-through bus 208; new length 6.11614 m. |
-| 954 | `merge_series_lines` | line `line698` | Merged line line687 (0.192 m) into line698 at pass-through bus 688; new length 0.283001 m. |
-| 955 | `merge_series_lines` | line `line855` | Merged line line839 (0.39748 m) into line855 at pass-through bus 840; new length 4.53203 m. |
-| 956 | `merge_series_lines` | line `line213` | Merged line line225 (1.0892 m) into line213 at pass-through bus 224; new length 18.644240000000003 m. |
-| 957 | `merge_series_lines` | line `line762` | Merged line line819 (2.3878 m) into line762 at pass-through bus 797; new length 3.22107 m. |
-| 958 | `merge_series_lines` | line `line698` | Merged line line707 (9.43508 m) into line698 at pass-through bus 699; new length 9.718081 m. |
-| 959 | `merge_series_lines` | line `line242` | Merged line line224 (2.7207999999999997 m) into line242 at pass-through bus 225; new length 26.21256 m. |
-| 960 | `merge_series_lines` | line `line855` | Merged line line829 (1.82645 m) into line855 at pass-through bus 830; new length 6.35848 m. |
-| 961 | `merge_series_lines` | line `line1039` | Merged line line1033 (4.09989 m) into line1039 at pass-through bus 1036; new length 4.3664700000000005 m. |
-| 962 | `merge_series_lines` | line `line158` | Merged line line162 (1.0024 m) into line158 at pass-through bus 161; new length 1.2317749999999998 m. |
-| 963 | `merge_series_lines` | line `line142` | Merged line line137 (0.869379 m) into line142 at pass-through bus 142; new length 1.6075089999999999 m. |
-| 964 | `merge_series_lines` | line `line114` | Merged line line112 (0.957648 m) into line114 at pass-through bus 113; new length 6.568648 m. |
-| 965 | `merge_series_lines` | line `line330` | Merged line line314 (11.680900000000001 m) into line330 at pass-through bus 322; new length 16.4009 m. |
-| 966 | `merge_series_lines` | line `line289` | Merged line line268 (0.17576 m) into line289 at pass-through bus 269; new length 1.1637499999999998 m. |
-| 967 | `merge_series_lines` | line `line640` | Merged line line712 (20.328500000000005 m) into line640 at pass-through bus 663; new length 41.810100000000006 m. |
-| 968 | `merge_series_lines` | line `line188` | Merged line line164 (0.35052 m) into line188 at pass-through bus 171; new length 2.242046 m. |
-| 969 | `merge_series_lines` | line `line537` | Merged line line501 (0.6946 m) into line537 at pass-through bus 502; new length 3.5205299999999995 m. |
-| 970 | `merge_series_lines` | line `line64` | Merged line line70 (9.541500000000001 m) into line64 at pass-through bus 67; new length 72.32338999999999 m. |
-| 971 | `merge_series_lines` | line `line360` | Merged line line343 (4.9241 m) into line360 at pass-through bus 344; new length 10.8583 m. |
-| 972 | `merge_series_lines` | line `line102` | Merged line line114 (6.568648 m) into line102 at pass-through bus 109; new length 7.465883 m. |
-| 973 | `merge_series_lines` | line `line323` | Merged line line319 (3.1016 m) into line323 at pass-through bus 320; new length 4.03604 m. |
-| 974 | `merge_series_lines` | line `line206` | Merged line line220 (5.39884 m) into line206 at pass-through bus 217; new length 20.29837 m. |
-| 975 | `merge_series_lines` | line `line915` | Merged line line978 (15.62958 m) into line915 at pass-through bus 933; new length 66.49446 m. |
-| 976 | `merge_series_lines` | line `line762` | Merged line line855 (6.35848 m) into line762 at pass-through bus 820; new length 9.579550000000001 m. |
-| 977 | `merge_series_lines` | bus `541` | Lines line540 (linecode lc8) and line550 (linecode lc1) at bus 541 have different linecodes — not merged. |
-| 978 | `merge_series_lines` | line `line915` | Merged line line762 (9.579550000000001 m) into line915 at pass-through bus 862; new length 76.07401 m. |
-| 979 | `merge_series_lines` | line `line231` | Merged line line237 (0.5162 m) into line231 at pass-through bus 234; new length 2.26888 m. |
-| 980 | `merge_series_lines` | line `line188` | Merged line line206 (20.29837 m) into line188 at pass-through bus 205; new length 22.540416 m. |
-| 981 | `merge_series_lines` | line `line159` | Merged line line197 (1.7702769999999999 m) into line159 at pass-through bus 164; new length 3.3034209999999997 m. |
-| 982 | `merge_series_lines` | line `line129` | Merged line line124 (0.52218 m) into line129 at pass-through bus 126; new length 1.82268 m. |
-| 983 | `merge_series_lines` | line `line213` | Merged line line231 (2.26888 m) into line213 at pass-through bus 226; new length 20.913120000000003 m. |
-| 984 | `merge_series_lines` | line `line1039` | Merged line line1029 (0.25859 m) into line1039 at pass-through bus 1030; new length 4.62506 m. |
-| 985 | `merge_series_lines` | line `line632` | Merged line line654 (0.27153 m) into line632 at pass-through bus 644; new length 0.98305 m. |
-| 986 | `merge_series_lines` | line `line487` | Merged line line530 (5.3176 m) into line487 at pass-through bus 512; new length 20.32238 m. |
-| 987 | `merge_series_lines` | line `line537` | Merged line line492 (0.78389 m) into line537 at pass-through bus 493; new length 4.3044199999999995 m. |
-| 988 | `merge_series_lines` | line `line373` | Merged line line360 (10.8583 m) into line373 at pass-through bus 361; new length 17.7711 m. |
-| 989 | `merge_series_lines` | line `line1039` | Merged line line1015 (1.4039899999999998 m) into line1039 at pass-through bus 1026; new length 6.02905 m. |
-| 990 | `merge_series_lines` | line `line13` | Merged line line0 (1.443492 m) into line13 at pass-through bus 4; new length 6.526819000000001 m. |
-| 991 | `merge_series_lines` | line `line242` | Merged line line188 (22.540416 m) into line242 at pass-through bus 221; new length 48.752976000000004 m. |
-| 992 | `merge_series_lines` | line `line213` | Merged line line201 (6.11614 m) into line213 at pass-through bus 210; new length 27.02926 m. |
-| 993 | `merge_series_lines` | line `line142` | Merged line line133 (0.04998 m) into line142 at pass-through bus 134; new length 1.6574889999999998 m. |
-| 994 | `merge_series_lines` | line `line142` | Merged line line132 (0.068709 m) into line142 at pass-through bus 133; new length 1.7261979999999997 m. |
-| 995 | `merge_series_lines` | line `line213` | Merged line line243 (9.798 m) into line213 at pass-through bus 240; new length 36.82726 m. |
-| 996 | `merge_series_lines` | line `line373` | Merged line line323 (4.03604 m) into line373 at pass-through bus 329; new length 21.80714 m. |
-| 997 | `merge_series_lines` | line `line247` | Merged line line213 (36.82726 m) into line247 at pass-through bus 246; new length 67.89076 m. |
-| 998 | `merge_series_lines` | line `line502` | Merged line line580 (9.13692 m) into line502 at pass-through bus 560; new length 16.62106 m. |
-| 999 | `merge_series_lines` | line `line367` | Merged line line395 (6.19494 m) into line367 at pass-through bus 375; new length 19.978170000000002 m. |
-| 1000 | `merge_series_lines` | bus `307` | Lines line301 (linecode lc9) and line311 (linecode lc1) at bus 307 have different linecodes — not merged. |
-| 1001 | `merge_series_lines` | line `line537` | Merged line line557 (17.1532 m) into line537 at pass-through bus 538; new length 21.45762 m. |
-| 1002 | `merge_series_lines` | line `line142` | Merged line line129 (1.82268 m) into line142 at pass-through bus 132; new length 3.5488779999999998 m. |
-| 1003 | `merge_series_lines` | line `line1039` | Merged line line1041 (0.13354 m) into line1039 at pass-through bus 1040; new length 6.16259 m. |
-| 1004 | `merge_series_lines` | line `line120` | Merged line line117 (24.078379999999996 m) into line120 at pass-through bus 119; new length 25.024789999999996 m. |
-| 1005 | `merge_series_lines` | line `line64` | Merged line line31 (23.151410000000002 m) into line64 at pass-through bus 42; new length 95.47479999999999 m. |
-| 1006 | `merge_series_lines` | line `line27` | Merged line line29 (0.6088370000000001 m) into line27 at pass-through bus 28; new length 1.1164070000000001 m. |
-| 1007 | `merge_series_lines` | line `line373` | Merged line line403 (6.71981 m) into line373 at pass-through bus 381; new length 28.52695 m. |
-| 1008 | `merge_series_lines` | line `line301` | Merged line line289 (1.1637499999999998 m) into line301 at pass-through bus 290; new length 4.40055 m. |
-| 1009 | `merge_series_lines` | line `line428` | Merged line line373 (28.52695 m) into line428 at pass-through bus 409; new length 51.75289 m. |
-| 1010 | `merge_series_lines` | line `line428` | Merged line line313 (18.12751 m) into line428 at pass-through bus 314; new length 69.88040000000001 m. |
-| 1011 | `merge_series_lines` | line `line242` | Merged line line158 (1.2317749999999998 m) into line242 at pass-through bus 163; new length 49.984751 m. |
-| 1012 | `merge_series_lines` | line `line736` | Merged line line640 (41.810100000000006 m) into line736 at pass-through bus 730; new length 71.53 m. |
-| 1013 | `merge_series_lines` | line `line13` | Merged line line27 (1.1164070000000001 m) into line13 at pass-through bus 25; new length 7.643226 m. |
-| 1014 | `merge_series_lines` | line `line120` | Merged line line97 (3.9669600000000003 m) into line120 at pass-through bus 114; new length 28.991749999999996 m. |
-| 1015 | `merge_series_lines` | line `line13` | Merged line line64 (95.47479999999999 m) into line13 at pass-through bus 31; new length 103.11802599999999 m. |
-| 1016 | `merge_series_lines` | line `line305` | Merged line line273 (0.47935 m) into line305 at pass-through bus 274; new length 7.111300000000001 m. |
-| 1017 | `merge_series_lines` | line `line537` | Merged line line428 (69.88040000000001 m) into line537 at pass-through bus 484; new length 91.33802 m. |
-| 1018 | `merge_series_lines` | line `line915` | Merged line line995 (6.1835700000000005 m) into line915 at pass-through bus 986; new length 82.25758 m. |
-| 1019 | `merge_series_lines` | line `line487` | Merged line line460 (11.5531 m) into line487 at pass-through bus 479; new length 31.87548 m. |
-| 1020 | `merge_series_lines` | line `line367` | Merged line line345 (10.1998 m) into line367 at pass-through bus 352; new length 30.177970000000002 m. |
-| 1021 | `merge_series_lines` | line `line151` | Merged line line149 (0.7726 m) into line151 at pass-through bus 150; new length 1.0238429999999998 m. |
-| 1022 | `merge_series_lines` | line `line698` | Merged line line665 (1.0473599999999998 m) into line698 at pass-through bus 677; new length 10.765441 m. |
-| 1023 | `merge_series_lines` | line `line120` | Merged line line142 (3.5488779999999998 m) into line120 at pass-through bus 124; new length 32.540628 m. |
-| 1024 | `merge_series_lines` | line `line1053` | Merged line line1039 (6.16259 m) into line1053 at pass-through bus 1042; new length 7.23551 m. |
-| 1025 | `merge_series_lines` | line `line247` | Merged line line159 (3.3034209999999997 m) into line247 at pass-through bus 198; new length 71.194181 m. |
-| 1026 | `merge_series_lines` | line `line1053` | Merged line line915 (82.25758 m) into line1053 at pass-through bus 1006; new length 89.49309000000001 m. |
-| 1027 | `merge_series_lines` | line `line120` | Merged line line151 (1.0238429999999998 m) into line120 at pass-through bus 144; new length 33.564471 m. |
-| 1028 | `merge_series_lines` | line `line247` | Merged line line305 (7.111300000000001 m) into line247 at pass-through bus 271; new length 78.305481 m. |
-| 1029 | `merge_series_lines` | line `line698` | Merged line line632 (0.98305 m) into line698 at pass-through bus 655; new length 11.748491 m. |
-| 1030 | `merge_series_lines` | line `line330` | Merged line line367 (30.177970000000002 m) into line330 at pass-through bus 336; new length 46.57887 m. |
-| 1031 | `merge_series_lines` | line `line736` | Merged line line537 (91.33802 m) into line736 at pass-through bus 603; new length 162.86802 m. |
-| 1032 | `merge_series_lines` | line `line330` | Merged line line423 (1.05701 m) into line330 at pass-through bus 414; new length 47.63588 m. |
-| 1033 | `merge_series_lines` | line `line330` | Merged line line247 (78.305481 m) into line330 at pass-through bus 306; new length 125.941361 m. |
+| 897 | `merge_series_lines` | bus `sourcebus` | Merge blocked: intermediate bus sourcebus has non-line elements attached. |
+| 898 | `merge_series_lines` | line `line460` | Merged line line478 (2.9907 m) into line460 at pass-through bus 468; new length 11.5531 m. |
+| 899 | `merge_series_lines` | bus `477` | Lines line485 (linecode lc1) and line476 (linecode lc8) at bus 477 have different linecodes — not merged. |
+| 900 | `merge_series_lines` | line `line529` | Merged line line559 (0.64916 m) into line529 at pass-through bus 548; new length 1.67835 m. |
+| 901 | `merge_series_lines` | line `line237` | Merged line line235 (0.18908 m) into line237 at pass-through bus 236; new length 0.34655 m. |
+| 902 | `merge_series_lines` | line `line343` | Merged line line338 (3.1071 m) into line343 at pass-through bus 339; new length 4.9241 m. |
+| 903 | `merge_series_lines` | line `line712` | Merged line line673 (1.2355 m) into line712 at pass-through bus 674; new length 20.328500000000005 m. |
+| 904 | `merge_series_lines` | line `line201` | Merged line line207 (1.2694 m) into line201 at pass-through bus 206; new length 3.97334 m. |
+| 905 | `merge_series_lines` | bus `595` | Lines line594 (linecode lc4) and line607 (linecode lc6) at bus 595 have different linecodes — not merged. |
+| 906 | `merge_series_lines` | line `line289` | Merged line line278 (0.6284 m) into line289 at pass-through bus 279; new length 0.9879899999999999 m. |
+| 907 | `merge_series_lines` | line `line580` | Merged line line594 (7.1332 m) into line580 at pass-through bus 581; new length 8.5601 m. |
+| 908 | `merge_series_lines` | line `line242` | Merged line line260 (3.7464999999999997 m) into line242 at pass-through bus 259; new length 19.38295 m. |
+| 909 | `merge_series_lines` | line `line129` | Merged line line126 (0.82403 m) into line129 at pass-through bus 129; new length 1.3005 m. |
+| 910 | `merge_series_lines` | line `line465` | Merged line line429 (0.44514 m) into line465 at pass-through bus 430; new length 2.8203 m. |
+| 911 | `merge_series_lines` | line `line206` | Merged line line208 (1.662 m) into line206 at pass-through bus 207; new length 1.77383 m. |
+| 912 | `merge_series_lines` | line `line45` | Merged line line54 (39.9235 m) into line45 at pass-through bus 47; new length 46.11597999999999 m. |
+| 913 | `merge_series_lines` | line `line213` | Merged line line217 (6.42084 m) into line213 at pass-through bus 216; new length 15.83364 m. |
+| 914 | `merge_series_lines` | line `line502` | Merged line line529 (1.67835 m) into line502 at pass-through bus 511; new length 7.484140000000001 m. |
+| 915 | `merge_series_lines` | line `line237` | Merged line line239 (0.16965 m) into line237 at pass-through bus 238; new length 0.5162 m. |
+| 916 | `merge_series_lines` | line `line206` | Merged line line216 (13.125699999999998 m) into line206 at pass-through bus 209; new length 14.899529999999999 m. |
+| 917 | `merge_series_lines` | line `line978` | Merged line line985 (0.19067 m) into line978 at pass-through bus 979; new length 0.57186 m. |
+| 918 | `merge_series_lines` | line `line213` | Merged line line223 (1.7214 m) into line213 at pass-through bus 222; new length 17.55504 m. |
+| 919 | `merge_series_lines` | line `line632` | Merged line line607 (0.26407 m) into line632 at pass-through bus 608; new length 0.71152 m. |
+| 920 | `merge_series_lines` | line `line64` | Merged line line45 (46.11597999999999 m) into line64 at pass-through bus 60; new length 62.78188999999999 m. |
+| 921 | `merge_series_lines` | line `line159` | Merged line line157 (0.185545 m) into line159 at pass-through bus 158; new length 1.5331439999999998 m. |
+| 922 | `merge_series_lines` | line `line242` | Merged line line228 (1.25133 m) into line242 at pass-through bus 229; new length 20.63428 m. |
+| 923 | `merge_series_lines` | line `line13` | Merged line line7 (0.685147 m) into line13 at pass-through bus 11; new length 4.459647 m. |
+| 924 | `merge_series_lines` | line `line330` | Merged line line335 (1.2886 m) into line330 at pass-through bus 331; new length 4.72 m. |
+| 925 | `merge_series_lines` | line `line97` | Merged line line94 (0.6611 m) into line97 at pass-through bus 95; new length 3.9669600000000003 m. |
+| 926 | `merge_series_lines` | line `line978` | Merged line line949 (15.05772 m) into line978 at pass-through bus 965; new length 15.62958 m. |
+| 927 | `merge_series_lines` | line `line158` | Merged line line160 (0.038897 m) into line158 at pass-through bus 159; new length 0.229375 m. |
+| 928 | `merge_series_lines` | line `line224` | Merged line line222 (1.0128 m) into line224 at pass-through bus 223; new length 2.7207999999999997 m. |
+| 929 | `merge_series_lines` | line `line27` | Merged line line25 (0.10679 m) into line27 at pass-through bus 26; new length 0.5075700000000001 m. |
+| 930 | `merge_series_lines` | line `line231` | Merged line line227 (0.39051 m) into line231 at pass-through bus 230; new length 1.7526799999999998 m. |
+| 931 | `merge_series_lines` | line `line247` | Merged line line261 (18.2065 m) into line247 at pass-through bus 258; new length 31.063499999999998 m. |
+| 932 | `merge_series_lines` | line `line149` | Merged line line144 (0.6720299999999999 m) into line149 at pass-through bus 149; new length 0.7726 m. |
+| 933 | `merge_series_lines` | line `line665` | Merged line line676 (0.25305 m) into line665 at pass-through bus 666; new length 1.0473599999999998 m. |
+| 934 | `merge_series_lines` | line `line120` | Merged line line122 (0.14567 m) into line120 at pass-through bus 122; new length 0.60127 m. |
+| 935 | `merge_series_lines` | line `line301` | Merged line line306 (0.32432 m) into line301 at pass-through bus 302; new length 3.2368 m. |
+| 936 | `merge_series_lines` | line `line172` | Merged line line180 (0.26330600000000004 m) into line172 at pass-through bus 175; new length 0.43959600000000004 m. |
+| 937 | `merge_series_lines` | line `line142` | Merged line line143 (0.5277 m) into line142 at pass-through bus 143; new length 0.73813 m. |
+| 938 | `merge_series_lines` | line `line829` | Merged line line824 (1.6209 m) into line829 at pass-through bus 825; new length 1.82645 m. |
+| 939 | `merge_series_lines` | line `line314` | Merged line line321 (3.6368 m) into line314 at pass-through bus 318; new length 11.680900000000001 m. |
+| 940 | `merge_series_lines` | line `line13` | Merged line line21 (0.62368 m) into line13 at pass-through bus 20; new length 5.083327000000001 m. |
+| 941 | `merge_series_lines` | line `line707` | Merged line line717 (9.1839 m) into line707 at pass-through bus 708; new length 9.43508 m. |
+| 942 | `merge_series_lines` | line `line120` | Merged line line123 (0.34514 m) into line120 at pass-through bus 123; new length 0.94641 m. |
+| 943 | `merge_series_lines` | line `line428` | Merged line line412 (6.961499999999999 m) into line428 at pass-through bus 423; new length 23.22594 m. |
+| 944 | `merge_series_lines` | line `line319` | Merged line line316 (1.8276 m) into line319 at pass-through bus 317; new length 3.1016 m. |
+| 945 | `merge_series_lines` | line `line640` | Merged line line616 (2.6907 m) into line640 at pass-through bus 617; new length 21.4816 m. |
+| 946 | `merge_series_lines` | line `line242` | Merged line line266 (2.85748 m) into line242 at pass-through bus 263; new length 23.49176 m. |
+| 947 | `merge_series_lines` | line `line305` | Merged line line294 (2.35705 m) into line305 at pass-through bus 295; new length 6.631950000000001 m. |
+| 948 | `merge_series_lines` | line `line1039` | Merged line line1037 (0.13373 m) into line1039 at pass-through bus 1038; new length 0.26658 m. |
+| 949 | `merge_series_lines` | line `line188` | Merged line line172 (0.43959600000000004 m) into line188 at pass-through bus 181; new length 1.891526 m. |
+| 950 | `merge_series_lines` | line `line367` | Merged line line374 (0.63563 m) into line367 at pass-through bus 368; new length 13.783230000000001 m. |
+| 951 | `merge_series_lines` | line `line1015` | Merged line line1020 (0.51823 m) into line1015 at pass-through bus 1016; new length 1.4039899999999998 m. |
+| 952 | `merge_series_lines` | line `line580` | Merged line line567 (0.57682 m) into line580 at pass-through bus 568; new length 9.13692 m. |
+| 953 | `merge_series_lines` | line `line29` | Merged line line30 (0.23536 m) into line29 at pass-through bus 30; new length 0.6088370000000001 m. |
+| 954 | `merge_series_lines` | line `line201` | Merged line line209 (2.1428 m) into line201 at pass-through bus 208; new length 6.11614 m. |
+| 955 | `merge_series_lines` | line `line698` | Merged line line687 (0.192 m) into line698 at pass-through bus 688; new length 0.283001 m. |
+| 956 | `merge_series_lines` | line `line855` | Merged line line839 (0.39748 m) into line855 at pass-through bus 840; new length 4.53203 m. |
+| 957 | `merge_series_lines` | line `line213` | Merged line line225 (1.0892 m) into line213 at pass-through bus 224; new length 18.644240000000003 m. |
+| 958 | `merge_series_lines` | line `line762` | Merged line line819 (2.3878 m) into line762 at pass-through bus 797; new length 3.22107 m. |
+| 959 | `merge_series_lines` | line `line698` | Merged line line707 (9.43508 m) into line698 at pass-through bus 699; new length 9.718081 m. |
+| 960 | `merge_series_lines` | line `line242` | Merged line line224 (2.7207999999999997 m) into line242 at pass-through bus 225; new length 26.21256 m. |
+| 961 | `merge_series_lines` | line `line855` | Merged line line829 (1.82645 m) into line855 at pass-through bus 830; new length 6.35848 m. |
+| 962 | `merge_series_lines` | line `line1039` | Merged line line1033 (4.09989 m) into line1039 at pass-through bus 1036; new length 4.3664700000000005 m. |
+| 963 | `merge_series_lines` | line `line158` | Merged line line162 (1.0024 m) into line158 at pass-through bus 161; new length 1.2317749999999998 m. |
+| 964 | `merge_series_lines` | line `line142` | Merged line line137 (0.869379 m) into line142 at pass-through bus 142; new length 1.6075089999999999 m. |
+| 965 | `merge_series_lines` | line `line114` | Merged line line112 (0.957648 m) into line114 at pass-through bus 113; new length 6.568648 m. |
+| 966 | `merge_series_lines` | line `line330` | Merged line line314 (11.680900000000001 m) into line330 at pass-through bus 322; new length 16.4009 m. |
+| 967 | `merge_series_lines` | line `line289` | Merged line line268 (0.17576 m) into line289 at pass-through bus 269; new length 1.1637499999999998 m. |
+| 968 | `merge_series_lines` | line `line640` | Merged line line712 (20.328500000000005 m) into line640 at pass-through bus 663; new length 41.810100000000006 m. |
+| 969 | `merge_series_lines` | line `line188` | Merged line line164 (0.35052 m) into line188 at pass-through bus 171; new length 2.242046 m. |
+| 970 | `merge_series_lines` | line `line537` | Merged line line501 (0.6946 m) into line537 at pass-through bus 502; new length 3.5205299999999995 m. |
+| 971 | `merge_series_lines` | line `line64` | Merged line line70 (9.541500000000001 m) into line64 at pass-through bus 67; new length 72.32338999999999 m. |
+| 972 | `merge_series_lines` | line `line360` | Merged line line343 (4.9241 m) into line360 at pass-through bus 344; new length 10.8583 m. |
+| 973 | `merge_series_lines` | line `line102` | Merged line line114 (6.568648 m) into line102 at pass-through bus 109; new length 7.465883 m. |
+| 974 | `merge_series_lines` | line `line323` | Merged line line319 (3.1016 m) into line323 at pass-through bus 320; new length 4.03604 m. |
+| 975 | `merge_series_lines` | line `line206` | Merged line line220 (5.39884 m) into line206 at pass-through bus 217; new length 20.29837 m. |
+| 976 | `merge_series_lines` | line `line915` | Merged line line978 (15.62958 m) into line915 at pass-through bus 933; new length 66.49446 m. |
+| 977 | `merge_series_lines` | line `line762` | Merged line line855 (6.35848 m) into line762 at pass-through bus 820; new length 9.579550000000001 m. |
+| 978 | `merge_series_lines` | bus `541` | Lines line540 (linecode lc8) and line550 (linecode lc1) at bus 541 have different linecodes — not merged. |
+| 979 | `merge_series_lines` | line `line915` | Merged line line762 (9.579550000000001 m) into line915 at pass-through bus 862; new length 76.07401 m. |
+| 980 | `merge_series_lines` | line `line231` | Merged line line237 (0.5162 m) into line231 at pass-through bus 234; new length 2.26888 m. |
+| 981 | `merge_series_lines` | line `line188` | Merged line line206 (20.29837 m) into line188 at pass-through bus 205; new length 22.540416 m. |
+| 982 | `merge_series_lines` | line `line159` | Merged line line197 (1.7702769999999999 m) into line159 at pass-through bus 164; new length 3.3034209999999997 m. |
+| 983 | `merge_series_lines` | line `line129` | Merged line line124 (0.52218 m) into line129 at pass-through bus 126; new length 1.82268 m. |
+| 984 | `merge_series_lines` | line `line213` | Merged line line231 (2.26888 m) into line213 at pass-through bus 226; new length 20.913120000000003 m. |
+| 985 | `merge_series_lines` | line `line1039` | Merged line line1029 (0.25859 m) into line1039 at pass-through bus 1030; new length 4.62506 m. |
+| 986 | `merge_series_lines` | line `line632` | Merged line line654 (0.27153 m) into line632 at pass-through bus 644; new length 0.98305 m. |
+| 987 | `merge_series_lines` | line `line487` | Merged line line530 (5.3176 m) into line487 at pass-through bus 512; new length 20.32238 m. |
+| 988 | `merge_series_lines` | line `line537` | Merged line line492 (0.78389 m) into line537 at pass-through bus 493; new length 4.3044199999999995 m. |
+| 989 | `merge_series_lines` | line `line373` | Merged line line360 (10.8583 m) into line373 at pass-through bus 361; new length 17.7711 m. |
+| 990 | `merge_series_lines` | line `line1039` | Merged line line1015 (1.4039899999999998 m) into line1039 at pass-through bus 1026; new length 6.02905 m. |
+| 991 | `merge_series_lines` | line `line13` | Merged line line0 (1.443492 m) into line13 at pass-through bus 4; new length 6.526819000000001 m. |
+| 992 | `merge_series_lines` | line `line242` | Merged line line188 (22.540416 m) into line242 at pass-through bus 221; new length 48.752976000000004 m. |
+| 993 | `merge_series_lines` | line `line213` | Merged line line201 (6.11614 m) into line213 at pass-through bus 210; new length 27.02926 m. |
+| 994 | `merge_series_lines` | line `line142` | Merged line line133 (0.04998 m) into line142 at pass-through bus 134; new length 1.6574889999999998 m. |
+| 995 | `merge_series_lines` | line `line142` | Merged line line132 (0.068709 m) into line142 at pass-through bus 133; new length 1.7261979999999997 m. |
+| 996 | `merge_series_lines` | line `line213` | Merged line line243 (9.798 m) into line213 at pass-through bus 240; new length 36.82726 m. |
+| 997 | `merge_series_lines` | line `line373` | Merged line line323 (4.03604 m) into line373 at pass-through bus 329; new length 21.80714 m. |
+| 998 | `merge_series_lines` | line `line247` | Merged line line213 (36.82726 m) into line247 at pass-through bus 246; new length 67.89076 m. |
+| 999 | `merge_series_lines` | line `line502` | Merged line line580 (9.13692 m) into line502 at pass-through bus 560; new length 16.62106 m. |
+| 1000 | `merge_series_lines` | line `line367` | Merged line line395 (6.19494 m) into line367 at pass-through bus 375; new length 19.978170000000002 m. |
+| 1001 | `merge_series_lines` | bus `307` | Lines line301 (linecode lc9) and line311 (linecode lc1) at bus 307 have different linecodes — not merged. |
+| 1002 | `merge_series_lines` | line `line537` | Merged line line557 (17.1532 m) into line537 at pass-through bus 538; new length 21.45762 m. |
+| 1003 | `merge_series_lines` | line `line142` | Merged line line129 (1.82268 m) into line142 at pass-through bus 132; new length 3.5488779999999998 m. |
+| 1004 | `merge_series_lines` | line `line1039` | Merged line line1041 (0.13354 m) into line1039 at pass-through bus 1040; new length 6.16259 m. |
+| 1005 | `merge_series_lines` | line `line120` | Merged line line117 (24.078379999999996 m) into line120 at pass-through bus 119; new length 25.024789999999996 m. |
+| 1006 | `merge_series_lines` | line `line64` | Merged line line31 (23.151410000000002 m) into line64 at pass-through bus 42; new length 95.47479999999999 m. |
+| 1007 | `merge_series_lines` | line `line27` | Merged line line29 (0.6088370000000001 m) into line27 at pass-through bus 28; new length 1.1164070000000001 m. |
+| 1008 | `merge_series_lines` | line `line373` | Merged line line403 (6.71981 m) into line373 at pass-through bus 381; new length 28.52695 m. |
+| 1009 | `merge_series_lines` | line `line301` | Merged line line289 (1.1637499999999998 m) into line301 at pass-through bus 290; new length 4.40055 m. |
+| 1010 | `merge_series_lines` | line `line428` | Merged line line373 (28.52695 m) into line428 at pass-through bus 409; new length 51.75289 m. |
+| 1011 | `merge_series_lines` | line `line428` | Merged line line313 (18.12751 m) into line428 at pass-through bus 314; new length 69.88040000000001 m. |
+| 1012 | `merge_series_lines` | line `line242` | Merged line line158 (1.2317749999999998 m) into line242 at pass-through bus 163; new length 49.984751 m. |
+| 1013 | `merge_series_lines` | line `line736` | Merged line line640 (41.810100000000006 m) into line736 at pass-through bus 730; new length 71.53 m. |
+| 1014 | `merge_series_lines` | line `line13` | Merged line line27 (1.1164070000000001 m) into line13 at pass-through bus 25; new length 7.643226 m. |
+| 1015 | `merge_series_lines` | line `line120` | Merged line line97 (3.9669600000000003 m) into line120 at pass-through bus 114; new length 28.991749999999996 m. |
+| 1016 | `merge_series_lines` | line `line13` | Merged line line64 (95.47479999999999 m) into line13 at pass-through bus 31; new length 103.11802599999999 m. |
+| 1017 | `merge_series_lines` | line `line305` | Merged line line273 (0.47935 m) into line305 at pass-through bus 274; new length 7.111300000000001 m. |
+| 1018 | `merge_series_lines` | line `line537` | Merged line line428 (69.88040000000001 m) into line537 at pass-through bus 484; new length 91.33802 m. |
+| 1019 | `merge_series_lines` | line `line915` | Merged line line995 (6.1835700000000005 m) into line915 at pass-through bus 986; new length 82.25758 m. |
+| 1020 | `merge_series_lines` | line `line487` | Merged line line460 (11.5531 m) into line487 at pass-through bus 479; new length 31.87548 m. |
+| 1021 | `merge_series_lines` | line `line367` | Merged line line345 (10.1998 m) into line367 at pass-through bus 352; new length 30.177970000000002 m. |
+| 1022 | `merge_series_lines` | line `line151` | Merged line line149 (0.7726 m) into line151 at pass-through bus 150; new length 1.0238429999999998 m. |
+| 1023 | `merge_series_lines` | line `line698` | Merged line line665 (1.0473599999999998 m) into line698 at pass-through bus 677; new length 10.765441 m. |
+| 1024 | `merge_series_lines` | line `line120` | Merged line line142 (3.5488779999999998 m) into line120 at pass-through bus 124; new length 32.540628 m. |
+| 1025 | `merge_series_lines` | line `line1053` | Merged line line1039 (6.16259 m) into line1053 at pass-through bus 1042; new length 7.23551 m. |
+| 1026 | `merge_series_lines` | line `line247` | Merged line line159 (3.3034209999999997 m) into line247 at pass-through bus 198; new length 71.194181 m. |
+| 1027 | `merge_series_lines` | line `line1053` | Merged line line915 (82.25758 m) into line1053 at pass-through bus 1006; new length 89.49309000000001 m. |
+| 1028 | `merge_series_lines` | line `line120` | Merged line line151 (1.0238429999999998 m) into line120 at pass-through bus 144; new length 33.564471 m. |
+| 1029 | `merge_series_lines` | line `line247` | Merged line line305 (7.111300000000001 m) into line247 at pass-through bus 271; new length 78.305481 m. |
+| 1030 | `merge_series_lines` | line `line698` | Merged line line632 (0.98305 m) into line698 at pass-through bus 655; new length 11.748491 m. |
+| 1031 | `merge_series_lines` | line `line330` | Merged line line367 (30.177970000000002 m) into line330 at pass-through bus 336; new length 46.57887 m. |
+| 1032 | `merge_series_lines` | line `line736` | Merged line line537 (91.33802 m) into line736 at pass-through bus 603; new length 162.86802 m. |
+| 1033 | `merge_series_lines` | line `line330` | Merged line line423 (1.05701 m) into line330 at pass-through bus 414; new length 47.63588 m. |
+| 1034 | `merge_series_lines` | line `line330` | Merged line line247 (78.305481 m) into line330 at pass-through bus 306; new length 125.941361 m. |
 

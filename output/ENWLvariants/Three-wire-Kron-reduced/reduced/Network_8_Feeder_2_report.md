@@ -1,10 +1,15 @@
 # BMOPF Network Summary: Three-wire-Kron-reduced / Network_8 / Feeder_2
 
-**Generated:** 2026-07-01 13:29:59  
-**Findings:** 0 errors · 2 warnings · 8 info  
-**Convention:** LV_240V: mixed; implicit (Kron-style) grounding
+**Generated:** 2026-12-12 07:18:53  
+**Findings:** 0 errors · 2 warnings · 7 info  
+**Convention:** LV_240V: 3-wire; no neutral branches represented; series-only line model
 
 ---
+
+
+**Assessment coverage:** 1 assessed, 2 indeterminate, 0 skipped, 3 not applicable (of 6 tracked checks; not a validation score).
+- boundary distance: indeterminate for 1 of 1 galvanic zone(s) — unresolved boundary (1)
+- feeder threshold: indeterminate for 1 of 1 galvanic zone(s) — unresolved boundary (1)
 
 ## 1. Component Inventory
 
@@ -26,6 +31,8 @@
 
 **Voltage levels identified:** 1
 
+Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values are √3 times these values.
+
 | Level | Nominal | Buses | Lines | Loads | Generators |
 |-------|---------|------:|------:|------:|-----------:|
 | LV_240V | 240.0 V | 538 | 537 | 302 | 0 |
@@ -41,6 +48,42 @@
 | Max degree | 41 |
 | Degree-1 buses | 302 |
 | Tree depth (max hops) | 73 |
+
+### Physical branch structure
+
+| Scope | Buses | Components | Branches | Simple cycles | Parallel excess | Total cycle rank |
+|---|---:|---:|---:|---:|---:|---:|
+| Whole network | 538 | 1 | 537 | 0 | 0 | 0 |
+| Tier LV_240V | 538 | 1 | 537 | 0 | 0 | 0 |
+
+Transformer-mediated cycle rank: 0; cross-tier branches: 0; skipped invalid branches: 0.
+
+Galvanic zones: 1; zones with simple cycles: 0; zones incident to multiple isolating transformers: 0.
+
+### Mapped conductor paths
+
+1917 declared bus terminals; 1611 mapped line/closed-switch conductor edges; 306 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
+
+Load terminals in paths without a source or transformer port: 302.
+
+- `load1` at 270:n (path 62)
+- `load10` at 1061:n (path 6)
+- `load100` at 3376:n (path 97)
+- `load101` at 3377:n (path 98)
+- `load102` at 3378:n (path 99)
+- `load103` at 3379:n (path 100)
+- `load104` at 3380:n (path 101)
+- `load105` at 3381:n (path 102)
+- `load106` at 3382:n (path 103)
+- `load107` at 3383:n (path 104)
+
+### Switch-state bus graph
+
+inapplicable: No switch records.
+
+### Switch-state mapped conductor paths
+
+inapplicable: No switch records.
 
 ## 4. Diversity & Variance
 
@@ -65,8 +108,17 @@
 |-----------|-----|-----|----|---|
 | R_series_1_1 | 0.00017 | 0.00179 | 0.774 | 9 |
 
-> 🟡 **[W.DIV.LOAD_SYMMETRIC]** 250 of 302 loads share identical (p_nom, q_nom) — possible copy-paste symmetry.
-> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 302 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
+
+Load repetitions: 302 assessed loads, 52 distinct P/Q tuples, 250 excess repetitions; largest group 27, 51 repeated groups with 301 members. Excluded invalid/incomplete tuples: 0.
+
+- P=[288.00000000000006], Q=[94.66102229151262]: 27 loads; examples load117, load133, load140, load141, load154 (member list truncated)
+- P=[318], Q=[104.5215454468785]: 21 loads; examples load136, load143, load150, load167, load185 (member list truncated)
+- P=[330], Q=[108.46575470902486]: 15 loads; examples load11, load111, load112, load12, load151 (member list truncated)
+- P=[336], Q=[110.43785934009804]: 15 loads; examples load121, load126, load146, load179, load194 (member list truncated)
+- P=[306], Q=[100.57733618473213]: 13 loads; examples load102, load166, load174, load195, load2 (member list truncated)
+
+> 🟡 **[W.DIV.LOAD_SYMMETRIC]** 302 assessed loads have 52 distinct ordered P/Q tuples and 250 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
+> 🔵 **[I.DIV.LOAD_UNIFORM_MODEL]** All 302 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
 
 ## 5. Loading & Operational Summary
 
@@ -77,7 +129,8 @@
 | Total gen capacity | 0.0 W |
 | Generation/load ratio | 0.0% |
 
-> 🟡 **[W.OPS.IMPORT_DEPENDENT]** Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (0.26 MW).
+
+Supply-boundary distance unassessed for 1 zone(s): unresolved boundary (1). Supported boundaries: voltage sources and untapped two-port n-winding, single-phase, wye-delta and delta-wye transformers with consistent voltage bases.
 
 ## 6. Infeasibility Pre-flight
 
@@ -86,19 +139,21 @@
 | Import dependent | true |
 | Constraint conflicts | 0 |
 | Buses without voltage bounds | 538 |
-| Single point of failure | true |
+| Modeled voltage sources | 1 |
 | TPIA status | not_run |
 
-> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 538 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-> 🔵 **[I.PRE.SINGLE_SOURCE]** Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
+> 🔵 **[I.PRE.NO_VOLT_BOUNDS]** 538 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
 
 ## 7. Provenance & Model Conventions
 
-**Inferred convention:** LV_240V: mixed; implicit (Kron-style) grounding
+
+Three-wire linecode patterns (hints, not history): 9 possible Kron reduction. See the matching INFO findings.
+
+**Inferred convention:** LV_240V: 3-wire; no neutral branches represented; series-only line model
 
 | Voltage level | Wires | Buses with neutral |
 |---------------|-------|-------------------:|
-| LV_240V | mixed | 303 / 538 |
+| LV_240V | 3-wire | 0 / 538 |
 
 | Neutral grounding | Value |
 |-------------------|------:|
@@ -114,16 +169,23 @@
 |---------|------:|
 | distinct | 9 |
 
+**Line model topology:**
+
+| Topology | Count |
+|----------|------:|
+| pure series | 9 |
+
 **OpenDSS default fingerprints:** none detected ✓
 
 **Earthing system per galvanic zone:**
 
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
-| 240.0 V | 538 | ≤3-wire | solid | 302 | indeterminate (3-wire / Kron-style implicit grounding) |
+| 240.0 V | 538 | 3-wire | perfect (0 Ω) | 302 | multi-earthed neutral; protective-earthing system indeterminate |
 
-> 🔵 **[I.PROV.NO_PI_SHUNT]** All 9 linecode(s) have no π-shunt admittance (G_from/B_from/G_to/B_to absent or zero) — the line model reduces to a series impedance only. Shunt capacitance is typically negligible for short LV cables but may be significant for long MV/HV lines.
-> 🔵 **[I.PROV.IMPEDANCE_TRANSFORM_KR]** 9 three-wire linecode(s) match the impedance signature of Kron reduction — neutral row/column eliminated from the original four-wire Carson impedance matrix via Schur complement. Exact when every neutral is perfectly grounded; approximate with finite grounding. Zero-sequence behaviour is not captured by the three-wire representation.: lc1, lc2, lc3, lc4, lc5, lc6, lc7, lc8, lc9.
+> 🔵 **[I.PROV.LINE_MODEL_UNIFORM]** All 9 line-model definition(s) use a single, consistent model: pure series impedance. Shunt charging is neglected network-wide — expected for LV / short-cable networks, but worth confirming for feeders with long MV/HV overhead or underground-cable sections.
+> 🔵 **[I.PROV.KRON_LIKELY]** Voltage level LV_240V has no neutral conductor on any branch. LV is usually four-wire, so the neutral was probably eliminated (e.g. Kron reduction), which assumes 0 V neutral at every bus and cannot show neutral voltage rise. Check the source data; some LV systems are genuinely three-wire.
+> 🔵 **[I.PROV.IMPEDANCE_TRANSFORM_KR]** 9 three-wire linecode(s) match neither phase-to-neutral pattern: a weak hint of Kron reduction. 9 of 9 are used on LV lines without a represented neutral; review possible neutral rise. Check the original conductor data: lc1, lc2, lc3, lc4, lc5, lc6, lc7, lc8, lc9.
 
 ## 8. Spec Conformance & Benchmark Readiness
 
@@ -144,7 +206,8 @@
 |---------------------|------:|
 | Objective well-posed | false |
 | Only slack generation | false |
-| Buses with \|V\| bounds | 0.0% |
+| Buses with any \|V\| bound | 0.0% |
+| Buses with v\_min/v\_max (phase-to-ground) | 0.0% |
 | Buses with vpn / vpp / vpos bounds | 0 / 0 / 0 |
 | Lines with thermal limits | 100.0% |
 | Generators with no DOF (p\_min≈p\_max) | 0 |
@@ -162,31 +225,106 @@
 
 ## 9. Data Quality Summary
 
-**Total findings:** 10 (0 errors, 2 warnings, 8 info)
+**Total findings:** 9 (0 errors, 2 warnings, 7 info)
 
 ### 🟡 Warnings
 
 - **[W.DIV.LOAD_SYMMETRIC]** `load`  
-  250 of 302 loads share identical (p_nom, q_nom) — possible copy-paste symmetry.
-- **[W.OPS.IMPORT_DEPENDENT]** `network`  
-  Network is heavily import-dependent: local generation capacity (0.0 MW) is less than 5% of total load (0.26 MW).
+  302 assessed loads have 52 distinct ordered P/Q tuples and 250 excess repetitions. Review the allocation method if unexpected; repetition does not establish duplicate customers.
+
+- **[W.CONV.TERMINAL_ROLES_INFERRED]** `network`  
+  No terminal_conventions block: legacy bus-name inference is used where terminal names can be assessed.
+
 
 ### 🔵 Info
 
 - **[I.DIV.LOAD_UNIFORM_MODEL]** `load`  
-  All 302 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behaviour.
-- **[I.PROV.NO_PI_SHUNT]** `linecode`  
-  All 9 linecode(s) have no π-shunt admittance (G_from/B_from/G_to/B_to absent or zero) — the line model reduces to a series impedance only. Shunt capacitance is typically negligible for short LV cables but may be significant for long MV/HV lines.
+  All 302 loads use the constant_power model — no load exercises voltage dependence (ZIP/exponential); the case does not test voltage-dependent load behavior.
+
+- **[I.PROV.LINE_MODEL_UNIFORM]** `linecode`  
+  All 9 line-model definition(s) use a single, consistent model: pure series impedance. Shunt charging is neglected network-wide — expected for LV / short-cable networks, but worth confirming for feeders with long MV/HV overhead or underground-cable sections.
+
+- **[I.PROV.KRON_LIKELY]** `network`  
+  Voltage level LV_240V has no neutral conductor on any branch. LV is usually four-wire, so the neutral was probably eliminated (e.g. Kron reduction), which assumes 0 V neutral at every bus and cannot show neutral voltage rise. Check the source data; some LV systems are genuinely three-wire.
+
+  <details><summary>How to read this</summary>
+
+  **Likely meaning:**
+
+  - The LV neutral was eliminated by Kron reduction before or during conversion; LV distribution is usually physically four-wire.
+
+  **Why it matters:**
+
+  - The usual neutral-elimination model assumes zero neutral voltage at the line endpoints. It cannot predict neutral voltage rise when that assumption is inappropriate.
+  - Under the exact boundary assumptions, neutral dissipation remains in the reduced port impedance. Separate neutral current and loss attribution require the source blocks or a recovery map.
+  - If an actual neutral develops voltage under unbalanced loading (e.g. single-phase PV or EV), a zero-neutral-voltage approximation can give misleading phase voltages and losses.
+
+  **Other explanations:**
+
+  - Some LV systems are genuinely three-wire (e.g. delta-supplied or IT-earthed networks).
+  - A phase-to-neutral transformation, another equivalent or incomplete data can also omit the neutral.
+
+  **What to check:**
+
+  - Check the source data or GIS for a neutral conductor on these feeders.
+  - If neutral rise matters, obtain the original conductor and grounding data and solve an explicit-neutral model when the reduced assumptions are inappropriate.
+
+  **Learn more:** [5. When Kron reduction is exact](https://frederikgeth.github.io/BMOPFTools.jl/dev/tutorial_grounding/#5.-Kron-reduction-is-an-assumption,-not-a-simplification) · [Kron reduction, grounding and earthing zones](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/)
+
+  *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
+
+  </details>
+
 - **[I.PROV.IMPEDANCE_TRANSFORM_KR]** `linecode`  
-  9 three-wire linecode(s) match the impedance signature of Kron reduction — neutral row/column eliminated from the original four-wire Carson impedance matrix via Schur complement. Exact when every neutral is perfectly grounded; approximate with finite grounding. Zero-sequence behaviour is not captured by the three-wire representation.: lc1, lc2, lc3, lc4, lc5, lc6, lc7, lc8, lc9.
+  9 three-wire linecode(s) match neither phase-to-neutral pattern: a weak hint of Kron reduction. 9 of 9 are used on LV lines without a represented neutral; review possible neutral rise. Check the original conductor data: lc1, lc2, lc3, lc4, lc5, lc6, lc7, lc8, lc9.
+
+  <details><summary>How to read this</summary>
+
+  **Observed:**
+
+  - `lc1`: R mutual/self 0.24 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.01 (need < 0.01); X uniformity residual 0.064 (modified phase-to-neutral needs < 0.01)
+  - `lc2`: R mutual/self 0.31 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.014 (need < 0.01); X uniformity residual 0.1 (modified phase-to-neutral needs < 0.01)
+  - `lc3`: R mutual/self 0.35 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.016 (need < 0.01); X uniformity residual 0.13 (modified phase-to-neutral needs < 0.01)
+  - `lc4`: R mutual/self 0.4 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.015 (need < 0.01); X uniformity residual 0.21 (modified phase-to-neutral needs < 0.01)
+  - `lc5`: R mutual/self 0.44 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.03 (need < 0.01); X uniformity residual 0.31 (modified phase-to-neutral needs < 0.01)
+  - `lc6`: R mutual/self 0.36 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.0047 (need < 0.01); X uniformity residual 0.13 (modified phase-to-neutral needs < 0.01)
+  - `lc7`: R mutual/self 0.32 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.0048 (need < 0.01); X uniformity residual 0.29 (modified phase-to-neutral needs < 0.01)
+  - `lc8`: R mutual/self 0.37 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.019 (need < 0.01); X uniformity residual 0.3 (modified phase-to-neutral needs < 0.01)
+  - `lc9`: R mutual/self 0.31 (phase-to-neutral patterns need 0.5 ± 0.06); R uniformity residual 0.0054 (need < 0.01); X uniformity residual 0.24 (modified phase-to-neutral needs < 0.01)
+
+  **Likely meaning:**
+
+  - A four-wire (phases + neutral) matrix had its neutral row and column eliminated (Kron reduction).
+
+  **Why it matters:**
+
+  - The usual neutral-elimination model assumes zero neutral voltage at the line endpoints. It cannot predict neutral voltage rise when that assumption is inappropriate.
+  - Under the exact boundary assumptions, neutral dissipation remains in the reduced port impedance. Separate neutral current and loss attribution require the source blocks or a recovery map.
+  - If an actual neutral develops voltage under unbalanced loading (e.g. single-phase PV or EV), a zero-neutral-voltage approximation can give misleading phase voltages and losses.
+
+  **Other explanations:**
+
+  - The conductor may genuinely be three-wire. This is normal at MV and HV, where Carson's earth return is already folded into the matrix.
+  - A phase-to-neutral transformation, another equivalent or incomplete data can also omit the neutral.
+
+  **What to check:**
+
+  - Inspect the original conductor model: was a neutral conductor specified? If so, rebuild a four-wire linecode with `compile_linecode` from `line_geometry`.
+  - If neutral rise matters, review the zero-neutral-voltage assumption and use the original four-wire parameters and grounding to re-solve when needed. Current/loss recovery from source blocks describes the reduction's assumed boundary conditions.
+
+  **Learn more:** [5. When Kron reduction is exact](https://frederikgeth.github.io/BMOPFTools.jl/dev/tutorial_grounding/#5.-Kron-reduction-is-an-assumption,-not-a-simplification) · [Kron reduction, grounding and earthing zones](https://frederikgeth.github.io/BMOPFTools.jl/dev/methodology/)
+
+  *A hint to review, not a verified cause; gather evidence before changing the model. Full record: `explain_finding(f)` or the JSON report.*
+
+  </details>
+
 - **[I.PRE.NO_VOLT_BOUNDS]** `bus`  
-  538 bus(es) have no voltage bounds — voltage will be unconstrained at these buses.
-- **[I.PRE.SINGLE_SOURCE]** `network`  
-  Network has a single voltage source — single point of failure. Infeasibility of the source makes the entire network infeasible.
-- **[I.SCHEMA.VERSION_UNKNOWN]** `network`  
-  Spec version 'unknown' has no bundled JSON Schema; structural validation skipped. Unknown-field catalogue still runs.
+  538 bus(es) have no voltage magnitude bounds — voltage will be unconstrained at these buses.
+
 - **[I.RED.MERGEABLE_LINES]** `line`  
   18 group(s) of series lines (43 lines total) can be merged — intermediate buses have no other connections.
+
 - **[I.BENCH.AUGMENTATION]** `network`  
   Case needs augmentation to be a non-trivial OPF benchmark: no priced slack or generator — the generation-cost objective is degenerate; add a cost to the voltage source at the source bus (augment_case does this by default) or dispatchable DERs; no voltage magnitude bounds on any bus — voltage is unconstrained; add v_min/v_max (phase-to-ground); no phase-to-neutral or sequence voltage bounds (vpn_*/vpos_*) — sequence bounds also improve solver robustness for 4-wire OPF.
+
 

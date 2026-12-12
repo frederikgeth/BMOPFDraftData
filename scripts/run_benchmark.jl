@@ -11,8 +11,9 @@ Stages (run in this order when none is named):
              original/ and reduced/.
   opf        Solve each reduced case with Ipopt in both SI and per-unit, then
              write opf_results.json and opf_comparison.md.
-  solutions  Solve each reduced case (SI) and write a profile_solution report
-             (<stem>_solution.md) next to it.
+  solutions  Solve each reduced case (solve_opf's default scaling, per-unit since
+             BMOPFTools' scaling-mode change) and write a profile_solution
+             report (<stem>_solution.md) next to it.
 
 Usage:
     julia --project=scripts scripts/run_benchmark.jl               # all stages
@@ -25,7 +26,7 @@ original/ and rebuilds the derived artifacts from them.
 """
 
 using Pkg
-Pkg.activate(@__DIR__)   # scripts/Project.toml — BMOPFTools + JuMP + Ipopt + JSON3
+Base.JLOptions().project == C_NULL && Pkg.activate(@__DIR__)   # scripts/Project.toml unless --project is given; — BMOPFTools + JuMP + Ipopt + JSON3
 
 include(joinpath(@__DIR__, "pipeline_common.jl"))
 
@@ -191,9 +192,9 @@ function stage_opf()
         println(io, "Solver: **Ipopt** (local NLP, AC rectangular power flow)  ")
         println(io, "Networks: simplified via `simplify_network` (series merge, dangling removal)  ")
         println(io, "Formulation: 4-wire, phase-to-neutral voltage bounds, single-phase DERs  ")
-        println(io, raw"Objective: minimise total generation cost ($/s)  ")
+        println(io, raw"Objective: minimise total generation cost rate (currency/h; `cost` is a per-phase energy price in currency/kWh, see the README)  ")
         println(io, "Max iterations: $OPF_MAX_ITER\n")
-        println(io, raw"| Network | Buses | Gens | SI status | Obj SI ($/s) | SI time | PU status | Obj PU ($/s) | PU time | Δ (PU−SI)/SI |")
+        println(io, raw"| Network | Buses | Gens | SI status | Obj SI (currency/h) | SI time | PU status | Obj PU (currency/h) | PU time | Δ (PU−SI)/SI |")
         println(io,   "|---------|------:|-----:|-----------|-------------:|--------:|-----------|-------------:|--------:|-------------|")
         for r in rows
             @printf(io, "| %s | %d | %d | %s | %s | %.1fs | %s | %s | %.1fs | %s |\n",
@@ -209,7 +210,7 @@ function stage_opf()
 end
 
 # ── Stage: solutions ──────────────────────────────────────────────────────────
-# Solve each reduced case (SI) and write a profile_solution report beside it.
+# Solve each reduced case (default scaling) and write a profile_solution report beside it.
 
 function stage_solutions()
     sources = discover_cases(REDUCED_DIR)

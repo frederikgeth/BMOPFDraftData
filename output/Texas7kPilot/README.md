@@ -1,7 +1,7 @@
 # Texas7k substation p1uhs0_1247 conversion pilot
 
-A BMOPF JSON 0.2.0 **proposal-schema** PF snapshot, generated with PowerIO and
-an OpenDSS-assisted adapter, then independently solved by Tellegen. Original
+A BMOPF JSON PF snapshot, generated with PowerIO and
+an OpenDSS-assisted adapter as a 0.2.0 **proposal-schema** document, then independently solved by Tellegen. Original
 files, source hashes and source/license evidence are kept alongside it.
 
 The input has six feeders, 19,598 electrical buses, 38,218 voltage nodes,
@@ -39,11 +39,25 @@ map placement rather than treating the values as planar drawing coordinates.
 This is a bounded adapter for this substation, not a general converter for
 all Texas files. PowerIO and Tellegen repositories were not modified.
 
+## Schema format
+
+The committed models use the BMOPF draft dialect that BMOPFTools reads and
+writes (PowerIO 0.12 series). They were generated as BMOPF 0.2.0 proposal
+documents and translated by `scripts/migrate_schema.py --powerio-020`, which
+applies the renames BMOPFTools' `from_dss` applies to PowerIO output:
+two-winding `tap_ratio` becomes `tap` (30 regulator and substation taps in the
+parent case). No value changed. `meta.provenance.powerio_bmopf_dialect` lists
+the renamed fields and the SHA-256 of the generated 0.2.0 file, which is the
+`parent_sha256` that the feeder evidence records. The 0.2.0 files are in git
+history at commit `376379b`. The validation and comparison results below were
+computed on those 0.2.0 files.
+
 ## Validation
 
 See `validation_report.json` and the compressed reference/parameter archives.
-The electrical projection passes the pinned BMOPF 0.2.0 proposal schema
-(SHA-256 recorded in the JSON). As for the French cases, direct bus
+The generated electrical projection passed the pinned BMOPF 0.2.0 proposal schema
+(SHA-256 recorded in the JSON). The migrated file passes BMOPFTools' bundled
+draft schema. As for the French cases, direct bus
 `longitude`/`latitude` are coordinate extensions to the strict schema. Every
 pair is checked against its geographic Point and checked for finite values
 and degree ranges; only these two bus fields are removed for schema validation. Tellegen converges in 23 iterations with one sparse factorization
@@ -83,7 +97,9 @@ python scripts/Texas7k/convert_substation.py \
   --tellegen /path/to/tellegen/mc_pf
 ```
 
-The workdir must be fresh. Output includes the BMOPF JSON, schema/physics
+The workdir must be fresh. The driver writes a 0.2.0 document; run
+`python scripts/migrate_schema.py --powerio-020 --root <workdir>/output` to get
+the committed form. Output includes the BMOPF JSON, schema/physics
 report, reference voltages, transformer mappings and diagnostics. Re-running
 this workflow from a fresh directory reproduced the reported result. Full
 annual profile data is intentionally unnecessary for this nominal snapshot.

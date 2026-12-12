@@ -1,33 +1,34 @@
-# Network graph  (26 buses)
+# Network graph  (27 buses)
 
-b598 (SRC)
-└── [tx3913: Dyn0 11.0kV/415V]── b897
-    └── b554
-        └── [SW]── b2255
-            └── b2551
-                └── [SW]── b2274
-                    └── b2086
-                        ├── b168
-                        │   └── b1189
-                        ├── b504
-                        │   ├── b1343
-                        │   │   └── [SW]── b3352
-                        │   │       └── b2766
-                        │   │           └── b1215
-                        │   │               └── b2695
-                        │   └── b301
-                        │       └── b689
-                        │           ├── b107
-                        │           │   └── b1374
-                        │           │       └── b885
-                        │           │           └── b1352 (L1)
-                        │           ├── b2436
-                        │           └── b363
-                        │               └── b3400 (L3)
-                        └── b706
-                            └── b266 (L2)
+_pio_vsource_source_emf (SRC)
+└── b598
+    └── [tx3913: Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1 11.0kV/415V (b598→b897)]── b897
+        └── b554
+            └── b2255
+                └── b2551
+                    └── b2274
+                        └── b2086
+                            ├── b168
+                            │   └── b1189
+                            ├── b504
+                            │   ├── b1343
+                            │   │   └── b3352
+                            │   │       └── b2766
+                            │   │           └── b1215
+                            │   │               └── b2695
+                            │   └── b301
+                            │       └── b689
+                            │           ├── b107
+                            │           │   └── b1374
+                            │           │       └── b885
+                            │           │           └── b1352 (L1)
+                            │           ├── b2436
+                            │           └── b363
+                            │               └── b3400 (L3)
+                            └── b706
+                                └── b266 (L2)
 
 Loads (3 total):
-  L1 = ld2330_load_a      10.0 kW  SINGLE_PHASE  terminals: a,n
-  L2 = ld3225_load_b      10.0 kW  SINGLE_PHASE  terminals: b,n
-  L3 = ld3531_load_c      10.0 kW  SINGLE_PHASE  terminals: c,n
+  L1 = ld2330_load_a       1.0 kW  SINGLE_PHASE  terminals: a,n
+  L2 = ld3225_load_b       1.0 kW  SINGLE_PHASE  terminals: b,n
+  L3 = ld3531_load_c       1.0 kW  SINGLE_PHASE  terminals: c,n

@@ -1,26 +1,59 @@
 # BMOPF Solution Profile: network_9_Feeder_2
 
-**Generated:** 2026-06-23 13:47:06  
+**Generated:** 2026-12-12 07:30:49  
 **Status:** `LOCALLY_SOLVED`  
-**Objective:** -110.3514  
-**Solve time:** 0.042 s  
-**Findings:** 0 errors · 3 warnings · 2 info  
+**Objective:** -0.1104  
+**Solve time:** 0.019 s  
+**Findings:** 0 errors · 3 warnings · 3 info  
 
 ---
+
+## Verdict
+
+**checks passed.** Primal feasibility: all assessed checks pass; objective: passed; optimality evidence: local screens; case binding: matched. 96 of 96 terminal balances assessed; 184 of 184 line end currents assessed; 33 of 33 device coil powers assessed.
+
+Solver's claim: `LOCALLY_SOLVED`, primal status `FEASIBLE_POINT`.
+
+| Check | Outcome | Rows assessed | Worst location | Residual | Tolerance |
+|-------|---------|---------------|----------------|---------:|----------:|
+| declared bounds and ratings | passed |  |  |  |  |
+| source and ground references | passed |  |  |  |  |
+| result consistency | passed |  |  |  |  |
+| load setpoints and models | passed |  |  |  |  |
+| aggregate power balance | passed |  |  |  |  |
+| dc network | not applicable |  |  |  |  |
+| terminal kcl | passed | 96 of 96 | bus '90' terminal 'n' | 3.55e-10 A | 2.01 A |
+| ideal connections | not applicable |  |  |  |  |
+| open switches | not applicable |  |  |  |  |
+| line end currents | passed | 184 of 184 | line 'line91' conductor '3' (fr end) | 1.24e-11 A | 0.11 A |
+| device power | passed | 33 of 33 | generator 'grid' coil '2' | 1.13e-11 VA | 1.04 VA |
+| objective value | passed |  | objective | 1.39e-17 objective units | 1.11e-7 objective units |
+
+- *dc network*: the case has nothing for this check
+- *ideal connections*: the case has no ideal connections
+- *open switches*: the case has no open switch conductors
+
+Optimality evidence: local screens.
+Case binding: matched.
+
+**Not assessed:** reported_transformer_winding_currents, independent_loss_reconstruction, complete_limit_coverage, stationarity, global_optimality  
+**Not applicable:** dc_network, ideal_connections, open_switches  
+
+No entry here is a certificate: each check holds at the tolerances of `results[:verdict]["tolerances"]`, and the candidate is not proved feasible.
 
 ## 1. Solution Summary
 
 | Field | Value |
 |-------|-------|
 | Status | `LOCALLY_SOLVED` |
-| Total generation | 19.931 kW |
+| Total generation | 19.93 kW |
 | Total load | 19.902 kW |
-| Total network losses (P) | 28.72 W |
-| Total network losses (Q) | 9.06 W var |
+| Total network losses (P) | 28.48 W |
+| Total network losses (Q) | 9.12 W var |
 | Loss fraction | 0.1% |
 | Active power balance error | 0.0 W |
 | Reactive power balance error | 0.0 W var |
-| Max neutral shift | 0.197 V (bus `96`) |
+| Max neutral shift | 0.186 V (bus `96`) |
 
 ### Bound status
 
@@ -36,7 +69,7 @@ Per-unit magnitudes are relative to each zone's own voltage base; volts are not 
 
 | St | Zone | V base | Buses | Vm min (pu) | Vm max (pu) | Max imbalance | Max neutral shift |
 |:--:|------|-------:|------:|------------:|------------:|--------------:|------------------:|
-| ✅ | `100` | 240.0 V | 24 | 0.999 (`96`) | 1.0 (`sourcebus`) | 0.1 % (`96`) | 0.2 V (`96`) |
+| ✅ | `100` | 240.0 V | 24 | 0.999 (`96`) | 1.0 (`sourcebus`) | 0.1 % (`96`) | 0.19 V (`96`) |
 
 ### Per-bus detail
 
@@ -44,28 +77,28 @@ Per-unit magnitudes are relative to each zone's own voltage base; volts are not 
 
 | St | Bus | Vm min (V) | Vm max (V) | Vm min (pu) | Vm max (pu) | Imbalance | Neutral |
 |:--:|-----|-----------:|-----------:|------------:|------------:|----------:|--------:|
-| ✅ | `96` | 239.9 | 240.0 | 0.999 | 0.999 | 0.1 % | 0.2 V |
-| ✅ | `93` | 239.9 | 240.0 | 0.999 | 0.999 | 0.1 % | 0.19 V |
+| ✅ | `96` | 239.9 | 240.0 | 0.999 | 0.999 | 0.1 % | 0.19 V |
+| ✅ | `93` | 239.9 | 240.0 | 0.999 | 0.999 | 0.1 % | 0.18 V |
 | ✅ | `97` | 239.9 | 240.0 | 0.999 | 0.999 | 0.1 % | 0.13 V |
 | ✅ | `109` | 239.9 | 240.0 | 0.999 | 0.999 | 0.1 % | 0.13 V |
 | ✅ | `91` | 239.9 | 240.0 | 0.999 | 0.999 | 0.1 % | 0.13 V |
-| ✅ | `94` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
-| ✅ | `105` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.14 V |
-| ✅ | `100` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
-| ✅ | `103` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
-| ✅ | `106` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
-| ✅ | `111` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.13 V |
-| ✅ | `102` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.13 V |
-| ✅ | `108` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.13 V |
-| ✅ | `99` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.13 V |
-| ✅ | `90` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
-| ✅ | `110` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
-| ✅ | `107` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
-| ✅ | `98` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
-| ✅ | `101` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
-| ✅ | `92` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
-| ✅ | `95` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.1 V |
-| ✅ | `104` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.08 V |
+| ✅ | `94` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
+| ✅ | `100` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
+| ✅ | `103` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
+| ✅ | `105` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.13 V |
+| ✅ | `106` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
+| ✅ | `111` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
+| ✅ | `102` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
+| ✅ | `108` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
+| ✅ | `99` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.12 V |
+| ✅ | `90` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
+| ✅ | `110` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.1 V |
+| ✅ | `107` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.1 V |
+| ✅ | `98` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.1 V |
+| ✅ | `101` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.1 V |
+| ✅ | `92` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.1 V |
+| ✅ | `95` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.09 V |
+| ✅ | `104` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.07 V |
 | ✅ | `89` | 239.9 | 240.0 | 0.999 | 0.999 | 0.0 % | 0.11 V |
 | ✅ | `sourcebus` | 240.2 | 240.2 | 1.0 | 1.0 | 0.0 % | — |
 
@@ -77,6 +110,22 @@ Per-unit magnitudes are relative to each zone's own voltage base; volts are not 
 | W | `grid` | `2` | pg | -39.804 kW | [-39.804 kW, 39.804 kW] |
 | W | `grid` | `3` | pg | -39.804 kW | [-39.804 kW, 39.804 kW] |
 
+## Optimization Profile
+
+| Metric | Value |
+|--------|-------|
+| Variables | 444 |
+| Equality constraints | 426 |
+| Inequality constraints | 708 |
+| Variables minus equalities (count proxy) | 18 |
+| Active (binding) constraints | 9 |
+| Any assessed inequality binds | true |
+| Strict complementarity screen | true |
+| Weakly active inequalities | 0 |
+| Barrier iterations | 11 |
+| Solve time (s) | 0.019067049026489258 |
+| Max active multiplier elasticity (dimensionless) | 4.183 |
+
 ## 6. All Findings
 
 - **WARN** `W.SOL.GEN_ACTIVE` — generator/`grid`  
@@ -86,7 +135,9 @@ Per-unit magnitudes are relative to each zone's own voltage base; volts are not 
 - **WARN** `W.SOL.GEN_ACTIVE` — generator/`grid`  
   Generator 'grid' phase '3': pg=-39.804 kW is within 1 % of its bound (active).
 - INFO `I.SOL.BINDING_SUMMARY`  
-  Solution bound summary: 0 violation(s), 3 active constraint(s). Voltage: 0V / 0A. Thermal: 0V / 0A. Generator: 0V / 3A.
+  Solution bound summary: 0 violation(s), 3 active constraint(s). Voltage: 0V / 0A. Thermal: 0V / 0A. Generator: 0V / 3A. IBR: 0V / 0A.
 - INFO `I.SOL.NEUTRAL_SHIFT`  
-  Maximum neutral terminal voltage: 0.2 V at bus '96' — reflects the neutral shift under unbalanced loading.
+  Maximum neutral terminal voltage: 0.19 V at bus '96' — reflects the neutral shift under unbalanced loading.
+- INFO `I.SOL.MULTIPLIER_COMPLEMENTARITY`  
+  The sum of |multiplier × slack| over the 708 inequality rows with a multiplier is 0.0285 % of the objective's magnitude, above the 0.01 % threshold. This measures complementarity only. Stationarity is not checked, so it does not bound the error of the duals or of a bound read from them.
 

@@ -1,15 +1,15 @@
 # Simplification log: network_20 / Feeder_1
 
-**Generated:** 2026-07-01 13:29:05  
-**Buses:** 78 → 27 (−51)  
-**Lines:** 77 → 26 (−51)  
-**Operations:** 51
+**Generated:** 2026-12-12 08:45:18  
+**Buses:** 79 → 28 (−51)  
+**Lines:** 78 → 27 (−51)  
+**Operations:** 52
 
 ## Summary by operation
 
 | Operation | Count |
 |-----------|------:|
-| `merge_series_lines` | 50 |
+| `merge_series_lines` | 51 |
 | `remove_dangling_lines` | 1 |
 
 ## Operation log
@@ -63,8 +63,9 @@
 | 45 | `merge_series_lines` | line `line45` | Merged line line46 (5.439620000000001 m) into line45 at pass-through bus 46; new length 6.872020000000001 m. |
 | 46 | `merge_series_lines` | line `line38` | Merged line line45 (6.872020000000001 m) into line38 at pass-through bus 45; new length 14.49243 m. |
 | 47 | `merge_series_lines` | line `line38` | Merged line line30 (0.741856 m) into line38 at pass-through bus 36; new length 15.234286 m. |
-| 48 | `merge_series_lines` | line `line48` | Merged line line38 (15.234286 m) into line48 at pass-through bus 48; new length 17.570352 m. |
-| 49 | `merge_series_lines` | line `line8` | Merged line line24 (10.379550000000002 m) into line8 at pass-through bus 18; new length 25.732771000000003 m. |
-| 50 | `merge_series_lines` | line `line48` | Merged line line8 (25.732771000000003 m) into line48 at pass-through bus 30; new length 43.303123 m. |
-| 51 | `merge_series_lines` | line `line48` | Merged line line0 (2.120301 m) into line48 at pass-through bus 3; new length 45.423424 m. |
+| 48 | `merge_series_lines` | bus `sourcebus` | Merge blocked: intermediate bus sourcebus has non-line elements attached. |
+| 49 | `merge_series_lines` | line `line48` | Merged line line38 (15.234286 m) into line48 at pass-through bus 48; new length 17.570352 m. |
+| 50 | `merge_series_lines` | line `line8` | Merged line line24 (10.379550000000002 m) into line8 at pass-through bus 18; new length 25.732771000000003 m. |
+| 51 | `merge_series_lines` | line `line48` | Merged line line8 (25.732771000000003 m) into line48 at pass-through bus 30; new length 43.303123 m. |
+| 52 | `merge_series_lines` | line `line48` | Merged line line0 (2.120301 m) into line48 at pass-through bus 3; new length 45.423424 m. |
 

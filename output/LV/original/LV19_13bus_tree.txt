@@ -1,16 +1,17 @@
-# Network graph  (14 buses)
+# Network graph  (15 buses)
 
-b2755 (SRC)
-└── [tx1257: Dyn0 11.0kV/433V]── b395
-    ├── b560
-    └── b57
-        └── [SW]── b1232
-            └── b1007
-                ├── b1604
-                │   └── [SW]── b1124
-                ├── b2654
-                │   └── [SW]── b2440
-                ├── b2758
-                │   └── [SW]── b3141
-                └── b3305
-                    └── [SW]── b2715
+_pio_vsource_source_emf (SRC)
+└── b2755
+    └── [tx1257: Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1 11.0kV/433V (b2755→b395)]── b395
+        ├── b560
+        └── b57
+            └── b1232
+                └── b1007
+                    ├── b1604
+                    │   └── b1124
+                    ├── b2654
+                    │   └── b2440
+                    ├── b2758
+                    │   └── b3141
+                    └── b3305
+                        └── b2715

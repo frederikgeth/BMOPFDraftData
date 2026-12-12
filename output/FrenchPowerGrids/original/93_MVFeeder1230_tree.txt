@@ -2,18 +2,18 @@
 
 93_GRIM5 (SRC)
 └── 93_MVLV10254
-    ├── [93_MVLV10254_Transformer: Dyn11 20.0kV/400V]── → Section 1: 93_MVLV10254_Transformer  (10 buses, 18 loads)
+    ├── [93_MVLV10254_Transformer: Dyn11 20.0kV/400V (93_MVLV10254→93_MVLV10254_LV)]── → Section 1: 93_MVLV10254_Transformer  (10 buses, 18 loads)
     └── 93_MVLV35709 (L10,L9)
         └── 93_MVLV16364
-            ├── [93_MVLV16364_Transformer: Dyn11 20.0kV/400V]── → Section 2: 93_MVLV16364_Transformer  (16 buses, 30 loads)
+            ├── [93_MVLV16364_Transformer: Dyn11 20.0kV/400V (93_MVLV16364→93_MVLV16364_LV)]── → Section 2: 93_MVLV16364_Transformer  (16 buses, 30 loads)
             └── 93_MVLV16626 (L3,L4)
                 └── 93_MVLV73568
-                    ├── [93_MVLV73568_Transformer: Dyn11 20.0kV/400V]── → Section 3: 93_MVLV73568_Transformer  (23 buses, 44 loads)
+                    ├── [93_MVLV73568_Transformer: Dyn11 20.0kV/400V (93_MVLV73568→93_MVLV73568_LV)]── → Section 3: 93_MVLV73568_Transformer  (23 buses, 44 loads)
                     └── 93_MVLV73764 (L13,L14)
                         └── 93_MVBus14808
                             ├── 93_MVBus14809
                             │   ├── 93_MVLV15583
-                            │   │   └── [93_MVLV15583_Transformer: Dyn11 20.0kV/400V]── → Section 5: 93_MVLV15583_Transformer  (15 buses, 28 loads)
+                            │   │   └── [93_MVLV15583_Transformer: Dyn11 20.0kV/400V (93_MVLV15583→93_MVLV15583_LV)]── → Section 5: 93_MVLV15583_Transformer  (15 buses, 28 loads)
                             │   └── 93_MVLV46943 (L11,L12)
                             │       └── 93_MVLV71861
                             │           ├── 93_MVBus14810
@@ -29,7 +29,7 @@
                             │           │   │       │   │       │   └── 93_MVBus14816
                             │           │   │       │   │       │       ├── 93_MVBus14817
                             │           │   │       │   │       │       │   ├── 93_MVLV15818
-                            │           │   │       │   │       │       │   │   └── [93_MVLV15818_Transformer: Dyn11 20.0kV/400V]── → Section 13: 93_MVLV15818_Transformer  (8 buses, 14 loads)
+                            │           │   │       │   │       │       │   │   └── [93_MVLV15818_Transformer: Dyn11 20.0kV/400V (93_MVLV15818→93_MVLV15818_LV)]── → Section 13: 93_MVLV15818_Transformer  (8 buses, 14 loads)
                             │           │   │       │   │       │       │   └── 93_MVLV57286
                             │           │   │       │   │       │       │       ├── 93_MVBus14820
                             │           │   │       │   │       │       │       │   ├── 93_MVBus14821
@@ -38,30 +38,30 @@
                             │           │   │       │   │       │       │       │       │   ├── 93_MVBus14823
                             │           │   │       │   │       │       │       │       │   │   └── 93_MVBus14824
                             │           │   │       │   │       │       │       │       │   │       └── 93_MVLV64233
-                            │           │   │       │   │       │       │       │       │   │           └── [93_MVLV64233_Transformer: Dyn11 20.0kV/400V]── → Section 22: 93_MVLV64233_Transformer  (18 buses, 34 loads)
+                            │           │   │       │   │       │       │       │       │   │           └── [93_MVLV64233_Transformer: Dyn11 20.0kV/400V (93_MVLV64233→93_MVLV64233_LV)]── → Section 22: 93_MVLV64233_Transformer  (18 buses, 34 loads)
                             │           │   │       │   │       │       │       │       │   └── 93_MVBus14825
                             │           │   │       │   │       │       │       │       │       └── 93_MVBus14826
                             │           │   │       │   │       │       │       │       │           ├── 93_MVBus14827
                             │           │   │       │   │       │       │       │       │           │   ├── 93_MVBus14828
                             │           │   │       │   │       │       │       │       │           │   │   ├── 93_MVLV25483
-                            │           │   │       │   │       │       │       │       │           │   │   │   └── [93_MVLV25483_Transformer: Dyn11 20.0kV/400V]── → Section 29: 93_MVLV25483_Transformer  (10 buses, 18 loads)
+                            │           │   │       │   │       │       │       │       │           │   │   │   └── [93_MVLV25483_Transformer: Dyn11 20.0kV/400V (93_MVLV25483→93_MVLV25483_LV)]── → Section 29: 93_MVLV25483_Transformer  (10 buses, 18 loads)
                             │           │   │       │   │       │       │       │       │           │   │   └── 93_MVLV56831
                             │           │   │       │   │       │       │       │       │           │   │       ├── 93_MVBus14829
                             │           │   │       │   │       │       │       │       │           │   │       │   ├── 93_MVLV35482
                             │           │   │       │   │       │       │       │       │           │   │       │   │   ├── 93_MVBus14830
                             │           │   │       │   │       │       │       │       │           │   │       │   │   │   ├── 93_MVBus14831
                             │           │   │       │   │       │       │       │       │           │   │       │   │   │   │   └── 93_MVLV21218
-                            │           │   │       │   │       │       │       │       │           │   │       │   │   │   │       └── [93_MVLV21218_Transformer: Dyn11 20.0kV/400V]── → Section 38: 93_MVLV21218_Transformer  (2 buses, 2 loads)
+                            │           │   │       │   │       │       │       │       │           │   │       │   │   │   │       └── [93_MVLV21218_Transformer: Dyn11 20.0kV/400V (93_MVLV21218→93_MVLV21218_LV)]── → Section 38: 93_MVLV21218_Transformer  (2 buses, 2 loads)
                             │           │   │       │   │       │       │       │       │           │   │       │   │   │   └── 93_MVLV42744
-                            │           │   │       │   │       │       │       │       │           │   │       │   │   │       └── [93_MVLV42744_Transformer: Dyn11 20.0kV/400V]── → Section 37: 93_MVLV42744_Transformer  (4 buses, 6 loads)
-                            │           │   │       │   │       │       │       │       │           │   │       │   │   └── [93_MVLV35482_Transformer: Dyn11 20.0kV/400V]── → Section 35: 93_MVLV35482_Transformer  (2 buses, 2 loads)
+                            │           │   │       │   │       │       │       │       │           │   │       │   │   │       └── [93_MVLV42744_Transformer: Dyn11 20.0kV/400V (93_MVLV42744→93_MVLV42744_LV)]── → Section 37: 93_MVLV42744_Transformer  (4 buses, 6 loads)
+                            │           │   │       │   │       │       │       │       │           │   │       │   │   └── [93_MVLV35482_Transformer: Dyn11 20.0kV/400V (93_MVLV35482→93_MVLV35482_LV)]── → Section 35: 93_MVLV35482_Transformer  (2 buses, 2 loads)
                             │           │   │       │   │       │       │       │       │           │   │       │   └── 93_MVLV64866
-                            │           │   │       │   │       │       │       │       │           │   │       │       └── [93_MVLV64866_Transformer: Dyn11 20.0kV/400V]── → Section 36: 93_MVLV64866_Transformer  (8 buses, 14 loads)
-                            │           │   │       │   │       │       │       │       │           │   │       └── [93_MVLV56831_Transformer: Dyn11 20.0kV/400V]── → Section 30: 93_MVLV56831_Transformer  (4 buses, 6 loads)
+                            │           │   │       │   │       │       │       │       │           │   │       │       └── [93_MVLV64866_Transformer: Dyn11 20.0kV/400V (93_MVLV64866→93_MVLV64866_LV)]── → Section 36: 93_MVLV64866_Transformer  (8 buses, 14 loads)
+                            │           │   │       │   │       │       │       │       │           │   │       └── [93_MVLV56831_Transformer: Dyn11 20.0kV/400V (93_MVLV56831→93_MVLV56831_LV)]── → Section 30: 93_MVLV56831_Transformer  (4 buses, 6 loads)
                             │           │   │       │   │       │       │       │       │           │   └── 93_MVLV60718
-                            │           │   │       │   │       │       │       │       │           │       └── [93_MVLV60718_Transformer: Dyn11 20.0kV/400V]── → Section 26: 93_MVLV60718_Transformer  (10 buses, 18 loads)
+                            │           │   │       │   │       │       │       │       │           │       └── [93_MVLV60718_Transformer: Dyn11 20.0kV/400V (93_MVLV60718→93_MVLV60718_LV)]── → Section 26: 93_MVLV60718_Transformer  (10 buses, 18 loads)
                             │           │   │       │   │       │       │       │       │           └── 93_MVLV63985
-                            │           │   │       │   │       │       │       │       │               └── [93_MVLV63985_Transformer: Dyn11 20.0kV/400V]── → Section 23: 93_MVLV63985_Transformer  (2 buses, 2 loads)
+                            │           │   │       │   │       │       │       │       │               └── [93_MVLV63985_Transformer: Dyn11 20.0kV/400V (93_MVLV63985→93_MVLV63985_LV)]── → Section 23: 93_MVLV63985_Transformer  (2 buses, 2 loads)
                             │           │   │       │   │       │       │       │       ├── 93_MVBus14832
                             │           │   │       │   │       │       │       │       │   ├── 93_MVBus14833
                             │           │   │       │   │       │       │       │       │   │   ├── 93_MVBus14834
@@ -69,53 +69,53 @@
                             │           │   │       │   │       │       │       │       │   │   │   │   ├── 93_MVBus14836
                             │           │   │       │   │       │       │       │       │   │   │   │   │   ├── 93_MVBus14837
                             │           │   │       │   │       │       │       │       │   │   │   │   │   │   ├── 93_MVLV25478
-                            │           │   │       │   │       │       │       │       │   │   │   │   │   │   │   └── [93_MVLV25478_Transformer: Dyn11 20.0kV/400V]── → Section 33: 93_MVLV25478_Transformer  (8 buses, 14 loads)
+                            │           │   │       │   │       │       │       │       │   │   │   │   │   │   │   └── [93_MVLV25478_Transformer: Dyn11 20.0kV/400V (93_MVLV25478→93_MVLV25478_LV)]── → Section 33: 93_MVLV25478_Transformer  (8 buses, 14 loads)
                             │           │   │       │   │       │       │       │       │   │   │   │   │   │   └── 93_MVLV27291
-                            │           │   │       │   │       │       │       │       │   │   │   │   │   │       └── [93_MVLV27291_Transformer: Dyn11 20.0kV/400V]── → Section 34: 93_MVLV27291_Transformer  (4 buses, 6 loads)
+                            │           │   │       │   │       │       │       │       │   │   │   │   │   │       └── [93_MVLV27291_Transformer: Dyn11 20.0kV/400V (93_MVLV27291→93_MVLV27291_LV)]── → Section 34: 93_MVLV27291_Transformer  (4 buses, 6 loads)
                             │           │   │       │   │       │       │       │       │   │   │   │   │   └── 93_MVLV10271
-                            │           │   │       │   │       │       │       │       │   │   │   │   │       └── [93_MVLV10271_Transformer: Dyn11 20.0kV/400V]── → Section 31: 93_MVLV10271_Transformer  (9 buses, 16 loads)
+                            │           │   │       │   │       │       │       │       │   │   │   │   │       └── [93_MVLV10271_Transformer: Dyn11 20.0kV/400V (93_MVLV10271→93_MVLV10271_LV)]── → Section 31: 93_MVLV10271_Transformer  (9 buses, 16 loads)
                             │           │   │       │   │       │       │       │       │   │   │   │   ├── 93_MVLV10234
-                            │           │   │       │   │       │       │       │       │   │   │   │   │   └── [93_MVLV10234_Transformer: Dyn11 20.0kV/400V]── → Section 27: 93_MVLV10234_Transformer  (8 buses, 14 loads)
+                            │           │   │       │   │       │       │       │       │   │   │   │   │   └── [93_MVLV10234_Transformer: Dyn11 20.0kV/400V (93_MVLV10234→93_MVLV10234_LV)]── → Section 27: 93_MVLV10234_Transformer  (8 buses, 14 loads)
                             │           │   │       │   │       │       │       │       │   │   │   │   └── 93_MVLV12836
-                            │           │   │       │   │       │       │       │       │   │   │   │       └── [93_MVLV12836_Transformer: Dyn11 20.0kV/400V]── → Section 28: 93_MVLV12836_Transformer  (7 buses, 12 loads)
+                            │           │   │       │   │       │       │       │       │   │   │   │       └── [93_MVLV12836_Transformer: Dyn11 20.0kV/400V (93_MVLV12836→93_MVLV12836_LV)]── → Section 28: 93_MVLV12836_Transformer  (7 buses, 12 loads)
                             │           │   │       │   │       │       │       │       │   │   │   ├── 93_MVLV58420
                             │           │   │       │   │       │       │       │       │   │   │   │   ├── 93_MVBus14839
                             │           │   │       │   │       │       │       │       │   │   │   │   │   └── 93_MVLV01419
-                            │           │   │       │   │       │       │       │       │   │   │   │   │       └── [93_MVLV01419_Transformer: Dyn11 20.0kV/400V]── → Section 32: 93_MVLV01419_Transformer  (8 buses, 14 loads)
-                            │           │   │       │   │       │       │       │       │   │   │   │   └── [93_MVLV58420_Transformer: Dyn11 20.0kV/400V]── → Section 24: 93_MVLV58420_Transformer  (18 buses, 34 loads)
+                            │           │   │       │   │       │       │       │       │   │   │   │   │       └── [93_MVLV01419_Transformer: Dyn11 20.0kV/400V (93_MVLV01419→93_MVLV01419_LV)]── → Section 32: 93_MVLV01419_Transformer  (8 buses, 14 loads)
+                            │           │   │       │   │       │       │       │       │   │   │   │   └── [93_MVLV58420_Transformer: Dyn11 20.0kV/400V (93_MVLV58420→93_MVLV58420_LV)]── → Section 24: 93_MVLV58420_Transformer  (18 buses, 34 loads)
                             │           │   │       │   │       │       │       │       │   │   │   └── 93_MVLV63988
-                            │           │   │       │   │       │       │       │       │   │   │       └── [93_MVLV63988_Transformer: Dyn11 20.0kV/400V]── → Section 25: 93_MVLV63988_Transformer  (2 buses, 2 loads)
+                            │           │   │       │   │       │       │       │       │   │   │       └── [93_MVLV63988_Transformer: Dyn11 20.0kV/400V (93_MVLV63988→93_MVLV63988_LV)]── → Section 25: 93_MVLV63988_Transformer  (2 buses, 2 loads)
                             │           │   │       │   │       │       │       │       │   │   └── 93_MVLV51493
-                            │           │   │       │   │       │       │       │       │   │       └── [93_MVLV51493_Transformer: Dyn11 20.0kV/400V]── → Section 19: 93_MVLV51493_Transformer  (7 buses, 12 loads)
+                            │           │   │       │   │       │       │       │       │   │       └── [93_MVLV51493_Transformer: Dyn11 20.0kV/400V (93_MVLV51493→93_MVLV51493_LV)]── → Section 19: 93_MVLV51493_Transformer  (7 buses, 12 loads)
                             │           │   │       │   │       │       │       │       │   └── 93_MVBus14838
                             │           │   │       │   │       │       │       │       │       ├── 93_MVLV15812
-                            │           │   │       │   │       │       │       │       │       │   └── [93_MVLV15812_Transformer: Dyn11 20.0kV/400V]── → Section 20: 93_MVLV15812_Transformer  (4 buses, 6 loads)
+                            │           │   │       │   │       │       │       │       │       │   └── [93_MVLV15812_Transformer: Dyn11 20.0kV/400V (93_MVLV15812→93_MVLV15812_LV)]── → Section 20: 93_MVLV15812_Transformer  (4 buses, 6 loads)
                             │           │   │       │   │       │       │       │       │       └── 93_MVLV20333
-                            │           │   │       │   │       │       │       │       │           └── [93_MVLV20333_Transformer: Dyn11 20.0kV/400V]── → Section 21: 93_MVLV20333_Transformer  (14 buses, 26 loads)
-                            │           │   │       │   │       │       │       │       └── [93_MVLV42039_Transformer: Dyn11 20.0kV/400V]── → Section 16: 93_MVLV42039_Transformer  (33 buses, 64 loads)
-                            │           │   │       │   │       │       │       └── [93_MVLV57286_Transformer: Dyn11 20.0kV/400V]── → Section 14: 93_MVLV57286_Transformer  (23 buses, 44 loads)
+                            │           │   │       │   │       │       │       │       │           └── [93_MVLV20333_Transformer: Dyn11 20.0kV/400V (93_MVLV20333→93_MVLV20333_LV)]── → Section 21: 93_MVLV20333_Transformer  (14 buses, 26 loads)
+                            │           │   │       │   │       │       │       │       └── [93_MVLV42039_Transformer: Dyn11 20.0kV/400V (93_MVLV42039→93_MVLV42039_LV)]── → Section 16: 93_MVLV42039_Transformer  (33 buses, 64 loads)
+                            │           │   │       │   │       │       │       └── [93_MVLV57286_Transformer: Dyn11 20.0kV/400V (93_MVLV57286→93_MVLV57286_LV)]── → Section 14: 93_MVLV57286_Transformer  (23 buses, 44 loads)
                             │           │   │       │   │       │       └── 93_MVLV49220
                             │           │   │       │   │       │           ├── 93_MVBus14818
                             │           │   │       │   │       │           │   ├── 93_MVBus14819
                             │           │   │       │   │       │           │   │   └── 93_MVLV55320
                             │           │   │       │   │       │           │   │       ├── 93_MVLV25536
-                            │           │   │       │   │       │           │   │       │   └── [93_MVLV25536_Transformer: Dyn11 20.0kV/400V]── → Section 18: 93_MVLV25536_Transformer  (16 buses, 30 loads)
-                            │           │   │       │   │       │           │   │       └── [93_MVLV55320_Transformer: Dyn11 20.0kV/400V]── → Section 17: 93_MVLV55320_Transformer  (20 buses, 38 loads)
+                            │           │   │       │   │       │           │   │       │   └── [93_MVLV25536_Transformer: Dyn11 20.0kV/400V (93_MVLV25536→93_MVLV25536_LV)]── → Section 18: 93_MVLV25536_Transformer  (16 buses, 30 loads)
+                            │           │   │       │   │       │           │   │       └── [93_MVLV55320_Transformer: Dyn11 20.0kV/400V (93_MVLV55320→93_MVLV55320_LV)]── → Section 17: 93_MVLV55320_Transformer  (20 buses, 38 loads)
                             │           │   │       │   │       │           │   └── 93_MVLV58424
-                            │           │   │       │   │       │           │       └── [93_MVLV58424_Transformer: Dyn11 20.0kV/400V]── → Section 15: 93_MVLV58424_Transformer  (24 buses, 46 loads)
-                            │           │   │       │   │       │           └── [93_MVLV49220_Transformer: Dyn11 20.0kV/400V]── → Section 12: 93_MVLV49220_Transformer  (10 buses, 18 loads)
-                            │           │   │       │   │       └── [93_MVLV63037_Transformer: Dyn11 20.0kV/400V]── → Section 11: 93_MVLV63037_Transformer  (2 buses, 2 loads)
+                            │           │   │       │   │       │           │       └── [93_MVLV58424_Transformer: Dyn11 20.0kV/400V (93_MVLV58424→93_MVLV58424_LV)]── → Section 15: 93_MVLV58424_Transformer  (24 buses, 46 loads)
+                            │           │   │       │   │       │           └── [93_MVLV49220_Transformer: Dyn11 20.0kV/400V (93_MVLV49220→93_MVLV49220_LV)]── → Section 12: 93_MVLV49220_Transformer  (10 buses, 18 loads)
+                            │           │   │       │   │       └── [93_MVLV63037_Transformer: Dyn11 20.0kV/400V (93_MVLV63037→93_MVLV63037_LV)]── → Section 11: 93_MVLV63037_Transformer  (2 buses, 2 loads)
                             │           │   │       │   ├── 93_MVLV10208
-                            │           │   │       │   │   └── [93_MVLV10208_Transformer: Dyn11 20.0kV/400V]── → Section 9: 93_MVLV10208_Transformer  (2 buses, 2 loads)
+                            │           │   │       │   │   └── [93_MVLV10208_Transformer: Dyn11 20.0kV/400V (93_MVLV10208→93_MVLV10208_LV)]── → Section 9: 93_MVLV10208_Transformer  (2 buses, 2 loads)
                             │           │   │       │   └── 93_MVLV66516
-                            │           │   │       │       └── [93_MVLV66516_Transformer: Dyn11 20.0kV/400V]── → Section 10: 93_MVLV66516_Transformer  (10 buses, 18 loads)
+                            │           │   │       │       └── [93_MVLV66516_Transformer: Dyn11 20.0kV/400V (93_MVLV66516→93_MVLV66516_LV)]── → Section 10: 93_MVLV66516_Transformer  (10 buses, 18 loads)
                             │           │   │       └── 93_MVLV66296
-                            │           │   │           └── [93_MVLV66296_Transformer: Dyn11 20.0kV/400V]── → Section 8: 93_MVLV66296_Transformer  (22 buses, 42 loads)
+                            │           │   │           └── [93_MVLV66296_Transformer: Dyn11 20.0kV/400V (93_MVLV66296→93_MVLV66296_LV)]── → Section 8: 93_MVLV66296_Transformer  (22 buses, 42 loads)
                             │           │   └── 93_MVLV13060
-                            │           │       └── [93_MVLV13060_Transformer: Dyn11 20.0kV/400V]── → Section 7: 93_MVLV13060_Transformer  (11 buses, 20 loads)
-                            │           └── [93_MVLV71861_Transformer: Dyn11 20.0kV/400V]── → Section 6: 93_MVLV71861_Transformer  (13 buses, 24 loads)
+                            │           │       └── [93_MVLV13060_Transformer: Dyn11 20.0kV/400V (93_MVLV13060→93_MVLV13060_LV)]── → Section 7: 93_MVLV13060_Transformer  (11 buses, 20 loads)
+                            │           └── [93_MVLV71861_Transformer: Dyn11 20.0kV/400V (93_MVLV71861→93_MVLV71861_LV)]── → Section 6: 93_MVLV71861_Transformer  (13 buses, 24 loads)
                             └── 93_MVLV56998
-                                └── [93_MVLV56998_Transformer: Dyn11 20.0kV/400V]── → Section 4: 93_MVLV56998_Transformer  (6 buses, 10 loads)
+                                └── [93_MVLV56998_Transformer: Dyn11 20.0kV/400V (93_MVLV56998→93_MVLV56998_LV)]── → Section 4: 93_MVLV56998_Transformer  (6 buses, 10 loads)
 
 Loads (14 total):
   L1 = 93_MVLV11036_consumption    0.0 kW  DELTA  terminals: 1,2,3
@@ -134,7 +134,7 @@ Loads (14 total):
   L14 = 93_MVLV73764_production    0.0 kW  DELTA  terminals: 1,2,3
 
 ────────────────────────────────────────────────────────────
-# Section 1: 93_MVLV10254_Transformer  (93_MVLV10254_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 1: 93_MVLV10254_Transformer  (93_MVLV10254_Transformer: Dyn11 20.0kV/400V (93_MVLV10254→93_MVLV10254_LV),  10 buses)
 
 93_MVLV10254_LV
 ├── 93_LVBus0869700 (L1,L2)
@@ -168,7 +168,7 @@ Loads (18 total):
   L18 = 93_LVBus0869712_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 2: 93_MVLV16364_Transformer  (93_MVLV16364_Transformer: Dyn11 20.0kV/400V,  16 buses)
+# Section 2: 93_MVLV16364_Transformer  (93_MVLV16364_Transformer: Dyn11 20.0kV/400V (93_MVLV16364→93_MVLV16364_LV),  16 buses)
 
 93_MVLV16364_LV
 ├── 93_LVBus0869776 (L1,L2)
@@ -220,7 +220,7 @@ Loads (30 total):
   L30 = 93_LVBus0869793_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 3: 93_MVLV73568_Transformer  (93_MVLV73568_Transformer: Dyn11 20.0kV/400V,  23 buses)
+# Section 3: 93_MVLV73568_Transformer  (93_MVLV73568_Transformer: Dyn11 20.0kV/400V (93_MVLV73568→93_MVLV73568_LV),  23 buses)
 
 93_MVLV73568_LV
 ├── 93_LVBus0870109 (L1,L2)
@@ -293,7 +293,7 @@ Loads (44 total):
   L44 = 93_LVBus0870139_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 4: 93_MVLV56998_Transformer  (93_MVLV56998_Transformer: Dyn11 20.0kV/400V,  6 buses)
+# Section 4: 93_MVLV56998_Transformer  (93_MVLV56998_Transformer: Dyn11 20.0kV/400V (93_MVLV56998→93_MVLV56998_LV),  6 buses)
 
 93_MVLV56998_LV
 ├── 93_LVBus0869936 (L1,L2)
@@ -315,7 +315,7 @@ Loads (10 total):
   L10 = 93_LVBus0869941_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 5: 93_MVLV15583_Transformer  (93_MVLV15583_Transformer: Dyn11 20.0kV/400V,  15 buses)
+# Section 5: 93_MVLV15583_Transformer  (93_MVLV15583_Transformer: Dyn11 20.0kV/400V (93_MVLV15583→93_MVLV15583_LV),  15 buses)
 
 93_MVLV15583_LV
 ├── 93_LVBus0869746 (L1,L2)
@@ -364,7 +364,7 @@ Loads (28 total):
   L28 = 93_LVBus1427304_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 6: 93_MVLV71861_Transformer  (93_MVLV71861_Transformer: Dyn11 20.0kV/400V,  13 buses)
+# Section 6: 93_MVLV71861_Transformer  (93_MVLV71861_Transformer: Dyn11 20.0kV/400V (93_MVLV71861→93_MVLV71861_LV),  13 buses)
 
 93_MVLV71861_LV
 ├── 93_LVBus0870095 (L1,L2)
@@ -407,7 +407,7 @@ Loads (24 total):
   L24 = 93_LVBus0870107_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 7: 93_MVLV13060_Transformer  (93_MVLV13060_Transformer: Dyn11 20.0kV/400V,  11 buses)
+# Section 7: 93_MVLV13060_Transformer  (93_MVLV13060_Transformer: Dyn11 20.0kV/400V (93_MVLV13060→93_MVLV13060_LV),  11 buses)
 
 93_MVLV13060_LV
 ├── 93_LVBus0869734 (L1,L2)
@@ -444,7 +444,7 @@ Loads (20 total):
   L20 = 93_LVBus0869744_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 8: 93_MVLV66296_Transformer  (93_MVLV66296_Transformer: Dyn11 20.0kV/400V,  22 buses)
+# Section 8: 93_MVLV66296_Transformer  (93_MVLV66296_Transformer: Dyn11 20.0kV/400V (93_MVLV66296→93_MVLV66296_LV),  22 buses)
 
 93_MVLV66296_LV
 ├── 93_LVBus0870062 (L1,L2)
@@ -514,7 +514,7 @@ Loads (42 total):
   L42 = 93_LVBus1392506_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 9: 93_MVLV10208_Transformer  (93_MVLV10208_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 9: 93_MVLV10208_Transformer  (93_MVLV10208_Transformer: Dyn11 20.0kV/400V (93_MVLV10208→93_MVLV10208_LV),  2 buses)
 
 93_MVLV10208_LV
 └── 93_LVBus0869688 (L1,L2)
@@ -524,7 +524,7 @@ Loads (2 total):
   L2 = 93_LVBus0869688_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 10: 93_MVLV66516_Transformer  (93_MVLV66516_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 10: 93_MVLV66516_Transformer  (93_MVLV66516_Transformer: Dyn11 20.0kV/400V (93_MVLV66516→93_MVLV66516_LV),  10 buses)
 
 93_MVLV66516_LV
 └── 93_LVBus0870085 (L1,L2)
@@ -558,7 +558,7 @@ Loads (18 total):
   L18 = 93_LVBus0870093_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 11: 93_MVLV63037_Transformer  (93_MVLV63037_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 11: 93_MVLV63037_Transformer  (93_MVLV63037_Transformer: Dyn11 20.0kV/400V (93_MVLV63037→93_MVLV63037_LV),  2 buses)
 
 93_MVLV63037_LV
 └── 93_LVBus0870025 (L1,L2)
@@ -568,7 +568,7 @@ Loads (2 total):
   L2 = 93_LVBus0870025_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 12: 93_MVLV49220_Transformer  (93_MVLV49220_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 12: 93_MVLV49220_Transformer  (93_MVLV49220_Transformer: Dyn11 20.0kV/400V (93_MVLV49220→93_MVLV49220_LV),  10 buses)
 
 93_MVLV49220_LV
 ├── 93_LVBus0869888 (L1,L2)
@@ -602,7 +602,7 @@ Loads (18 total):
   L18 = 93_LVBus0869897_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 13: 93_MVLV15818_Transformer  (93_MVLV15818_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 13: 93_MVLV15818_Transformer  (93_MVLV15818_Transformer: Dyn11 20.0kV/400V (93_MVLV15818→93_MVLV15818_LV),  8 buses)
 
 93_MVLV15818_LV
 └── 93_LVBus0869766 (L1,L2)
@@ -630,7 +630,7 @@ Loads (14 total):
   L14 = 93_LVBus0869772_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 14: 93_MVLV57286_Transformer  (93_MVLV57286_Transformer: Dyn11 20.0kV/400V,  23 buses)
+# Section 14: 93_MVLV57286_Transformer  (93_MVLV57286_Transformer: Dyn11 20.0kV/400V (93_MVLV57286→93_MVLV57286_LV),  23 buses)
 
 93_MVLV57286_LV
 ├── 93_LVBus0869943 (L1,L2)
@@ -703,7 +703,7 @@ Loads (44 total):
   L44 = 93_LVBus0869965_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 15: 93_MVLV58424_Transformer  (93_MVLV58424_Transformer: Dyn11 20.0kV/400V,  24 buses)
+# Section 15: 93_MVLV58424_Transformer  (93_MVLV58424_Transformer: Dyn11 20.0kV/400V (93_MVLV58424→93_MVLV58424_LV),  24 buses)
 
 93_MVLV58424_LV
 ├── 93_LVBus0869985 (L1,L2)
@@ -779,7 +779,7 @@ Loads (46 total):
   L46 = 93_LVBus0870010_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 16: 93_MVLV42039_Transformer  (93_MVLV42039_Transformer: Dyn11 20.0kV/400V,  33 buses)
+# Section 16: 93_MVLV42039_Transformer  (93_MVLV42039_Transformer: Dyn11 20.0kV/400V (93_MVLV42039→93_MVLV42039_LV),  33 buses)
 
 93_MVLV42039_LV
 ├── 93_LVBus0869857 (L1,L2)
@@ -869,7 +869,7 @@ Loads (64 total):
   … and 14 more (pass legend_limit= to show all)
 
 ────────────────────────────────────────────────────────────
-# Section 17: 93_MVLV55320_Transformer  (93_MVLV55320_Transformer: Dyn11 20.0kV/400V,  20 buses)
+# Section 17: 93_MVLV55320_Transformer  (93_MVLV55320_Transformer: Dyn11 20.0kV/400V (93_MVLV55320→93_MVLV55320_LV),  20 buses)
 
 93_MVLV55320_LV
 ├── 93_LVBus0869909 (L1,L2)
@@ -933,7 +933,7 @@ Loads (38 total):
   L38 = 93_LVBus1414054_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 18: 93_MVLV25536_Transformer  (93_MVLV25536_Transformer: Dyn11 20.0kV/400V,  16 buses)
+# Section 18: 93_MVLV25536_Transformer  (93_MVLV25536_Transformer: Dyn11 20.0kV/400V (93_MVLV25536→93_MVLV25536_LV),  16 buses)
 
 93_MVLV25536_LV
 ├── 93_LVBus0869831 (L1,L2)
@@ -985,7 +985,7 @@ Loads (30 total):
   L30 = 93_LVBus0869846_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 19: 93_MVLV51493_Transformer  (93_MVLV51493_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 19: 93_MVLV51493_Transformer  (93_MVLV51493_Transformer: Dyn11 20.0kV/400V (93_MVLV51493→93_MVLV51493_LV),  7 buses)
 
 93_MVLV51493_LV
 ├── 93_LVBus0869901 (L1,L2)
@@ -1010,7 +1010,7 @@ Loads (12 total):
   L12 = 93_LVBus0869907_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 20: 93_MVLV15812_Transformer  (93_MVLV15812_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 20: 93_MVLV15812_Transformer  (93_MVLV15812_Transformer: Dyn11 20.0kV/400V (93_MVLV15812→93_MVLV15812_LV),  4 buses)
 
 93_MVLV15812_LV
 └── 93_LVBus0869760 (L1,L2)
@@ -1026,7 +1026,7 @@ Loads (6 total):
   L6 = 93_LVBus0869762_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 21: 93_MVLV20333_Transformer  (93_MVLV20333_Transformer: Dyn11 20.0kV/400V,  14 buses)
+# Section 21: 93_MVLV20333_Transformer  (93_MVLV20333_Transformer: Dyn11 20.0kV/400V (93_MVLV20333→93_MVLV20333_LV),  14 buses)
 
 93_MVLV20333_LV
 └── 93_LVBus0869795 (L1,L2)
@@ -1072,7 +1072,7 @@ Loads (26 total):
   L26 = 93_LVBus0869807_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 22: 93_MVLV64233_Transformer  (93_MVLV64233_Transformer: Dyn11 20.0kV/400V,  18 buses)
+# Section 22: 93_MVLV64233_Transformer  (93_MVLV64233_Transformer: Dyn11 20.0kV/400V (93_MVLV64233→93_MVLV64233_LV),  18 buses)
 
 93_MVLV64233_LV
 ├── 93_LVBus0870031 (L1,L2)
@@ -1130,7 +1130,7 @@ Loads (34 total):
   L34 = 93_LVBus1374127_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 23: 93_MVLV63985_Transformer  (93_MVLV63985_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 23: 93_MVLV63985_Transformer  (93_MVLV63985_Transformer: Dyn11 20.0kV/400V (93_MVLV63985→93_MVLV63985_LV),  2 buses)
 
 93_MVLV63985_LV
 └── 93_LVBus0870027 (L1,L2)
@@ -1140,7 +1140,7 @@ Loads (2 total):
   L2 = 93_LVBus0870027_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 24: 93_MVLV58420_Transformer  (93_MVLV58420_Transformer: Dyn11 20.0kV/400V,  18 buses)
+# Section 24: 93_MVLV58420_Transformer  (93_MVLV58420_Transformer: Dyn11 20.0kV/400V (93_MVLV58420→93_MVLV58420_LV),  18 buses)
 
 93_MVLV58420_LV
 └── 93_LVBus0869967 (L1,L2)
@@ -1198,7 +1198,7 @@ Loads (34 total):
   L34 = 93_LVBus0869983_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 25: 93_MVLV63988_Transformer  (93_MVLV63988_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 25: 93_MVLV63988_Transformer  (93_MVLV63988_Transformer: Dyn11 20.0kV/400V (93_MVLV63988→93_MVLV63988_LV),  2 buses)
 
 93_MVLV63988_LV
 └── 93_LVBus0870029 (L1,L2)
@@ -1208,7 +1208,7 @@ Loads (2 total):
   L2 = 93_LVBus0870029_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 26: 93_MVLV60718_Transformer  (93_MVLV60718_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 26: 93_MVLV60718_Transformer  (93_MVLV60718_Transformer: Dyn11 20.0kV/400V (93_MVLV60718→93_MVLV60718_LV),  10 buses)
 
 93_MVLV60718_LV
 └── 93_LVBus0870013 (L1,L2)
@@ -1242,7 +1242,7 @@ Loads (18 total):
   L18 = 93_LVBus0870021_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 27: 93_MVLV10234_Transformer  (93_MVLV10234_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 27: 93_MVLV10234_Transformer  (93_MVLV10234_Transformer: Dyn11 20.0kV/400V (93_MVLV10234→93_MVLV10234_LV),  8 buses)
 
 93_MVLV10234_LV
 ├── 93_LVBus0869690 (L1,L2)
@@ -1270,7 +1270,7 @@ Loads (14 total):
   L14 = 93_LVBus0869698_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 28: 93_MVLV12836_Transformer  (93_MVLV12836_Transformer: Dyn11 20.0kV/400V,  7 buses)
+# Section 28: 93_MVLV12836_Transformer  (93_MVLV12836_Transformer: Dyn11 20.0kV/400V (93_MVLV12836→93_MVLV12836_LV),  7 buses)
 
 93_MVLV12836_LV
 └── 93_LVBus0869727 (L1,L2)
@@ -1295,7 +1295,7 @@ Loads (12 total):
   L12 = 93_LVBus0869732_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 29: 93_MVLV25483_Transformer  (93_MVLV25483_Transformer: Dyn11 20.0kV/400V,  10 buses)
+# Section 29: 93_MVLV25483_Transformer  (93_MVLV25483_Transformer: Dyn11 20.0kV/400V (93_MVLV25483→93_MVLV25483_LV),  10 buses)
 
 93_MVLV25483_LV
 └── 93_LVBus0869821 (L1,L2)
@@ -1329,7 +1329,7 @@ Loads (18 total):
   L18 = 93_LVBus0869829_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 30: 93_MVLV56831_Transformer  (93_MVLV56831_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 30: 93_MVLV56831_Transformer  (93_MVLV56831_Transformer: Dyn11 20.0kV/400V (93_MVLV56831→93_MVLV56831_LV),  4 buses)
 
 93_MVLV56831_LV
 └── 93_LVBus0869930 (L1,L2)
@@ -1345,7 +1345,7 @@ Loads (6 total):
   L6 = 93_LVBus0869932_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 31: 93_MVLV10271_Transformer  (93_MVLV10271_Transformer: Dyn11 20.0kV/400V,  9 buses)
+# Section 31: 93_MVLV10271_Transformer  (93_MVLV10271_Transformer: Dyn11 20.0kV/400V (93_MVLV10271→93_MVLV10271_LV),  9 buses)
 
 93_MVLV10271_LV
 └── 93_LVBus0869716 (L1,L2)
@@ -1376,7 +1376,7 @@ Loads (16 total):
   L16 = 93_LVBus0869723_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 32: 93_MVLV01419_Transformer  (93_MVLV01419_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 32: 93_MVLV01419_Transformer  (93_MVLV01419_Transformer: Dyn11 20.0kV/400V (93_MVLV01419→93_MVLV01419_LV),  8 buses)
 
 93_MVLV01419_LV
 ├── 93_LVBus0869679 (L1,L2)
@@ -1404,7 +1404,7 @@ Loads (14 total):
   L14 = 93_LVBus0869686_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 33: 93_MVLV25478_Transformer  (93_MVLV25478_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 33: 93_MVLV25478_Transformer  (93_MVLV25478_Transformer: Dyn11 20.0kV/400V (93_MVLV25478→93_MVLV25478_LV),  8 buses)
 
 93_MVLV25478_LV
 └── 93_LVBus0869813 (L1,L2)
@@ -1432,7 +1432,7 @@ Loads (14 total):
   L14 = 93_LVBus0869819_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 34: 93_MVLV27291_Transformer  (93_MVLV27291_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 34: 93_MVLV27291_Transformer  (93_MVLV27291_Transformer: Dyn11 20.0kV/400V (93_MVLV27291→93_MVLV27291_LV),  4 buses)
 
 93_MVLV27291_LV
 └── 93_LVBus0869848 (L1,L2)
@@ -1448,7 +1448,7 @@ Loads (6 total):
   L6 = 93_LVBus0869850_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 35: 93_MVLV35482_Transformer  (93_MVLV35482_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 35: 93_MVLV35482_Transformer  (93_MVLV35482_Transformer: Dyn11 20.0kV/400V (93_MVLV35482→93_MVLV35482_LV),  2 buses)
 
 93_MVLV35482_LV
 └── 93_LVBus0869852 (L1,L2)
@@ -1458,7 +1458,7 @@ Loads (2 total):
   L2 = 93_LVBus0869852_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 36: 93_MVLV64866_Transformer  (93_MVLV64866_Transformer: Dyn11 20.0kV/400V,  8 buses)
+# Section 36: 93_MVLV64866_Transformer  (93_MVLV64866_Transformer: Dyn11 20.0kV/400V (93_MVLV64866→93_MVLV64866_LV),  8 buses)
 
 93_MVLV64866_LV
 └── 93_LVBus0870052 (L1,L2)
@@ -1486,7 +1486,7 @@ Loads (14 total):
   L14 = 93_LVBus0870058_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 37: 93_MVLV42744_Transformer  (93_MVLV42744_Transformer: Dyn11 20.0kV/400V,  4 buses)
+# Section 37: 93_MVLV42744_Transformer  (93_MVLV42744_Transformer: Dyn11 20.0kV/400V (93_MVLV42744→93_MVLV42744_LV),  4 buses)
 
 93_MVLV42744_LV
 └── 93_LVBus0869884 (L1,L2)
@@ -1502,7 +1502,7 @@ Loads (6 total):
   L6 = 93_LVBus0869886_production    0.0 kW  WYE  terminals: 1,2,3,n
 
 ────────────────────────────────────────────────────────────
-# Section 38: 93_MVLV21218_Transformer  (93_MVLV21218_Transformer: Dyn11 20.0kV/400V,  2 buses)
+# Section 38: 93_MVLV21218_Transformer  (93_MVLV21218_Transformer: Dyn11 20.0kV/400V (93_MVLV21218→93_MVLV21218_LV),  2 buses)
 
 93_MVLV21218_LV
 └── 93_LVBus0869811 (L1,L2)
