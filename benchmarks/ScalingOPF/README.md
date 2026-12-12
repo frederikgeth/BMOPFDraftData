@@ -55,10 +55,14 @@ so only the named change differs.
 | `pv_voltvar_p100` | `pv_export_p100`, same draws | volt-var / volt-watt curves | all |
 
 On MVLVmeshed the LV neutral at each distribution transformer is bonded to
-the transformer star point and earthed through 5 Ω (`bond_lv_neutral_g`): in
-the source deck the star point is an ideal ground that is not connected to the
-LV neutral conductor, so return current had to flow through the 10 Ω customer
-earths. That defect made the volt-var variant infeasible.
+the transformer star point (`bond_lv_neutral_g`, which also adds a 5 Ω earth
+in parallel with the source's 0.3 Ω). In the CSIRO deck the wye winding's
+star point goes to ideal ground (OpenDSS default node 0) and the neutral
+conductor is earthed through a 0.3 Ω reactor, so neutral return current flows
+through that resistance and shifts the neutral voltage with the load
+(I_n × 0.3 Ω, about 15 V at 50 A). `output/MVLVmeshed` reproduces the deck
+faithfully; the bond is applied only here. Without it the volt-var variant
+was infeasible.
 
 ## Files
 

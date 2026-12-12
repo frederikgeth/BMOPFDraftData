@@ -92,6 +92,7 @@ parameters:
 | `voltvar_region` | Every PV inverter gets the AS/NZS 4777.2 volt-var and volt-watt curves of this region (BMOPFTools `smart_ibr`). |
 
 A network can carry `bond_lv_neutral_g`: at each distribution transformer
-whose LV star point is an ideal ground not connected to the LV neutral, the
-neutral is bonded to the star point and earthed with this conductance
+whose LV star point is an ideal ground not connected to the LV neutral (the
+neutral earthed only through resistors), the star terminal is moved onto the
+neutral, and an earth of this conductance is added at the neutral
 (siemens). MVLVmeshed needs it (see the benchmark README).

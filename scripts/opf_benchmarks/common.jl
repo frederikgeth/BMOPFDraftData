@@ -301,12 +301,15 @@ end
 Bond each distribution transformer's star point to the LV neutral it feeds.
 
 Some source models give the transformer secondary its own perfectly grounded
-star terminal (`n_ref`) and leave the LV network neutral (`n`) earthed only by
-the customers' earth electrodes: neutral current then returns through earth,
-and the phase-to-neutral voltage moves with the load, which no real
-distribution network does. This connects the winding's star terminal to `n`
-instead and earths `n` at the transformer through a conductance `g` (S), the
-way the SAPN cases model the MEN earth.
+star terminal (`n_ref`) and earth the LV network neutral (`n`) only through
+resistors: in the CSIRO MVLVmeshed deck the wye winding is written `bus=B1862`
+(OpenDSS default `.1.2.3.0`, star to ideal ground) while the neutral, node 4,
+has a 0.3 Ω reactor to ground at the transformer plus 10 Ω customer earths.
+Neutral current then returns through the earth resistance, shifting the
+neutral by I_n × 0.3 Ω, whereas in a real MEN/TN-C-S network the neutral is
+bonded to the star point directly. This connects the winding's star terminal
+to `n` instead and adds an earth conductance `g` (S) at `n`, in parallel with
+any earth the source already has there.
 """
 function bond_lv_neutrals!(net, g, log)
     n = 0

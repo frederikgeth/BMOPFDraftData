@@ -442,12 +442,17 @@ where the zone power-base rule decides success.
 
 ### Two case defects found and fixed
 
-- **MVLVmeshed unbonded LV neutral.** In the overlay deck the LV star point is
-  an ideal ground with no connection to the LV neutral conductor. Return
-  current had to flow through the 10 Ω customer earths. The volt-var variant
+- **MVLVmeshed unbonded LV neutral.** In the CSIRO deck (and so in
+  `output/MVLVmeshed`, which matches OpenDSS) each LV transformer's wye
+  winding is written `bus=B1862`. OpenDSS defaults that to `.1.2.3.0`, so the
+  star point goes to ideal ground, while the neutral conductor (node 4) is
+  earthed through a 0.3 Ω reactor at the transformer and 10 Ω at each
+  customer. Neutral return current therefore flows through that resistance:
+  the neutral shifts by I_n × 0.3 Ω, about 15 V at 50 A. The volt-var variant
   was infeasible because of it: Ipopt hit the iteration limit, and BMOPFTools'
   feasibility diagnosis put all of the slack in one LV zone. Now each LV
-  neutral is bonded at the transformer and earthed through 5 Ω. Volt-var then
+  neutral is bonded to the star point in the benchmark build (with an extra
+  5 Ω earth in parallel with the 0.3 Ω); `output/` is unchanged. Volt-var then
   solves in 59 iterations. All MVLV cases were rebuilt, and the evening
   calibration changed from 0.59 to 0.729.
 - **Tie closing.** Closing all 34 MVLV ties makes the power flow infeasible:
