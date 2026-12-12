@@ -1,6 +1,6 @@
 # Simplification log: LV28_25bus
 
-**Generated:** 2026-12-12 08:45:57  
+**Generated:** 2026-12-13 06:57:52  
 **Buses:** 27 → 19 (−8)  
 **Lines:** 25 → 17 (−8)  
 **Operations:** 27

@@ -1,6 +1,6 @@
 # Simplification log: LV17_279bus
 
-**Generated:** 2026-12-12 08:45:56  
+**Generated:** 2026-12-13 06:57:50  
 **Buses:** 281 → 229 (−52)  
 **Lines:** 279 → 227 (−52)  
 **Operations:** 123

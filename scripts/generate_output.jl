@@ -40,6 +40,9 @@ unchanged):
   - The MVLVmeshed overlay redirects into ../MV and ../LV, which PowerIO
     refuses; it is converted from a copy of its master in test/data with the
     redirects rebased. Its `open line.<tie> term=1` commands are honoured.
+  - CSIRO MV/LV decks (LV, combined, MVLVmeshed) ground each LV wye star point
+    at OpenDSS node 0 and earth the neutral only through resistors. The star
+    is moved onto the neutral terminal (MEN bond); see `bond_lv_neutrals!`.
   - D-Suite bus coordinates are planar kilometres, not longitude/latitude.
     They are loaded as `x`/`y` with a Cartesian km frame declaration and a
     `projected` GeoLayer, so Tellegen draws them without a basemap.
@@ -378,6 +381,67 @@ function collapse_open_lines!(net)
     length(names)
 end
 
+# ── LV neutral bonding (CSIRO MV/LV decks) ────────────────────────────────────
+# The CSIRO decks write each LV transformer's wye winding as `bus=B1862`, which
+# OpenDSS reads as `.1.2.3.0`: the star point goes to ideal ground, not to the
+# LV neutral (node 4). The neutral is earthed only through resistors (0.3 Ω at
+# the transformer, 10 Ω per customer), so neutral return current flows through
+# earth and the neutral shifts by about I_n × 0.3 Ω. In an MEN / TN-C-S network
+# the star point and the neutral are one conductor. For every transformer side
+# whose star terminal is perfectly grounded while its bus has an `n` terminal
+# that is not, move the star onto `n` and drop the then-unused grounded
+# terminal. The 0.3 Ω earth on `n` stays as the MEN electrode. Recorded under
+# meta.provenance.conversion_repairs (BMOPFDraftData issue #4).
+function _terminal_refs(net, bus, term)
+    n = 0
+    for (comp, block) in net
+        block isa AbstractDict || continue
+        groups = comp == "transformer" ? values(block) : (block,)
+        for group in groups, (_, e) in group
+            e isa AbstractDict || continue
+            for (bk, tk) in (("bus", "terminal_map"), ("bus_from", "terminal_map_from"), ("bus_to", "terminal_map_to"))
+                get(e, bk, nothing) == bus || continue
+                n += count(==(term), string.(get(e, tk, String[])))
+            end
+        end
+    end
+    n
+end
+
+function bond_lv_neutrals!(net)
+    bonded = String[]
+    for (_, group) in get(net, "transformer", Dict()), (tid, t) in group
+        for (bk, tk) in (("bus_from", "terminal_map_from"), ("bus_to", "terminal_map_to"))
+            bus = net["bus"][t[bk]]
+            grounded = string.(get(bus, "perfectly_grounded_terminals", String[]))
+            names = string.(bus["terminal_names"])
+            tm = string.(t[tk])
+            k = findfirst(in(grounded), tm)
+            (k === nothing || !("n" in names) || "n" in grounded || "n" in tm) && continue
+            star = tm[k]
+            t[tk][k] = "n"
+            if _terminal_refs(net, t[bk], star) == 0
+                bus["terminal_names"] = [x for x in bus["terminal_names"] if string(x) != star]
+                bus["perfectly_grounded_terminals"] = [x for x in bus["perfectly_grounded_terminals"] if string(x) != star]
+                isempty(bus["perfectly_grounded_terminals"]) && delete!(bus, "perfectly_grounded_terminals")
+            end
+            push!(bonded, tid)
+        end
+    end
+    if !isempty(bonded)
+        prov = get!(get!(net, "meta", Dict{String,Any}()), "provenance", Dict{String,Any}())
+        push!(get!(prov, "conversion_repairs", Any[]), Dict{String,Any}(
+            "kind" => "lv_neutral_bond", "transformers" => sort(bonded),
+            "description" => "Source wye windings use OpenDSS' default `.1.2.3.0` (star to " *
+                "ideal ground) while the LV neutral is earthed only through resistors; each " *
+                "star point is moved onto the neutral terminal `n` (MEN bond) and the unused " *
+                "grounded star terminal is removed. The neutral's existing earth is kept. " *
+                "Power flow therefore differs from the unpatched deck; it matches the deck " *
+                "with `bus=<lv>.1.2.3.4` on these windings."))
+    end
+    length(bonded)
+end
+
 # D-Suite coordinates as a projected GeoLayer for PowerIO readers (Tellegen).
 function add_projected_geolayer!(net)
     feats = [Dict{String,Any}("type" => "Feature",
@@ -414,6 +478,10 @@ let ok = 0, failed = 0
             n_ll > 0 && (freq_note *= "  leadlag repaired on $(n_ll) transformer(s)")
             n_open = collapse_open_lines!(net_orig)
             n_open > 0 && (freq_note *= "  $(n_open) open tie(s) as open switches")
+            if meta === META_CSIRO_MVLV
+                n_bond = bond_lv_neutrals!(net_orig)
+                n_bond > 0 && (freq_note *= "  LV neutral bonded on $(n_bond) transformer(s)")
+            end
 
             # Sideload bus coordinates for D-Suite cases (the parser ignores Buscoords).
             # Coordinates from the original network propagate automatically to the
