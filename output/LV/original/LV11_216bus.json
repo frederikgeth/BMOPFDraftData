@@ -3932,7 +3932,7 @@
       "powerio_source_semantics": {
         "transformer_phase_relations": [
           {
-            "target_clock": 1,
+            "target_clock": 11,
             "scope": "transformer:tx1941",
             "source_connections": [
               "delta",
@@ -3940,10 +3940,10 @@
             ],
             "leadlag": "euro",
             "target_subtype": "delta_wye",
-            "status": "known_mismatch",
+            "status": "verified",
             "source_clock": 11,
             "representation": "retained_source_only",
-            "reason": "converted_clock_differs_from_source_leadlag",
+            "reason": "converted_clock_matches_source_leadlag",
             "knowledge_ids": [
               "PSK-000006"
             ]
@@ -7914,7 +7914,7 @@
         "voltage_source_models": [
         ]
       },
-      "powerio_source": "/Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV11_216bus/.bmopf_basefreq_Master.dss",
+      "powerio_source": "/Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV11_216bus/.bmopf_basefreq_Master.dss",
       "migration_notes": [
         {
           "message": "Migrated lumped r_series/x_series (wye-referred) onto the wye winding's r/x_series_to (r/x_series_from=0).",
@@ -8040,7 +8040,7 @@
         }
       ],
       "powerio_warnings": [
-        "READ.DSS.OBJECT_REDEFINED: 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV11_216bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)",
+        "READ.DSS.OBJECT_REDEFINED: 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV11_216bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)",
         "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.generic/lv is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
         "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.uglv_4cu_xlpe/pvc_ug_4w_bundled is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
         "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.moon_hv_oh_3wire is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
@@ -10299,6 +10299,40 @@
         "objects_with_extras": 670,
         "source_format": "dss"
       },
+      "powerio_intake_repairs": [
+        {
+          "leadlag_source": "authored",
+          "leadlag": "euro",
+          "after": {
+            "terminal_map_from": [
+              "a",
+              "c",
+              "b"
+            ],
+            "terminal_map_to": [
+              "a",
+              "c",
+              "b",
+              "n_ref"
+            ]
+          },
+          "component": "transformer.delta_wye.tx1941",
+          "rule": "dss_leadlag_clock_11_by_phase_exchange",
+          "before": {
+            "terminal_map_from": [
+              "a",
+              "b",
+              "c"
+            ],
+            "terminal_map_to": [
+              "a",
+              "b",
+              "c",
+              "n_ref"
+            ]
+          }
+        }
+      ],
       "powerio_source_mapping": {
         "unmapped_fields": [
           "basemva",
@@ -10307,7 +10341,6 @@
           "dss_source_units",
           "dss_switch",
           "kv",
-          "leadlag",
           "nominal_phase_kv",
           "normamps",
           "pf",
@@ -11658,21 +11691,24 @@
             "scopes": [
               "transformer:tx1941"
             ],
-            "mapped_scopes": [
+            "knowledge_ids": [
+              "PSK-000006"
             ],
-            "physical_readiness_blocking": true,
-            "status": "unmapped",
-            "target": "unmapped",
-            "reason": "source_leadlag_clock_not_verified_or_differs_from_converted_clock",
-            "scope_count": 1,
-            "unmapped_scopes": [
+            "mapped_scopes": [
               "transformer:tx1941"
             ],
-            "impact": "physical_or_operating_point",
+            "physical_readiness_blocking": false,
+            "status": "mapped_with_verification",
+            "target": "transformer winding incidence (ideal clock)",
+            "reason": "mapping_covers_every_source_scope",
+            "scope_count": 1,
+            "unmapped_scopes": [
+            ],
+            "impact": "represented",
             "warned_scopes": [
               "transformer:tx1941"
             ],
-            "transform": "none"
+            "transform": "opendss_leadlag_checked_against_converted_clock"
           },
           "dss_flattened_properties": {
             "scopes": [
@@ -12997,6 +13033,7 @@
         },
         "warnings_truncated_upstream": true,
         "fields": [
+          "leadlag"
         ],
         "warning_status": "truncated_upstream",
         "blocking_unmapped_fields": [
@@ -13006,7 +13043,6 @@
           "dss_source_units",
           "dss_switch",
           "kv",
-          "leadlag",
           "nominal_phase_kv",
           "normamps",
           "pf",
@@ -13015,7 +13051,7 @@
         "warnings_seen": 174,
         "warnings_classified": 11,
         "unclassified_warnings": [
-          "READ.DSS.OBJECT_REDEFINED: 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV11_216bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)",
+          "READ.DSS.OBJECT_REDEFINED: 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV11_216bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)",
           "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.generic/lv is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
           "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.uglv_4cu_xlpe/pvc_ug_4w_bundled is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
           "READ.DSS.RETAINED_SOURCE_ONLY: LineCode.moon_hv_oh_3wire is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it",
@@ -13220,13 +13256,14 @@
         ]
       },
       "powerio_source_mapped_fields": [
+        "leadlag"
       ],
       "citation": "Geth, Heidari, Clark, Lucas & Nimalsiri, 2025",
       "powerio_diagnostic_details": [
         {
           "details": null,
           "suggested_action": null,
-          "message": "6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV11_216bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)",
+          "message": "6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV11_216bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)",
           "id": null,
           "severity": "remark",
           "target": null,
@@ -17910,7 +17947,7 @@
           "source_records": [
             1
           ],
-          "message": "6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV11_216bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)",
+          "message": "6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV11_216bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)",
           "severity": "INFO",
           "count": 1,
           "code": "READ.DSS.OBJECT_REDEFINED",
@@ -17965,8 +18002,8 @@
       ],
       "conversion_repairs": [
         {
-          "kind": "transformer_leadlag",
-          "description": "OpenDSS leadlag=euro (clock 11) restored by ordering both terminal maps a, c, b; PowerIO exports clock 1 (BMOPFTools PSK-000006).",
+          "kind": "lv_neutral_bond",
+          "description": "Source wye windings use OpenDSS' default `.1.2.3.0` (star to ideal ground) while the LV neutral is earthed only through resistors; each star point is moved onto the neutral terminal `n` (MEN bond) and the unused grounded star terminal is removed. The neutral's existing earth is kept. Power flow therefore differs from the unpatched deck; it matches the deck with `bus=<lv>.1.2.3.4` on these windings.",
           "transformers": [
             "tx1941"
           ]
@@ -17978,7 +18015,7 @@
       "version": "0.12.5",
       "tool": "powerio"
     },
-    "created": "2026-12-11T22:45:54Z",
+    "created": "2026-12-12T20:57:48Z",
     "frequency": 50,
     "license": "CC-BY-NC-SA-4.0",
     "data_sources": [
@@ -18888,7 +18925,7 @@
           "a",
           "c",
           "b",
-          "n_ref"
+          "n"
         ],
         "b_no_load": 0,
         "r_series_from": 0,
@@ -21502,15 +21539,11 @@
       ]
     },
     "b1041": {
-      "perfectly_grounded_terminals": [
-        "n_ref"
-      ],
       "terminal_names": [
         "a",
         "b",
         "c",
-        "n",
-        "n_ref"
+        "n"
       ]
     },
     "b2667": {

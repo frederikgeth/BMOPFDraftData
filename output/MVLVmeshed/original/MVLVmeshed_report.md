@@ -1,7 +1,7 @@
 # BMOPF Network Summary: MVLVmeshed
 
-**Generated:** 2026-12-12 09:16:08  
-**Findings:** 0 errors · 13 warnings · 80 info  
+**Generated:** 2026-12-13 06:57:58  
+**Findings:** 0 errors · 13 warnings · 50 info  
 **Convention:** MV_6.4kV: 3-wire; LV_250V: 4 conductors; neutral unassessed; 1290 grounding point(s); mixed line models (1 series + 304 symmetric π)
 
 ---
@@ -40,39 +40,39 @@ Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values 
 
 **Transformer transitions:**
 
-- `tx3913`: MV_6.4kV → LV_240V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx848`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx1777`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx269`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx3703`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx1108`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx1632`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2620`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2615`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx215`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2458`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2177`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx1941`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx3394`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx1257`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx1840`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2187`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
+- `tx3913`: MV_6.4kV → LV_240V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx848`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx1777`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx269`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx3703`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx1108`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx1632`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2620`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2615`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx215`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2458`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2177`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx1941`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx3394`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx1257`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx1840`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2187`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
 - `tx3170`: MV_6.4kV → LV_250V (delta_wye, effective Dyn1)
-- `tx4271`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx4279`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2677`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx3831`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2059`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx1621`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2831`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx475`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx377`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx1902`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx381`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx4258`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx3676`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx3270`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
-- `tx2382`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
+- `tx4271`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx4279`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2677`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx3831`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2059`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx1621`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2831`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx475`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx377`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx1902`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx381`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx4258`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx3676`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx3270`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
+- `tx2382`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
 
 ## 3. Connectivity & Topology
 
@@ -117,20 +117,9 @@ First 6 spanning-forest closing branches (graph witnesses, not defect assignment
 
 ### Mapped conductor paths
 
-13346 declared bus terminals; 13200 mapped line/closed-switch conductor edges; 170 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
+13313 declared bus terminals; 13200 mapped line/closed-switch conductor edges; 137 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
 
-Load terminals in paths without a source or transformer port: 1255.
-
-- `ld1000_load_a` at b1085:n (path 16)
-- `ld1003_load_b` at b3059:n (path 24)
-- `ld100_load_b` at b3403:n (path 64)
-- `ld1010_load_c` at b978:n (path 60)
-- `ld1014_load_a` at b975:n (path 60)
-- `ld1017_load_c` at b331:n (path 44)
-- `ld101_load_a` at b124:n (path 8)
-- `ld1023_load_a` at b2712:n (path 32)
-- `ld1025_load_a` at b1067:n (path 44)
-- `ld1028_load_b` at b615:n (path 20)
+Load terminals in paths without a source or transformer port: 0.
 
 ### Switch-state bus graph
 
@@ -158,9 +147,9 @@ Source and transformer ports are path boundaries; winding conversion and energiz
 
 | View | Terminal paths | Boundary paths | Load terminals without boundary |
 |---|---:|---:|---:|
-| Declared | 170 | 135 | 1255 |
-| Fixed backbone | 170 | 135 | 1255 |
-| All closed | 74 | 63 | 1255 |
+| Declared | 137 | 135 | 0 |
+| Fixed backbone | 137 | 135 | 0 |
+| All closed | 41 | 39 | 0 |
 
 One-switch path changes: no_path_change=0, path_merge=34, path_split=0. 0 may add load-terminal boundary paths; 0 may remove them.
 
@@ -289,53 +278,23 @@ Zones with several transformers attached: 1. Only ports with a source beyond the
     delta_wye/tx1632 winding 1 at b212: no source beyond (load side) — no independent voltage source path
     delta_wye/tx1777 winding 1 at b449: no source beyond (load side) — no independent voltage source path
 
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1117' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1006' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1003' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b100' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1028' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1001' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1000' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b103' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1011' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1033' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1020' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1005' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1021' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1025' has no load connected to phase terminal 'b'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1025' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1025' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1019' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b131' has no load connected to phase terminal 'b'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b131' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b131' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b10' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1151' has no load connected to phase terminal 'b'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1151' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1151' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1210' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1014' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1013' has no load connected to phase terminal 'n_ref'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b107' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1133' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1133' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1349' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1349' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1012' has no load connected to phase terminal 'b'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1012' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1012' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1372' has no load connected to phase terminal 'b'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1372' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1372' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b105' has no load connected to phase terminal 'b'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b105' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b105' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1255' has no load connected to phase terminal 'b'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1255' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1255' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1248' has no load connected to phase terminal 'c'.
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1248' has no load connected to phase terminal 'n_ref'.
 
 ## 6. Infeasibility Pre-flight
 
@@ -432,39 +391,39 @@ Three-wire linecode patterns (hints, not history): 10 possible Kron reduction, 8
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
 | 6.35 kV | 329 | 3-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
-| 250.0 V | 315 | 4-wire | perfect (0 Ω) | 151 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 205 | 4-wire | perfect (0 Ω) | 94 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 258 | 4-wire | perfect (0 Ω) | 123 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 223 | 4-wire | perfect (0 Ω) | 94 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 216 | 4-wire | perfect (0 Ω) | 110 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 232 | 4-wire | perfect (0 Ω) | 112 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 90 | 4-wire | perfect (0 Ω) | 41 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 55 | 4-wire | perfect (0 Ω) | 12 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 13 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
-| 250.0 V | 279 | 4-wire | perfect (0 Ω) | 141 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 12 | 4-wire | perfect (0 Ω) | 1 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 29 | 4-wire | perfect (0 Ω) | 5 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 80 | 4-wire | perfect (0 Ω) | 21 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 248 | 4-wire | perfect (0 Ω) | 121 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 245 | 4-wire | perfect (0 Ω) | 121 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 137 | 4-wire | perfect (0 Ω) | 46 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 23 | 4-wire | perfect (0 Ω) | 1 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 43 | 4-wire | perfect (0 Ω) | 7 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 100 | 4-wire | perfect (0 Ω) | 22 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 58 | 4-wire | perfect (0 Ω) | 11 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 13 | 4-wire | perfect (0 Ω) | 1 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 26 | 4-wire | perfect (0 Ω) | 4 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 14 | 4-wire | perfect (0 Ω) | 2 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 36 | 4-wire | perfect (0 Ω) | 1 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 13 | 4-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
-| 250.0 V | 15 | 4-wire | perfect (0 Ω) | 3 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 14 | 4-wire | perfect (0 Ω) | 2 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 12 | 4-wire | perfect (0 Ω) | 1 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 20 | 4-wire | perfect (0 Ω) | 1 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 14 | 4-wire | perfect (0 Ω) | 2 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 17 | 4-wire | perfect (0 Ω) | 1 | multi-earthed neutral; protective-earthing system indeterminate |
-| 250.0 V | 1 | no branch conductors represented | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
-| 240.0 V | 25 | 4-wire | perfect (0 Ω) | 3 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 315 | 4-wire | |Z|≈0.3 Ω | 151 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 205 | 4-wire | |Z|≈0.3 Ω | 94 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 258 | 4-wire | |Z|≈0.3 Ω | 123 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 223 | 4-wire | |Z|≈0.3 Ω | 94 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 216 | 4-wire | |Z|≈0.3 Ω | 110 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 232 | 4-wire | |Z|≈0.3 Ω | 112 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 90 | 4-wire | |Z|≈0.3 Ω | 41 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 55 | 4-wire | |Z|≈0.3 Ω | 12 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 13 | 4-wire | |Z|≈0.3 Ω | 0 | impedance-earthed infeed; protective-earthing system indeterminate |
+| 250.0 V | 279 | 4-wire | |Z|≈0.3 Ω | 141 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 12 | 4-wire | |Z|≈0.3 Ω | 1 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 29 | 4-wire | |Z|≈0.3 Ω | 5 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 80 | 4-wire | |Z|≈0.3 Ω | 21 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 248 | 4-wire | |Z|≈0.3 Ω | 121 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 245 | 4-wire | |Z|≈0.3 Ω | 121 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 137 | 4-wire | |Z|≈0.3 Ω | 46 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 23 | 4-wire | |Z|≈0.3 Ω | 1 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 43 | 4-wire | |Z|≈0.3 Ω | 7 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 100 | 4-wire | |Z|≈0.3 Ω | 22 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 58 | 4-wire | |Z|≈0.3 Ω | 11 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 13 | 4-wire | |Z|≈0.3 Ω | 1 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 26 | 4-wire | |Z|≈0.3 Ω | 4 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 14 | 4-wire | |Z|≈0.3 Ω | 2 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 36 | 4-wire | |Z|≈0.3 Ω | 1 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 13 | 4-wire | |Z|≈0.3 Ω | 0 | impedance-earthed infeed; protective-earthing system indeterminate |
+| 250.0 V | 15 | 4-wire | |Z|≈0.3 Ω | 3 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 14 | 4-wire | |Z|≈0.3 Ω | 2 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 12 | 4-wire | |Z|≈0.3 Ω | 1 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 20 | 4-wire | |Z|≈0.3 Ω | 1 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 14 | 4-wire | |Z|≈0.3 Ω | 2 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 17 | 4-wire | |Z|≈0.3 Ω | 1 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 1 | no branch conductors represented | |Z|≈0.3 Ω | 0 | impedance-earthed infeed; protective-earthing system indeterminate |
+| 240.0 V | 25 | 4-wire | |Z|≈0.3 Ω | 3 | multi-earthed neutral; protective-earthing system indeterminate |
 
 **PowerIO conversion:** 1697 diagnostic record(s) in 10 class(es) — see findings
 
@@ -489,7 +448,7 @@ Three-wire linecode patterns (hints, not history): 10 possible Kron reduction, 8
 > 🟡 **[EMIT.BMOPF.RECORD_DROPPED]** 23 occurrences, e.g. linecode generic/lv: class is not represented in BMOPF; dropped from the output
 > 🟡 **[EMIT.BMOPF.TRANSFORMER_EXTRA_DROPPED]** 32 occurrences, e.g. transformer Tx2187: `leadlag` has no place in the BMOPF schema; dropped from the output
 > 🟡 **[EMIT.BMOPF.VALUE_SUBSTITUTED]** 1255 occurrences, e.g. load Ld7_LOAD_A: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law
-> 🔵 **[READ.DSS.OBJECT_REDEFINED]** 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/MV/MV21_328bus/Linecodes.dss:54: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
+> 🔵 **[READ.DSS.OBJECT_REDEFINED]** 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/MV/MV21_328bus/Linecodes.dss:54: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
 > 🟡 **[READ.DSS.RETAINED_SOURCE_ONLY]** 374 occurrences, e.g. LineCode.generic/lv is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it
 
 ## 8. Spec Conformance & Benchmark Readiness
@@ -531,7 +490,7 @@ Three-wire linecode patterns (hints, not history): 10 possible Kron reduction, 8
 
 ## 9. Data Quality Summary
 
-**Total findings:** 93 (0 errors, 13 warnings, 80 info)
+**Total findings:** 63 (0 errors, 13 warnings, 50 info)
 
 ### 🟡 Warnings
 
@@ -620,58 +579,10 @@ Three-wire linecode patterns (hints, not history): 10 possible Kron reduction, 8
   135 lines share linecode 'ughv_400al_triplex_ug_3w_bundled' with similar length (±10.0%) — electrically near-identical.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1117' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1006' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1003' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b100' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1028' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1001' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1000' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b103' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1011' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1033' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1020' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1005' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1021' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1025' has no load connected to phase terminal 'b'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1025' has no load connected to phase terminal 'c'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1025' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1019' has no load connected to phase terminal 'n_ref'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b131' has no load connected to phase terminal 'b'.
@@ -680,43 +591,16 @@ Three-wire linecode patterns (hints, not history): 10 possible Kron reduction, 8
   Galvanic zone anchored at bus 'b131' has no load connected to phase terminal 'c'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b131' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b10' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1151' has no load connected to phase terminal 'b'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1151' has no load connected to phase terminal 'c'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1151' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1210' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1014' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1013' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b107' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1133' has no load connected to phase terminal 'c'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1133' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1349' has no load connected to phase terminal 'c'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1349' has no load connected to phase terminal 'n_ref'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1012' has no load connected to phase terminal 'b'.
@@ -725,16 +609,10 @@ Three-wire linecode patterns (hints, not history): 10 possible Kron reduction, 8
   Galvanic zone anchored at bus 'b1012' has no load connected to phase terminal 'c'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1012' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1372' has no load connected to phase terminal 'b'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1372' has no load connected to phase terminal 'c'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1372' has no load connected to phase terminal 'n_ref'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b105' has no load connected to phase terminal 'b'.
@@ -743,22 +621,13 @@ Three-wire linecode patterns (hints, not history): 10 possible Kron reduction, 8
   Galvanic zone anchored at bus 'b105' has no load connected to phase terminal 'c'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b105' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1255' has no load connected to phase terminal 'b'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1255' has no load connected to phase terminal 'c'.
 
 - **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1255' has no load connected to phase terminal 'n_ref'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
   Galvanic zone anchored at bus 'b1248' has no load connected to phase terminal 'c'.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1248' has no load connected to phase terminal 'n_ref'.
 
 - **[I.PROV.B_OFFDIAG]** `uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled`  
   Linecode 'uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled' B_from_block has positive mutual susceptance — deviates from the Maxwell sign pattern, which exact electrostatics and its reductions preserve; typical of a thin-wire calculation for closely spaced cable cores, sequence data with C0 > C1, or a sign-convention mix-up.
@@ -865,7 +734,7 @@ Three-wire linecode patterns (hints, not history): 10 possible Kron reduction, 8
   53 line components raise I.PROV.LINE_SWITCH_LIKE (l_1042, l_1168, l_1177, l_1330, l_1382, …). Example — Line 'l_1042' has near-zero series impedance and may be modeled more accurately as a switch: effective impedance (Z·length) < 0.0001 Ω on all diagonals.
 
 - **[READ.DSS.OBJECT_REDEFINED]** `network`  
-  6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/MV/MV21_328bus/Linecodes.dss:54: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
+  6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/MV/MV21_328bus/Linecodes.dss:54: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
 
 - **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
   Nominal coil headroom is unassessed for 33 transformer(s): requires_one_transformer_bank. The screen covers a single single-phase transformer bank.

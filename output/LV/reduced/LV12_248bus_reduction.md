@@ -1,6 +1,6 @@
 # Simplification log: LV12_248bus
 
-**Generated:** 2026-12-12 08:45:55  
+**Generated:** 2026-12-13 06:57:49  
 **Buses:** 250 → 191 (−59)  
 **Lines:** 248 → 189 (−59)  
 **Operations:** 130

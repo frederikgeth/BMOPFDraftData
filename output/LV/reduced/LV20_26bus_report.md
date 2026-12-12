@@ -1,7 +1,7 @@
 # BMOPF Network Summary: LV20_26bus
 
-**Generated:** 2026-12-12 08:45:56  
-**Findings:** 0 errors · 9 warnings · 21 info  
+**Generated:** 2026-12-13 06:57:50  
+**Findings:** 0 errors · 9 warnings · 20 info  
 **Convention:** MV_6.4kV: 3-wire; LV_250V: 4-wire; 7 grounding point(s); mixed line models (1 series + 9 symmetric π)
 
 ---
@@ -40,7 +40,7 @@ Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values 
 
 **Transformer transitions:**
 
-- `tx1840`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; SOURCE MISMATCH: leadlag=euro implies clock 11, converted clock 1)
+- `tx1840`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
 
 ## 3. Connectivity & Topology
 
@@ -68,14 +68,9 @@ Galvanic zones: 2; zones with simple cycles: 0; zones incident to multiple isola
 
 ### Mapped conductor paths
 
-89 declared bus terminals; 79 mapped line/closed-switch conductor edges; 10 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
+88 declared bus terminals; 79 mapped line/closed-switch conductor edges; 9 terminal-path components; 0 incomplete branch maps. Transformer winding ports bound these paths; winding conversion is unassessed.
 
-Load terminals in paths without a source or transformer port: 4.
-
-- `ld1540_load_b` at b1683:n (path 8)
-- `ld1971_load_c` at b1816:n (path 8)
-- `ld335_load_a` at b2594:n (path 8)
-- `ld3757_load_a` at b2813:n (path 8)
+Load terminals in paths without a source or transformer port: 0.
 
 ### Switch-state bus graph
 
@@ -143,7 +138,6 @@ Farthest bus from the nearest supply boundary (declared line lengths; up to 10 z
 
 Supply-boundary distance unassessed for 1 zone(s): unresolved boundary (1). Supported boundaries: voltage sources and untapped two-port n-winding, single-phase, wye-delta and delta-wye transformers with consistent voltage bases.
 
-> 🔵 **[I.OPS.UNLOADED_PHASE]** Galvanic zone anchored at bus 'b1250' has no load connected to phase terminal 'n_ref'.
 > 🔵 **[I.OPS.FEEDER_SHORT]** Zone '_pio_vsource_source_emf': farthest bus 1.0 m from the nearest supply boundary (declared length), short for the MV screen (200.0 m). Likely a stub or interconnect, the OpenDSS default `length=1`, or km values stored as m. Length errors scale line impedance, distorting voltages and losses.
 
 ## 6. Infeasibility Pre-flight
@@ -208,7 +202,7 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 | Zone | Buses | Wires | Star point | Downstream earths | Likely system |
 |------|------:|-------|------------|------------------:|---------------|
 | 6.35 kV | 2 | 3-wire | perfect (0 Ω) | 0 | grounded infeed reference; protective-earthing system indeterminate |
-| 250.0 V | 20 | 4-wire | perfect (0 Ω) | 4 | multi-earthed neutral; protective-earthing system indeterminate |
+| 250.0 V | 20 | 4-wire | |Z|≈0.3 Ω | 4 | multi-earthed neutral; protective-earthing system indeterminate |
 
 **PowerIO conversion:** 66 diagnostic record(s) in 8 class(es) — see findings
 
@@ -227,7 +221,7 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 > 🟡 **[EMIT.BMOPF.RECORD_DROPPED]** 22 occurrences, e.g. linecode generic/lv: class is not represented in BMOPF; dropped from the output
 > 🟡 **[EMIT.BMOPF.TRANSFORMER_EXTRA_DROPPED]** transformer Tx1840: `leadlag` has no place in the BMOPF schema; dropped from the output
 > 🟡 **[EMIT.BMOPF.VALUE_SUBSTITUTED]** 4 occurrences, e.g. load Ld335_LOAD_A: voltage-band transitions, current limits and dropout have no BMOPF load-law field; emitted the nominal law
-> 🔵 **[READ.DSS.OBJECT_REDEFINED]** 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV20_26bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
+> 🔵 **[READ.DSS.OBJECT_REDEFINED]** 6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV20_26bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
 > 🟡 **[READ.DSS.RETAINED_SOURCE_ONLY]** 28 occurrences, e.g. LineCode.generic/lv is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it
 
 ## 8. Spec Conformance & Benchmark Readiness
@@ -269,7 +263,7 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 
 ## 9. Data Quality Summary
 
-**Total findings:** 30 (0 errors, 9 warnings, 21 info)
+**Total findings:** 29 (0 errors, 9 warnings, 20 info)
 
 ### 🟡 Warnings
 
@@ -314,9 +308,6 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
 
 - **[I.DIV.LOAD_UNIFORM_CONFIG]** `load`  
   All 4 loads share the 'SINGLE_PHASE' configuration — no connection diversity.
-
-- **[I.OPS.UNLOADED_PHASE]** `network`  
-  Galvanic zone anchored at bus 'b1250' has no load connected to phase terminal 'n_ref'.
 
 - **[I.OPS.FEEDER_SHORT]** `network`  
   Zone '_pio_vsource_source_emf': farthest bus 1.0 m from the nearest supply boundary (declared length), short for the MV screen (200.0 m). Likely a stub or interconnect, the OpenDSS default `length=1`, or km values stored as m. Length errors scale line impedance, distorting voltages and losses.
@@ -400,7 +391,7 @@ Three-wire linecode patterns (hints, not history): 1 no pattern. See the matchin
   Line 'l_4326' has near-zero series impedance and may be modeled more accurately as a switch: effective impedance (Z·length) < 0.0001 Ω on all diagonals.
 
 - **[READ.DSS.OBJECT_REDEFINED]** `network`  
-  6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/bmopftools-schema-migration-7c9f5d/test/data/LV/LV20_26bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
+  6 `New linecode` statement(s) name an object that already exists; each edits the existing object, as OpenDSS does (first: /Users/uqfgeth/Documents/GitHub/BMOPFDraftData/.claude/worktrees/opf-benchmark-test-cases-2512b6/test/data/LV/LV20_26bus/Linecodes.dss:49: `New Linecode.ughv_400al_triplex_ug_4w_bundled`)
 
 - **[I.PRE.XFMR_COIL_UNASSESSED]** `transformer`  
   Nominal coil headroom is unassessed for 1 transformer(s): unsupported_transformer_subtype. The screen covers a single single-phase transformer bank.

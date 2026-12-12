@@ -1,6 +1,6 @@
 # Simplification log: LV1_14bus
 
-**Generated:** 2026-12-12 08:45:56  
+**Generated:** 2026-12-13 06:57:50  
 **Buses:** 16 → 10 (−6)  
 **Lines:** 14 → 8 (−6)  
 **Operations:** 16

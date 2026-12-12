@@ -1,6 +1,6 @@
 # Simplification log: LV23_13bus
 
-**Generated:** 2026-12-12 08:45:56  
+**Generated:** 2026-12-13 06:57:51  
 **Buses:** 15 → 7 (−8)  
 **Lines:** 13 → 5 (−8)  
 **Operations:** 19
