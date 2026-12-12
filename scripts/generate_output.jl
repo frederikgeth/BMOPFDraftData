@@ -43,6 +43,9 @@ unchanged):
   - CSIRO MV/LV decks (LV, combined, MVLVmeshed) ground each LV wye star point
     at OpenDSS node 0 and earth the neutral only through resistors. The star
     is moved onto the neutral terminal (MEN bond); see `bond_lv_neutrals!`.
+  - In the same decks Tx3170 (LV1_14bus) alone lacks `leadlag=euro` (Dyn1
+    among Dyn11), leaving 60° across the tie Switch_4072_OPEN. It is set to
+    Dyn11; see `repair_missing_leadlag!`.
   - D-Suite bus coordinates are planar kilometres, not longitude/latitude.
     They are loaded as `x`/`y` with a Cartesian km frame declaration and a
     `projected` GeoLayer, so Tellegen draws them without a basemap.
@@ -341,6 +344,48 @@ function repair_leadlag!(net)
     length(repaired)
 end
 
+# ── Missing leadlag=euro (CSIRO LV1_14bus) ────────────────────────────────────
+# In the CSIRO release, Tx3170 (feeding LV1_14bus) is the only one of the 33
+# 11 kV / 433 V Dyn transformers without `leadlag=euro`, so OpenDSS builds it as
+# Dyn1 while the other 32 are Dyn11 (the Australian standard). The normally-open
+# tie Switch_4072_OPEN joins LV1_14bus to LV3_55bus (Dyn11): with the deck as
+# written there is a 60° rotation, about 246 V, across it, and closing it would
+# be a phase-to-phase fault. Treated as a missing attribute: Tx3170 is set to
+# clock 11 by ordering both terminal maps a, c, b, checked with
+# `transformer_phase_relation` (BMOPFDraftData issue #4).
+const CSIRO_MISSING_LEADLAG_EURO = Set(["tx3170"])
+
+function repair_missing_leadlag!(net)
+    repaired = String[]
+    for (subtype, group) in get(net, "transformer", Dict()), (name, t) in group
+        name in CSIRO_MISSING_LEADLAG_EURO || continue
+        before = BMOPFTools.transformer_phase_relation(net, subtype, t)["clock"]
+        before == 1 || error("transformer $name: expected clock 1 from the deck, got $(before)")
+        trial = deepcopy(t)
+        for side in ("terminal_map_from", "terminal_map_to")
+            tm = trial[side]
+            ph = findall(x -> x in ("a", "b", "c"), tm)
+            length(ph) == 3 || error("transformer $name: $side has no a/b/c phases")
+            tm[ph[2]], tm[ph[3]] = tm[ph[3]], tm[ph[2]]
+        end
+        after = BMOPFTools.transformer_phase_relation(net, subtype, trial)["clock"]
+        after == 11 || error("transformer $name: swapped maps give clock $(after), expected 11")
+        group[name] = trial
+        push!(repaired, name)
+    end
+    if !isempty(repaired)
+        prov = get!(get!(net, "meta", Dict{String,Any}()), "provenance", Dict{String,Any}())
+        push!(get!(prov, "conversion_repairs", Any[]), Dict{String,Any}(
+            "kind" => "transformer_missing_leadlag",
+            "transformers" => sort(repaired),
+            "description" => "The deck omits leadlag=euro on this transformer only, making it " *
+                "Dyn1 among Dyn11 units; the tie Switch_4072_OPEN then spans a 60° rotation. " *
+                "Set to clock 11 (terminal maps a, c, b). Power flow matches the deck with " *
+                "leadlag=euro added to it."))
+    end
+    length(repaired)
+end
+
 # ── Open tie lines ────────────────────────────────────────────────────────────
 # PowerIO models `open line.<name> term=1` as a port bus joined to both line ends
 # by closed switches, with the line's remaining capacitive coupling as an 8×8
@@ -481,6 +526,8 @@ let ok = 0, failed = 0
             if meta === META_CSIRO_MVLV
                 n_bond = bond_lv_neutrals!(net_orig)
                 n_bond > 0 && (freq_note *= "  LV neutral bonded on $(n_bond) transformer(s)")
+                n_mll = repair_missing_leadlag!(net_orig)
+                n_mll > 0 && (freq_note *= "  missing leadlag=euro set on $(n_mll) transformer(s)")
             end
 
             # Sideload bus coordinates for D-Suite cases (the parser ignores Buscoords).

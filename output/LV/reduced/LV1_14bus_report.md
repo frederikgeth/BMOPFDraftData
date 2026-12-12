@@ -1,6 +1,6 @@
 # BMOPF Network Summary: LV1_14bus
 
-**Generated:** 2026-12-13 06:57:50  
+**Generated:** 2026-12-13 07:08:34  
 **Findings:** 0 errors · 7 warnings · 14 info  
 **Convention:** MV_6.4kV: 3-wire; LV_250V: 4-wire; 5 grounding point(s); mixed line models (1 series + 6 symmetric π)
 
@@ -23,7 +23,7 @@
 | generator | 0 | capacity: 0.0 W |
 | shunt | 3 |  |
 | switch | 0 |  |
-| transformer | 1 | Dyn1×1 |
+| transformer | 1 | Dyn11×1 |
 | ibr | 0 | capacity: 0.0 MVA |
 | control_profile | 0 |  |
 
@@ -40,7 +40,7 @@ Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values 
 
 **Transformer transitions:**
 
-- `tx3170`: MV_6.4kV → LV_250V (delta_wye, effective Dyn1)
+- `tx3170`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11)
 
 ## 3. Connectivity & Topology
 

@@ -1,6 +1,6 @@
 # BMOPF Network Summary: MV_LV_combined
 
-**Generated:** 2026-12-13 06:58:05  
+**Generated:** 2026-12-13 07:08:49  
 **Findings:** 0 errors · 10 warnings · 51 info  
 **Convention:** MV_6.4kV: 3-wire; LV_250V: 4 conductors; neutral unassessed; 1290 grounding point(s); mixed line models (1 series + 300 symmetric π)
 
@@ -23,7 +23,7 @@
 | generator | 0 | capacity: 0.0 W |
 | shunt | 1288 |  |
 | switch | 0 |  |
-| transformer | 33 | Dyn1×1, Dyn11×32 |
+| transformer | 33 | Dyn11×33 |
 | ibr | 0 | capacity: 0.0 MVA |
 | control_profile | 0 |  |
 
@@ -57,7 +57,7 @@ Nominal phase-to-reference magnitudes; balanced three-phase line-to-line values 
 - `tx1257`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
 - `tx1840`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
 - `tx2187`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
-- `tx3170`: MV_6.4kV → LV_250V (delta_wye, effective Dyn1)
+- `tx3170`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11)
 - `tx4271`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
 - `tx4279`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)
 - `tx2677`: MV_6.4kV → LV_250V (delta_wye, effective Dyn11; source leadlag=euro verified)

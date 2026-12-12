@@ -141,7 +141,7 @@ conversion had merged each wye winding's solidly earthed star point (OpenDSS
 node 0) into the network neutral, which is earthed only through a 0.3 Ω
 reactor, and left a stray grounded terminal `"5"`. The re-converted cases keep
 the star point as a separate, perfectly grounded `n_ref`. The script also
-repairs three source-deck issues at conversion time, without editing
+repairs four source-deck issues at conversion time, without editing
 `test/data`:
 
 - The CSIRO LV decks and the combined MV+LV deck set `basefrequency=50` only
@@ -158,11 +158,19 @@ repairs three source-deck issues at conversion time, without editing
   the neutral `n` (the MEN bond) and the unused `n_ref` is removed (issue #4,
   `lv_neutral_bond` under `meta.provenance.conversion_repairs`). This applies to
   `output/LV`, `output/combined` and `output/MVLVmeshed`.
+- Tx3170 (feeding `LV1_14bus`) is the only one of the 33 LV transformers
+  without `leadlag=euro`, so the deck builds it as Dyn1 among Dyn11 units. The
+  normally-open tie `Switch_4072_OPEN` joins `LV1_14bus` to `LV3_55bus`, so the
+  deck put a 60° rotation (246 V) across it: closed, about 9.5 kA per phase
+  circulated through it. Tx3170 is set to Dyn11 (issue #4,
+  `transformer_missing_leadlag`); the tie then shows 6 V and carries about 80 A
+  when closed.
 
 Bus voltages from BMOPFTools' power flow match OpenDSS to within 2e-7 of the
 nominal voltage on all 32 LV feeders, the combined network and a sample of 12
 ENWL feeders. Since the neutral bond, the CSIRO cases are compared against
-the decks with the LV windings patched to `bus=<lv>.1.2.3.4`: within 2e-5 V on
+the decks with the LV windings patched to `bus=<lv>.1.2.3.4` and
+`leadlag=euro` added to Tx3170: within 2e-5 V on
 every LV node and 7e-8 of nominal on the MV nodes. The exception is ENWL `network_17_Feeder_7` (0.8%), where one load
 falls below OpenDSS's `vminpu` and OpenDSS switches it to constant impedance.
 `output/MVLVmeshed` was rebuilt the same way from its overlay deck, which was

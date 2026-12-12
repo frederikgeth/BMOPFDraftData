@@ -73,11 +73,15 @@ in LV9, LV25 and LV30 (`batchedit` replaced by explicit kW).
 - Each LV transformer's wye star point, which the deck grounds at OpenDSS node
   0 (`bus=B1862` = `.1.2.3.0`), is moved onto the LV neutral (node 4, earthed
   through 0.3 Ω): the MEN bond the deck omits (BMOPFDraftData issue #4).
+- Tx3170 (LV1_14bus), the only LV transformer without `leadlag=euro`, is set
+  to Dyn11 like the other 32. As written, the deck leaves a 60° rotation
+  (246 V) across the tie `Switch_4072_OPEN` between LV1_14bus and LV3_55bus;
+  after the repair it is 6 V, and every tie can be closed.
 
 These repairs are recorded under `meta.provenance.conversion_repairs`. Bus
 voltages from BMOPFTools' power flow match OpenDSS to within 1e-7 of nominal on
 all 13,308 nodes, against this deck with the LV wye windings patched to
-`bus=<lv>.1.2.3.4` (the unpatched deck matched the converted case before the
+`bus=<lv>.1.2.3.4` and `leadlag=euro` added to Tx3170 (the unpatched deck matched the converted case before the
 neutral bond to the same accuracy). The reduced variant removes the open ties
 (`simplify_network` default; see its `_reduction.md`).
 
