@@ -1,0 +1,222 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "evening_peak",
+        "ev_share": 0.3,
+        "id": "evening_peak_ev30",
+        "ev_max_w": 7200,
+        "load_factor": [
+            1,
+            1
+        ]
+    },
+    "generated_at": "2026-12-12T18:02:11.504",
+    "counts": {
+        "line": 3382,
+        "ibr": 0,
+        "load": 1255,
+        "generator": 388,
+        "bus": 3410
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "mvlvmeshed__evening_peak_ev30",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "mvlvmeshed",
+    "log": {
+        "lines": 3382,
+        "calibration": {
+            "demand_factor": 0.5904900000000002,
+            "steps": [
+                {
+                    "violation": "line loading 1.214",
+                    "factor": 1
+                },
+                {
+                    "violation": "line loading 1.085",
+                    "factor": 0.9
+                },
+                {
+                    "violation": "line loading 0.971",
+                    "factor": 0.81
+                },
+                {
+                    "violation": "Vpn max 252.4 V",
+                    "factor": 0.7290000000000001
+                },
+                {
+                    "violation": "Vpn max 252.1 V",
+                    "factor": 0.6561000000000001
+                }
+            ],
+            "total_p_w": 1.6504087780974852e6,
+            "feasible": true
+        },
+        "buses": 3410,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.4472094352512327,
+            "vpn_max_V": 251.91773407936168,
+            "n_customer_phases": 1255,
+            "max_line_loading": 0.6981322470314062,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 226.91994164933527,
+            "violation": null,
+            "wall_s": 2.204295542
+        },
+        "thermal": {
+            "unrated_by_pattern": 285,
+            "unrated_other": {
+                "_pio_vsource_source_impedance": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "ughv_400al_xlpe/nyl/pvc_ug_3w_bundled": {
+                    "basis": "400 mm² Al cable in ground",
+                    "i_max_A": 452.40000000000003
+                },
+                "ugsc_16cu_xlpe/nyl/pvc_ug_4w_bundled": {
+                    "basis": "16 mm² Cu cable in ground",
+                    "i_max_A": 100
+                },
+                "moon_lv_oh_4wire": {
+                    "basis": "overhead conductor 'moon'",
+                    "i_max_A": 340
+                },
+                "uglv_120cu_xlpe/nyl/pvc_ug_4w_bundled": {
+                    "basis": "120 mm² Cu cable in ground",
+                    "i_max_A": 305
+                },
+                "abc4x95_lv_oh_4w_bundled": {
+                    "basis": "LV ABC 95 mm² Al",
+                    "i_max_A": 225
+                },
+                "uglv_240al_xlpe/nyl/pvc_ug_3w_bundled": {
+                    "basis": "240 mm² Al cable in ground",
+                    "i_max_A": 354.90000000000003
+                },
+                "uglv_185cu_xlpe/sw/pvc_ug_4w_bundled": {
+                    "basis": "185 mm² Cu cable in ground",
+                    "i_max_A": 390
+                },
+                "ughv_400al_triplex_ug_3w_bundled": {
+                    "basis": "400 mm² Al cable in ground",
+                    "i_max_A": 452.40000000000003
+                },
+                "abc4x16_lv_oh_4w_bundled": {
+                    "basis": "LV ABC 16 mm² Al",
+                    "i_max_A": 80
+                },
+                "ughv_240cu_hdpe/nyl/pvc_ug_3w_bundled": {
+                    "basis": "240 mm² Cu cable in ground",
+                    "i_max_A": 455
+                },
+                "ughv_240cu_xlpe/nyl/pvc_ug_4w_bundled": {
+                    "basis": "240 mm² Cu cable in ground",
+                    "i_max_A": 455
+                },
+                "ughv_95al_xlpe/nyl/pvc_ug_3w_bundled": {
+                    "basis": "95 mm² Al cable in ground",
+                    "i_max_A": 210.6
+                },
+                "ughv_400al_triplex_ug_4w_bundled": {
+                    "basis": "400 mm² Al cable in ground",
+                    "i_max_A": 452.40000000000003
+                },
+                "uglv_185cu_xlpe/nyl/pvc_ug_4w_bundled": {
+                    "basis": "185 mm² Cu cable in ground",
+                    "i_max_A": 390
+                },
+                "pluto_lv_oh_3wire": {
+                    "basis": "overhead conductor 'pluto'",
+                    "i_max_A": 490
+                },
+                "moon_hv_oh_3wire": {
+                    "basis": "overhead conductor 'moon'",
+                    "i_max_A": 340
+                },
+                "ughv_240al_triplex_ug_3w_bundled": {
+                    "basis": "240 mm² Al cable in ground",
+                    "i_max_A": 354.90000000000003
+                },
+                "ughv_240cu_xlpe/nyl/pvc_ug_3w_bundled": {
+                    "basis": "240 mm² Cu cable in ground",
+                    "i_max_A": 455
+                },
+                "uglv_240al_xlpe/nyl/pvc_ug_4w_bundled": {
+                    "basis": "240 mm² Al cable in ground",
+                    "i_max_A": 354.90000000000003
+                }
+            }
+        },
+        "load_factor": {
+            "range": [
+                1,
+                1
+            ],
+            "total_p_w": 2.794981757688503e6
+        },
+        "loads_in": 1255,
+        "customers": {
+            "single_phase": 1255,
+            "mode": "resample_single_phase",
+            "total_p_w": 2.794981757688505e6,
+            "rule": "placeholder load -> lognormal(median=2000.0 W, log-sd=0.5) clipped to [300.0, 7000.0] W; Q from a seeded lagging power factor"
+        },
+        "source": "output/MVLVmeshed/original/MVLVmeshed.json",
+        "augmentation": {
+            "created_at": "2026-12-12T18:01:58.315",
+            "entries_by_rule": {
+                "bus.v_min [solver_regularisation, heuristic]": 3410,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 3082,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 3376,
+                "bus.vpp_min/vpp_max [pair_voltage_reference_unknown, heuristic]": 33,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 3376,
+                "bus.v_max [solver_regularisation, heuristic]": 3410,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 3082,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "ev": {
+            "count": 388,
+            "share": 0.3,
+            "max_w": 7200,
+            "rule": "seeded Bernoulli(ev_share) per single-phase customer; flexible charger as a generator with P in [-ev_max_w, 0], unity power factor; cost = ev_value * U(1±spread) (positive cost on negative P = value of charging)"
+        }
+    }
+}

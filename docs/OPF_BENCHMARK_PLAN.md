@@ -1,0 +1,377 @@
+# Plan: large-scale OPF benchmarks from the converted PF cases
+
+_Status: plan, 2026-12-12. First implementation: `scripts/opf_benchmarks/`
+writing to `benchmarks/ScalingOPF/`. Literature notes: [`OPF_BENCHMARK_LITERATURE.md`](OPF_BENCHMARK_LITERATURE.md)._
+
+
+## Decisions (2026-12-12)
+
+- **Solver:** plain Ipopt (MUMPS, default options apart from time and iteration
+  caps). No solver matrix for now.
+- **Scaling:** only two coordinate systems, the classic per-unit default
+  (`OpfScaling(:classic)`, 1 MVA) and zone-local per-unit
+  (`OpfScaling(; voltage_bases, power_bases)`, each LV zone at its
+  transformer's rating). No SI runs.
+- **No new networks assembled from existing ones yet.** No feeder extraction,
+  zone stitching or size ladder cut from a zone. Each benchmark uses a whole
+  converted network; the size range comes from the networks themselves
+  (3.4k to 28k buses).
+- **SAPN-derived benchmarks can be distributed.**
+- The transformation from `output/` to `benchmarks/` is a committed script
+  with a committed recipe, and the generated cases are stored under
+  `benchmarks/`.
+
+## Goal
+
+Turn the largest converted power-flow (PF) cases into a family of
+**well-posed, diverse, close-to-real-world** unbalanced OPF instances whose main
+purpose is to find **where and why BMOPFTools + Ipopt stop working**: model
+build time and memory, KKT factorization cost, iteration growth, and outright
+convergence failure. Domain fidelity has to be good enough that the binding
+constraints and solution structure look like a real network's, not perfect.
+
+The existing curated set (ENWLbenchmark, ENWLsnapshots) cannot do this. Its
+coverage matrix has **zero** cases in challenge class C3, and none that are
+meshed, span several voltage levels, or contain transformers, switches,
+delta or voltage-dependent loads. Its largest case (`Network_8_Feeder_2`, 7,023
+buses) has only 158 degrees of freedom, so bus count and optimisation size are
+decoupled.
+
+## 1. What the source cases look like
+
+Profiled from the JSON (scripts in the session scratchpad; numbers are exact
+counts).
+
+| Case | Buses | Lines | Loads | MV/LV xfmrs | Load (MW) | Notes |
+|---|--:|--:|--:|--:|--:|---|
+| SAPN `harrow` | 9,373 | 9,532 | 8,194 | 117 | 11.1 | 11 kV + 4-wire LV, MEN shunts |
+| SAPN `hackham` | 10,907 | 11,174 | 9,429 | 215 | 7.5 | |
+| SAPN `norwood` | 25,456 | 25,679 | 11,393 | 288 | 26.1 | up to 111 loads on one bus; transformer-rating hold |
+| SAPN `golden-grove` | 25,658 | 25,634 | 13,154 | 621 | 21.0 | mostly underground LV |
+| SAPN `campbelltown` | 28,116 | 27,888 | 23,568 | 826 | 11.2 | 792 open tie switches; loads are a synthetic 20 %-of-nameplate baseline |
+| `MVLVmeshed` | 3,410 | 3,382 | 1,255 | 33 | 1.26 | 11 kV MV21 + 33 LV feeders, 4 closed loops, 34 open ties |
+| `combined` (radial twin) | 3,410 | 3,376 | 1,255 | 33 | 1.26 | same data, no switches |
+| Texas7k feeders (6) | 2,118–6,004 | | 1,180–4,276 | 14–86 3φ + 819–2,013 1φ | 11–24 | US style: single-phase service transformers, 1φ loads |
+| French MV/LV (150) | 5–1,583 | | | 1 type | | 86 cases > 500 buses; real-ish load data; 113 PF solutions violate input voltage bounds |
+
+### Baseline power-flow probe (BMOPFTools main `b37658f84`, Ipopt + MUMPS, per-unit)
+
+| Case | Variables (= equalities) | Ipopt iterations | Solver time | Load-bus V<sub>pn</sub> range |
+|---|--:|--:|--:|---|
+| `MVLVmeshed/original` | 56,610 | 2 | 2.4 s | 229.9–250.1 V |
+| SAPN `harrow` | 199,136 | 3 | 3.7 s | 230.3–244.8 V |
+
+Both converge easily and sit well inside 216–253 V, so as given **nothing
+would bind** in an OPF. The model is roughly 21 variables per bus on SAPN,
+so the five SAPN zones span about 0.2 M to 0.6 M variables before any DER is
+added. A PF solve that small in time also says the square system is not the
+problem; the breaking points will come from the OPF (inequalities, DOF,
+stress), not from the network equations alone.
+
+### SAPN — the large-scale foundation, but needs the most work
+
+Strengths: real geography, real MV topology, explicit 4-wire LV with
+multiple-earthed-neutral (MEN) shunts, five zones from 9k to 28k buses,
+fitted p95 zone demand from SAPN telemetry. All loads are constant-power wye.
+
+Problems that would make an OPF ill-posed or unrealistic as it stands:
+
+1. **Every load is a perfectly balanced three-phase wye load** (100 % of loads in
+   all five zones). Australian LV customers are overwhelmingly single-phase.
+   Balanced loads on near-circulant impedances give a phase-symmetric problem:
+   the old tagging rules would put every SAPN case in `watch`
+   (`W.DIV.LOAD_SYMMETRIC`), and symmetry is a known source of non-unique
+   optima.
+2. **Only 5–6 linecodes, and the MV and UG ones are exactly circulant**
+   (`MV_OH_123`: R diag 0.35, off-diag 0.05 Ω/km, all equal). Circulant
+   impedance is the Fortescue-diagonalisable, sequence-derived case the tagging
+   plan flags as `I.PROV.SEQ_DERIVED`/`I.DIV.LINE_SYMMETRIC`. `primitive_OH_1234`
+   is mildly asymmetric (geometry-like X off-diagonals).
+3. **No current ratings anywhere** (no `i_max` on any linecode). Only the
+   transformer `s_rating` (315 or 100 kVA) would bind.
+4. **Odd load power factors**: Hackham Q/P = −0.157 (leading) on every load,
+   Campbelltown Q = 0, Norwood ≈ 0.
+5. **Load granularity is not per customer**: Campbelltown median load is 8 W
+   (synthetic per-segment allocation), Hackham 73 W, Norwood stacks up to 111
+   loads per bus with only 60 distinct values.
+6. **Many very short lines**: 669–2,489 lines under 1 m per zone, down to
+   2 mm. That is a conditioning hazard and a candidate failure mode, so it
+   should be a controlled variable, not silently fixed.
+7. **No DER, no costs**, so as given the OPF is just a PF.
+8. Voltage bounds only on load buses (207–253 V = 230 V ± 10 %), none on MV.
+
+### MVLVmeshed — the meshed, multi-voltage-level foundation
+
+Strengths: real CSIRO MV21 backbone with 33 LV feeders, 305 named linecodes
+whose names carry conductor size and type (`uglv_240al_xlpe…`,
+`ugsc_16cu…`) so ampacities can be looked up rather than guessed, mixed Dyn
+transformers 100 kVA–1 MVA, 4 closed intra-feeder loops, 34 normally-open ties,
+and a validated conversion (matches OpenDSS to 1e-7 pu).
+
+Problems:
+
+1. **Every load is exactly 1 kW single-phase** (1,255 identical loads,
+   1.26 MW against about 17 MVA of transformer capacity). The CSIRO deck's
+   loads are placeholders, so the network is lightly loaded and nothing binds.
+2. No current ratings, no DER, no costs.
+3. `reduced/` lost the switches during simplification (the key is absent),
+   so open-tie information is gone from that variant. Fix before use.
+
+### Secondary foundations, for diversity
+
+- **Texas7k feeders** (2–6k buses each): North-American construction, 2,000+
+  single-phase service transformers, single-phase loads, 12.47 kV. The only
+  US-style large cases in the repo. Nominal-load snapshot already has voltage
+  and loading violations, so it needs load scaling to become feasible.
+- **French MV/LV** (up to 1.6k buses, 150 representative feeders): European
+  construction and loading, real cluster weights. Good for the *mid-size*
+  rung of the scaling ladder and for a many-instances statistical panel.
+  Issue #429 already showed Ipopt hitting time limits on a 995-bus French
+  feeder at 1.25× load, so this family has known hard instances.
+
+## 2. Literature: what makes a benchmark instance useful
+
+Full review with verified DOIs/arXiv ids:
+[`OPF_BENCHMARK_LITERATURE.md`](OPF_BENCHMARK_LITERATURE.md). What matters
+for this plan:
+
+- **Nobody has published four-wire IV OPF at this scale.** The largest
+  published four-wire Ipopt results are around 539 buses (Claeys, Geth,
+  Deconinck, EPSR 213, 2022, doi:10.1016/j.epsr.2022.108522; Mhanna et al.,
+  TPWRS 2026, doi:10.1109/TPWRS.2026.3677246). Our probe already runs a
+  9.4k-bus PF with 199k variables. The 1.6k–28k-bus range fills a real gap.
+- **Easy benchmarks are a problem in themselves.** PGLib (arXiv:1908.02788)
+  found most legacy cases trivially easy and two infeasible because of bad
+  data. Its fix was graded operating conditions per network: typical, congested
+  (API: scale load until thermal limits bind) and small-angle (SAD). Tasseff
+  et al. (arXiv:1909.08104) call even 13.7k-bus transmission OPF "relatively
+  easy" and ask for harder, larger instances.
+- **Making the OPF bind.** Claeys et al. put a single-phase generator at every
+  4th load, priced 10× below import and sized to congest. Ochoa's group
+  (Liu et al., doi:10.1109/MPE.2021.3072819) shows the objective choice
+  decides who gets curtailed: maximising total export gives about 56 kW, equal
+  per-customer limits about 28 kW, and the customer at the feeder end gets
+  zero. Fairness objectives (log-sum proportional fairness, Petrou et al.,
+  doi:10.1109/TSG.2021.3081371) give a unique, interior allocation.
+- **Known failure modes for interior-point solvers:**
+  - poor initialisation;
+  - neutral voltages near 0 V;
+  - very short segments;
+  - ill-conditioning near convergence (condition numbers about 3e14 in
+    Shin, Pacaud, Anitescu, doi:10.1016/j.epsr.2024.110651);
+  - degeneracy;
+  - infeasibility caused by bad data.
+
+  The power-voltage formulation failed on 35 % of the ENWL cases; IV
+  converged on all of them.
+- **Linear solver matters.** MA27 beat MUMPS, MA57, MA86 and MA97 on both
+  PGLib (Tasseff) and the 539-bus four-wire case (Mhanna).
+- **Perturbation is how you get diversity.** PGLearn (arXiv:2505.22825) uses a
+  global load factor × U(1 ± 0.2) local noise, with the upper end found by
+  scaling until infeasible. OPFData (arXiv:2406.07234) uses U(0.8, 1.2) plus
+  N-1 outages.
+- **Bounds have to be stated precisely.** Phase-to-neutral or phase-to-ground,
+  and which unbalance definition (Geth & Ergun, arXiv:2106.06186; Girigoudar &
+  Roald, doi:10.1016/j.epsr.2020.106656).
+- **AS/NZS 4777.2 "Australia A" settings.** Volt-var 207/220/240/258 V with
+  +44 %/0/0/−60 % reactive power; volt-watt 253 V → 100 %, 260 V → 20 %.
+  The 216–253 V LV range is from secondary sources. The standard's own text is
+  not verified, so check it before publishing bounds.
+
+## 3. Design principles
+
+1. **Augment, never fabricate silently.** Every value added goes through the
+   BMOPFTools augmentation functions (`fix_case`, `add_ibrs`, `add_generators`,
+   `augment_case`) so that it is recorded in a `TransformationManifest` with a
+   confidence tag. The share of `:synthetic` values per case is published as a
+   realism indicator.
+2. **Deterministic.** Any sampling (phase allocation, customer sizes, PV
+   adoption) uses a fixed seed derived from the case id. A case is its recipe.
+3. **One network, many problems.** Each foundation network yields several
+   *scenarios* that make different constraints bind (voltage rise, undervoltage,
+   transformer thermal, line thermal, unbalance). That is the diversity axis.
+4. **Separate the scaling axes.** Bus count, decision dimension (DOF), binding
+   set size, operating stress and conditioning are varied *independently*, so
+   a failure can be attributed to one of them.
+5. **Well-posed by construction, verified by solving.** No tied costs among
+   identical devices, no symmetric loading, strictly positive multipliers on the
+   binding set, and an independent feasibility check of the optimum.
+6. **Keep the hard parts.** Short lines, meshes, explicit neutrals and MEN
+   grounding are what real networks have. They are variant axes, not defects to
+   remove.
+
+## 4. Preparation passes per foundation
+
+### Common to all
+
+- `fix_case`: drop inert elements and islands; **do not** collapse short lines
+  in the `as_built` variant (that is the conditioning stress variant).
+- Voltage bounds via `augment_case` with Australian values for AU cases:
+  LV phase-to-neutral 216–253 V (AS 61000.3.100, 230 V −6 %/+10 %; verify
+  against the standard's current edition), MV ±6 %
+  phase-to-phase; EN 50160 ±10 % for French; ANSI C84.1 Range A for Texas.
+- Current ratings: per-linecode ampacity table (below), then
+  `_fix_adjacent_current_bounds!` consistency checks. Transformer `s_rating`
+  is kept.
+- Source: fix the 11 kV source magnitude at a realistic operating set point
+  (1.0–1.03 pu) and give the slack a positive energy price.
+
+### SAPN
+
+1. **Disaggregate loads to customers.** Turn each balanced three-phase load into
+   single-phase customer loads, phase allocated deterministically (seeded,
+   locally balanced per LV transformer but not per bus), sized by an
+   after-diversity maximum demand (ADMD) appropriate to the scenario. Keep the
+   zone total (the fitted p95 telemetry value) as the calibration target. For
+   Golden Grove and Norwood, the G-NAF address proxies already give
+   customer-like positions.
+2. **Power factor**: 0.95–0.98 lagging, small seeded spread.
+3. **Linecodes**: replace the circulant MV/UG matrices with geometry-derived
+   ones from BMOPFTools' line-geometry engine (`compile_linecode`, Carson/Deri)
+   for a typical SAPN 11 kV overhead construction and LV ABC/UG cable; keep the
+   original circulant set as a labelled `symmetric_impedance` variant (useful as
+   a degeneracy test, excluded from `core`).
+4. **Ampacities** for the six linecodes from conductor tables (documented
+   per-linecode, `:heuristic` confidence).
+5. **Campbelltown**: replace the synthetic 20 % baseline with the same customer
+   model as the others, or keep it as the "lightly loaded" member.
+6. **Norwood**: resolve or document the transformer-rating hold before it is
+   used in a thermal scenario.
+
+### MVLVmeshed
+
+1. Replace the 1 kW placeholders with seeded customer demand (ADMD-based,
+   per-customer power factor), scaled so that LV transformer loading at the
+   evening peak spans roughly 40–110 % of rating across the 33 transformers.
+2. Ampacities from the linecode names (conductor material, size, insulation).
+3. Three topology variants: `radial` (as operated), `meshed` (4 loops closed,
+   current state) and `meshed_ties` (a chosen subset of the 34 ties closed —
+   an urban-meshed LV stress test; protection and fault levels are out of
+   scope for a steady-state OPF).
+4. Regenerate `reduced/` with switches preserved.
+
+## 5. Scenarios (the diversity axis)
+
+Each scenario is a problem spec on a prepared network. Costs are small and
+heterogeneous on purpose (seeded ±5 % spread, or distance-based) so that no two
+devices are exactly interchangeable and the optimum is unique.
+
+| Id | Operating point | Decisions (DOF source) | Objective | Expected binding set |
+|---|---|---|---|---|
+| `pv_export` | Midday, low load (≈0.3× peak) | Rooftop PV IBRs: P curtailment + Q within S rating | min curtailment cost + import cost | upper voltage at LV feeder ends, reverse transformer loading |
+| `evening_peak` | Evening peak (1.0× ADMD) | Flexible EV/battery demand as negative-P generators with a value-of-service price; slack | max served flexible demand | undervoltage, transformer and head-of-feeder thermal |
+| `doe_export` | Midday | Per-customer export limit as decision (export envelope) | proportional fairness (Σ log export), or max total export with a per-customer floor | voltage rise, unbalance; unique interior allocation |
+| `loss_min` | Shoulder load | PV/STATCOM reactive power, source voltage | `opf_loss_term` | voltage band, few binding |
+| `unbalance_min` | Peak, unbalanced allocation | PV Q per phase, phase-specific | `opf_sequence_term` / neutral current | VUF, neutral current |
+| `tap_opt` | Peak or export | continuous LV transformer off-load taps + source voltage | generation cost | voltage band at both ends |
+| `volt_var` (T∞) | Midday | PV with AS/NZS 4777.2 volt-var / volt-watt curves | min curtailment | droop curves + voltage |
+
+PV adoption is sampled per customer (seeded) at three penetration levels (for
+example 20 %, 40 %, 60 % of customers, 5–10 kVA inverters), giving the DOF
+ladder for a fixed network. South Australia already has very high rooftop PV
+uptake, so the upper levels are realistic rather than speculative.
+
+## 6. The scaling ladder (where does it break?)
+
+For each foundation and scenario, generate instances along one axis at a time:
+
+| Axis | Levels | What it isolates |
+|---|---|---|
+| **Network size** | the whole networks as converted: MVLVmeshed 3.4k → SAPN Harrow 9.4k, Hackham 10.9k, Norwood 25.5k, Golden Grove 25.7k, Campbelltown 28.1k buses (later Texas7k and French feeders) | build and factorization scaling with bus count |
+| **Decision dimension** | PV penetration 30 / 60 % of customers; EV penetration 30 % | DOF and binding-set growth at a fixed size |
+| **Operating stress** | (later) load or PV at 0.5, 0.8, 0.95, 0.99 × λ\*, where λ\* is the maximum feasible scaling found by bisection; plus 1.05 λ\* (certified infeasible) | convergence near the feasibility boundary; infeasibility detection |
+| **Coordinates** | classic per-unit (1 MVA) vs zone-local per-unit (LV zones at transformer rating) | effect of scaling on Ipopt |
+| **Conditioning** | (later) short lines kept / merged below 1 m; `reduced` vs `original` | impedance spread, KKT conditioning |
+| **Wire model** | (later) 4-wire explicit neutral + MEN vs Kron-reduced 3-wire | cost of the explicit neutral |
+| **Topology** | (later) radial / meshed / meshed with ties | loop flows, KKT structure |
+
+Size comes from whole networks only (decision 2026-12-12): no feeders are
+extracted and no zones are stitched for now. The large end is where Ipopt with
+MUMPS is most likely to break on memory and fill-in; the stress axis is where
+it is most likely to break on convergence.
+
+### Solver runs
+
+One solver: Ipopt with MUMPS and default options, apart from a wall-time and
+iteration cap. Each instance is solved twice, once per coordinate system.
+Record: model build time and allocations, number of variables and constraints,
+iterations, solver time, termination status, objective agreement between the
+two coordinate systems, and the solution profile (binding set, strict
+complementarity). Linear-solver, barrier-strategy, initialisation and backend
+comparisons (HSL, POUNCE, MadNLP) are deferred.
+
+## 7. Well-posedness and acceptance gates
+
+An instance enters the `core` set only if:
+
+1. The base PF (no DER dispatch) converges, and matches OpenDSS where a deck
+   exists.
+2. The OPF solves to a local optimum with plain Ipopt in classic per-unit within the time cap — or it is explicitly placed in the
+   `hard`/`unsolved` list with its failure mode recorded.
+3. At least one operational constraint binds (`is_opf`) and every binding
+   constraint has a strictly positive multiplier.
+4. No symmetry findings: no balanced-load or circulant-impedance degeneracy,
+   no tied device costs.
+5. The optimal dispatch, pinned into a PF (`project_solution`), is feasible
+   within tolerance — an independent feasibility check of the best-known
+   solution.
+6. Classic and zone-local per-unit objectives agree (when both solve), or the
+   disagreement is recorded.
+7. The augmentation manifest is published with the case.
+
+Infeasible-by-design instances (the 1.05 λ\* level) get their own class and
+are never mixed into speed results.
+
+## 8. Tagging plan: proposed changes
+
+`docs/TAGGING.md` was written for the ENWL sets. Proposed updates (vocabulary
+v2), to be implemented in `scripts/tag_cases.jl` together with the doc:
+
+1. **Split `challenge` into `scale` and `difficulty`.** DOF alone mislabels
+   cases (7k buses, DOF 158 → C1). `scale` from model size: number of
+   variables and KKT nonzeros (S < 10⁴ · M < 10⁵ · L < 10⁶ · XL ≥ 10⁶
+   variables). `difficulty` from observed Ipopt behaviour in both coordinate
+   systems (iterations, failures).
+2. **Add `stress`**: load or PV scaling as a fraction of λ\* (bins: nominal
+   < 0.8, stressed 0.8–0.97, near-boundary ≥ 0.97, infeasible > 1).
+3. **Add `conditioning`**: impedance spread (max/min series impedance), minimum
+   line length, count of sub-metre lines.
+4. **Add `infeasible` to `benchmark_class`** for certified-infeasible
+   instances; keep `pathological` for artefacts.
+5. **Add `family` and `variant`** fields: base network id plus the axis and
+   level that produced the instance, so scaling curves can be drawn directly
+   from the index.
+6. **Extend `task`** with `pv_export`, `evening_peak`, `doe_export`,
+   `loss_min`, `unbalance_min`, `tap_opt`, `volt_var`; keep `gen_cost_min`,
+   `export_max`.
+7. **Add `realism`**: share of augmented values by confidence tag
+   (`:standard`/`:heuristic`/`:synthetic`), taken from the manifest.
+8. **Licences**: add `CC-BY-3.0-US` (Texas7k) and a value for the SAPN mix
+   (`CC-BY-SA-4.0` project data with upstream conditions; document that it is
+   not a single grant).
+9. **Results outside tags**: per-solver outcomes go in a separate results
+   index, not in the tags, so the tags stay solver-independent.
+10. Note in the doc that the README's "next step" (tagging all of `output/`)
+    is superseded: PF cases get descriptive tags only, OPF tags apply to
+    `benchmarks/`.
+
+## 9. Work plan
+
+| Phase | Work | Output |
+|---|---|---|
+| 0 | Baseline PF + analysis on the foundations | done (section 1) |
+| 1 | Recipe and scripts: customer loads, ratings, bounds, PV/EV scenarios; MVLVmeshed and SAPN | `scripts/opf_benchmarks/`, `benchmarks/ScalingOPF/` |
+| 2 | Ipopt runs in classic and zone-local per-unit; results table | `benchmarks/ScalingOPF/RESULTS.md` |
+| 3 | λ\* bisection and stress levels | stress instances |
+| 4 | Geometry linecodes for SAPN; conditioning, wire and topology variants | variant instances |
+| 5 | Texas7k and French panels for diversity | extra families |
+| 6 | Tagging v2 implementation; INDEX/COVERAGE regeneration | updated docs and index |
+
+Start with MVLVmeshed because it is small enough to iterate quickly and has the
+most real equipment data; move to SAPN once the recipes are stable.
+
+## Open decisions
+
+- Should the largest instance later go beyond a full zone (28k buses), e.g.
+  two zones stitched (~50k), once whole-network results show whether MUMPS
+  already fails at 28k?

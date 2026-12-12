@@ -1,0 +1,155 @@
+"""
+    solve.jl [--scaling=classic,zonal] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
+
+Solve ScalingOPF cases with plain Ipopt (MUMPS, default options apart from the
+wall-time and iteration caps) in two coordinate systems:
+
+- `classic`: BMOPFTools' default per-unit system, `OpfScaling(:classic)`, 1 MVA.
+- `zonal`: zone-local per-unit, `OpfScaling(; voltage_bases, power_bases)`,
+  with the classic voltage bases and one power base per galvanic zone: the sum
+  of the ratings of the transformers feeding the zone, or 1 MVA for zones not
+  fed by a transformer (the MV zone).
+
+For each case and scaling it writes `benchmarks/ScalingOPF/results/<case>__<scaling>.json`
+with the status, objective, timings, allocations, model size, solution profile,
+operating margins at the optimum, device dispatch totals and, for solved
+classic runs, an independent check: the optimal dispatch pinned into a power
+flow.
+
+A network id stands for all of its cases. Run one Julia process per network to
+keep timings comparable; a small warm-up solve runs first so compilation is not
+counted against the first case.
+"""
+
+include(joinpath(@__DIR__, "common.jl"))
+
+const SOLVED = ("LOCALLY_SOLVED", "OPTIMAL", "ALMOST_LOCALLY_SOLVED")
+
+function parse_args(args)
+    opts = Dict{String,Any}("scaling" => ["classic", "zonal"], "wall" => 3600.0, "max-iter" => 3000,
+                            "verify" => true)
+    cases = String[]
+    recipe = load_recipe()
+    outdir = joinpath(REPO, recipe["output_dir"])
+    for a in args
+        if startswith(a, "--scaling="); opts["scaling"] = split(a[11:end], ",")
+        elseif startswith(a, "--wall="); opts["wall"] = parse(Float64, a[8:end])
+        elseif startswith(a, "--max-iter="); opts["max-iter"] = parse(Int, a[12:end])
+        elseif a == "--no-verify"; opts["verify"] = false
+        elseif isfile(a); push!(cases, abspath(a))
+        elseif isdir(joinpath(outdir, a))
+            append!(cases, sort!(filter(f -> endswith(f, ".json.gz"), readdir(joinpath(outdir, a); join=true))))
+        else error("not a case file or network id: $a")
+        end
+    end
+    opts, cases, outdir
+end
+
+policy_for(net, s) = s == "classic" ? BMOPFTools.OpfScaling(:classic) :
+                     s == "zonal"   ? zonal_scaling(net) : error("unknown scaling $s")
+
+# Sum active power over a device result block (per-phase dicts carrying "pg"/"p").
+function dispatch_total(res, block, prefix)
+    tot = 0.0; n = 0
+    for (id, r) in get(res, block, Dict())
+        startswith(id, prefix) || continue
+        n += 1
+        for (_, ph) in r
+            ph isa AbstractDict || continue
+            for k in ("pg", "p", "ps")
+                haskey(ph, k) && (tot += ph[k]; break)
+            end
+        end
+    end
+    Dict("n" => n, "total_p_w" => tot)
+end
+
+function profile_subset(res)
+    p = get(res, "opt_profile", Dict())
+    Dict(k => get(p, k, nothing) for k in ("n_variables", "n_eq_constraints", "n_ineq_constraints",
+        "degrees_of_freedom", "n_active", "n_weakly_active", "strict_complementarity",
+        "barrier_iterations", "solve_time_s"))
+end
+
+"""Pin the OPF dispatch into a power flow: an independent feasibility check of the optimum."""
+function verify_dispatch(net, res)
+    pinned = deepcopy(net)
+    for (blk, pk, qk) in (("generator", "pg", "qg"), ("ibr", "pg", "qg"))
+        for (id, d) in get(pinned, blk, Dict())
+            r = get(get(res, blk, Dict()), id, nothing); r === nothing && continue
+            phases = string.(d["terminal_map"][1:end-1])
+            p = [get(r[t], pk, get(r[t], "p", 0.0)) for t in phases if haskey(r, t)]
+            q = [get(r[t], qk, get(r[t], "q", 0.0)) for t in phases if haskey(r, t)]
+            length(p) == length(phases) || continue
+            d["p_min"] = p; d["p_max"] = copy(p); d["q_min"] = q; d["q_max"] = copy(q)
+            blk == "ibr" && (d["p_avail"] = sum(p) + 1e-6)
+        end
+    end
+    t = @elapsed pf = BMOPFTools.solve_pf(pinned; optimizer=ipopt())
+    s = operating_summary(pinned, pf)
+    s["status"] = string(pf["termination_status"]); s["wall_s"] = t
+    s
+end
+
+function solve_case(path, scaling, opts, outdir)
+    name = replace(basename(path), ".json.gz" => "")
+    net = read_case(path)
+    rec = Dict{String,Any}("case" => name, "scaling" => scaling, "solver" => "Ipopt (MUMPS)",
+        "ipopt_options" => Dict("max_wall_time" => opts["wall"], "max_iter" => opts["max-iter"]),
+        "buses" => length(net["bus"]), "started_at" => string(now()),
+        "bmopftools_version" => string(pkgversion(BMOPFTools)), "julia" => string(VERSION),
+        "threads" => Threads.nthreads())
+    try
+        tp = @elapsed policy = policy_for(net, scaling)
+        rec["policy_setup_s"] = tp
+        st = @timed BMOPFTools.solve_opf(net; optimizer=ipopt(; max_iter=opts["max-iter"], wall=opts["wall"]),
+                                         scaling_policy=policy)
+        res = st.value
+        rec["status"] = string(res["termination_status"])
+        rec["objective"] = get(res, "objective", nothing)
+        rec["wall_s"] = st.time; rec["gc_s"] = st.gctime; rec["allocated_GB"] = st.bytes / 2^30
+        rec["solver_time_s"] = get(res, "solve_time", nothing)
+        rec["profile"] = profile_subset(res)
+        if rec["status"] in SOLVED
+            rec["at_optimum"] = operating_summary(net, res)
+            rec["dispatch"] = Dict("pv" => dispatch_total(res, "ibr", "pv_"),
+                                   "ev" => dispatch_total(res, "generator", "ev_"),
+                                   "source" => dispatch_total(res, "voltage_source", ""))
+            if opts["verify"] && scaling == "classic"
+                rec["verify_pinned_pf"] = verify_dispatch(net, res)
+            end
+        end
+    catch err
+        rec["status"] = "ERROR"
+        rec["error"] = sprint(showerror, err)[1:min(end, 2000)]
+    end
+    rec["Sys.maxrss_GB"] = Sys.maxrss() / 2^30
+    write_json(joinpath(outdir, "results", "$(name)__$(scaling).json"), rec)
+    @printf("%-40s %-8s %-22s obj=%-12s iters=%-5s wall=%7.1f s\n", name, scaling, rec["status"],
+            string(something(rec["objective"] === nothing ? nothing : round(rec["objective"], sigdigits=7), "-")),
+            string(get(get(rec, "profile", Dict()), "barrier_iterations", "-")), get(rec, "wall_s", NaN))
+    flush(stdout)
+    rec
+end
+
+function warmup()
+    net = BMOPFTools.parse_bmopf(joinpath(pkgdir(BMOPFTools), "test", "data", "profiler_systems", "eu_tn_four_wire.json"))
+    for s in ("classic", "zonal")
+        try
+            BMOPFTools.solve_opf(net; optimizer=ipopt(), scaling_policy=policy_for(net, s))
+        catch err
+            @warn "warm-up ($s) failed" err
+        end
+    end
+end
+
+function main(args)
+    opts, cases, outdir = parse_args(args)
+    isempty(cases) && error("no cases given")
+    warmup()
+    for c in cases, s in opts["scaling"]
+        solve_case(c, s, opts, outdir)
+    end
+end
+
+main(ARGS)
