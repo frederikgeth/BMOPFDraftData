@@ -1,0 +1,152 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "evening_peak",
+        "ev_share": 0.3,
+        "id": "evening_vuf_ev30",
+        "ev_max_w": 7200,
+        "seed_as": "evening_peak_ev30",
+        "load_factor": [
+            1,
+            1
+        ],
+        "vuf_max": 0.02
+    },
+    "generated_at": "2026-12-12T22:45:40.309",
+    "counts": {
+        "line": 11174,
+        "ibr": 0,
+        "load": 9429,
+        "generator": 2823,
+        "bus": 10907
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_hackham__evening_vuf_ev30",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_hackham",
+    "log": {
+        "lines": 11174,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 7.522516531481313e6,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 215,
+            "worst": [
+            ],
+            "total_p_w": 7.522516531481313e6,
+            "cap": 0.9
+        },
+        "buses": 10907,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.7506772533160443,
+            "vpn_max_V": 246.9157603502305,
+            "n_customer_phases": 9911,
+            "max_line_loading": 0.5881813540071168,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 222.96419917400192,
+            "violation": null,
+            "wall_s": 10.648144083
+        },
+        "thermal": {
+            "unrated_by_pattern": 2,
+            "unrated_other": {
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "load_factor": {
+            "range": [
+                1,
+                1
+            ],
+            "total_p_w": 7.522516531481313e6
+        },
+        "loads_in": 9429,
+        "customers": {
+            "single_phase": 9188,
+            "three_phase_unbalanced": 241,
+            "mode": "disaggregate_balanced",
+            "total_p_w": 7.522516531481313e6,
+            "rule": "balanced load -> one single-phase customer on a seeded phase (total P kept); above single_phase_max_w -> three-phase with seeded unbalanced shares; Q from a seeded lagging power factor"
+        },
+        "source": "output/SAPN/hackham.bmopf.json",
+        "augmentation": {
+            "created_at": "2026-12-12T22:45:28.922",
+            "entries_by_rule": {
+                "bus.v_min [solver_regularisation, heuristic]": 10907,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 9756,
+                "bus.vuf_max [instantaneous_voltage_unbalance_ratio, heuristic]": 10906,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 10906,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 10906,
+                "bus.v_max [solver_regularisation, heuristic]": 10907,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 9756,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "ev": {
+            "count": 2823,
+            "share": 0.3,
+            "max_w": 7200,
+            "rule": "seeded Bernoulli(ev_share) per single-phase customer; flexible charger as a generator with P in [-ev_max_w, 0], unity power factor; cost = ev_value * U(1±spread) (positive cost on negative P = value of charging)"
+        }
+    }
+}

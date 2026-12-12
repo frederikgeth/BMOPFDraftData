@@ -1,0 +1,35 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 3600
+    },
+    "objective": -10205.464643660474,
+    "threads": 1,
+    "status": "TIME_LIMIT",
+    "buses": 28116,
+    "solver": "Ipopt (MUMPS)",
+    "wall_s": 3631.531894625,
+    "started_at": "2026-12-13T04:13:11.302",
+    "scaling": "zonal",
+    "policy_setup_s": 17.301182209,
+    "case": "sapn_campbelltown__pv_stack_p100",
+    "solver_time_s": 3606.2666289806366,
+    "allocated_GB": 25.00206135213375,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": null,
+        "n_active": 9599,
+        "n_ineq_constraints": 1037724,
+        "degrees_of_freedom": 47616,
+        "solve_time_s": 3606.2666289806366,
+        "barrier_iterations": 739,
+        "n_weakly_active": 0,
+        "n_eq_constraints": 597774,
+        "objective_scale": null,
+        "n_variables": 645390,
+        "strict_complementarity": true
+    },
+    "Sys.maxrss_GB": 12.455963134765625,
+    "gc_s": 11.373407918
+}

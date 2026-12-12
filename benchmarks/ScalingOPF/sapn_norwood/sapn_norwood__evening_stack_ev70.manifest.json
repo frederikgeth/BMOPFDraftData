@@ -1,0 +1,251 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "evening_peak",
+        "ev_share": 0.7,
+        "id": "evening_stack_ev70",
+        "ev_max_w": 7200,
+        "seed_as": "evening_peak_ev70",
+        "load_factor": [
+            1,
+            1
+        ],
+        "vuf_max": 0.02,
+        "free_taps": [
+            0.9,
+            1.1
+        ]
+    },
+    "generated_at": "2026-12-13T01:41:36.807",
+    "counts": {
+        "line": 25679,
+        "ibr": 0,
+        "load": 11393,
+        "generator": 7978,
+        "bus": 25456
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_norwood__evening_stack_ev70",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_norwood",
+    "log": {
+        "lines": 25679,
+        "free_taps": {
+            "range": [
+                0.9,
+                1.1
+            ],
+            "transformers": 288
+        },
+        "calibration": {
+            "demand_factor": 0.47829690000000014,
+            "steps": [
+                {
+                    "violation": "power flow LOCALLY_INFEASIBLE",
+                    "factor": 1
+                },
+                {
+                    "violation": "line loading 1.739",
+                    "factor": 0.9
+                },
+                {
+                    "violation": "line loading 1.549",
+                    "factor": 0.81
+                },
+                {
+                    "violation": "line loading 1.383",
+                    "factor": 0.7290000000000001
+                },
+                {
+                    "violation": "line loading 1.235",
+                    "factor": 0.6561000000000001
+                },
+                {
+                    "violation": "line loading 1.104",
+                    "factor": 0.5904900000000002
+                },
+                {
+                    "violation": "line loading 0.988",
+                    "factor": 0.5314410000000002
+                }
+            ],
+            "total_p_w": 1.1354853837133434e7,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 19,
+            "lv_zones": 288,
+            "worst": [
+                {
+                    "rating_va": 315000,
+                    "factor": 0.2684020627724573,
+                    "demand_va": 1.0562511966994167e6,
+                    "zone_bus": "sapn:norwood:bus:32047b272fe76ee40b7a"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.48910938153759254,
+                    "demand_va": 579624.948327045,
+                    "zone_bus": "sapn:norwood:bus:9b984950558b8fa10716"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.6219013776141117,
+                    "demand_va": 455860.06110427214,
+                    "zone_bus": "sapn:norwood:bus:662812414ef9e0d394fe"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.6261117564440295,
+                    "demand_va": 452794.56436040124,
+                    "zone_bus": "sapn:norwood:bus:11ea78256f37889ec66a"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.6438032629285244,
+                    "demand_va": 440351.9154445081,
+                    "zone_bus": "sapn:norwood:bus:44a4cb28d083de1e8d8c"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.6901920725538844,
+                    "demand_va": 410755.22492018586,
+                    "zone_bus": "sapn:norwood:bus:3d15449f0028023ad55c"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.7099057442456466,
+                    "demand_va": 399348.7900302175,
+                    "zone_bus": "sapn:norwood:bus:c58c22d319812e7d185c"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.7341160094303874,
+                    "demand_va": 386178.7460812526,
+                    "zone_bus": "sapn:norwood:bus:946d278d196d0fc9eac7"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.7582210398757243,
+                    "demand_va": 373901.52091594145,
+                    "zone_bus": "sapn:norwood:bus:38c51f2a092acaed7eba"
+                },
+                {
+                    "rating_va": 315000,
+                    "factor": 0.7840525004722098,
+                    "demand_va": 361582.9294967582,
+                    "zone_bus": "sapn:norwood:bus:1c4345cd90b634bbddd5"
+                }
+            ],
+            "total_p_w": 2.3740178615276184e7,
+            "cap": 0.9
+        },
+        "buses": 25456,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.5290465207445232,
+            "vpn_max_V": 245.67936880435437,
+            "n_customer_phases": 11507,
+            "max_line_loading": 0.8848317455775059,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 229.27312437137826,
+            "violation": null,
+            "wall_s": 16.512210666
+        },
+        "thermal": {
+            "unrated_by_pattern": 2,
+            "unrated_other": {
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "load_factor": {
+            "range": [
+                1,
+                1
+            ],
+            "total_p_w": 2.6106066777111884e7
+        },
+        "loads_in": 11393,
+        "customers": {
+            "single_phase": 11336,
+            "three_phase_unbalanced": 57,
+            "mode": "disaggregate_balanced",
+            "total_p_w": 2.6106066777111884e7,
+            "rule": "balanced load -> one single-phase customer on a seeded phase (total P kept); above single_phase_max_w -> three-phase with seeded unbalanced shares; Q from a seeded lagging power factor"
+        },
+        "source": "output/SAPN/norwood.bmopf.json",
+        "augmentation": {
+            "created_at": "2026-12-13T01:38:50.344",
+            "entries_by_rule": {
+                "bus.v_min [solver_regularisation, heuristic]": 25456,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 22940,
+                "bus.vuf_max [instantaneous_voltage_unbalance_ratio, heuristic]": 25455,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 25455,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 25455,
+                "bus.v_max [solver_regularisation, heuristic]": 25456,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 22940,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "ev": {
+            "count": 7978,
+            "share": 0.7,
+            "max_w": 7200,
+            "rule": "seeded Bernoulli(ev_share) per single-phase customer; flexible charger as a generator with P in [-ev_max_w, 0], unity power factor; cost = ev_value * U(1±spread) (positive cost on negative P = value of charging)"
+        }
+    }
+}

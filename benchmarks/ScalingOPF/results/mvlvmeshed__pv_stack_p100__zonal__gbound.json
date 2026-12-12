@@ -1,0 +1,47 @@
+{
+    "ipopt_options": {
+        "tol": 1.0e-10,
+        "bound_relax_factor": 0,
+        "max_wall_time": 1800,
+        "constr_viol_tol": 1.0e-10,
+        "acceptable_iter": 0
+    },
+    "method": "estimate",
+    "min_reduced_eigenvalue": null,
+    "max_candidate_violation": null,
+    "bound_s": 33.110221458,
+    "status": "indeterminate",
+    "buses": 3410,
+    "lower_bound": null,
+    "tight_solve": {
+        "iterations": 178,
+        "status": "LOCALLY_INFEASIBLE",
+        "objective": -974.2959339100503,
+        "wall_s": 59.948917709
+    },
+    "started_at": "2026-12-13T02:27:05.570",
+    "scaling": "zonal",
+    "case": "mvlvmeshed__pv_stack_p100",
+    "candidate_gap": null,
+    "rigor": "estimate",
+    "findings": [
+        "I.GLOBAL.CANDIDATE_NOT_CONVERGED",
+        "W.GLOBAL.UNBOXED_COORDINATE"
+    ],
+    "finding_messages": [
+        "W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point.",
+        "I.GLOBAL.CANDIDATE_NOT_CONVERGED: The solver status is LOCALLY_INFEASIBLE. The method does not need a converged candidate (weak duality holds for any sign-valid multipliers), but the multipliers of an unconverged point usually give a loose result."
+    ],
+    "bmopftools_version": "0.1.0",
+    "Sys.maxrss_GB": 15.549774169921875,
+    "diagnostics": {
+        "rank": 53506,
+        "nullity": 10700,
+        "equality_rows": 53506,
+        "eliminated_slacks": 0,
+        "n_variables": 64206
+    },
+    "terms": {
+    },
+    "candidate_objective": -974.2959339100481
+}
