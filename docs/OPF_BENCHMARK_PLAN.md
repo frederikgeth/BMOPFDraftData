@@ -400,9 +400,9 @@ Most variants are easy. Out of the 10 variants on each of 6 networks:
 
 | Variant family | Outcome |
 |---|---|
-| 100 % PV, 70 % EV, VUF ≤ 2 %, free taps, volt-var / volt-watt (p60 and p100), evening stack | all solve, 31–306 iterations; the largest (Campbelltown `pv_export_p100`, 306 iterations, 39 min) is the slowest |
+| 100 % PV, 70 % EV, VUF ≤ 2 %, free taps, volt-var / volt-watt (p60 and p100), evening stack | all solve, 31–407 iterations; the largest (Campbelltown `pv_export_p100`, 306 iterations, 39 min) is the slowest. MVLV `pv_voltvar_p100` takes the most iterations (407, 5 min) |
 | `pv_stack_p100` (100 % PV + VUF ≤ 2 % + free taps) | **fails** on Golden Grove (TIME_LIMIT, 1206 iterations) and Campbelltown (TIME_LIMIT, 739); solves on the four smaller networks |
-| `pv_meshed_p60` (normally-open ties closed) | **fails** on Campbelltown with `zonal` (restoration failed, 89 iterations); solves with `zonalmax` (442 iterations, 31 min); MVLVmeshed solves in both (118 / 65 iterations) |
+| `pv_meshed_p60` (normally-open ties closed) | **fails** on Campbelltown with `zonal` (restoration failed, 89 iterations); solves with `zonalmax` (442 iterations, 31 min); MVLVmeshed solves in both (113 / 70 iterations) |
 
 **Why `pv_stack_p100` fails.** The pairs on their own are fine on Golden Grove:
 
@@ -454,10 +454,10 @@ where the zone power-base rule decides success.
   neutral is bonded to the star point in the benchmark build (with an extra
   5 Ω earth in parallel with the 0.3 Ω). Volt-var then solves in 59
   iterations. All MVLV cases were rebuilt, and the evening calibration changed
-  from 0.59 to 0.729. #5 makes the same bond in `scripts/generate_output.jl`
+  from 0.59 to 0.729. #5 then moved the bond into `scripts/generate_output.jl`
   for every CSIRO-derived case (`output/LV`, `output/combined`,
-  `output/MVLVmeshed`), so on the repaired source the benchmark-side bond is a
-  no-op.
+  `output/MVLVmeshed`), and the benchmark-side option was dropped from the
+  recipe.
 - **The 247 V MVLV tie.** Closing all 34 MVLV ties makes the benchmark's base
   power flow infeasible: tie `switch_4072` has 246 V across it. Its two ends
   are at the same magnitude but 60° apart. Tx3170, which feeds `LV1_14bus`, is
@@ -465,15 +465,32 @@ where the zone power-base rule decides success.
   deck, so it is Dyn1 among Dyn11 units. Closed, the tie carries about 9.5 kA
   per phase, effectively a phase-to-phase fault. #5 sets Tx3170 to Dyn11 at
   conversion: the tie then shows 6 V, and with all ties closed it carries
-  about 80 A. The cases committed here predate that repair.
+  about 80 A.
 - **Tie-closing rule.** Closing Campbelltown's ties also forms loops of
   zero-impedance switches (`E.INT.IDEAL_LOOP`). Rule used: close a tie only if
   the base power flow shows less than 5 % of nominal voltage across it, and
   skip any tie whose ends are already joined by closed switches. On MVLVmeshed
-  this closes 28 of 34. `switch_4072` is kept open because of the Tx3170
-  defect, and five more because they show 12–16 V, just above the 11.5 V
-  threshold. On the repaired source `switch_4072` would close as well (29 of
-  34).
+  this closes 29 of 34. The five kept open show 12.0–16.2 V, just above the
+  11.5 V threshold. Before the Tx3170 repair `switch_4072` was a sixth
+  (28 of 34).
+
+### Rebuild from the repaired source
+
+All 13 MVLVmeshed cases were rebuilt from `output/MVLVmeshed` after #5, with
+`bond_lv_neutral_g` removed, and re-solved with the same BMOPFTools
+(`b37658f84`). Every run still solves. Compared with the earlier build:
+
+| Case | Objective change | Iterations (before → after) |
+|---|---|---|
+| other PV / evening cases (13 runs) | ≤ 0.008 % | within ±6, except classic `pv_export_p30` 197 → 111 and `pv_stack_p100` 68 → 80 |
+| `pv_meshed_p60` zonal / zonalmax | +0.024 % (29 ties closed instead of 28) | 118 → 113 / 65 → 70 |
+| `pv_voltvar_p60` | −0.008 % | 59 → 59 |
+| `pv_voltvar_p100` | −0.26 % | 284 → 407 (154 s → 316 s) |
+
+The radial changes come from the bond's extra 5 Ω earth being gone (the
+Tx3170 rotation alone does not change a radial optimum). The larger volt-var
+p100 change is probably a different local optimum of the nonconvex droop problem (not checked); that
+case was already the slowest MVLV case and is sensitive to small changes.
 
 ### Global-optimality bound (`bound_opf_global_optimum`, `:estimate`)
 
@@ -495,10 +512,15 @@ a property of the cases:
   upper bound from the voltage limits, or letting the box inference propagate
   it, would remove this refusal.
 - **Volt-var cases.** Inapplicable (nonlinear droop rows).
-- **MVLV `pv_stack_p100`.** The tight re-solve itself (tol 10⁻¹⁰,
-  `bound_relax_factor = 0`, `acceptable_iter = 0`) reports LOCALLY_INFEASIBLE.
-  Each option on its own solves to the same objective, so this is fragility at
-  tight tolerances, not infeasibility.
+- **MVLV `pv_stack_p100`.** In the earlier build the tight re-solve itself
+  (tol 10⁻¹⁰, `bound_relax_factor = 0`, `acceptable_iter = 0`) reported
+  LOCALLY_INFEASIBLE: fragility at tight tolerances, not infeasibility. After
+  the rebuild from the repaired source it solves (97 iterations) and the bound
+  then refuses on `umag` like the other PV cases.
+- **Bound run time.** On the rebuilt MVLV `pv_meshed_p60` the bound step took
+  14,334 s before refusing, against 499 s on the earlier build. Ipopt's wall
+  limit does not cover this step. The refusal is the same; why it took so much
+  longer was not investigated.
 
 So the global question ("are these local optima global?") stays open for every
 case. That is itself a result for the bound's roadmap.

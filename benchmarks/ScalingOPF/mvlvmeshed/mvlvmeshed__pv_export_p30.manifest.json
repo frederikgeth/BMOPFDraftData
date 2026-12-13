@@ -22,7 +22,7 @@
             10000
         ]
     },
-    "generated_at": "2026-12-12T23:34:27.558",
+    "generated_at": "2026-12-13T07:25:23.887",
     "counts": {
         "line": 3382,
         "ibr": 388,
@@ -93,19 +93,14 @@
         },
         "buses": 3410,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.25598633628771644,
-            "vpn_max_V": 249.8102554532431,
+            "max_transformer_loading": 0.25598678745364656,
+            "vpn_max_V": 249.8106378106624,
             "n_customer_phases": 1255,
-            "max_line_loading": 0.3980531016208617,
+            "max_line_loading": 0.39805363208347927,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 231.95271485882375,
+            "vpn_min_V": 231.95143628567257,
             "violation": null,
-            "wall_s": 11.949516084
-        },
-        "bond_lv_neutral": {
-            "earth_conductance_S": 0.2,
-            "rule": "star terminal moved from the perfectly grounded n_ref to the LV neutral n; n earthed at the transformer",
-            "transformers": 33
+            "wall_s": 14.3232385
         },
         "thermal": {
             "unrated_by_pattern": 285,
@@ -208,7 +203,7 @@
         },
         "source": "output/MVLVmeshed/original/MVLVmeshed.json",
         "augmentation": {
-            "created_at": "2026-12-12T23:34:14.908",
+            "created_at": "2026-12-13T07:25:08.738",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 388,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 388,
@@ -217,9 +212,8 @@
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 388,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 388,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 3082,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 3376,
-                "bus.vpp_min/vpp_max [pair_voltage_reference_unknown, heuristic]": 33,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 3376,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 3409,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 3409,
                 "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_max [solver_regularisation, heuristic]": 3410
             },

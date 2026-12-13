@@ -6,23 +6,23 @@ Plain Ipopt (MUMPS), default options apart from the caps in each result file. `c
 
 | Case | Buses | Scaling | Status | Objective (/h) | Variables | DOF | Active | Strict comp. | Iter. | Solver s | Wall s | Alloc GB | Binding | Demand × | Verified |
 |---|--:|---|---|--:|--:|--:|--:|:-:|--:|--:|--:|--:|---|--:|:-:|
-| `mvlvmeshed__evening_peak_ev30` | 3410 | classic | LOCALLY_SOLVED | 293.837 | 57386 | 388 | 416 | ✓ | 66 | 20.6 | 23.8 | 2.7 | V min, line I | 0.729 | ✓ |
-| `mvlvmeshed__evening_peak_ev30` | 3410 | zonal | LOCALLY_SOLVED | 293.837 | 57386 | 388 | 415 | ✓ | 31 | 8.2 | 10.3 | 2.6 | V min, line I | 0.729 | – |
-| `mvlvmeshed__evening_peak_ev70` | 3410 | zonal | LOCALLY_SOLVED | 205.727 | 58410 | 900 | 872 | ✓ | 34 | 8.1 | 10.2 | 2.7 | V min, line I, xfmr S | 0.729 | – |
-| `mvlvmeshed__evening_stack_ev70` | 3410 | zonal | LOCALLY_SOLVED | 190.664 | 58476 | 933 | 905 | ✓ | 61 | 14.6 | 17.2 | 2.8 | line I, xfmr S | 0.729 | – |
-| `mvlvmeshed__evening_vuf_ev30` | 3410 | zonal | LOCALLY_SOLVED | 293.837 | 57386 | 388 | 415 | ✓ | 32 | 8.5 | 10.6 | 2.8 | V min, line I | 0.729 | – |
-| `mvlvmeshed__pv_export_p100` | 3410 | zonal | LOCALLY_SOLVED | -755.279 | 64140 | 2510 | 2258 | ✓ | 68 | 16.7 | 19.2 | 2.8 | V max, line I | 1.0 | – |
-| `mvlvmeshed__pv_export_p30` | 3410 | classic | LOCALLY_SOLVED | -231.086 | 58938 | 776 | 731 | ✓ | 197 | 118.6 | 121.3 | 2.7 | V max | 1.0 | ✓ |
-| `mvlvmeshed__pv_export_p30` | 3410 | zonal | LOCALLY_SOLVED | -231.086 | 58938 | 776 | 730 | ✓ | 64 | 15.4 | 17.6 | 2.6 | V max | 1.0 | – |
-| `mvlvmeshed__pv_export_p60` | 3410 | classic | LOCALLY_SOLVED | -555.814 | 61218 | 1536 | 1490 | ✓ | 77 | 19.8 | 22.0 | 2.7 | V max, line I | 1.0 | ✓ |
-| `mvlvmeshed__pv_export_p60` | 3410 | zonal | LOCALLY_SOLVED | -555.814 | 61218 | 1536 | 1488 | ✓ | 64 | 15.0 | 17.2 | 2.7 | V max, line I | 1.0 | – |
-| `mvlvmeshed__pv_meshed_p60` | 3410 | zonal | LOCALLY_SOLVED | -565.741 | 61218 | 1536 | 1498 | ✓ | 118 | 62.3 | 64.8 | 2.7 | V max, line I | 1.0 | – |
-| `mvlvmeshed__pv_meshed_p60` | 3410 | zonalmax | LOCALLY_SOLVED | -565.738 | 61218 | 1536 | 1497 | ✓ | 65 | 17.6 | 20.1 | 2.8 | V max, line I | 1.0 | – |
-| `mvlvmeshed__pv_stack_p100` | 3410 | zonal | LOCALLY_SOLVED | -977.93 | 64206 | 2543 | 1700 | ✓ | 68 | 17.2 | 19.4 | 2.9 | V max, line I, xfmr S | 1.0 | – |
-| `mvlvmeshed__pv_taps_p60` | 3410 | zonal | LOCALLY_SOLVED | -728.427 | 61284 | 1569 | 989 | ✓ | 54 | 12.4 | 14.5 | 2.7 | V max, line I | 1.0 | – |
-| `mvlvmeshed__pv_voltvar_p100` | 3410 | zonal | LOCALLY_SOLVED | -283.63 | 64140 | 1255 | 1324 | ✓ | 284 | 151.7 | 154.4 | 3.0 | line I | 1.0 | – |
-| `mvlvmeshed__pv_voltvar_p60` | 3410 | zonal | LOCALLY_SOLVED | -494.377 | 61218 | 768 | 772 | ✓ | 59 | 15.6 | 19.0 | 3.0 | line I | 1.0 | – |
-| `mvlvmeshed__pv_vuf_p60` | 3410 | zonal | LOCALLY_SOLVED | -555.814 | 61218 | 1536 | 1488 | ✓ | 65 | 15.5 | 17.7 | 2.8 | V max, line I | 1.0 | – |
+| `mvlvmeshed__evening_peak_ev30` | 3410 | classic | LOCALLY_SOLVED | 293.839 | 57254 | 388 | 416 | ✓ | 60 | 24.7 | 29.3 | 2.7 | V min, line I | 0.729 | ✓ |
+| `mvlvmeshed__evening_peak_ev30` | 3410 | zonal | LOCALLY_SOLVED | 293.839 | 57254 | 388 | 415 | ✓ | 31 | 10.6 | 13.8 | 2.6 | V min, line I | 0.729 | – |
+| `mvlvmeshed__evening_peak_ev70` | 3410 | zonal | LOCALLY_SOLVED | 205.736 | 58278 | 900 | 871 | ✓ | 34 | 9.0 | 11.1 | 2.7 | V min, line I, xfmr S | 0.729 | – |
+| `mvlvmeshed__evening_stack_ev70` | 3410 | zonal | LOCALLY_SOLVED | 190.679 | 58344 | 933 | 905 | ✓ | 61 | 15.3 | 18.4 | 2.8 | line I, xfmr S | 0.729 | – |
+| `mvlvmeshed__evening_vuf_ev30` | 3410 | zonal | LOCALLY_SOLVED | 293.839 | 57254 | 388 | 415 | ✓ | 32 | 9.5 | 11.7 | 2.8 | V min, line I | 0.729 | – |
+| `mvlvmeshed__pv_export_p100` | 3410 | zonal | LOCALLY_SOLVED | -755.286 | 64008 | 2510 | 2259 | ✓ | 70 | 17.3 | 20.3 | 2.8 | V max, line I | 1.0 | – |
+| `mvlvmeshed__pv_export_p30` | 3410 | classic | LOCALLY_SOLVED | -231.087 | 58806 | 776 | 731 | ✓ | 111 | 53.5 | 57.0 | 2.8 | V max | 1.0 | ✓ |
+| `mvlvmeshed__pv_export_p30` | 3410 | zonal | LOCALLY_SOLVED | -231.087 | 58806 | 776 | 730 | ✓ | 65 | 16.8 | 19.1 | 2.7 | V max | 1.0 | – |
+| `mvlvmeshed__pv_export_p60` | 3410 | classic | LOCALLY_SOLVED | -555.821 | 61086 | 1536 | 1490 | ✓ | 73 | 21.2 | 23.3 | 2.7 | V max, line I | 1.0 | ✓ |
+| `mvlvmeshed__pv_export_p60` | 3410 | zonal | LOCALLY_SOLVED | -555.821 | 61086 | 1536 | 1488 | ✓ | 64 | 15.8 | 18.0 | 2.7 | V max, line I | 1.0 | – |
+| `mvlvmeshed__pv_meshed_p60` | 3410 | zonal | LOCALLY_SOLVED | -565.606 | 61086 | 1536 | 1497 | ✓ | 113 | 57.3 | 59.9 | 2.7 | V max, line I | 1.0 | – |
+| `mvlvmeshed__pv_meshed_p60` | 3410 | zonalmax | LOCALLY_SOLVED | -565.603 | 61086 | 1536 | 1495 | ✓ | 70 | 19.7 | 22.2 | 2.8 | V max, line I | 1.0 | – |
+| `mvlvmeshed__pv_stack_p100` | 3410 | zonal | LOCALLY_SOLVED | -977.929 | 64074 | 2543 | 1716 | ✓ | 80 | 24.5 | 26.9 | 2.9 | V max, line I, xfmr S | 1.0 | – |
+| `mvlvmeshed__pv_taps_p60` | 3410 | zonal | LOCALLY_SOLVED | -728.427 | 61152 | 1569 | 990 | ✓ | 56 | 14.4 | 16.9 | 2.7 | V max, line I | 1.0 | – |
+| `mvlvmeshed__pv_voltvar_p100` | 3410 | zonal | LOCALLY_SOLVED | -284.356 | 64008 | 1255 | 1328 | ✓ | 407 | 313.7 | 316.1 | 3.0 | line I | 1.0 | – |
+| `mvlvmeshed__pv_voltvar_p60` | 3410 | zonal | LOCALLY_SOLVED | -494.416 | 61086 | 768 | 772 | ✓ | 59 | 16.8 | 19.8 | 2.9 | line I | 1.0 | – |
+| `mvlvmeshed__pv_vuf_p60` | 3410 | zonal | LOCALLY_SOLVED | -555.821 | 61086 | 1536 | 1488 | ✓ | 64 | 16.3 | 18.7 | 2.8 | V max, line I | 1.0 | – |
 | `sapn_harrow__evening_peak_ev30` | 9373 | classic | LOCALLY_SOLVED | 1494.735 | 171846 | 2399 | 2366 | ✓ | 57 | 42.5 | 49.8 | 7.5 | V min, line I, xfmr S | 0.9 | ✓ |
 | `sapn_harrow__evening_peak_ev30` | 9373 | zonal | LOCALLY_SOLVED | 1494.736 | 171846 | 2399 | 2370 | ✓ | 55 | 42.8 | 48.7 | 7.4 | V min, line I, xfmr S | 0.9 | – |
 | `sapn_harrow__evening_peak_ev70` | 9373 | zonal | LOCALLY_SOLVED | 1283.809 | 178344 | 5648 | 5467 | ✓ | 53 | 42.4 | 49.2 | 7.8 | V min, line I, xfmr S | 0.9 | – |
@@ -105,10 +105,10 @@ BMOPFTools' experimental `bound_opf_global_optimum` (`method = :estimate`, issue
 
 | Case | Scaling | Tight solve | Iter. | Bound status | Lower bound | Gap | Rel. gap | λmin | Bound s | Findings |
 |---|---|---|--:|---|--:|--:|--:|--:|--:|---|
-| `mvlvmeshed__evening_peak_ev30` | zonal | LOCALLY_SOLVED | 43 | indeterminate | – | – | – | – | 70 | W.GLOBAL.BASIS_UNVERIFIED: No lower bound: the proposed basic columns are numerically dependent. |
-| `mvlvmeshed__evening_stack_ev70` | zonal | LOCALLY_SOLVED | 68 | indeterminate | – | – | – | – | 32 | W.GLOBAL.BASIS_UNVERIFIED: No lower bound: the proposed basic columns are numerically dependent. |
-| `mvlvmeshed__pv_export_p60` | zonal | LOCALLY_SOLVED | 69 | indeterminate | – | – | – | – | 77 | W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point. |
-| `mvlvmeshed__pv_meshed_p60` | zonal | LOCALLY_SOLVED | 126 | indeterminate | – | – | – | – | 499 | W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point. |
-| `mvlvmeshed__pv_stack_p100` | zonal | LOCALLY_INFEASIBLE | 178 | indeterminate | – | – | – | – | 33 | W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point.; I.GLOBAL.CANDIDATE_NOT_CONVERGED: The solver status is LOCALLY_INFEASIBLE. The method does not need a converged candidate (weak duality holds for any sign-valid multipliers), but the multipliers of an unconverged point usually give a loose result. |
-| `mvlvmeshed__pv_taps_p60` | zonal | LOCALLY_SOLVED | 62 | indeterminate | – | – | – | – | 38 | W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point. |
+| `mvlvmeshed__evening_peak_ev30` | zonal | LOCALLY_SOLVED | 37 | indeterminate | – | – | – | – | 63 | W.GLOBAL.BASIS_UNVERIFIED: No lower bound: the proposed basic columns are numerically dependent. |
+| `mvlvmeshed__evening_stack_ev70` | zonal | LOCALLY_SOLVED | 79 | indeterminate | – | – | – | – | 39 | W.GLOBAL.BASIS_UNVERIFIED: No lower bound: the proposed basic columns are numerically dependent. |
+| `mvlvmeshed__pv_export_p60` | zonal | LOCALLY_SOLVED | 69 | indeterminate | – | – | – | – | 88 | W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point. |
+| `mvlvmeshed__pv_meshed_p60` | zonal | LOCALLY_SOLVED | 110 | indeterminate | – | – | – | – | 14334 | W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point. |
+| `mvlvmeshed__pv_stack_p100` | zonal | LOCALLY_SOLVED | 97 | indeterminate | – | – | – | – | 40 | W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point. |
+| `mvlvmeshed__pv_taps_p60` | zonal | LOCALLY_SOLVED | 84 | indeterminate | – | – | – | – | 33 | W.GLOBAL.UNBOXED_COORDINATE: No lower bound: a nonbasic coordinate has no finite bound valid for every feasible point. |
 | `sapn_harrow__evening_peak_ev30` | zonal | LOCALLY_SOLVED | 61 | indeterminate | – | – | – | – | 319 | W.GLOBAL.BASIS_UNVERIFIED: No lower bound: the estimated dense workspace (58.3 GiB) exceeds max_workspace_bytes (8.0 GiB). |
