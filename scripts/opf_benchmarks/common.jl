@@ -406,20 +406,33 @@ function operating_summary(net, res)
          "max_transformer_loading" => xload, "max_line_loading" => lload)
 end
 
-"""Classic per-unit voltage bases and zone power bases seeded from transformer ratings.
+"""Classic per-unit voltage bases and one power base per galvanic zone.
 
 `rule=:sum` (default) gives a zone the summed rating of the transformers feeding it;
 `rule=:max` the largest single rating, which stays local in meshed LV zones fed by many
-transformers."""
+transformers. Zones not fed by a transformer (the MV zone) get 1 MVA under both.
+
+`rule=:amp` sets the zone's current base to the largest conductor ampacity (`i_max`) of
+its lines, i.e. power base = voltage base × largest `i_max`, in every zone including MV.
+Line currents are then at most 1 per unit, and the base does not grow when ties merge
+zones. Zones without a rated line get 1 MVA."""
 function zonal_scaling(net; rule::Symbol=:sum)
     ctx = BMOPFTools.build_opf_model(net; scaling_policy=BMOPFTools.OpfScaling(:classic))
     vb = Dict(String(k) => Float64(v) for (k, v) in BMOPFTools.opf_bases(ctx).v_base)
     zone = galvanic_zones(net)
     zbase = Dict{String,Float64}()
-    combine = rule === :sum ? (+) : rule === :max ? max : error("zonal rule must be :sum or :max")
-    for (_, t) in transformers(net)
-        z = zone[t["bus_to"]]
-        zbase[z] = combine(get(zbase, z, 0.0), Float64(get(t, "s_rating", 0.0)))
+    if rule === :amp
+        for (_, l) in net["line"]
+            imax = get(net["linecode"][l["linecode"]], "i_max", nothing); imax === nothing && continue
+            z = zone[l["bus_from"]]
+            zbase[z] = max(get(zbase, z, 0.0), vb[l["bus_from"]] * maximum(Float64.(imax)))
+        end
+    else
+        combine = rule === :sum ? (+) : rule === :max ? max : error("zonal rule must be :sum, :max or :amp")
+        for (_, t) in transformers(net)
+            z = zone[t["bus_to"]]
+            zbase[z] = combine(get(zbase, z, 0.0), Float64(get(t, "s_rating", 0.0)))
+        end
     end
     pb = Dict(b => (s = get(zbase, zone[b], 0.0); s > 0 ? s : 1e6) for b in keys(vb))
     BMOPFTools.OpfScaling(name=:transformer_zone, voltage_bases=vb, power_bases=pb)

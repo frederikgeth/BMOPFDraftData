@@ -10,9 +10,9 @@ then solves them with plain Ipopt. The design and its reasoning are in
 | [`recipe.toml`](recipe.toml) | Every parameter that shapes a case: networks, prices, voltage limits, thermal tables, customer model, scenarios, seed salt. |
 | [`common.jl`](common.jl) | Shared preparation, scenario, check and scaling functions. |
 | [`build.jl`](build.jl) | `output/` → `benchmarks/ScalingOPF/<network>/<case>.json.gz` + `.manifest.json`. |
-| [`solve.jl`](solve.jl) | Ipopt solves in classic, zone-local (`zonal`) or `zonalmax` per-unit → `results/<case>__<scaling>.json`. |
+| [`solve.jl`](solve.jl) | Ipopt (or POUNCE, `--solver=pounce`) solves in classic, zone-local (`zonal`), `zonalmax` or `zonalamp` per-unit → `results/<case>__<scaling>.json`. |
 | [`global_bound.jl`](global_bound.jl) | Tight Ipopt re-solve + BMOPFTools' experimental `bound_opf_global_optimum` → `results/<case>__<scaling>__gbound.json`. |
-| [`summarize.jl`](summarize.jl) | `results/` → `RESULTS.md` and `results.csv`. |
+| [`summarize.jl`](summarize.jl) | `results/` → `RESULTS.md` and `results.csv`; `--results-dir=results_new --out=RESULTS_recheck` for the recheck. |
 
 ## Setup
 
@@ -23,7 +23,10 @@ julia --project=scripts/opf_benchmarks -e 'using Pkg; Pkg.develop(path="../BMOPF
 ```
 
 The committed cases were built with BMOPFTools `main` at `b37658f84`
-(recorded in every manifest and result as `bmopftools_version`).
+(recorded in every manifest and result as `bmopftools_version`). Rebuilding
+them with `4a0424a56` gives identical cases; the `results_new/` recheck was
+solved with `4a0424a56`. For POUNCE runs, also develop Pounce.jl from a POUNCE
+checkout with its native library built (see the Pounce.jl README).
 
 ## Run
 
@@ -43,8 +46,8 @@ julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/summarize.jl
 
 `build.jl` and `solve.jl` take network ids (from `recipe.toml`) to limit the
 run; `build.jl --scenario=a,b` builds only the named scenarios. Run `solve.jl` once per network, one process at a time, so the timings
-are not distorted by other work. Its options (`--scaling=`, `--wall=`,
-`--max-iter=`, `--no-verify`) are described in its docstring.
+are not distorted by other work. Its options (`--scaling=`, `--solver=`, `--wall=`,
+`--max-iter=`, `--no-verify`, `--results-dir=`) are described in its docstring.
 
 ## What build.jl does, per network
 

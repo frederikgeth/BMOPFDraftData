@@ -1,5 +1,5 @@
 """
-    global_bound.jl [--wall=3600] [--tol=1e-10] [--workspace-gb=8] [--scaling=zonal|zonalmax|classic] <case.json.gz | network_id> ...
+    global_bound.jl [--wall=3600] [--tol=1e-10] [--workspace-gb=8] [--scaling=zonal|zonalmax|zonalamp|classic] [--results-dir=results] <case.json.gz | network_id> ...
 
 Global-optimality evidence for ScalingOPF cases with BMOPFTools' experimental
 `bound_opf_global_optimum` (issue #590; default `method = :estimate`). Each case is
@@ -22,13 +22,15 @@ method's domain and report `inapplicable`.
 include(joinpath(@__DIR__, "common.jl"))
 
 function parse_gb_args(args)
-    opts = Dict{String,Any}("wall" => 3600.0, "tol" => 1e-10, "workspace_gb" => 8.0, "scaling" => "zonal")
+    opts = Dict{String,Any}("wall" => 3600.0, "tol" => 1e-10, "workspace_gb" => 8.0, "scaling" => "zonal",
+                                "results-dir" => "results")
     cases = String[]
     outdir = joinpath(REPO, load_recipe()["output_dir"])
     for a in args
         if startswith(a, "--wall="); opts["wall"] = parse(Float64, a[8:end])
         elseif startswith(a, "--tol="); opts["tol"] = parse(Float64, a[7:end])
         elseif startswith(a, "--scaling="); opts["scaling"] = a[11:end]
+        elseif startswith(a, "--results-dir="); opts["results-dir"] = a[15:end]
         elseif startswith(a, "--workspace-gb="); opts["workspace_gb"] = parse(Float64, a[16:end])
         elseif isfile(a); push!(cases, abspath(a))
         elseif isdir(joinpath(outdir, a))
@@ -54,7 +56,8 @@ function bound_case(path, opts, outdir)
             "bound_relax_factor" => 0.0, "acceptable_iter" => 0, "max_wall_time" => opts["wall"]))
     try
         ctx = BMOPFTools.build_opf_model(net; optimizer=Ipopt.Optimizer, scaling_policy=opts["scaling"] == "zonal" ? zonal_scaling(net) :
-            opts["scaling"] == "zonalmax" ? zonal_scaling(net; rule=:max) : BMOPFTools.OpfScaling(:classic))
+            opts["scaling"] == "zonalmax" ? zonal_scaling(net; rule=:max) :
+            opts["scaling"] == "zonalamp" ? zonal_scaling(net; rule=:amp) : BMOPFTools.OpfScaling(:classic))
         m = BMOPFTools.opf_model(ctx)
         for (k, v) in ("tol" => opts["tol"], "constr_viol_tol" => opts["tol"], "bound_relax_factor" => 0.0,
                        "acceptable_iter" => 0, "print_level" => 0, "max_wall_time" => opts["wall"],
@@ -92,7 +95,7 @@ function bound_case(path, opts, outdir)
         rec["error"] = sprint(showerror, err)[1:min(end, 2000)]
     end
     rec["Sys.maxrss_GB"] = Sys.maxrss() / 2^30
-    write_json(joinpath(outdir, "results", "$(name)__$(opts["scaling"])__gbound.json"), rec)
+    write_json(joinpath(outdir, opts["results-dir"], "$(name)__$(opts["scaling"])__gbound.json"), rec)
     ts = get(rec, "tight_solve", Dict())
     @printf("%-40s tight=%-16s %6.0f s  bound=%-12s gap=%-12s rel=%-10s λmin=%-10s %5.0f s\n", name,
             get(ts, "status", "-"), get(ts, "wall_s", NaN), rec["status"],
