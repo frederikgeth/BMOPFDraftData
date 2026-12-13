@@ -1,5 +1,5 @@
 """
-    solve.jl [--scaling=classic,zonal,zonalmax] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
+    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp] [--solver=ipopt|pounce] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
 
 Solve ScalingOPF cases with plain Ipopt (MUMPS, default options apart from the
 wall-time and iteration caps) in two coordinate systems:
@@ -12,6 +12,12 @@ wall-time and iteration caps) in two coordinate systems:
 - `zonalmax`: as `zonal`, but a zone fed by several transformers (a meshed LV
   zone after closing ties) takes the largest single rating instead of the sum.
   Identical to `zonal` on radial networks.
+- `zonalamp`: zone current base = the zone's largest conductor ampacity, so the
+  power base is voltage base × largest `i_max` in every zone, MV included.
+
+`--solver=pounce` solves with POUNCE (Pounce.jl, default options apart from
+the same caps; Pounce must be in the active environment) instead of Ipopt, and
+appends `__pounce` to the result file name.
 
 For each case and scaling it writes `benchmarks/ScalingOPF/results/<case>__<scaling>.json`
 with the status, objective, timings, allocations, model size, solution profile,
@@ -25,12 +31,15 @@ counted against the first case.
 """
 
 include(joinpath(@__DIR__, "common.jl"))
+if "--solver=pounce" in ARGS
+    using Pounce
+end
 
 const SOLVED = ("LOCALLY_SOLVED", "OPTIMAL", "ALMOST_LOCALLY_SOLVED")
 
 function parse_args(args)
     opts = Dict{String,Any}("scaling" => ["classic", "zonal"], "wall" => 3600.0, "max-iter" => 3000,
-                            "verify" => true, "results-dir" => "results")
+                            "verify" => true, "results-dir" => "results", "solver" => "ipopt")
     cases = String[]
     recipe = load_recipe()
     outdir = joinpath(REPO, recipe["output_dir"])
@@ -38,6 +47,8 @@ function parse_args(args)
         if startswith(a, "--scaling="); opts["scaling"] = split(a[11:end], ",")
         elseif startswith(a, "--wall="); opts["wall"] = parse(Float64, a[8:end])
         elseif startswith(a, "--max-iter="); opts["max-iter"] = parse(Int, a[12:end])
+        elseif startswith(a, "--solver="); opts["solver"] = a[10:end]
+            opts["solver"] in ("ipopt", "pounce") || error("unknown solver $(opts["solver"])")
         elseif a == "--no-verify"; opts["verify"] = false
         elseif startswith(a, "--results-dir="); opts["results-dir"] = a[15:end]
         elseif isfile(a); push!(cases, abspath(a))
@@ -51,7 +62,8 @@ end
 
 policy_for(net, s) = s == "classic" ? BMOPFTools.OpfScaling(:classic) :
                      s == "zonal"   ? zonal_scaling(net) :
-                     s == "zonalmax" ? zonal_scaling(net; rule=:max) : error("unknown scaling $s")
+                     s == "zonalmax" ? zonal_scaling(net; rule=:max) :
+                     s == "zonalamp" ? zonal_scaling(net; rule=:amp) : error("unknown scaling $s")
 
 # Sum active power over a device result block (per-phase dicts carrying "pg"/"p").
 function dispatch_total(res, block, prefix)
@@ -96,10 +108,16 @@ function verify_dispatch(net, res)
     s
 end
 
+pounce(; max_iter=3000, wall=3600.0) =
+    optimizer_with_attributes(Pounce.Optimizer, "print_level" => 0, "max_iter" => max_iter,
+                              "max_wall_time" => wall)
+
+solver_for(opts; kw...) = opts["solver"] == "pounce" ? Base.invokelatest(pounce; kw...) : ipopt(; kw...)
+
 function solve_case(path, scaling, opts, outdir)
     name = replace(basename(path), ".json.gz" => "")
     net = read_case(path)
-    rec = Dict{String,Any}("case" => name, "scaling" => scaling, "solver" => "Ipopt (MUMPS)",
+    rec = Dict{String,Any}("case" => name, "scaling" => scaling, "solver" => opts["solver"] == "pounce" ? "POUNCE $(Base.invokelatest(Pounce.GetIpoptVersion)) (feral)" : "Ipopt (MUMPS)",
         "ipopt_options" => Dict("max_wall_time" => opts["wall"], "max_iter" => opts["max-iter"]),
         "buses" => length(net["bus"]), "started_at" => string(now()),
         "bmopftools_version" => string(pkgversion(BMOPFTools)), "julia" => string(VERSION),
@@ -107,7 +125,7 @@ function solve_case(path, scaling, opts, outdir)
     try
         tp = @elapsed policy = policy_for(net, scaling)
         rec["policy_setup_s"] = tp
-        st = @timed BMOPFTools.solve_opf(net; optimizer=ipopt(; max_iter=opts["max-iter"], wall=opts["wall"]),
+        st = @timed BMOPFTools.solve_opf(net; optimizer=solver_for(opts; max_iter=opts["max-iter"], wall=opts["wall"]),
                                          scaling_policy=policy)
         res = st.value
         rec["status"] = string(res["termination_status"])
@@ -129,19 +147,19 @@ function solve_case(path, scaling, opts, outdir)
         rec["error"] = sprint(showerror, err)[1:min(end, 2000)]
     end
     rec["Sys.maxrss_GB"] = Sys.maxrss() / 2^30
-    write_json(joinpath(outdir, opts["results-dir"], "$(name)__$(scaling).json"), rec)
-    @printf("%-40s %-8s %-22s obj=%-12s iters=%-5s wall=%7.1f s\n", name, scaling, rec["status"],
+    write_json(joinpath(outdir, opts["results-dir"], "$(name)__$(scaling)$(opts["solver"] == "pounce" ? "__pounce" : "").json"), rec)
+    @printf("%-40s %-8s%s %-22s obj=%-12s iters=%-5s wall=%7.1f s\n", name, scaling, opts["solver"] == "pounce" ? " P" : "", rec["status"],
             string(something(rec["objective"] === nothing ? nothing : round(rec["objective"], sigdigits=7), "-")),
             string(get(get(rec, "profile", Dict()), "barrier_iterations", "-")), get(rec, "wall_s", NaN))
     flush(stdout)
     rec
 end
 
-function warmup()
+function warmup(opts)
     net = BMOPFTools.parse_bmopf(joinpath(pkgdir(BMOPFTools), "test", "data", "profiler_systems", "eu_tn_four_wire.json"))
     for s in ("classic", "zonal")
         try
-            BMOPFTools.solve_opf(net; optimizer=ipopt(), scaling_policy=policy_for(net, s))
+            BMOPFTools.solve_opf(net; optimizer=solver_for(opts), scaling_policy=policy_for(net, s))
         catch err
             @warn "warm-up ($s) failed" err
         end
@@ -151,7 +169,7 @@ end
 function main(args)
     opts, cases, outdir = parse_args(args)
     isempty(cases) && error("no cases given")
-    warmup()
+    warmup(opts)
     for c in cases, s in opts["scaling"]
         solve_case(c, s, opts, outdir)
     end

@@ -84,11 +84,16 @@ Dyn1. Rebuilding from the repaired source changed objectives by at most
   the base power flow with the flexible devices off.
 - `results/<case>__<scaling>.json` — one Ipopt solve; `results/<case>__<scaling>__gbound.json` — one global-bound attempt.
 - [`RESULTS.md`](RESULTS.md), `results.csv` — summary of all solves.
+- `results_new/` — the recheck with BMOPFTools `4a0424a56` (zone-local runs
+  only: `zonal`, `zonalmax`, `zonalamp`, and POUNCE runs as
+  `<case>__zonalamp__pounce.json`), summarised in
+  [`RESULTS_recheck.md`](RESULTS_recheck.md) and `results_recheck.csv`.
+  `results/` stays as the `b37658f84` baseline. Findings: plan doc, section 11.
 
 ## Solving
 
 Plain Ipopt with MUMPS, default options apart from a wall-time and iteration
-cap, in two coordinate systems:
+cap, in these coordinate systems:
 
 - `classic` — BMOPFTools' default per-unit system (`OpfScaling(:classic)`, 1 MVA).
 - `zonal` — zone-local per-unit: classic voltage bases, and a power base per
@@ -98,6 +103,15 @@ cap, in two coordinate systems:
   largest single rating. Identical to `zonal` on radial networks; it matters
   only for the meshed variants, where `zonal` gives a 30 MVA base to 230 V
   meshes and Ipopt fails (see RESULTS.md).
+- `zonalamp` — zone-local per-unit with the zone's current base set to its
+  largest conductor ampacity: power base = voltage base × largest `i_max` in
+  the zone, MV included. It solves every case, including the two Campbelltown
+  cases `zonal` fails, and leaves no Jacobian rows for Ipopt's gradient
+  scaling to shrink; a few tap cases need more iterations (plan doc,
+  section 11).
+
+`solve.jl --solver=pounce` solves with POUNCE (Pounce.jl) instead of Ipopt,
+as a second-solver comparison.
 
 `scripts/opf_benchmarks/global_bound.jl` also runs BMOPFTools' experimental
 global-optimality bound (`bound_opf_global_optimum`) after a tight re-solve and

@@ -1,0 +1,55 @@
+{
+    "ipopt_options": {
+        "tol": 1.0e-10,
+        "bound_relax_factor": 0,
+        "max_wall_time": 1800,
+        "constr_viol_tol": 1.0e-10,
+        "acceptable_iter": 0
+    },
+    "method": "estimate",
+    "min_reduced_eigenvalue": null,
+    "max_candidate_violation": null,
+    "bound_s": 112.559755791,
+    "status": "bounded",
+    "buses": 3410,
+    "lower_bound": -10785.311701727167,
+    "tight_solve": {
+        "iterations": 37,
+        "status": "LOCALLY_SOLVED",
+        "objective": 293.8388695612484,
+        "wall_s": 12.939115375
+    },
+    "started_at": "2026-12-13T13:53:42.999",
+    "scaling": "zonal",
+    "case": "mvlvmeshed__evening_peak_ev30",
+    "candidate_gap": 11079.150571288417,
+    "rigor": "estimate",
+    "findings": [
+        "W.GLOBAL.BASIS_UNVERIFIED"
+    ],
+    "finding_messages": [
+        "W.GLOBAL.BASIS_UNVERIFIED: No Lagrangian bound: the sparse basic block failed its error-bound test (factor residual bound ≥ 1). The returned bound is a lower bound on the objective over the box alone, which is usually loose."
+    ],
+    "bmopftools_version": "0.1.0",
+    "Sys.maxrss_GB": 19.222366333007812,
+    "diagnostics": {
+        "equality_rows": 53770,
+        "omitted_equality_rows": 0,
+        "workspace_bytes": 3367451264,
+        "basis_pivot_tolerance": 1.0e-6,
+        "elimination": "sparse",
+        "eliminated_slacks": 0,
+        "rank": 53770,
+        "nullity": 3484,
+        "lagrangian_refusal": "the sparse basic block failed its error-bound test (factor residual bound ≥ 1)",
+        "nonfinite_duals": 0,
+        "inverse_residual": 58971.96983452508,
+        "bound_source": "objective_box",
+        "n_variables": 57254
+    },
+    "terms": {
+        "objective_box_bound": -10785.311701727167
+    },
+    "candidate_objective": 293.8388695612492,
+    "relative_gap": 37.70485023928744
+}

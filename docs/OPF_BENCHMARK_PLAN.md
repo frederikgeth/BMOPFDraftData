@@ -373,7 +373,8 @@ most real equipment data; move to SAPN once the recipes are stable.
 ## 10. Findings so far (2026-12-13)
 
 All runs: BMOPFTools `b37658f84`, Ipopt 3.14 + MUMPS, default options apart
-from a 3600 s / 3000-iteration cap. Full table:
+from a 3600 s / 3000-iteration cap. Section 11 rechecks these findings with BMOPFTools
+`4a0424a56`. Full table:
 [`benchmarks/ScalingOPF/RESULTS.md`](../benchmarks/ScalingOPF/RESULTS.md).
 
 ### Classic vs zone-local per-unit (parent scenarios)
@@ -524,6 +525,153 @@ a property of the cases:
 
 So the global question ("are these local optima global?") stays open for every
 case. That is itself a result for the bound's roadmap.
+
+## 11. Recheck with BMOPFTools `4a0424a56` (2026-12-14)
+
+BMOPFTools `main` moved 489 commits past `b37658f84`, including fixes for the
+issues found in section 10: lazy single-phase IBR `umag` (#722, for #720), the
+global-bound pivot tolerance (#729, for #721), `constr_viol_tol = 1e-8` on
+per-unit solves (#697) and objective scaling (#718). Dependencies moved too
+(PowerIO 0.12.5, JuMP 1.33.0, MUMPS 5.9.2; Ipopt.jl 1.17.1 unchanged). The
+recheck re-ran only the zone-local runs (no classic), plus a new scaling rule
+and a second solver. Results: [`benchmarks/ScalingOPF/results_new/`](../benchmarks/ScalingOPF/results_new/),
+summarised in [`RESULTS_recheck.md`](../benchmarks/ScalingOPF/RESULTS_recheck.md).
+The committed `results/` and `RESULTS.md` stay as the `b37658f84` baseline.
+
+### Rebuild and regressions
+
+- **Cases.** Rebuilding all 74 cases with the new tools gives content-identical
+  cases (apart from `meta.created`). In the manifests, 20 calibration first
+  steps whose full-demand power flow used to report `LOCALLY_INFEASIBLE` now
+  solve and are rejected for a limit instead; the final demand factors are
+  unchanged.
+- **Zonal re-solves (74 runs, plus 2 `zonalmax`).** Every status is unchanged
+  except one improvement, and every objective agrees to about 10⁻⁶:
+  - Golden Grove `pv_stack_p100` now solves (411 iterations, 26 min,
+    objective −10026.45); before it hit the time limit at 1206 iterations.
+  - Large iteration drops: MVLV `pv_voltvar_p100` 407 → 193, Norwood
+    `pv_voltvar_p60` 124 → 56, Norwood `pv_stack_p100` 153 → 87, Campbelltown
+    `pv_voltvar_p60` 166 → 145 (1172 → 576 s).
+  - Increases: Campbelltown `pv_export_p100` 306 → 360, `pv_taps_p60` 125 → 139;
+    Norwood `pv_taps_p60` 78 → 86, `evening_stack_ev70` 83 → 92. Same
+    objectives.
+  - Still failing under `zonal`: Campbelltown `pv_stack_p100` (TIME_LIMIT,
+    780 iterations) and `pv_meshed_p60` (OTHER_ERROR). `zonalmax` solves the
+    meshed case to the same objective (442 → 414 iterations).
+  - Model size: the `umag` auxiliaries are gone for single-phase IBRs (MVLV
+    `pv_export_p60`: 61,086 → 59,550 variables).
+- **Speed.** The full runs showed 10–60 % longer wall times, but three or
+  four jobs shared the machine. Solo, with nothing else running, the time
+  per iteration is the same on both versions:
+
+  | Case (Ipopt, `zonal`, solo) | `b37658f84` | `4a0424a56` |
+  |---|---|---|
+  | MVLV `pv_export_p60` | 64 it, 16.5 s | 64 it, 16.9 s |
+  | Harrow `pv_export_p60` | 92 it, 73.0 s | 91 it, 71.3 s |
+  | Norwood `pv_export_p60` | 87 it, 196.6 s | 84 it, 185.1 s |
+  | Norwood `pv_taps_p60` | 78 it, 242.6 s | 86 it, 281.9 s |
+
+### Global-optimality bound
+
+The `umag` refusal (#720) is gone: no case reports
+`W.GLOBAL.UNBOXED_COORDINATE`, and every MVLV case now returns status
+`bounded`. But the bound is only `objective_box_bound`, the trivial bound over
+the variable box, so the relative gaps are 3.4–114 and certify nothing. The
+Lagrangian part refuses with `W.GLOBAL.BASIS_UNVERIFIED`: "the sparse basic
+block failed its error-bound test" or, on `pv_meshed_p60` and one
+`pv_stack_p100` run, "the proposed basic columns are numerically dependent".
+Harrow still exceeds the dense workspace (58.3 GiB). The meshed MVLV bound took
+1307 s (14,334 s before). Running the bound under `zonalamp` (three MVLV
+cases) gives the same outcome, so the basis failure is not a power-base
+scaling problem.
+
+### A better power base: `zonalamp`
+
+Section 10's `zonal` rule sets a zone's power base from the transformers
+feeding it. `zonalamp` sets the zone's current base instead: the largest
+conductor ampacity (`i_max`) in the zone, so S_base = V_base × max `i_max`, in
+every zone including MV (1 MVA where a zone has no rated line). Line currents
+are then at most about 1 pu, and the base stays local when ties merge zones.
+
+**Conditioning.** Jacobian row and column magnitudes, computed exactly at the
+optimum. Rows above 100 are those Ipopt's gradient-based scaling would shrink:
+
+| Case | Rule | Rows > 100 | 99th pct column (log₁₀) | Iterations |
+|---|---|--:|--:|--:|
+| MVLV `pv_export_p60` | classic | 719 | 2.2 | 80 |
+| | `zonal` | 460 | 1.9 | 64 |
+| | `zonalamp` | 0 | 1.4 | 60 |
+| Harrow / Hackham `pv_export_p60` | `zonal` | 623–712 | | 91 / 105 |
+| | `zonalamp` | 0 | | 86 / 102 |
+
+Two other rules were tried on MVLV and dropped: the median ampacity instead of
+the maximum (78 rows > 100, 58 iterations, otherwise like `zonalamp`), and
+`zonal` with a 10 MVA MV base (466 rows, 61 iterations). About 8.6k rows have
+tiny gradients under every rule: inactive conductor current limits with duals
+around 6·10⁻⁹, harmless.
+
+**All 74 cases** (Ipopt, sums over cases both rules solve):
+
+| Network | Solved (`zonal` → `zonalamp`) | Iterations | Wall s |
+|---|---|--:|--:|
+| MVLV meshed | 13 → 13 | 899 → 873 | 360 → 322 |
+| Harrow | 12 → 12 | 895 → 857 | 1084 → 809 |
+| Hackham | 12 → 12 | 1082 → 917 | 1385 → 976 |
+| Norwood | 12 → 12 | 864 → 932 | 3189 → 3403 |
+| Golden Grove | 12 → 12 | 1331 → 1039 | 3688 → 2594 |
+| Campbelltown | 11 → 13 | 1444 → 1457 | 6363 → 6053 |
+
+- `zonalamp` solves every case. Campbelltown `pv_meshed_p60` (132 iterations,
+  7 min) and `pv_stack_p100` (276 iterations, 44 min) solve only under it.
+- The hard cases roughly halve: Golden Grove `pv_stack_p100` 411 → 213
+  iterations, `pv_taps_p60` 147 → 85, Campbelltown `pv_export_p100`
+  2913 → 1301 s, `pv_voltvar_p60` 145 → 75 iterations. The median case needs
+  3–7 % fewer iterations.
+- It is not uniformly better. Six cases are more than 15 % slower, four of
+  them with free taps: Norwood `pv_taps_p60` 86 → 172 and `pv_stack_p100`
+  87 → 133, Campbelltown `pv_taps_p60` 139 → 257 and `pv_vuf_p60` 139 → 193,
+  MVLV `pv_voltvar_p100` 193 → 253, Harrow `pv_export_p30` 103 → 123. Golden
+  Grove `pv_taps_p60` goes the other way (147 → 85). Not diagnosed; POUNCE
+  solves Norwood `pv_taps_p60` under `zonalamp` in 71 iterations, which points
+  at Ipopt's path rather than at the scaling.
+- Objectives agree to about 10⁻⁶. Solver tolerances are absolute in each
+  rule's units, so this is the expected spread.
+
+**Ampacity data.** The rule needs `i_max` on most lines. These cases have it:
+only 8–372 lines per network lack it (`INFERRED_HV_LINK_123`,
+`SOURCE_LEAD_123`, MVLV `generic/lv` and `generic/hv`), and the only zones
+that fall back to 1 MVA are single-bus islands (6 in Campbelltown, 1 in
+MVLV). How the rule behaves on networks with sparse ratings is untested.
+
+`solve.jl --scaling=zonalamp` runs it (`zonal_scaling(net; rule=:amp)` in
+`common.jl`).
+
+### Second solver: POUNCE
+
+POUNCE 0.20.0 (Pounce.jl, default options including its FERAL linear solver,
+same 3600 s / 3000-iteration caps) on all 74 cases under `zonalamp`:
+
+| Network | Ipopt iterations | POUNCE iterations | Median ratio |
+|---|--:|--:|--:|
+| MVLV meshed | 873 | 833 | 1.00 |
+| Harrow | 857 | 857 | 1.01 |
+| Hackham | 917 | 915 | 1.00 |
+| Norwood | 932 | 763 | 0.99 |
+| Golden Grove | 1039 | 929 | 1.00 |
+| Campbelltown | 1865 | 1857 | 1.01 |
+
+- POUNCE solves every case, mostly within a few iterations of Ipopt. It is
+  much faster on Golden Grove `pv_stack_p100` (84 vs 213), Norwood
+  `pv_taps_p60` (71 vs 172) and Campbelltown `pv_export_p100` (163 vs 290);
+  slower on Campbelltown `pv_taps_p60` (387 vs 257).
+- Objectives agree to about 10⁻⁶, except MVLV `pv_voltvar_p100`: −284.394
+  (POUNCE) against −284.350 (Ipopt `zonalamp`) and −284.356 (Ipopt `zonal`).
+  The volt-var droop problem probably has nearby local optima there.
+- Wall times are not compared: FERAL used about 7 cores against Ipopt's
+  sequential MUMPS, and part of the POUNCE run shared the machine.
+
+`solve.jl --solver=pounce` runs it, with Pounce.jl in the active environment;
+results are written as `<case>__<scaling>__pounce.json`.
 
 ## Open decisions
 
