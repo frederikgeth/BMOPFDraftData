@@ -1,6 +1,6 @@
 # Simplification log: MV_LV_combined
 
-**Generated:** 2026-12-13 06:58:05  
+**Generated:** 2026-12-13 07:08:49  
 **Buses:** 3410 → 2502 (−908)  
 **Lines:** 3376 → 2468 (−908)  
 **Operations:** 2359

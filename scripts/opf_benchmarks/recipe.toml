@@ -97,7 +97,6 @@ peak_clip_w = [300.0, 7000.0]
 id = "mvlvmeshed"
 source = "output/MVLVmeshed/original/MVLVmeshed.json"
 load_mode = "resample_single_phase"   # 1 kW placeholders -> drawn customer demand
-bond_lv_neutral_g = 0.2               # deck grounds the star at node 0, neutral only via 0.3 ohm; bond star to n + 5 ohm earth
 license = "CC-BY-NC-SA-4.0"
 
 [[network]]

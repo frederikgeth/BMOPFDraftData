@@ -48,21 +48,31 @@ so only the named change differs.
 | `pv_vuf_p60` | `pv_export_p60`, same draws | voltage unbalance factor ≤ 2 % on every three-phase bus | all |
 | `evening_vuf_ev30` | `evening_peak_ev30`, same draws | VUF ≤ 2 % | all |
 | `pv_taps_p60` | `pv_export_p60`, same draws | every rated transformer's tap is a continuous decision in [0.9, 1.1] | all |
-| `pv_meshed_p60` | `pv_export_p60`, same draws | normally-open ties closed where the base power flow shows < 5 % voltage across them and closing does not create a zero-impedance loop | `mvlvmeshed` (28 closed), `sapn_campbelltown` (791 closed) |
+| `pv_meshed_p60` | `pv_export_p60`, same draws | normally-open ties closed where the base power flow shows < 5 % voltage across them and closing does not create a zero-impedance loop | `mvlvmeshed` (29 closed), `sapn_campbelltown` (791 closed) |
 | `pv_voltvar_p60` | `pv_export_p60`, same draws | every PV inverter follows the AS/NZS 4777.2 region A volt-var and volt-watt curves (smoothed droop) | all |
 | `pv_stack_p100` | `pv_export_p100`, same draws | VUF ≤ 2 % + free taps | all |
 | `evening_stack_ev70` | `evening_peak_ev70`, same draws | VUF ≤ 2 % + free taps | all |
 | `pv_voltvar_p100` | `pv_export_p100`, same draws | volt-var / volt-watt curves | all |
 
-On MVLVmeshed the LV neutral at each distribution transformer is bonded to
-the transformer star point (`bond_lv_neutral_g`, which also adds a 5 Ω earth
-in parallel with the source's 0.3 Ω). In the CSIRO deck the wye winding's
-star point goes to ideal ground (OpenDSS default node 0) and the neutral
-conductor is earthed through a 0.3 Ω reactor, so neutral return current flows
-through that resistance and shifts the neutral voltage with the load
-(I_n × 0.3 Ω, about 15 V at 50 A). `output/MVLVmeshed` reproduces the deck
-faithfully; the bond is applied only here. Without it the volt-var variant
-was infeasible.
+The MVLVmeshed cases are built from `output/MVLVmeshed` with the two source
+repairs of #5 (`meta.provenance.conversion_repairs`):
+
+- **LV neutral bond.** In the CSIRO deck the wye winding's star point goes to
+  ideal ground (OpenDSS default node 0) and the neutral conductor is earthed
+  through a 0.3 Ω reactor, so neutral return current flows through that
+  resistance and shifts the neutral voltage with the load (I_n × 0.3 Ω,
+  about 15 V at 50 A). Without the bond the volt-var variant was infeasible.
+  The conversion now moves the star terminal onto the LV neutral.
+- **Tx3170 vector group.** Tx3170 (feeding `LV1_14bus`) was the only LV
+  transformer without `leadlag=euro`: Dyn1 among Dyn11. The conversion sets
+  it to Dyn11. Before that, tie `switch_4072` had 246 V across it (a 60°
+  angle difference) and stayed open in `pv_meshed_p60`; now it has 6 V and
+  is closed.
+
+An earlier build of these cases bonded the neutral in the benchmark recipe
+(`bond_lv_neutral_g = 0.2`, with an extra 5 Ω earth) and kept Tx3170 as
+Dyn1. Rebuilding from the repaired source changed objectives by at most
+0.03 % (0.26 % on `pv_voltvar_p100`); see the plan doc, section 10.
 
 ## Files
 

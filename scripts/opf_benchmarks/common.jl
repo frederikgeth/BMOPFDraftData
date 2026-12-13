@@ -310,6 +310,9 @@ neutral by I_n × 0.3 Ω, whereas in a real MEN/TN-C-S network the neutral is
 bonded to the star point directly. This connects the winding's star terminal
 to `n` instead and adds an earth conductance `g` (S) at `n`, in parallel with
 any earth the source already has there.
+
+BMOPFDraftData #5 makes the same bond in `scripts/generate_output.jl`; on the
+repaired source files this finds nothing to bond and logs 0 transformers.
 """
 function bond_lv_neutrals!(net, g, log)
     n = 0
