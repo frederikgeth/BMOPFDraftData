@@ -415,20 +415,27 @@ transformers. Zones not fed by a transformer (the MV zone) get 1 MVA under both.
 `rule=:amp` sets the zone's current base to the largest conductor ampacity (`i_max`) of
 its lines, i.e. power base = voltage base × largest `i_max`, in every zone including MV.
 Line currents are then at most 1 per unit, and the base does not grow when ties merge
-zones. Zones without a rated line get 1 MVA."""
+zones. Zones without a rated line get 1 MVA.
+
+`rule=:amplv` is `:amp` for zones fed by a transformer (the LV zones) and 1 MVA for zones
+that are not (the MV zone). The MV ampacity base under `:amp` is several MVA, and with free
+transformer taps that scaling makes Ipopt regularise its Hessian for many iterations;
+1 MVA there avoids it."""
 function zonal_scaling(net; rule::Symbol=:sum)
     ctx = BMOPFTools.build_opf_model(net; scaling_policy=BMOPFTools.OpfScaling(:classic))
     vb = Dict(String(k) => Float64(v) for (k, v) in BMOPFTools.opf_bases(ctx).v_base)
     zone = galvanic_zones(net)
     zbase = Dict{String,Float64}()
-    if rule === :amp
+    if rule === :amp || rule === :amplv
+        fed = Set(zone[t["bus_to"]] for (_, t) in transformers(net))
         for (_, l) in net["line"]
             imax = get(net["linecode"][l["linecode"]], "i_max", nothing); imax === nothing && continue
             z = zone[l["bus_from"]]
+            rule === :amplv && !(z in fed) && continue
             zbase[z] = max(get(zbase, z, 0.0), vb[l["bus_from"]] * maximum(Float64.(imax)))
         end
     else
-        combine = rule === :sum ? (+) : rule === :max ? max : error("zonal rule must be :sum, :max or :amp")
+        combine = rule === :sum ? (+) : rule === :max ? max : error("zonal rule must be :sum, :max, :amp or :amplv")
         for (_, t) in transformers(net)
             z = zone[t["bus_to"]]
             zbase[z] = combine(get(zbase, z, 0.0), Float64(get(t, "s_rating", 0.0)))
