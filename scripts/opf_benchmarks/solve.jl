@@ -1,5 +1,5 @@
 """
-    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv,zonal_ampacity] [--solver=ipopt|pounce|madnlp] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
+    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv,zonal_ampacity] [--solver=ipopt|ipopt_amd|pounce|madnlp] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
 
 Solve ScalingOPF cases with plain Ipopt (MUMPS, default options apart from the
 wall-time and iteration caps) in two coordinate systems:
@@ -24,6 +24,8 @@ the same caps; Pounce must be in the active environment) instead of Ipopt, and
 appends `__pounce` to the result file name. `--solver=madnlp` does the same
 with MadNLP (default options, its default sparse solver MUMPS, same caps; MadNLP
 must be in the active environment) and appends `__madnlp`.
+`--solver=ipopt_amd` is Ipopt with `mumps_pivot_order = 0` (MUMPS's AMD
+ordering, as MadNLP uses) and appends `__ipopt_amd`.
 
 For each case and scaling it writes `benchmarks/ScalingOPF/results/<case>__<scaling>.json`
 with the status, objective, timings, allocations, model size, solution profile,
@@ -57,7 +59,7 @@ function parse_args(args)
         elseif startswith(a, "--wall="); opts["wall"] = parse(Float64, a[8:end])
         elseif startswith(a, "--max-iter="); opts["max-iter"] = parse(Int, a[12:end])
         elseif startswith(a, "--solver="); opts["solver"] = a[10:end]
-            opts["solver"] in ("ipopt", "pounce", "madnlp") || error("unknown solver $(opts["solver"])")
+            opts["solver"] in ("ipopt", "ipopt_amd", "pounce", "madnlp") || error("unknown solver $(opts["solver"])")
         elseif a == "--no-verify"; opts["verify"] = false
         elseif startswith(a, "--results-dir="); opts["results-dir"] = a[15:end]
         elseif isfile(a); push!(cases, abspath(a))
@@ -127,11 +129,20 @@ madnlp(; max_iter=3000, wall=3600.0) =
     optimizer_with_attributes(MadNLP.Optimizer, "print_level" => MadNLP.ERROR, "max_iter" => max_iter,
                               "max_wall_time" => wall)
 
+# Ipopt with MUMPS's AMD ordering (`ICNTL(7) = 0`) instead of Ipopt's default,
+# which lets MUMPS choose. AMD is what MadNLP uses; it halved Ipopt's time on
+# Norwood `pv_taps_p60` (scripts/opf_benchmarks/profile_solvers.jl).
+ipopt_amd(; max_iter=3000, wall=3600.0) =
+    optimizer_with_attributes(Ipopt.Optimizer, "print_level" => 0, "max_iter" => max_iter,
+                              "max_wall_time" => wall, "mumps_pivot_order" => 0)
+
 solver_for(opts; kw...) = opts["solver"] == "pounce" ? Base.invokelatest(pounce; kw...) :
+                          opts["solver"] == "ipopt_amd" ? ipopt_amd(; kw...) :
                           opts["solver"] == "madnlp" ? Base.invokelatest(madnlp; kw...) : ipopt(; kw...)
 
 solver_label(opts) = opts["solver"] == "pounce" ? "POUNCE $(Base.invokelatest(Pounce.GetIpoptVersion)) (feral)" :
-                     opts["solver"] == "madnlp" ? "MadNLP $(pkgversion(MadNLP)) (MUMPS)" : "Ipopt (MUMPS)"
+                     opts["solver"] == "madnlp" ? "MadNLP $(pkgversion(MadNLP)) (MUMPS)" :
+                     opts["solver"] == "ipopt_amd" ? "Ipopt (MUMPS, AMD ordering)" : "Ipopt (MUMPS)"
 solver_suffix(opts) = opts["solver"] == "ipopt" ? "" : "__" * opts["solver"]
 
 function solve_case(path, scaling, opts, outdir)
@@ -168,7 +179,7 @@ function solve_case(path, scaling, opts, outdir)
     end
     rec["Sys.maxrss_GB"] = Sys.maxrss() / 2^30
     write_json(joinpath(outdir, opts["results-dir"], "$(name)__$(scaling)$(solver_suffix(opts)).json"), rec)
-    @printf("%-40s %-8s%s %-22s obj=%-12s iters=%-5s wall=%7.1f s\n", name, scaling, opts["solver"] == "pounce" ? " P" : opts["solver"] == "madnlp" ? " M" : "", rec["status"],
+    @printf("%-40s %-8s%s %-22s obj=%-12s iters=%-5s wall=%7.1f s\n", name, scaling, opts["solver"] == "pounce" ? " P" : opts["solver"] == "madnlp" ? " M" : opts["solver"] == "ipopt_amd" ? " A" : "", rec["status"],
             string(something(rec["objective"] === nothing ? nothing : round(rec["objective"], sigdigits=7), "-")),
             string(get(get(rec, "profile", Dict()), "barrier_iterations", "-")), get(rec, "wall_s", NaN))
     flush(stdout)
