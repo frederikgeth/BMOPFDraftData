@@ -127,7 +127,8 @@ form by [`scripts/migrate_schema.py`](scripts/migrate_schema.py). It edits only
 `meta`, keeps any legacy keys under `meta.provenance.legacy_meta`, and records a
 `W.MIGRATE.DATASET_SCHEMA` note. With `--powerio-020` it also translates the
 Texas7k pilot from the PowerIO BMOPF 0.2.0 proposal it was generated in.
-`output/SAPN/` holds byte-identical copies and is skipped.
+`output/SAPN/` is skipped: its models are built and stamped by the separate
+energex-network-model pipeline (see [`output/SAPN/README.txt`](output/SAPN/README.txt)).
 [`scripts/regenerate_reports.jl`](scripts/regenerate_reports.jl) re-renders the
 per-case reports, trees and existing solution reports from the committed JSON
 with the installed BMOPFTools.
@@ -214,8 +215,9 @@ Its observations are prompts for inspection, not confirmed errors.
 
 ## Licensing
 
-Everything is openly licensed, but the **licence is inherited from each
-dataset's upstream source and therefore differs per dataset**. Derived
+Everything except `output/SAPN/` is openly licensed, and the **licence is
+inherited from each dataset's upstream source and therefore differs per
+dataset**. The SAPN models carry composite terms (see the table). Derived
 directories under `output/` and `benchmarks/` carry the same licence as their
 source; the licence is also stamped into each case's `meta.license` field and
 documented in a `License.md`/`license.md` in the data directory.
@@ -228,7 +230,12 @@ documented in a `License.md`/`license.md` in the data directory.
 | `SWER`, `pf_comparison`, small fixtures | CC BY 4.0 | yes | authored for BMOPFTools |
 | `FrenchPowerGrids` | Etalab Open Licence 2.0 (`etalab-2.0`) | yes | Seddik Yassine Abdelouadoud / [original dataset](https://www.data.gouv.fr/fr/datasets/departs-hta-representatifs-pour-lanalyse-des-reseaux-de-distribution-francais/) |
 | `Texas7k` | CC BY 3.0 US (`CC-BY-3.0-US`) | yes | [Texas7k source](https://electricgrids.engr.tamu.edu/texas7k-td/); license follows the [OEDI registry](https://registry.opendata.aws/oedi-data-lake/) |
+| `output/SAPN/` (no `test/data/` source) | Composite, `meta.license = "LicenseRef-SAPN-composite"`: project contributions CC BY-SA 4.0; SAPN geometry via Location SA CC BY; SAPN zone-substation telemetry under SAPN conditions; G-NAF terms for two models | **restricted**: SAPN data may not be sold without SAPN's written consent, and its disclaimer must travel with copies | SA Power Networks public GIS and telemetry; see [`output/SAPN/LICENSING.md`](output/SAPN/LICENSING.md) |
 
+> **Note:** The SAPN models are not a permissive set: read
+> [`output/SAPN/LICENSING.md`](output/SAPN/LICENSING.md) before reuse and keep its
+> notices with any copy.
+>
 > **Note:** CC BY-NC-SA derivatives must be redistributed under the same
 > non-commercial/share-alike terms — plan accordingly if you are building a
 > commercial offering on these cases. When in doubt, prefer the CC BY 4.0 sets.

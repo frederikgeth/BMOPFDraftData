@@ -22,3 +22,14 @@ The `FrenchPowerGrids/` subfolder retains the original Etalab Open Licence 2.0 (
 reuse with attribution. Producer: Seddik Yassine Abdelouadoud. Source: [https://www.data.gouv.fr/fr/datasets/departs-hta-representatifs-pour-lanalyse-des-reseaux-de-distribution-francais/](https://www.data.gouv.fr/fr/datasets/departs-hta-representatifs-pour-lanalyse-des-reseaux-de-distribution-francais/).
 See [FrenchPowerGrids/License.md](FrenchPowerGrids/License.md) for the complete terms, source update dates and
 attribution. The CC BY and CC BY-NC-SA terms above apply to their named dataset families, not the French data.
+
+
+# SAPN models - composite terms
+
+The `SAPN/` subfolder is not derived from a `test/data/` source and does not carry a single open licence. Its models
+combine project-authored contributions (CC BY-SA 4.0, to the extent the contributors hold the rights), SA Power Networks
+geometry supplied through Location SA (CC BY), SA Power Networks zone-substation telemetry under SAPN's own disclaimer and
+conditions of use (no sale without prior written consent; the disclaimer and conditions must accompany copies), and, for
+Golden Grove and Norwood, National Address Points/G-NAF-derived proxies. Each model's `meta.license` is
+`LicenseRef-SAPN-composite`. See [SAPN/LICENSING.md](SAPN/LICENSING.md) for the complete terms and keep its notices with
+any copy.
