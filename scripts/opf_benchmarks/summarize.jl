@@ -56,7 +56,7 @@ function main(args)
     println(io, "Plain Ipopt (MUMPS), default options apart from the caps in each result file; runs marked `/ POUNCE` use POUNCE (FERAL) ",
                 "with its defaults and the same caps. `classic` = BMOPFTools ",
                 "per-unit (1 MVA); `zonal` = zone-local per-unit with LV zones at their transformer rating (summed over the transformers feeding a zone); `zonalmax` = the same with the largest single rating per zone, which differs only on the meshed variants; ",
-                "`zonalamp` = zone-local per-unit with the zone power base = voltage base × the zone's largest conductor `i_max`. ",
+                "`zonalamp` = zone-local per-unit with the zone power base = voltage base × the zone's largest conductor `i_max`; `zonalamplv` = the same for transformer-fed (LV) zones and 1 MVA for the MV zone. ",
                 "Wall time includes model build; solver time is Ipopt's own. Binding = which limit families sit at ",
                 "their bound at the optimum. Verified = the optimal dispatch pinned into a power flow reproduces ",
                 "the margins (classic runs only).\n")

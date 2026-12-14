@@ -85,7 +85,7 @@ Dyn1. Rebuilding from the repaired source changed objectives by at most
 - `results/<case>__<scaling>.json` — one Ipopt solve; `results/<case>__<scaling>__gbound.json` — one global-bound attempt.
 - [`RESULTS.md`](RESULTS.md), `results.csv` — summary of all solves.
 - `results_new/` — the recheck with BMOPFTools `4a0424a56` (zone-local runs
-  only: `zonal`, `zonalmax`, `zonalamp`, and POUNCE runs as
+  only: `zonal`, `zonalmax`, `zonalamp`, `zonalamplv`, and POUNCE runs as
   `<case>__zonalamp__pounce.json`), summarised in
   [`RESULTS_recheck.md`](RESULTS_recheck.md) and `results_recheck.csv`.
   `results/` stays as the `b37658f84` baseline. Findings: plan doc, section 11.
@@ -111,7 +111,8 @@ cap, in these coordinate systems:
   section 11).
 - `zonalamplv` — as `zonalamp` for transformer-fed (LV) zones, 1 MVA for the
   MV zone. The recommended rule: it removes `zonalamp`'s slowdowns on tap
-  cases (plan doc, section 11, MV-base sweep). Not run on the full set.
+  cases and solves all 74 with 8 % fewer iterations than `zonalamp`
+  (plan doc, section 11).
 
 `solve.jl --solver=pounce` solves with POUNCE (Pounce.jl) instead of Ipopt,
 as a second-solver comparison.
