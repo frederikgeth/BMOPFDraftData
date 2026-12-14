@@ -91,6 +91,9 @@ Dyn1. Rebuilding from the repaired source changed objectives by at most
   `results/` stays as the `b37658f84` baseline. Findings: plan doc, section 11.
 - `results_audit/` — `zonal_ampacity` (BMOPFTools' own rule) and `zonalamplv`
   on 10 cases with BMOPFTools `f45c61663`, auditing the upstream rule.
+- `results_zonal_ampacity/` — `zonal_ampacity` on all 74 cases with BMOPFTools
+  `f45c61663`, with Ipopt (`<case>__zonal_ampacity.json`) and MadNLP
+  (`<case>__zonal_ampacity__madnlp.json`). Findings: plan doc, section 11.
 
 ## Solving
 
@@ -120,7 +123,8 @@ cap, in these coordinate systems:
   except that unrated single-bus zones take their transformer's rating.
 
 `solve.jl --solver=pounce` solves with POUNCE (Pounce.jl) instead of Ipopt,
-as a second-solver comparison.
+as a second-solver comparison. `--solver=madnlp` solves with MadNLP (default
+options, MUMPS); it reaches the same optima as Ipopt in about half the time.
 
 `scripts/opf_benchmarks/global_bound.jl` also runs BMOPFTools' experimental
 global-optimality bound (`bound_opf_global_optimum`) after a tight re-solve and
