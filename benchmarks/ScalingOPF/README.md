@@ -89,6 +89,8 @@ Dyn1. Rebuilding from the repaired source changed objectives by at most
   `<case>__zonalamp__pounce.json`), summarised in
   [`RESULTS_recheck.md`](RESULTS_recheck.md) and `results_recheck.csv`.
   `results/` stays as the `b37658f84` baseline. Findings: plan doc, section 11.
+- `results_audit/` — `zonal_ampacity` (BMOPFTools' own rule) and `zonalamplv`
+  on 10 cases with BMOPFTools `f45c61663`, auditing the upstream rule.
 
 ## Solving
 
@@ -113,6 +115,9 @@ cap, in these coordinate systems:
   MV zone. The recommended rule: it removes `zonalamp`'s slowdowns on tap
   cases and solves all 74 with 8 % fewer iterations than `zonalamp`
   (plan doc, section 11).
+- `zonal_ampacity` — BMOPFTools' `OpfScaling(:zonal_ampacity)` (BMOPFTools
+  `5a65b8b0f` or later), the upstream form of `zonalamplv`: the same bases
+  except that unrated single-bus zones take their transformer's rating.
 
 `solve.jl --solver=pounce` solves with POUNCE (Pounce.jl) instead of Ipopt,
 as a second-solver comparison.

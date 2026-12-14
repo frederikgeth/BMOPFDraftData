@@ -736,6 +736,49 @@ Campbelltown excludes `pv_meshed_p60` and `pv_stack_p100`):
 
 `solve.jl --scaling=zonalamplv` runs it (`zonal_scaling(net; rule=:amplv)`).
 
+### BMOPFTools `OpfScaling(:zonal_ampacity)`
+
+BMOPFTools #745 (with #746–#748, `main` at `f45c61663`) adds
+`OpfScaling(:zonal_ampacity)`, the upstream form of `zonalamplv`. It was audited
+against `zonalamplv` (posted on frederikgeth/BMOPFTools.jl#733).
+
+- **Bases, all 74 cases.** Voltage bases are identical everywhere. Power bases
+  are identical on every bus in 67 cases. The 7 others differ only on
+  single-bus zones with no lines: 1 in each MVLV case, and 6 in each
+  Campbelltown case except `pv_meshed_p60`. `zonalamplv` gives these zones
+  1 MVA; `zonal_ampacity` uses the touching transformer's rating (0.333 and
+  0.105 MVA).
+- **Solves, 10 cases** (iterations; `results_audit/`):
+
+| Case | `zonalamplv`, `4a0424a56` | `zonalamplv`, `f45c61663` | `zonal_ampacity`, `f45c61663` |
+|---|--:|--:|--:|
+| Harrow `pv_export_p60` | 87 | | 87 |
+| Hackham `pv_export_p60` | 99 | | 99 |
+| Norwood `pv_taps_p60` | 85 | | 85 |
+| Golden Grove `pv_stack_p100` | 162 | | 162 |
+| Campbelltown `pv_meshed_p60` | 227 | | 227 |
+| MVLV `pv_taps_p60` | 56 | 56 | 56 |
+| MVLV `evening_peak_ev70` | 41 | 41 | 41 |
+| MVLV `pv_voltvar_p100` | 105 | 105 | 107 |
+| Campbelltown `pv_taps_p60` | 142 | 142 | 117 |
+| Campbelltown `pv_export_p60` | 215 | 215 | 130 |
+
+- Where the bases match, the solves are identical: same iterations, same
+  objective. The tools did not change between `4a0424a56` and `f45c61663`
+  for these solves.
+- The island fallback only moves Ipopt's path. Here it helps: Campbelltown
+  `pv_export_p60` drops from 215 iterations to 130, no longer slower than
+  `zonal`. Objectives agree to about 10⁻⁹.
+- Wall times are not compared: another process used a full core during the
+  audit, and the same case varied by 35 % between two runs.
+- Rule differences that do not show here: `zonal_ampacity` also counts
+  closed switches with `i_max` (none of these networks' switches has one) and
+  branches rated only by `s_max`. It fixes every zone above 1 kV
+  line-to-line at the MV base.
+
+`solve.jl --scaling=zonal_ampacity` runs it (needs BMOPFTools `5a65b8b0f` or
+later). For new runs it replaces `zonalamplv`.
+
 ### Second solver: POUNCE
 
 POUNCE 0.20.0 (Pounce.jl, default options including its FERAL linear solver,
