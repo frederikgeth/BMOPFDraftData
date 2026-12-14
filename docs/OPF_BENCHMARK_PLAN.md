@@ -836,6 +836,54 @@ Every case solves to `LOCALLY_SOLVED` with both solvers.
 MadNLP with `zonal_ampacity` is a practical default solver for these cases:
 the same optima, comparable iteration counts, and about half the time.
 
+### Why MadNLP is faster per iteration: MUMPS ordering
+
+Profiling two cases on a quiet machine (`scripts/opf_benchmarks/profile_solvers.jl`;
+details in [HANDOVER_LINEAR_SOLVER_PROFILING.md](HANDOVER_LINEAR_SOLVER_PROFILING.md))
+puts the whole difference in the KKT linear algebra:
+
+- **Same elsewhere.** Function evaluations take the same time in both
+  solvers. Both use the same MUMPS 5.9.2 library and OpenBLAS, and neither
+  regularises.
+- **Ordering, about half the gap.** Ipopt's defaults let MUMPS choose the
+  ordering; MadNLP uses AMD. Setting Ipopt's `mumps_pivot_order = 0` (AMD)
+  takes Harrow `pv_export_p60` from 64 s to 44 s and Norwood `pv_taps_p60`
+  from 384 s to 184 s. MadNLP takes 37 s and 99 s.
+- **Factor size, most of the rest.** With MUMPS configured exactly as in
+  MadNLP, Ipopt's factors still grow to about twice MadNLP's from the third
+  iteration. This is probably due to the different row and column numbering
+  of Ipopt's KKT system, but that is not confirmed.
+
+`solve.jl --solver=ipopt_amd` runs Ipopt with `mumps_pivot_order = 0`. All 74
+cases, BMOPFTools `f45c61663`, `zonal_ampacity`:
+
+| Network | Cases | Solver s, Ipopt AMD | Ipopt default | MadNLP | Iterations, Ipopt AMD | Ipopt default | MadNLP |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| MVLV | 13 | 131 | 198 | 126 | 743 | 745 | 777 |
+| Harrow | 12 | 497 | 697 | 381 | 842 | 842 | 856 |
+| Hackham | 12 | 614 | 852 | 524 | 885 | 885 | 933 |
+| Norwood | 12 | 1489 | 2787 | 1060 | 777 | 833 | 798 |
+| Golden Grove | 12 | 1577 | 2470 | 1300 | 901 | 987 | 1031 |
+| Campbelltown | 13 | 5647 | 4508 | 2704 | 1449 | 1442 | 1557 |
+| **Total** | 74 | 9955 | 11511 | 6095 | 5597 | 5734 | 5952 |
+
+- Every case solves; objectives agree with default Ipopt to 3.4·10⁻⁷
+  relative.
+- On the first four networks AMD cuts Ipopt's solver time by 29–47 %. MadNLP
+  is still faster, apart from 9 small cases.
+- AMD also changes the path: Norwood and Golden Grove need fewer iterations
+  (777 vs 833, 901 vs 987).
+- **Golden Grove and Campbelltown timings are not clean.** From partway
+  through Golden Grove, two multithreaded POUNCE sweeps shared the machine.
+  - Golden Grove still comes out 36 % faster with AMD.
+  - Campbelltown comes out slower, mostly from two cases with the same
+    iteration counts as default Ipopt: `evening_stack_ev70` (1279 s vs
+    270 s) and `pv_meshed_p60` (1315 s vs 810 s). Those are most likely
+    contention, not AMD.
+  - Campbelltown was not rerun.
+
+Recommendation: for Ipopt on these cases, set `mumps_pivot_order = 0`.
+
 ### Second solver: POUNCE
 
 POUNCE 0.20.0 (Pounce.jl, default options including its FERAL linear solver,

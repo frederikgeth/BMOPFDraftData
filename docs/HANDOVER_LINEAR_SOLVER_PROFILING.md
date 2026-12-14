@@ -150,6 +150,10 @@ Suggested steps:
 
 ## Follow-up in this session
 
-Ipopt is being rerun on all 74 cases with `mumps_pivot_order = 0`, as
-`solve.jl --solver=ipopt_amd`. Results go to
-`benchmarks/ScalingOPF/results_zonal_ampacity/<case>__zonal_ampacity__ipopt_amd.json`.
+Ipopt was rerun on all 74 cases with `mumps_pivot_order = 0`
+(`solve.jl --solver=ipopt_amd`, results in
+`benchmarks/ScalingOPF/results_zonal_ampacity/<case>__zonal_ampacity__ipopt_amd.json`).
+Results are in the plan doc, section 11, "Why MadNLP is faster per iteration".
+In short: AMD takes 29–47 % off Ipopt's solver time on MVLV, Harrow, Hackham
+and Norwood. The Golden Grove and Campbelltown timings overlapped the POUNCE
+sweeps and are not clean.

@@ -10,7 +10,7 @@ then solves them with plain Ipopt. The design and its reasoning are in
 | [`recipe.toml`](recipe.toml) | Every parameter that shapes a case: networks, prices, voltage limits, thermal tables, customer model, scenarios, seed salt. |
 | [`common.jl`](common.jl) | Shared preparation, scenario, check and scaling functions. |
 | [`build.jl`](build.jl) | `output/` → `benchmarks/ScalingOPF/<network>/<case>.json.gz` + `.manifest.json`. |
-| [`solve.jl`](solve.jl) | Ipopt (or POUNCE, `--solver=pounce`, or MadNLP, `--solver=madnlp`) solves in classic, zone-local (`zonal`), `zonalmax`, `zonalamp`, `zonalamplv` or BMOPFTools' `zonal_ampacity` per-unit → `results/<case>__<scaling>.json`. |
+| [`solve.jl`](solve.jl) | Ipopt (or Ipopt with AMD ordering, `--solver=ipopt_amd`; POUNCE, `--solver=pounce`; MadNLP, `--solver=madnlp`) solves in classic, zone-local (`zonal`), `zonalmax`, `zonalamp`, `zonalamplv` or BMOPFTools' `zonal_ampacity` per-unit → `results/<case>__<scaling>.json`. |
 | [`global_bound.jl`](global_bound.jl) | Tight Ipopt re-solve + BMOPFTools' experimental `bound_opf_global_optimum` → `results/<case>__<scaling>__gbound.json`. |
 | [`summarize.jl`](summarize.jl) | `results/` → `RESULTS.md` and `results.csv`; `--results-dir=results_new --out=RESULTS_recheck` for the recheck. |
 
