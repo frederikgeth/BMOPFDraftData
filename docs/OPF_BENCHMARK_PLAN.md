@@ -698,12 +698,41 @@ MV zone's base varies. Iterations:
 
 **Recommendation:** `zonalamplv`, i.e. ampacity bases for transformer-fed (LV)
 zones and 1 MVA for zones with no feeding transformer (MV). This is filed on
-frederikgeth/BMOPFTools.jl#733.
+frederikgeth/BMOPFTools.jl#733. The full-set run below confirms it.
 
-**Not re-run:** the full 74-case set was not re-run with `zonalamplv`. The
-`results_new/` tables are `zonal` and `zonalamp`. Statuses and objectives are
-unaffected by the MV base; iteration counts on tap and stacked cases would
-differ as in the sweep.
+**All 74 cases** (Ipopt; sums over cases all three rules solve, so
+Campbelltown excludes `pv_meshed_p60` and `pv_stack_p100`):
+
+| Network | Solved (`zonal` / `zonalamp` / `zonalamplv`) | Iterations | Wall s |
+|---|---|--:|--:|
+| MVLV meshed | 13 / 13 / 13 | 899 / 873 / 744 | 360 / 322 / 234 |
+| Harrow | 12 / 12 / 12 | 895 / 857 / 842 | 1084 / 809 / 829 |
+| Hackham | 12 / 12 / 12 | 1082 / 917 / 885 | 1385 / 976 / 965 |
+| Norwood | 12 / 12 / 12 | 864 / 932 / 833 | 3189 / 3403 / 2948 |
+| Golden Grove | 12 / 12 / 12 | 1331 / 1039 / 987 | 3688 / 2594 / 2584 |
+| Campbelltown | 11 / 13 / 13 | 1444 / 1457 / 1329 | 6363 / 6053 / 4843 |
+
+- `zonalamplv` solves every case and has the fewest iterations on every
+  network. Over all 74 cases it takes 5993 iterations against 6483 for
+  `zonalamp` (−8 %), and 3.85 h against 4.78 h of wall time. Part of the
+  `zonalamp` run shared the machine with other jobs, so the wall-time gap is
+  an upper bound.
+- The median case is unchanged (ratio 1.00 to `zonalamp`); the gain comes
+  from the outliers. Under `zonalamp` six cases were >15 % slower than
+  `zonal`; under `zonalamplv` four of them are fixed: Norwood `pv_taps_p60`
+  85, Campbelltown `pv_taps_p60` 142, MVLV `pv_voltvar_p100` 105, Harrow
+  `pv_export_p30` 99. The hard cases improve further: Campbelltown
+  `pv_stack_p100` 146 (276 under `zonalamp`, time limit under `zonal`),
+  `pv_export_p100` 146 (290), Golden Grove `pv_stack_p100` 162 (213).
+- Four cases are still >15 % slower than `zonal`: Norwood `pv_stack_p100`
+  114 (`zonal` 87, `zonalamp` 133), Campbelltown `pv_vuf_p60` 238 (139 / 193)
+  and `pv_export_p60` 215 (139 / 138), and the small MVLV
+  `evening_peak_ev70` 41 (34 / 28). Campbelltown `pv_meshed_p60` solves in
+  227 iterations (132 under `zonalamp`). This is the path noise the sweep
+  showed, not a trend.
+- Objectives agree with `zonalamp` to about 10⁻⁵, except MVLV
+  `pv_voltvar_p100`, which lands on the −275.75 local optimum (−284.35 under
+  `zonal` and `zonalamp`).
 
 `solve.jl --scaling=zonalamplv` runs it (`zonal_scaling(net; rule=:amplv)`).
 

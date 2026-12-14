@@ -1,0 +1,56 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 3600
+    },
+    "objective": 1494.7361348365805,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "buses": 9373,
+    "solver": "Ipopt (MUMPS)",
+    "wall_s": 50.1235095,
+    "started_at": "2026-12-14T12:54:28.790",
+    "scaling": "zonalamplv",
+    "policy_setup_s": 5.16436775,
+    "at_optimum": {
+        "max_transformer_loading": 0.9995718723673644,
+        "vpn_max_V": 246.52725225501118,
+        "n_customer_phases": 8538,
+        "max_line_loading": 1.0000000049680602,
+        "vpn_min_V": 215.99999062085033
+    },
+    "case": "sapn_harrow__evening_vuf_ev30",
+    "solver_time_s": 41.654847145080566,
+    "allocated_GB": 8.693030193448067,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 2369,
+        "n_ineq_constraints": 280681,
+        "degrees_of_freedom": 2399,
+        "solve_time_s": 41.654847145080566,
+        "barrier_iterations": 49,
+        "n_weakly_active": 30,
+        "n_eq_constraints": 169447,
+        "objective_scale": 1,
+        "n_variables": 171846,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 5.4326934814453125,
+    "gc_s": 3.344260334,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 0,
+            "n": 0
+        },
+        "source": {
+            "total_p_w": 1.7665002861058157e7,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": -7.0408733186278455e6,
+            "n": 2399
+        }
+    }
+}
