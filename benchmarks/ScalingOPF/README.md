@@ -109,6 +109,9 @@ cap, in these coordinate systems:
   cases `zonal` fails, and leaves no Jacobian rows for Ipopt's gradient
   scaling to shrink; a few tap cases need more iterations (plan doc,
   section 11).
+- `zonalamplv` — as `zonalamp` for transformer-fed (LV) zones, 1 MVA for the
+  MV zone. The recommended rule: it removes `zonalamp`'s slowdowns on tap
+  cases (plan doc, section 11, MV-base sweep). Not run on the full set.
 
 `solve.jl --solver=pounce` solves with POUNCE (Pounce.jl) instead of Ipopt,
 as a second-solver comparison.

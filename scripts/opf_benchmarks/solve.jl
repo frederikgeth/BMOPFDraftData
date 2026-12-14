@@ -1,5 +1,5 @@
 """
-    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp] [--solver=ipopt|pounce] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
+    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv] [--solver=ipopt|pounce] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
 
 Solve ScalingOPF cases with plain Ipopt (MUMPS, default options apart from the
 wall-time and iteration caps) in two coordinate systems:
@@ -14,6 +14,8 @@ wall-time and iteration caps) in two coordinate systems:
   Identical to `zonal` on radial networks.
 - `zonalamp`: zone current base = the zone's largest conductor ampacity, so the
   power base is voltage base × largest `i_max` in every zone, MV included.
+- `zonalamplv`: `zonalamp` for the LV zones (fed by a transformer), 1 MVA for the
+  MV zone, as in `zonal`.
 
 `--solver=pounce` solves with POUNCE (Pounce.jl, default options apart from
 the same caps; Pounce must be in the active environment) instead of Ipopt, and
@@ -63,7 +65,8 @@ end
 policy_for(net, s) = s == "classic" ? BMOPFTools.OpfScaling(:classic) :
                      s == "zonal"   ? zonal_scaling(net) :
                      s == "zonalmax" ? zonal_scaling(net; rule=:max) :
-                     s == "zonalamp" ? zonal_scaling(net; rule=:amp) : error("unknown scaling $s")
+                     s == "zonalamp" ? zonal_scaling(net; rule=:amp) :
+                     s == "zonalamplv" ? zonal_scaling(net; rule=:amplv) : error("unknown scaling $s")
 
 # Sum active power over a device result block (per-phase dicts carrying "pg"/"p").
 function dispatch_total(res, block, prefix)

@@ -631,9 +631,9 @@ around 6·10⁻⁹, harmless.
   them with free taps: Norwood `pv_taps_p60` 86 → 172 and `pv_stack_p100`
   87 → 133, Campbelltown `pv_taps_p60` 139 → 257 and `pv_vuf_p60` 139 → 193,
   MVLV `pv_voltvar_p100` 193 → 253, Harrow `pv_export_p30` 103 → 123. Golden
-  Grove `pv_taps_p60` goes the other way (147 → 85). Not diagnosed; POUNCE
-  solves Norwood `pv_taps_p60` under `zonalamp` in 71 iterations, which points
-  at Ipopt's path rather than at the scaling.
+  Grove `pv_taps_p60` goes the other way (147 → 85). POUNCE solves Norwood
+  `pv_taps_p60` under `zonalamp` in 71 iterations; the next subsection traces
+  the Ipopt slowdowns to the MV zone's base.
 - Objectives agree to about 10⁻⁶. Solver tolerances are absolute in each
   rule's units, so this is the expected spread.
 
@@ -645,6 +645,67 @@ MVLV). How the rule behaves on networks with sparse ratings is untested.
 
 `solve.jl --scaling=zonalamp` runs it (`zonal_scaling(net; rule=:amp)` in
 `common.jl`).
+
+### MV power base: `zonalamplv`
+
+The tap slowdowns come from the MV zone, not from the LV ampacity bases. With
+the MV zone back at 1 MVA and the LV zones still on ampacity bases
+(`zonalamplv`), Norwood `pv_taps_p60` takes 85 iterations (172 under
+`zonalamp`), and Campbelltown `pv_taps_p60` takes 142 (257).
+
+**Ipopt's log under `zonalamp`.** On these tap cases Ipopt stalls rather than
+converging slowly. About 130 iterations sit at mu ≈ 10⁻⁵·⁷ with inertia
+correction (Hessian regularisation) on almost every iteration, falling from
+0.16 to 0.002 (up to 10³·⁶ on Campbelltown). Feasibility restoration never
+starts. Iterations with regularisation:
+
+| Case | `zonal` | `zonalamp` | `zonalamplv` |
+|---|--:|--:|--:|
+| Norwood `pv_taps_p60` | 14 of 86 | 125 of 172 | 20 of 85 |
+| Campbelltown `pv_taps_p60` | 3 of 139 | 165 of 257 | 33 of 142 |
+
+Free tap ratios couple the MV and LV per-unit systems, which plausibly makes
+these cases sensitive to the ratio between the two bases.
+
+**MV-base sweep.** LV zones keep the ampacity base (0.061 MVA on SAPN); only the
+MV zone's base varies. Iterations:
+
+| Case | 0.3 | 0.5 | 1 | 2.2 (`zonalamp`) | `zonal` |
+|---|--:|--:|--:|--:|--:|
+| Norwood `pv_taps_p60` | 143 | 156 | **85** | 172 | 86 |
+| Golden Grove `pv_stack_p100` | 147 | **136** | 162 | 213 | 411 |
+| Campbelltown `pv_meshed_p60` | 137 | 248 | 227 | 132 (4 MVA: **127**) | fails |
+| Campbelltown `pv_taps_p60` | 240 | 163 | 142 | 257 | **139** |
+| Campbelltown `pv_stack_p100` | 209 | 195 | **146** | 276 | time limit |
+| Total, 5 SAPN cases | 876 | 898 | **762** | 1050 | |
+
+- Every run solves. With LV ampacity bases, the stacked and meshed cases beat
+  `zonal` at every MV base tried. The LV bases are the robust gain.
+- The MV base gives no trend. Campbelltown `pv_meshed_p60` takes 137, 248, 227,
+  132 and 127 iterations as the base rises from 0.3 to 4 MVA. It changes
+  Ipopt's path, so it is not worth tuning.
+- 1 MVA has the lowest total and is within 20 % of the best on four of the five
+  cases. Its worst case, Campbelltown `pv_meshed_p60` (227 against 127), still
+  solves, which it does not under `zonal`.
+- On MVLV meshed the MV base hardly matters: `pv_taps_p60` and
+  `pv_meshed_p60` take 54–62 iterations at every base from 0.3 to 3.11 MVA.
+- Objectives agree to about 10⁻⁶, except MVLV `pv_voltvar_p100`. There the
+  base changes which local optimum Ipopt reaches: −286.99 at 0.3 and 0.5 MVA,
+  −275.75 at 1 MVA, −284.35 at 2.2 and 3.11 MVA, about 4 % apart (POUNCE:
+  −284.39). This is the non-convexity of the volt-var droop model, not a
+  conditioning failure. Compare volt-var objectives across solvers or scalings
+  with that in mind.
+
+**Recommendation:** `zonalamplv`, i.e. ampacity bases for transformer-fed (LV)
+zones and 1 MVA for zones with no feeding transformer (MV). This is filed on
+frederikgeth/BMOPFTools.jl#733.
+
+**Not re-run:** the full 74-case set was not re-run with `zonalamplv`. The
+`results_new/` tables are `zonal` and `zonalamp`. Statuses and objectives are
+unaffected by the MV base; iteration counts on tap and stacked cases would
+differ as in the sweep.
+
+`solve.jl --scaling=zonalamplv` runs it (`zonal_scaling(net; rule=:amplv)`).
 
 ### Second solver: POUNCE
 

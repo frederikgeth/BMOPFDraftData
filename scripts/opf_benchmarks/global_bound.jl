@@ -1,5 +1,5 @@
 """
-    global_bound.jl [--wall=3600] [--tol=1e-10] [--workspace-gb=8] [--scaling=zonal|zonalmax|zonalamp|classic] [--results-dir=results] <case.json.gz | network_id> ...
+    global_bound.jl [--wall=3600] [--tol=1e-10] [--workspace-gb=8] [--scaling=zonal|zonalmax|zonalamp|zonalamplv|classic] [--results-dir=results] <case.json.gz | network_id> ...
 
 Global-optimality evidence for ScalingOPF cases with BMOPFTools' experimental
 `bound_opf_global_optimum` (issue #590; default `method = :estimate`). Each case is
@@ -57,7 +57,8 @@ function bound_case(path, opts, outdir)
     try
         ctx = BMOPFTools.build_opf_model(net; optimizer=Ipopt.Optimizer, scaling_policy=opts["scaling"] == "zonal" ? zonal_scaling(net) :
             opts["scaling"] == "zonalmax" ? zonal_scaling(net; rule=:max) :
-            opts["scaling"] == "zonalamp" ? zonal_scaling(net; rule=:amp) : BMOPFTools.OpfScaling(:classic))
+            opts["scaling"] == "zonalamp" ? zonal_scaling(net; rule=:amp) :
+            opts["scaling"] == "zonalamplv" ? zonal_scaling(net; rule=:amplv) : BMOPFTools.OpfScaling(:classic))
         m = BMOPFTools.opf_model(ctx)
         for (k, v) in ("tol" => opts["tol"], "constr_viol_tol" => opts["tol"], "bound_relax_factor" => 0.0,
                        "acceptable_iter" => 0, "print_level" => 0, "max_wall_time" => opts["wall"],
