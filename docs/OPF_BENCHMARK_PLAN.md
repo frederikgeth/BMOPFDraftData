@@ -779,6 +779,111 @@ against `zonalamplv` (posted on frederikgeth/BMOPFTools.jl#733).
 `solve.jl --scaling=zonal_ampacity` runs it (needs BMOPFTools `5a65b8b0f` or
 later). For new runs it replaces `zonalamplv`.
 
+### `zonal_ampacity` on all 74 cases, Ipopt and MadNLP
+
+BMOPFTools `f45c61663`, `--scaling=zonal_ampacity`, 3600 s and 3000-iteration
+caps (`results_zonal_ampacity/`). `solve.jl --solver=madnlp` runs MadNLP 0.10.3
+with default options: sequential MUMPS and `tol = 1e-8`. MadNLP has no
+`constr_viol_tol`, so BMOPFTools skips the 1e-8 per-unit default it sets for
+Ipopt, and warns about it.
+
+Every case solves to `LOCALLY_SOLVED` with both solvers.
+
+| Network | Cases | Iterations, `zonalamplv` (Ipopt) | `zonal_ampacity`, Ipopt | `zonal_ampacity`, MadNLP | Solver s, Ipopt | Solver s, MadNLP |
+|---|--:|--:|--:|--:|--:|--:|
+| MVLV | 13 | 744 | 745 | 777 | 198 | 126 |
+| Harrow | 12 | 842 | 842 | 856 | 697 | 381 |
+| Hackham | 12 | 885 | 885 | 933 | 852 | 524 |
+| Norwood | 12 | 833 | 833 | 798 | 2787 | 1060 |
+| Golden Grove | 12 | 987 | 987 | 1031 | 2470 | 1300 |
+| Campbelltown | 13 | 1702 | 1442 | 1557 | 4508 | 2704 |
+| **Total** | 74 | 5993 | 5734 | 5952 | 11511 | 6095 |
+
+- **Ipopt, `zonal_ampacity` vs `zonalamplv`.** Harrow, Hackham, Norwood and
+  Golden Grove are iteration-for-iteration identical, because the bases are
+  the same. MVLV and Campbelltown, where unrated single-bus zones get their
+  transformer's rating, move by a few iterations. The exceptions are three
+  Campbelltown PV cases, which drop sharply:
+
+  | Campbelltown case | `zonalamplv` | `zonal_ampacity` |
+  |---|--:|--:|
+  | `pv_vuf_p60` | 238 | 129 |
+  | `pv_export_p60` | 215 | 130 |
+  | `pv_stack_p100` | 146 | 115 |
+
+  Campbelltown falls from 1702 to 1442 iterations, and the total from 5993 to
+  5734 (−4 %). Objectives agree to 2.1·10⁻⁸ relative at most (Campbelltown
+  `evening_stack_ev70`). MVLV `pv_voltvar_p100` still lands on the −275.75
+  optimum.
+- **MadNLP vs Ipopt.**
+  - Objectives agree to 3.3·10⁻⁷ relative at most (median 5·10⁻⁹). Both
+    solvers reach the same optimum on every case, including MVLV
+    `pv_voltvar_p100`.
+  - Line and transformer loadings overshoot by at most 5·10⁻⁹ with both
+    solvers. Despite the missing `constr_viol_tol`, MadNLP's solutions are as
+    feasible as Ipopt's on these checks.
+  - MadNLP takes 4 % more iterations overall. It takes fewer on 7 cases
+    (Norwood `pv_stack_p100`: 82 vs 114; Golden Grove `pv_stack_p100`: 129
+    vs 162), more on 51, and the same on 16.
+  - Each MadNLP iteration costs about half as much: 1.0 s vs 2.0 s on
+    average. MadNLP's solver time is lower on all 74 cases, and its total is
+    about half of Ipopt's (6095 s vs 11511 s; wall time 2.0 h vs 3.5 h).
+- **Timing caveat.** The two runs shared the machine. MadNLP finished first,
+  so Ipopt ran its last Campbelltown cases with the machine to itself. That
+  favours Ipopt, so the speed gap is if anything understated. Both use MUMPS; where
+  the per-iteration difference comes from was not profiled.
+
+MadNLP with `zonal_ampacity` is a practical default solver for these cases:
+the same optima, comparable iteration counts, and about half the time.
+
+### Why MadNLP is faster per iteration: MUMPS ordering
+
+Profiling two cases on a quiet machine (`scripts/opf_benchmarks/profile_solvers.jl`;
+details in [HANDOVER_LINEAR_SOLVER_PROFILING.md](HANDOVER_LINEAR_SOLVER_PROFILING.md))
+puts the whole difference in the KKT linear algebra:
+
+- **Same elsewhere.** Function evaluations take the same time in both
+  solvers. Both use the same MUMPS 5.9.2 library and OpenBLAS, and neither
+  regularises.
+- **Ordering, about half the gap.** Ipopt's defaults let MUMPS choose the
+  ordering; MadNLP uses AMD. Setting Ipopt's `mumps_pivot_order = 0` (AMD)
+  takes Harrow `pv_export_p60` from 64 s to 44 s and Norwood `pv_taps_p60`
+  from 384 s to 184 s. MadNLP takes 37 s and 99 s.
+- **Factor size, most of the rest.** With MUMPS configured exactly as in
+  MadNLP, Ipopt's factors still grow to about twice MadNLP's from the third
+  iteration. This is probably due to the different row and column numbering
+  of Ipopt's KKT system, but that is not confirmed.
+
+`solve.jl --solver=ipopt_amd` runs Ipopt with `mumps_pivot_order = 0`. All 74
+cases, BMOPFTools `f45c61663`, `zonal_ampacity`:
+
+| Network | Cases | Solver s, Ipopt AMD | Ipopt default | MadNLP | Iterations, Ipopt AMD | Ipopt default | MadNLP |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| MVLV | 13 | 131 | 198 | 126 | 743 | 745 | 777 |
+| Harrow | 12 | 497 | 697 | 381 | 842 | 842 | 856 |
+| Hackham | 12 | 614 | 852 | 524 | 885 | 885 | 933 |
+| Norwood | 12 | 1489 | 2787 | 1060 | 777 | 833 | 798 |
+| Golden Grove | 12 | 1577 | 2470 | 1300 | 901 | 987 | 1031 |
+| Campbelltown | 13 | 5647 | 4508 | 2704 | 1449 | 1442 | 1557 |
+| **Total** | 74 | 9955 | 11511 | 6095 | 5597 | 5734 | 5952 |
+
+- Every case solves; objectives agree with default Ipopt to 3.4·10⁻⁷
+  relative.
+- On the first four networks AMD cuts Ipopt's solver time by 29–47 %. MadNLP
+  is still faster, apart from 9 small cases.
+- AMD also changes the path: Norwood and Golden Grove need fewer iterations
+  (777 vs 833, 901 vs 987).
+- **Golden Grove and Campbelltown timings are not clean.** From partway
+  through Golden Grove, two multithreaded POUNCE sweeps shared the machine.
+  - Golden Grove still comes out 36 % faster with AMD.
+  - Campbelltown comes out slower, mostly from two cases with the same
+    iteration counts as default Ipopt: `evening_stack_ev70` (1279 s vs
+    270 s) and `pv_meshed_p60` (1315 s vs 810 s). Those are most likely
+    contention, not AMD.
+  - Campbelltown was not rerun.
+
+Recommendation: for Ipopt on these cases, set `mumps_pivot_order = 0`.
+
 ### Second solver: POUNCE
 
 POUNCE 0.20.0 (Pounce.jl, default options including its FERAL linear solver,
