@@ -1,88 +1,452 @@
 {
-  "claim": "Five representative scenario models from the discussed shortlist. Exact independent copies; no model, load, metadata, embedded path or historical artifact rewritten. All remain provisional and unqualified. This folder is not full dependency or scenario closure.",
-  "date": "2026-10-07",
+  "schema": "energex-network-model/sapn-bmopfdraft-release/v1",
+  "date": "2026-12-14",
+  "generator": {
+    "repository": "energex-network-model",
+    "commit": "claude/sapn-network-models-assessment-133223",
+    "script": "scripts/validation/prepare_sapn_bmopfdraft_release.py"
+  },
+  "claim": "Provisional, unqualified SAPN models. Electrical content of the five 2026-11-04 cases is unchanged; only a meta licence/source block was added. Tier 1 cases are 425 V fixed-%Z conversions of accepted 400 V loaded models, freshly checked at fixed demand.",
+  "removed_by_field_reduction": "component/profile/provenance/route meta; bus grounding-description text; whitespace; long historical title",
+  "added_meta": [
+    "license",
+    "description",
+    "created",
+    "data_sources",
+    "case_study_generator"
+  ],
   "models": [
     {
-      "buses": 25658,
-      "byte_identical_copy_verified": true,
-      "bytes": 80067620,
-      "file": "golden-grove--p95-proxy-load-transfer.bmopf.json",
-      "lines": 25634,
-      "loads": 13154,
-      "network": "Golden Grove",
-      "qualified": false,
-      "review": "/Users/uqfgeth/Documents/GitHub/energex-network-model/docs/reviews/2026-09-29/sapn-golden-grove-proxy-load-transfer.md",
-      "scenario": "p95-proxy-load-transfer",
-      "sha256": "250fab83a7eca226cb4d62d0f1c79e086d40870fe456485db8269acbd178516a",
-      "source": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-golden-grove-proxy-load-transfer-2026-09-29/NetworkModel.bmopf.json",
-      "ssd_id": "SSD496",
-      "transformers": 621
-    },
-    {
-      "buses": 25456,
-      "byte_identical_copy_verified": true,
-      "bytes": 82010704,
-      "file": "norwood--p95-lv-proxy-transfer.bmopf.json",
-      "lines": 25679,
-      "loads": 11393,
-      "network": "Norwood",
-      "qualified": false,
-      "review": "/Users/uqfgeth/Documents/GitHub/energex-network-model/docs/reviews/2026-09-29/sapn-norwood-lv-proxy-disaggregation-transfer.md",
-      "scenario": "p95-lv-proxy-transfer",
-      "sha256": "1acb0d2fff7053c0a3449e3a927624d86bff37a4c349adf6967c75673bef5f14",
-      "source": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-norwood-lv-proxy-disaggregation-transfer-2026-09-29/NetworkModel.bmopf.json",
-      "ssd_id": "SSD341",
-      "transformers": 288
-    },
-    {
-      "buses": 27239,
-      "byte_identical_copy_verified": true,
-      "bytes": 63279243,
-      "file": "campbelltown--synthetic-20pct.bmopf.json",
-      "lines": 27803,
-      "loads": 220,
+      "file": "campbelltown.bmopf.json",
       "network": "Campbelltown",
-      "qualified": false,
-      "review": "/Users/uqfgeth/Documents/GitHub/energex-network-model/docs/reviews/2026-09-23/sapn-campbelltown-preliminary-bmopf.md",
-      "scenario": "synthetic-20pct",
-      "sha256": "a0d6c3c648fdfefd9471fe8fbcfabad9373b9c35de25bb99189385d998f33ad5",
-      "source": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-campbelltown-zone-preliminary-2026-09-23/exports/synthetic-20pct/NetworkModel.bmopf.json",
-      "ssd_id": "SSD121",
-      "transformers": 220
+      "group": "2026-11-04 five-zone",
+      "title": "Campbelltown · 425 V · LV 25% assumed",
+      "sha256": "62f1650ceb2c20c1b49b77e3501847e14f12f67f96d8ef2afb73d372cc12690a",
+      "bytes": 22176031,
+      "previous_published_sha256": "bbcdc90ad7ec3715cba3cb9e5afe795ecdcc77e13808c546ff8fa9a64886c149",
+      "source_chain": {
+        "lean_copy": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-five-zone-tellegen-425v-2026-11-04/campbelltown.bmopf.json",
+        "full_model": {
+          "path": "artifacts/inspection-exports/sapn-425v-fixed-percent-2026-11-04/campbelltown-selected/case.bmopf.json",
+          "sha256": "626202be9ad544574524a48260b0d075d6f5acf24ad331f05fd64ccc8b1016b7"
+        }
+      },
+      "scenario": "LV 25% assumed",
+      "native_check": "Fresh fixed-demand native check; installed ratings/territories unverified",
+      "geometry_acquired_utc": [
+        "2026-09-22T13:59:59Z",
+        "2026-09-22T14:02:48Z",
+        "2026-09-22T14:03:19Z",
+        "2026-09-22T14:04:33Z",
+        "2026-09-22T14:04:43Z"
+      ],
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 28116,
+        "line": 27888,
+        "linecode": 5,
+        "load": 23568,
+        "shunt": 14508
+      },
+      "transformers": 826,
+      "qualified": false
     },
     {
-      "buses": 10907,
-      "byte_identical_copy_verified": true,
-      "bytes": 31328788,
-      "file": "hackham--equal-territory-p95-state-01.bmopf.json",
-      "lines": 11174,
-      "loads": 215,
+      "file": "golden-grove.bmopf.json",
+      "network": "Golden Grove",
+      "group": "2026-11-04 five-zone",
+      "title": "Golden Grove · 425 V · p95 proxy",
+      "sha256": "07d175697b76175d8972da5bede6f7b2a5b31125138bc3b768af2d2fe97bd8f2",
+      "bytes": 18036941,
+      "previous_published_sha256": "d869252a62abb976bc7d1b11c6867deb313a5100550e5a9c9b095ca7a1ba0fee",
+      "source_chain": {
+        "lean_copy": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-five-zone-tellegen-425v-2026-11-04/golden-grove.bmopf.json",
+        "full_model": {
+          "path": "artifacts/inspection-exports/sapn-425v-fixed-percent-2026-11-04/golden-grove-selected/case.bmopf.json",
+          "sha256": "187ad86997690a9151d63e42003b69d73ae6fdad6215608c83fbc8e70c2cdded"
+        }
+      },
+      "scenario": "p95 proxy",
+      "native_check": "Fresh fixed-demand native check; installed ratings/territories unverified",
+      "geometry_acquired_utc": [
+        "2026-09-24T06:06:57Z",
+        "2026-09-24T06:07:18Z",
+        "2026-09-24T06:07:27Z",
+        "2026-09-24T06:12:16Z",
+        "2026-09-24T06:12:41Z",
+        "2026-09-24T06:12:45Z",
+        "2026-09-24T06:12:49Z",
+        "2026-09-24T06:12:52Z"
+      ],
+      "address_proxy_source": true,
+      "counts": {
+        "bus": 25658,
+        "line": 25634,
+        "linecode": 5,
+        "load": 13154,
+        "shunt": 14709
+      },
+      "transformers": 621,
+      "qualified": false
+    },
+    {
+      "file": "hackham.bmopf.json",
       "network": "Hackham",
-      "qualified": false,
-      "review": "/Users/uqfgeth/Documents/GitHub/energex-network-model/docs/reviews/2026-10-05/sapn-hackham-zone-development.md",
-      "scenario": "equal-territory-p95-state-01",
-      "sha256": "924361b4c385e96ba496197d919d60b5af64b25ad6d413360eb5f3b67748a272",
-      "source": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-hackham-queued-loaded-2026-10-05/cases/equal-territory--p95-state-01/final/NetworkModel.bmopf.json",
-      "ssd_id": "SSD760",
-      "transformers": 215
+      "group": "2026-11-04 five-zone",
+      "title": "Hackham · 425 V · synthetic LV 50%",
+      "sha256": "31d3840feb90e29421783f94d0d6496565d0fc940444970fc923c5aa3188d766",
+      "bytes": 9461145,
+      "previous_published_sha256": "63d7e4187383e205b79902bc362486b3ddf3f354756c074fa67eb2c27c728c0e",
+      "source_chain": {
+        "lean_copy": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-five-zone-tellegen-425v-2026-11-04/hackham.bmopf.json",
+        "full_model": {
+          "path": "artifacts/inspection-exports/sapn-425v-fixed-percent-2026-11-04/hackham-selected/case.bmopf.json",
+          "sha256": "9abbeaed1ffb554d5e424dfd2a3559cfc9288da50a7790797fbd3ec43258fc5c"
+        }
+      },
+      "scenario": "synthetic LV 50%",
+      "native_check": "Fresh fixed-demand native check; installed ratings/territories unverified",
+      "geometry_acquired_utc": [
+        "2026-10-05T08:04:42Z",
+        "2026-10-05T08:04:47Z",
+        "2026-10-05T08:04:48Z",
+        "2026-10-05T08:04:52Z"
+      ],
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 10907,
+        "line": 11174,
+        "linecode": 6,
+        "load": 9429,
+        "shunt": 6412
+      },
+      "transformers": 215,
+      "qualified": false
     },
     {
-      "buses": 9373,
-      "byte_identical_copy_verified": true,
-      "bytes": 25917098,
-      "file": "harrow--equal-territory-p95-state-01.bmopf.json",
-      "lines": 9532,
-      "loads": 117,
+      "file": "harrow.bmopf.json",
       "network": "Harrow",
-      "qualified": false,
-      "review": "/Users/uqfgeth/Documents/GitHub/energex-network-model/docs/reviews/2026-10-05/sapn-requested-five-zone-development.md",
-      "scenario": "equal-territory-p95-state-01",
-      "sha256": "dcba4042158923842f368ab7fc25c1cf4dc93f3958f45258cb584da1249147cf",
-      "source": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-harrow-requested-loaded-2026-10-05/cases/equal-territory--p95-state-01/final/NetworkModel.bmopf.json",
-      "ssd_id": "SSD102",
-      "transformers": 117
+      "group": "2026-11-04 five-zone",
+      "title": "Harrow · 425 V · LV 50% assumed",
+      "sha256": "2d56fd574adb5acf85d88e4999ed8f5794104e8f00e67fb00f892b189e699c99",
+      "bytes": 8004540,
+      "previous_published_sha256": "a6e065cdf3b548224792897cdb5543983f8bd918f701568267270915fd949b93",
+      "source_chain": {
+        "lean_copy": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-five-zone-tellegen-425v-2026-11-04/harrow.bmopf.json",
+        "full_model": {
+          "path": "artifacts/inspection-exports/sapn-425v-fixed-percent-2026-11-04/harrow-selected/case.bmopf.json",
+          "sha256": "b2ffdf8a6a39f1999af46544c00aeb6260ba60fba9a1a0e7b8ea614f023ac29d"
+        }
+      },
+      "scenario": "LV 50% assumed",
+      "native_check": "Fresh fixed-demand native check; installed ratings/territories unverified",
+      "geometry_acquired_utc": [
+        "2026-10-05T03:08:58Z",
+        "2026-10-05T03:09:05Z",
+        "2026-10-05T03:09:06Z",
+        "2026-10-05T03:10:15Z"
+      ],
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 9373,
+        "line": 9532,
+        "linecode": 6,
+        "load": 8194,
+        "shunt": 4968
+      },
+      "transformers": 117,
+      "qualified": false
+    },
+    {
+      "file": "norwood.bmopf.json",
+      "network": "Norwood",
+      "group": "2026-11-04 five-zone",
+      "title": "Norwood · 425 V · rating hold",
+      "sha256": "8ce203f25ef4e6d62e9ab0c5b481c81f48505c50d8eeaab13e785f9eaa93516a",
+      "bytes": 17365293,
+      "previous_published_sha256": "47e3f0da2f15d09f47dde1800db5a238b3e7a2d90293e044f57276f53e681ba8",
+      "source_chain": {
+        "lean_copy": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-five-zone-tellegen-425v-2026-11-04/norwood.bmopf.json",
+        "full_model": {
+          "path": "artifacts/inspection-exports/sapn-425v-fixed-percent-2026-11-04/norwood-selected/case.bmopf.json",
+          "sha256": "1993c87813c4453f0259dcb477b9f52c62a66e4bfd2b45bfa140af5db57a60b9"
+        }
+      },
+      "scenario": "rating hold",
+      "native_check": "Spec applied; known capacity hold; no new native solve",
+      "geometry_acquired_utc": [
+        "2026-09-25T06:18:53Z",
+        "2026-09-25T06:22:04Z",
+        "2026-09-25T06:22:31Z",
+        "2026-09-25T06:22:59Z",
+        "2026-09-25T06:23:08Z",
+        "2026-09-25T06:23:12Z",
+        "2026-09-25T06:23:17Z",
+        "2026-09-25T06:23:21Z",
+        "2026-09-25T06:23:25Z"
+      ],
+      "address_proxy_source": true,
+      "counts": {
+        "bus": 25456,
+        "line": 25679,
+        "linecode": 6,
+        "load": 11393,
+        "shunt": 13296
+      },
+      "transformers": 288,
+      "qualified": false
+    },
+    {
+      "file": "eudunda-r02.bmopf.json",
+      "network": "Eudunda R02",
+      "group": "2026-12-14 Tier 1",
+      "ssd_id": "SSD192",
+      "title": "Eudunda R02 · 425 V · p95 equal-territory",
+      "sha256": "95d4d68ed5272bc195a9b34cfe8129195e785ae3103cfca1dd078e0cbcdb1711",
+      "bytes": 589393,
+      "source_chain": {
+        "loaded_400v_model": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-eudunda-r02-queued-loaded-2026-10-06/cases/equal-territory--p95-state-01/final/NetworkModel.bmopf.json",
+          "sha256": "c3c13ec3971bc858c5be029dd6c1cc1c612a8139d6d8c1606baa21d5913c3d0b"
+        },
+        "model_425v": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-tier1-425v-2026-12-14/eudunda-r02/case.bmopf.json",
+          "sha256": "09d01d0c8f7d3e1a6b2748b7cefdb3e5c82c8b05fe29aaa29896d7e034b78151"
+        },
+        "review": "docs/reviews/2026-10-06/sapn-eudunda-r02-bounded-development.md"
+      },
+      "scenario": "equal-territory p95-state-01",
+      "native_check": "Fresh fixed-demand OpenDSS check at 425 V: 241.57-244.11 V over 2499 LV phase pairs, 0 outside 207-253 V, max winding 23.0%",
+      "removed_annotation_objects": 1614,
+      "removed_bus_grounding_descriptions": 799,
+      "geometry_acquired_utc": [
+        "2026-10-06T07:08:00Z",
+        "2026-10-06T07:08:00Z",
+        "2026-10-06T07:08:01Z",
+        "2026-10-06T07:08:01Z",
+        "2026-10-06T07:08:01Z"
+      ],
+      "geometry_acquisition_manifest": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_eudunda_r02_source_context_2026-10-06/acquisition-config.json",
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 1105,
+        "line": 1066,
+        "linecode": 5,
+        "load": 43,
+        "shunt": 427
+      },
+      "transformers": 43,
+      "qualified": false
+    },
+    {
+      "file": "morgan-wk61.bmopf.json",
+      "network": "Morgan WK61",
+      "group": "2026-12-14 Tier 1",
+      "ssd_id": "SSD715",
+      "title": "Morgan WK61 · 425 V · p95 equal-territory",
+      "sha256": "c6e2714d3a89fe0594404668e8ca7fb251cc69c836f8bee8e8aa26bf44b053b0",
+      "bytes": 573693,
+      "source_chain": {
+        "loaded_400v_model": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-morgan-wk61-queued-loaded-2026-10-06/cases/equal-territory--p95-state-01/final/NetworkModel.bmopf.json",
+          "sha256": "81aecfdff9151e18bb000ed2b03c2122ac796b76d64514da81ae36512d63411a"
+        },
+        "model_425v": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-tier1-425v-2026-12-14/morgan-wk61/case.bmopf.json",
+          "sha256": "fb3c5a63d63a6fb7b563c7103b365ec424511c690dbc9d0871626229c502a2c6"
+        },
+        "review": "docs/reviews/2026-10-06/sapn-morgan-wk61-bounded-development.md"
+      },
+      "scenario": "equal-territory p95-state-01",
+      "native_check": "Fresh fixed-demand OpenDSS check at 425 V: 244.51-245.21 V over 2367 LV phase pairs, 0 outside 207-253 V, max winding 11.9%",
+      "removed_annotation_objects": 1616,
+      "removed_bus_grounding_descriptions": 735,
+      "geometry_acquired_utc": [
+        "2026-10-06T07:47:31Z",
+        "2026-10-06T07:47:32Z",
+        "2026-10-06T07:47:32Z",
+        "2026-10-06T07:47:33Z",
+        "2026-10-06T07:47:33Z"
+      ],
+      "geometry_acquisition_manifest": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_morgan_wk61_source_context_2026-10-06/acquisition-config.json",
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 1074,
+        "line": 1039,
+        "linecode": 5,
+        "load": 37,
+        "shunt": 448
+      },
+      "transformers": 37,
+      "qualified": false
+    },
+    {
+      "file": "cadell-wk11.bmopf.json",
+      "network": "Cadell WK11",
+      "group": "2026-12-14 Tier 1",
+      "ssd_id": "SSD168",
+      "title": "Cadell WK11 · 425 V · p95 equal-territory",
+      "sha256": "57384526cc124fb6cd0e24115a0cec9df34046e656973417e1e4d6144024c383",
+      "bytes": 600992,
+      "source_chain": {
+        "loaded_400v_model": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-cadell-wk11-queued-loaded-2026-10-06/cases/equal-territory--p95-state-01/final/NetworkModel.bmopf.json",
+          "sha256": "5855e17ea2fcec4d9bd32313b0f63008583d6d04481eafa235dd8f4cecc38570"
+        },
+        "model_425v": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-tier1-425v-2026-12-14/cadell-wk11/case.bmopf.json",
+          "sha256": "95b696774c6f0398aa0c2af344edd3df8149ac3498987b0acbd316b583b339db"
+        },
+        "review": "docs/reviews/2026-10-06/sapn-cadell-wk11-bounded-development.md"
+      },
+      "scenario": "equal-territory p95-state-01",
+      "native_check": "Fresh fixed-demand OpenDSS check at 425 V: 245.47-246.13 V over 2184 LV phase pairs, 0 outside 207-253 V, max winding 12.6%",
+      "removed_annotation_objects": 1644,
+      "removed_bus_grounding_descriptions": 677,
+      "geometry_acquired_utc": [
+        "2026-10-06T09:50:16Z",
+        "2026-10-06T09:50:17Z",
+        "2026-10-06T09:50:17Z",
+        "2026-10-06T09:50:18Z",
+        "2026-10-06T09:50:18Z"
+      ],
+      "geometry_acquisition_manifest": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_cadell_wk11_source_context_2026-10-06/acquisition-config.json",
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 1119,
+        "line": 1056,
+        "linecode": 6,
+        "load": 68,
+        "shunt": 400
+      },
+      "transformers": 68,
+      "qualified": false
+    },
+    {
+      "file": "edithburgh-yk03.bmopf.json",
+      "network": "Edithburgh YK03",
+      "group": "2026-12-14 Tier 1",
+      "ssd_id": "SSD180",
+      "title": "Edithburgh YK03 · 425 V · p95 equal-territory",
+      "sha256": "86d79acd038810e0f40cdf7e47b2b13a8142cb4311b557293d1f01bbecb1a950",
+      "bytes": 1115310,
+      "source_chain": {
+        "loaded_400v_model": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-edithburgh-yk03-queued-loaded-2026-10-06/cases/equal-territory--p95-state-01/final/NetworkModel.bmopf.json",
+          "sha256": "9caa03ef20ec7506d7c0557a58f171df7b1f6ed476cc626a68cd0b1d56d0fe02"
+        },
+        "model_425v": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-tier1-425v-2026-12-14/edithburgh-yk03/case.bmopf.json",
+          "sha256": "514b9532b808637ffb926a4453d30486e15bf09d2dde29d5ff30c698d9c6607f"
+        },
+        "review": "docs/reviews/2026-10-06/sapn-edithburgh-yk03-bounded-development.md"
+      },
+      "scenario": "equal-territory p95-state-01",
+      "native_check": "Fresh fixed-demand OpenDSS check at 425 V: 245.43-246.39 V over 5040 LV phase pairs, 0 outside 207-253 V, max winding 18.2%",
+      "removed_annotation_objects": 3111,
+      "removed_bus_grounding_descriptions": 1590,
+      "geometry_acquired_utc": [
+        "2026-10-06T04:04:37Z",
+        "2026-10-06T04:04:39Z",
+        "2026-10-06T04:04:39Z",
+        "2026-10-06T04:04:40Z",
+        "2026-10-06T04:04:40Z"
+      ],
+      "geometry_acquisition_manifest": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_edithburgh_yk03_source_context_2026-10-06/acquisition-config.json",
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 2005,
+        "line": 1976,
+        "linecode": 6,
+        "load": 50,
+        "shunt": 944
+      },
+      "transformers": 50,
+      "qualified": false
+    },
+    {
+      "file": "williamstown-south-ga08.bmopf.json",
+      "network": "Williamstown South GA08",
+      "group": "2026-12-14 Tier 1",
+      "ssd_id": "SSD791",
+      "title": "Williamstown South GA08 · 425 V · p95 equal-territory",
+      "sha256": "d20ec6acc376c2e44a543dc39fb6f6f952133e2f8a61c6733ce627b7a96d2e30",
+      "bytes": 1201187,
+      "source_chain": {
+        "loaded_400v_model": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-williamstown-south-ga08-queued-loaded-2026-10-06/cases/equal-territory--p95-state-01/final/NetworkModel.bmopf.json",
+          "sha256": "df61fac3f0e389554ba130e75edf2cf6b41a31ceeb16e0bb64a1f683eb9c38ec"
+        },
+        "model_425v": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-tier1-425v-2026-12-14/williamstown-south-ga08/case.bmopf.json",
+          "sha256": "9a3bb527ae9c27dca6c52641c7ec6c5d3a14cf3495b7f619d98390dddfcdda37"
+        },
+        "review": "docs/reviews/2026-10-06/sapn-williamstown-south-ga08-bounded-development.md"
+      },
+      "scenario": "equal-territory p95-state-01",
+      "native_check": "Fresh fixed-demand OpenDSS check at 425 V: 245.47-246.87 V over 4668 LV phase pairs, 0 outside 207-253 V, max winding 12.6%",
+      "removed_annotation_objects": 3109,
+      "removed_bus_grounding_descriptions": 1478,
+      "geometry_acquired_utc": [
+        "2026-10-06T05:00:35Z",
+        "2026-10-06T05:00:35Z",
+        "2026-10-06T05:00:36Z",
+        "2026-10-06T05:00:37Z",
+        "2026-10-06T05:00:37Z"
+      ],
+      "geometry_acquisition_manifest": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_williamstown_south_ga08_source_context_2026-10-06/acquisition-config.json",
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 2015,
+        "line": 1945,
+        "linecode": 6,
+        "load": 91,
+        "shunt": 903
+      },
+      "transformers": 91,
+      "qualified": false
+    },
+    {
+      "file": "nangwarry-mg23.bmopf.json",
+      "network": "Nangwarry MG23",
+      "group": "2026-12-14 Tier 1",
+      "ssd_id": "SSD271",
+      "title": "Nangwarry MG23 · 425 V · p95 equal-territory",
+      "sha256": "05bda0db238a8b72817be7c8e271fd3fcc944842c94775867d60a111060e697e",
+      "bytes": 314521,
+      "source_chain": {
+        "loaded_400v_model": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-nangwarry-mg23-queued-loaded-2026-10-06/cases/equal-territory--p95-state-01/final/NetworkModel.bmopf.json",
+          "sha256": "25c8523175ca960d42e3d3355221124df1c5ddb62137408411e171a07073dc36"
+        },
+        "model_425v": {
+          "path": "/Users/uqfgeth/Documents/GitHub/energex-network-model/artifacts/inspection-exports/sapn-tier1-425v-2026-12-14/nangwarry-mg23/case.bmopf.json",
+          "sha256": "ac5796ac380ce4f63ce2bd090c9d0f7aed6c4997ac2271f1ba4a79f5d46d83c5"
+        },
+        "review": "docs/reviews/2026-10-06/sapn-nangwarry-mg23-bounded-development.md"
+      },
+      "scenario": "equal-territory p95-state-01",
+      "native_check": "Fresh fixed-demand OpenDSS check at 425 V: 241.53-244.26 V over 1368 LV phase pairs, 0 outside 207-253 V, max winding 39.1%",
+      "removed_annotation_objects": 897,
+      "removed_bus_grounding_descriptions": 430,
+      "geometry_acquired_utc": [
+        "2026-10-06T10:07:34Z",
+        "2026-10-06T10:07:35Z",
+        "2026-10-06T10:07:35Z",
+        "2026-10-06T10:07:35Z",
+        "2026-10-06T10:07:35Z"
+      ],
+      "geometry_acquisition_manifest": "/Users/uqfgeth/Documents/GitHub/energex-network-model/data/sapn_nangwarry_mg23_source_context_2026-10-06/acquisition-config.json",
+      "address_proxy_source": false,
+      "counts": {
+        "bus": 545,
+        "line": 552,
+        "linecode": 6,
+        "load": 8,
+        "shunt": 302
+      },
+      "transformers": 8,
+      "qualified": false
     }
-  ],
-  "schema": "energex-network-model/sapn-large-model-shortlist-copy/v1",
-  "total_model_bytes": 282603453
+  ]
 }
