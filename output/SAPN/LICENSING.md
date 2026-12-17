@@ -1,7 +1,7 @@
 # Licensing and source attribution
 
-Checked: 2026-12-14. These notices accompany the eleven BMOPF JSONs in this folder.
-They replace the 2026-10-07 notices, which described earlier byte-identical copies
+Checked: 2026-12-18. These notices accompany the twenty BMOPF JSONs in this folder
+(nine zone models added 2026-12-18). The 2026-12-14 notices replaced the 2026-10-07 notices, which described earlier byte-identical copies
 that are no longer shipped.
 
 This folder combines project-authored model contributions and upstream material. **It
@@ -15,9 +15,9 @@ lists the upstream sources it was built from.
 
 | Material | Published terms | Applies to | Local notice |
 |---|---|---|---|
-| Project-authored model contributions | CC BY-SA 4.0, only to the extent the contributors hold the rights | All eleven | [PROJECT-LICENSE-DATA.md](PROJECT-LICENSE-DATA.md) |
-| SAPN geometry and substation inputs supplied through Location SA | Dataset metadata declares CC BY attribution; the dataset version is not specified there | All eleven | [ATTRIBUTION.md](ATTRIBUTION.md) and saved publisher metadata |
-| SAPN 2024–2025 zone-substation telemetry underlying the demand | SAPN disclaimer and conditions: pass the disclaimer and conditions on to third parties; no sale without SAPN's prior written consent; SAPN reserves all rights in the data | All eleven | [SAPN-TELEMETRY-TERMS.txt](SAPN-TELEMETRY-TERMS.txt) |
+| Project-authored model contributions | CC BY-SA 4.0, only to the extent the contributors hold the rights | All twenty | [PROJECT-LICENSE-DATA.md](PROJECT-LICENSE-DATA.md) |
+| SAPN geometry and substation inputs supplied through Location SA | Dataset metadata declares CC BY attribution; the dataset version is not specified there | All twenty | [ATTRIBUTION.md](ATTRIBUTION.md) and saved publisher metadata |
+| SAPN 2024–2025 zone-substation telemetry underlying the demand | SAPN disclaimer and conditions: pass the disclaimer and conditions on to third parties; no sale without SAPN's prior written consent; SAPN reserves all rights in the data | All twenty | [SAPN-TELEMETRY-TERMS.txt](SAPN-TELEMETRY-TERMS.txt) |
 | SAPN *Register of Completed Distribution Connected Resource Projects Under 5MW* | SAPN-published document; used only to confirm the substation–feeder identity, no content is included in the models | Six Tier 1 feeders | This file; terms not separately reviewed, treated like the telemetry |
 | National Address Points/G-NAF-derived proxies | CC BY 4.0 plus the publisher's G-NAF end-user terms and mail-use restriction | Golden Grove and Norwood only | [NATIONAL-ADDRESS-POINTS-TERMS.txt](NATIONAL-ADDRESS-POINTS-TERMS.txt), [G-NAF EULA](license-sources/GNAF-End-User-Licence.pdf) |
 | Repository software (context only; these JSONs are data) | BSD 3-Clause | — | [PROJECT-SOFTWARE-LICENSE-BSD-3-Clause.txt](PROJECT-SOFTWARE-LICENSE-BSD-3-Clause.txt) |

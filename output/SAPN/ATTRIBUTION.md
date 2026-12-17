@@ -1,4 +1,4 @@
-# Attribution accompanying the eleven models
+# Attribution accompanying the twenty models
 
 Electrical-model derivation and authored assumptions: © 2026 Energex Network Model contributors. Project-authored contributions are under CC BY-SA 4.0, subject to upstream rights. See PROJECT-LICENSE-DATA.md.
 
@@ -19,12 +19,21 @@ Government-requested attribution, with the original acquisition dates below: The
 | Edithburgh YK03 | 2026-10-06T04:04:37Z, 2026-10-06T04:04:39Z, 2026-10-06T04:04:39Z, 2026-10-06T04:04:40Z, 2026-10-06T04:04:40Z |
 | Williamstown South GA08 | 2026-10-06T05:00:35Z, 2026-10-06T05:00:35Z, 2026-10-06T05:00:36Z, 2026-10-06T05:00:37Z, 2026-10-06T05:00:37Z |
 | Nangwarry MG23 | 2026-10-06T10:07:34Z, 2026-10-06T10:07:35Z, 2026-10-06T10:07:35Z, 2026-10-06T10:07:35Z, 2026-10-06T10:07:35Z |
+| Cavan | 2026-10-05T07:24:51Z, 2026-10-05T07:24:52Z, 2026-10-05T07:24:53Z, 2026-10-05T07:24:57Z, 2026-10-05T07:24:58Z |
+| North Adelaide | 2026-10-05T06:11:36Z, 2026-10-05T06:11:39Z, 2026-10-05T06:11:39Z, 2026-10-05T06:11:42Z, 2026-10-05T06:11:43Z |
+| Glanville | 2026-10-05T03:08:57Z, 2026-10-05T03:09:01Z, 2026-10-05T03:09:02Z, 2026-10-05T03:09:06Z, 2026-10-05T03:10:13Z |
+| Blackpool | 2026-10-05T03:08:56Z, 2026-10-05T03:09:01Z, 2026-10-05T03:09:02Z, 2026-10-05T03:09:06Z, 2026-10-05T03:10:21Z |
+| Kilburn South | 2026-10-05T05:24:05Z, 2026-10-05T05:24:10Z, 2026-10-05T05:24:11Z, 2026-10-05T05:24:12Z, 2026-10-05T05:24:12Z |
+| Queenstown | 2026-10-05T04:17:11Z, 2026-10-05T04:17:15Z, 2026-10-05T04:17:16Z, 2026-10-05T04:17:18Z, 2026-10-05T04:17:18Z |
+| Woodville | 2026-10-05T09:48:45Z, 2026-10-05T09:48:49Z, 2026-10-05T09:48:49Z, 2026-10-05T09:48:50Z, 2026-10-05T09:48:50Z |
+| Cheltenham 11 kV | 2026-10-05T12:47:01Z, 2026-10-05T12:47:05Z, 2026-10-05T12:47:05Z, 2026-10-05T12:47:07Z, 2026-10-05T12:47:08Z |
+| Port Lincoln Marina | 2026-10-05T10:39:36Z, 2026-10-05T10:39:38Z, 2026-10-05T10:39:39Z, 2026-10-05T10:39:40Z, 2026-10-05T10:39:40Z |
 
-Telemetry provenance: SA Power Networks, 2024–2025 Zone substation data, https://www.sapowernetworks.com.au/data/324688/2024-2025-zone-substation-data/. Preserve SAPN-TELEMETRY-TERMS.txt with the models. The notice is carried for all eleven models, as the earlier notices did for the original five.
+Telemetry provenance: SA Power Networks, 2024–2025 Zone substation data, https://www.sapowernetworks.com.au/data/324688/2024-2025-zone-substation-data/. Preserve SAPN-TELEMETRY-TERMS.txt with the models. The notice is carried for all twenty models, as the earlier notices did for the original five.
 
-Feeder identity for the six Tier 1 models (Eudunda R02, Morgan WK61, Cadell WK11, Edithburgh YK03, Williamstown South GA08, Nangwarry MG23): SA Power Networks, Register of Completed Distribution Connected Resource Projects Under 5MW, https://www.sapowernetworks.com.au/public/download.jsp?id=335010. Used only to confirm the substation–feeder pairing; no register content is included.
+Feeder identity for the six Tier 1 models (Eudunda R02, Morgan WK61, Cadell WK11, Edithburgh YK03, Williamstown South GA08, Nangwarry MG23): SA Power Networks, Register of Completed Distribution Connected Resource Projects Under 5MW, https://www.sapowernetworks.com.au/public/download.jsp?id=335010. Used only to confirm the substation–feeder pairing; no register content is included. The nine 2026-12-18 zone models did not use the register.
 
 Address-proxy provenance for Golden Grove and Norwood: National Address Points, Geoscience Australia / Digital Atlas of Australia, CC BY 4.0. Incorporates or developed using G-NAF © Geoscape Australia licensed by the Commonwealth of Australia under the Open Geo-coded National Address File (G-NAF) End User Licence Agreement.
 Source: https://www.arcgis.com/home/item.html?id=41473f0c760842a38cb3bcf6a3f91935. Original snapshots were acquired 2026-09-24 (Golden Grove) and 2026-09-25 (Norwood). Preserve NATIONAL-ADDRESS-POINTS-TERMS.txt and the linked/saved G-NAF EULA.
 
-Changes from upstream inputs: source records were selected, noded/split and transformed into provisional electrical models; transformer roots, winding/conductor/phase/MEN parameters and demand placement are authored study assumptions. Distribution transformers follow an authored 11 kV / 425 V fixed-percentage-impedance specification. Golden Grove/Norwood use screened address-proxy demand placement; Hackham/Harrow/Campbelltown use assumed LV demand placement; the Tier 1 models use equal-territory allocation of a fitted p95 zone-substation state with one aggregate load per transformer. Per-element annotation metadata was removed and a licence/source block was added to `meta`. No individual customer or installed asset reconstruction is claimed.
+Changes from upstream inputs: source records were selected, noded/split and transformed into provisional electrical models; transformer roots, winding/conductor/phase/MEN parameters and demand placement are authored study assumptions. Distribution transformers follow an authored 11 kV / 425 V fixed-percentage-impedance specification. Golden Grove/Norwood use screened address-proxy demand placement; Hackham/Harrow/Campbelltown use assumed LV demand placement; the Tier 1 and 2026-12-18 zone models use equal-territory allocation of a fitted p95 zone-substation state with one aggregate load per transformer. Per-element annotation metadata was removed and a licence/source block was added to `meta`. No individual customer or installed asset reconstruction is claimed.
