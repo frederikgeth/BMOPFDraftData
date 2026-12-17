@@ -1,0 +1,383 @@
+# Plan: OPF benchmarks from the nine SAPN whole-zone models (#14)
+
+_Status: plan, 2026-12-18. Builds on [`SAPN_TIER1_OPF_PLAN.md`](SAPN_TIER1_OPF_PLAN.md)
+(Tier 1, phases 0–1 committed in `704eda90`, phases 2–5 in progress elsewhere) and
+[`OPF_BENCHMARK_PLAN.md`](OPF_BENCHMARK_PLAN.md) (ScalingOPF). Pipeline:
+[`scripts/opf_benchmarks/`](../scripts/opf_benchmarks/). BMOPFTools checkout:
+`f92bae3f6`._
+
+Scope:
+
+1. Fix the nine zones added in #14 (`output/SAPN/`, 2026-12-18) so they are as
+   realistic as the data allows.
+2. Augment them into OPF benchmarks: replicate the ScalingOPF and Tier 1
+   scenarios, and add new ones that only urban, multi-feeder zones can carry.
+3. Validate the result through BMOPFTools.
+
+The principle is unchanged: **augment, never fabricate silently.** The
+`output/SAPN/*.bmopf.json` files stay byte-identical. Every repair is a recipe
+pass, recorded in the case manifest with a confidence tag (`:standard`,
+`:heuristic`, `:synthetic`), and repairs that belong at the source also go
+upstream to `energex-network-model`.
+
+---
+
+## 1. What the nine zones look like
+
+Profiled from the JSON (scratch scripts; exact counts). Util = source P over
+total transformer rating. Q/P is the source load's ratio.
+
+| Zone | Feeders | Buses | Lines | Loops MV / LV | Dup. line pairs | MV km (UG share) | LV km | Xfmrs (315/100 kVA) | P (MW) | Q/P | Util | p95 interval |
+|---|---|--:|--:|---|--:|---|--:|---|--:|--:|--:|---|
+| `woodville` | AP351B-E | 3,370 | 3,436 | 9 / 92 | 25 | 17.2 (18 %) | 49 | 34 / 0 | 5.21 | 0.07 | 49 % | Jun 18:00 |
+| `port-lincoln-marina` | PL803A/C | 4,441 | 4,412 | 8 / 70 | 32 | 39.4 (45 %) | 80 | 101 / 5 | 4.23 | 0.23 | 13 % | May **00:30** |
+| `north-adelaide` | CBD103A-G | 6,026 | 6,130 | 19 / 206 | 121 | 35.3 (65 %) | 78 | 120 / 0 | 11.13 | 0.25 | 29 % | Dec **10:00** |
+| `cheltenham-11kv` | AP365A/E/F | 6,107 | 6,106 | 11 / 128 | 29 | 30.2 (53 %) | 98 | 139 / 0 | 5.45 | **−0.10** | 12 % | Jun 18:00 |
+| `kilburn-south` | HH429A-D | 7,047 | 7,199 | 3 / 247 | 132 | 31.4 (28 %) | 106 | 97 / 0 | 7.43 | 0.10 | 24 % | Feb 20:00 |
+| `cavan` | SA520A-J | 7,261 | 7,211 | 45 / 218 | 139 | 91.5 (85 %) | 125 | 311 / 1 | 18.76 | 0.21 | 19 % | Nov 17:30 |
+| `glanville` | AP226A-E | 8,676 | 8,771 | 12 / 290 | 78 | 41.5 (46 %) | 141 | 204 / 2 | 7.26 | 0.15 | 11 % | Feb **15:30** |
+| `queenstown` | AP227A-D | 8,890 | 8,932 | 25 / 220 | 79 | 42.7 (40 %) | 134 | 201 / 1 | 7.64 | **−0.02** | 12 % | Jun 19:30 |
+| `blackpool` | AP125A-D | 9,827 | 9,747 | 9 / 147 | 43 | 56.3 (51 %) | 149 | 230 / 5 | 7.19 | 0.09 | 10 % | Jan 19:00 |
+
+They fill the **middle of the size ladder**: Tier 1 0.5–2.0k buses → these nine
+3.4–9.8k → MVLVmeshed 3.4k and the five older zones 9–28k. Every p95 interval is
+an import (4.3–19.2 MW). The PR #14 OpenDSS check at 425 V gives 234.1–245.1 V
+and transformers ≤ 62 %.
+
+### Realism problems, most important first
+
+What they share with Tier 1 (`SAPN_TIER1_OPF_PLAN.md` §1, problems 1, 2, 5, 6, 7,
+8, 10, 11): one balanced aggregate load per transformer on its LV terminal, so
+the LV network carries no current; equal-territory demand (Woodville 153 kW on
+each of 34 transformers, Cavan 60 kW on each of 312); the same 6 generic
+circulant linecodes, no `i_max`, no capacitance; an ideal 1.000 pu source; LV
+sitting at 241–245 V; fixed-%Z Dyn transformers at tap 1.
+
+What is new for the zones:
+
+1. **Closed loops everywhere, mostly duplicate geometry.** 78–302 loops per zone
+   (MV 3–45, LV 70–290). There is no `switch` collection, so nothing is
+   normally open. 25–139 bus pairs carry two lines; in 88–97 % of them both have
+   the same linecode and lengths within 1–10 % (median ratio 1.01–1.10), so the
+   conductor was drawn twice. The spatial review flags the rest as
+   `S.DIRECT_ALONGSIDE_SERIES_PATH`. SAPN operates 11 kV and LV radially. As
+   built, the duplicates halve the impedance and double the ampacity, and the
+   MV loops parallel feeders that would be split by normally-open points. The
+   older five zones have the same defect (Harrow: 22 MV / 255 LV loops), and the
+   ScalingOPF cases kept it.
+2. **Many inferred HV links.** 13–254 `INFERRED_HV_LINK_123` per zone (Cavan:
+   254, 4.5 km, the longest 319 m). Tier 1 had 1–6. A link of several hundred
+   metres is a missing conductor, not a jumper, and it is unrated.
+3. **Mixed customer classes.** Tier 1 is rural residential. These zones include
+   industrial (Cavan, Kilburn South, Woodville), the CBD fringe (North
+   Adelaide, p95 at 10:00 on a December weekday) and a regional port town (Port
+   Lincoln, p95 at **00:30**, which is off-peak controlled-load hot water). A
+   residential lognormal customer draw (the Tier 1 `spread_lv`) is wrong for
+   about half of them.
+4. **Daytime p95 intervals are net of rooftop PV.** North Adelaide (10:00) and
+   Glanville (15:30, summer) were measured while PV was producing. Gross demand
+   is net demand plus PV output at that time. Evening intervals are close to
+   gross already.
+5. **Reactive power that loads cannot explain.** Queenstown (Q/P −0.02) and
+   Cheltenham (−0.10) import capacitive reactive power at the evening peak.
+   Cable charging, estimated at 0.3 µF/km on the MV UG length, gives only
+   0.04–0.9 Mvar per zone (Cheltenham 0.18 Mvar against a −0.54 Mvar source
+   Q). The rest is probably zone-substation capacitor banks or PV/inverter Q.
+6. **Multi-feeder zones with no zone substation.** 2–9 `SOURCE_LEAD_123` per
+   zone, all from one ideal 11 kV source. There is no 66/11 kV (33/11 kV at
+   Port Lincoln) transformer, no OLTC, no feeder-head (circuit-breaker) rating
+   and no zone firm rating. Cheltenham is 11 kV only: its 33 kV feeders are
+   out of scope.
+7. **Short lines.** 2–11 lines under 0.1 m per zone, fewer than Tier 1. Keep them
+   as a controlled variable.
+
+---
+
+## 2. Part 1: Fix for realism
+
+Everything below is opt-in per network in `recipe.toml`, so the existing 74
+ScalingOPF cases and the Tier 1 cases rebuild byte-identically (gate V7).
+
+### 2.1 Topology clean-up (new pass `clean_topology!`, before anything else)
+
+Order matters: customers are placed on buses, so the bus set must be final first.
+
+1. **Duplicate conductors.** For each bus pair with ≥ 2 lines of the same
+   linecode and a length ratio below `dup_len_ratio` (default 1.15), keep one
+   line and drop the others (`:heuristic`, ID list in the manifest). Pairs with
+   different linecodes (OH + UG: likely undergrounding with the old line left in
+   the GIS) keep the UG line. Any duplicate the recipe keeps on purpose is
+   merged with BMOPFTools `merge_series_lines` semantics and checked with
+   `check_parallel_member_limit_preservation`, so a parallel pair does not get
+   a single member's rating.
+2. **Spatial-review dispositions.** Feed the PR #14 review queues
+   (`<zone>_spatial_review.geojson`) through `apply_spatial_review` with the
+   decisions from step 1 recorded as reviewer dispositions, so the clean-up
+   lives in the same provenance chain as the review.
+3. **Inferred HV links.** Links ≤ `inferred_link_max_m` (default 25 m) stay as
+   unrated jumpers. Longer ones get the linecode of their MV neighbours (UG if
+   both ends touch UG, else OH) and therefore a rating (`:heuristic`).
+4. **Radialise** (default for the benchmark cases; the meshed form stays as
+   a variant, §3.3):
+   - MV: per remaining MV loop, open one element as a normally-open point.
+     Prefer an element between two feeders' service areas (the feeder each
+     bus belongs to is its nearest `SOURCE_LEAD` by MV path). Among those, take
+     the one with the smallest base-PF flow, so the opening changes the base
+     state least. Write it as a `switch` with `state = OPEN`, not a deletion.
+     The `pv_meshed` scenario and the tie-closing code (`close_ties!`) then
+     work unchanged.
+   - LV: same rule within each LV zone (the remaining LV loops after
+     de-duplication). SAPN LV is radial.
+   - Gate: the radial base PF must stay within 1 V of the meshed one at every
+     customer, or the opening is reviewed by hand.
+
+### 2.2 Customers and classes (extend `spread_lv` → `spread_lv_classes`)
+
+The Tier 1 `spread_lv!` code is reused, with three changes.
+
+- **Counts (decision DZ2).**
+  - (a) G-NAF address proxies from upstream (energex-network-model#6, extend
+    the request to the nine);
+  - (b) **new, available now:** ABS 2021 Mesh Blocks (CC BY 4.0). Each Mesh
+    Block has a dwelling count and a land-use category (Residential,
+    Commercial, Industrial, Education, Hospital/Medical, Parkland, …). Assign
+    each Mesh Block to the transformers whose LV buses fall in it (Voronoi
+    split by LV route length). This gives a dwelling count *and* a class mix
+    per transformer;
+  - (c) fallback: LV route length / `m_per_customer`, with an urban value
+    (about 15–20 m of street LV per customer) instead of Tier 1's rural 40 m.
+- **Classes.**
+  - Residential: single-phase, lognormal ADMD as now, pf 0.95–0.99.
+  - Commercial: three-phase, unbalanced shares, pf 0.85–0.95, sized from Mesh
+    Block category and transformer rating.
+  - Industrial: one or a few three-phase customers near the transformer.
+  - A transformer with short LV (below about 50 m) and a 315 kVA rating
+    becomes a single C&I customer. This generalises the Tier 1 single-bus rule.
+- **Time-of-day profile per class.** A small table in the recipe gives each
+  class's demand factor at the interval's time of day (evening, weekday
+  midday, night). The p95 timestamp in `manifest.json` picks the column. Port
+  Lincoln at 00:30 gets controlled-load hot water (3.6 kW resistive
+  single-phase, about 50 % of dwellings) as an explicit load type, which §3.2
+  reuses as a flexible device.
+
+### 2.3 Calibrate to the zone boundary (new: `calibrate_boundary!`)
+
+Tier 1 scaled demand into a utilisation range because its telemetry was net
+export. Here the observation is a credible import, so calibrate to it:
+
+- Scale the class totals so that the **source P and Q of a full PF** match
+  `zone_boundary_observation` (P within 1 %, Q within 5 %). Losses and charging
+  are then included and not double-counted.
+- Allocation across transformers is weighted by customer count × class ADMD
+  (replacing equal territory). The local zone repair (`repair_zone_demand!`)
+  still caps over-allocated LV zones, and the cut is redistributed so the
+  boundary match holds. The original equal-territory allocation stays in the
+  manifest.
+- **Net → gross for daytime intervals (DZ3).** For North Adelaide and Glanville,
+  legacy PV output at the interval is estimated: legacy PV fleet (§2.4) ×
+  irradiance factor for that date and time. Use a clear-sky value for Adelaide,
+  or BoM daily solar exposure if we want the actual day. Calibrate *gross*
+  demand to the observed net plus that output. Evening and night intervals use
+  output 0.
+- **Reactive residual.** After customer Q (class pf) and the cable charging
+  (§2.5), any remaining gap to the observed Q is modelled as a **fixed shunt
+  capacitor at the 11 kV bus**, but only when the gap is capacitive and above
+  0.3 Mvar (Queenstown, Cheltenham, probably). It is recorded as
+  `:heuristic`, and an upstream question is raised.
+- **Second operating point (DZ4).** PR #14 says the annual-maximum
+  equal-territory case also passed upstream. Ask upstream for its boundary
+  observation per zone. With it, each zone gets two calibrated states: p95 and
+  annual max. That is a peak case that genuinely stresses the network, rather
+  than a scaled-up p95.
+
+### 2.4 Legacy PV
+
+Reuse `plan_legacy_pv` in `share` mode (all nine are import). Make the share a
+per-network value from public data: the APVI/CER postcode installation counts
+(the share per postcode is to be sourced; do not assume it), on residential customers only.
+C&I customers get PV from a lower share and larger sizes (30–100 kVA,
+three-phase). Legacy PV is fixed output, as decided for Tier 1 (D1).
+
+### 2.5 Network data
+
+- **Ratings.** `[thermal.explicit_a]` as for the zones (MV OH 300 A, MV UG 350 A,
+  LV 250 A). New: rate the `SOURCE_LEAD_123` lines as **feeder heads**
+  (`feeder_head_a`, default 400 A, a typical 11 kV feeder circuit-breaker
+  setting), and drop `SOURCE_LEAD` from `unrated_patterns` for these networks
+  only.
+- **MV cable capacitance.** Add a shunt susceptance to `MV_UG_123` (0.25–0.35
+  µF/km per phase, typical 11 kV XLPE, a recipe knob). This is network data the
+  source omits, and it affects both Q and voltage on the cable-heavy zones
+  (Cavan 85 % UG, North Adelaide 65 %).
+- **Geometry linecodes (variant).** Metro OH 11 kV and LV ABC via BMOPFTools
+  `compile_linecode`, the same as the Tier 1 phase 6 variant. Keep the circulant
+  set as the control.
+
+### 2.6 Zone substation (replaces the Thevenin `supply` for these networks)
+
+- Explicit **66/11 kV zone transformer(s)** (Port Lincoln: 33/11 kV) between an
+  upstream Thevenin source (`fault_mva`, `x_r`) and the 11 kV bus that feeds
+  the `SOURCE_LEAD`s. Rating, %Z and count are recipe knobs per network
+  (default 2 × 25 MVA, 10 %Z for metro; Cheltenham and Port Lincoln smaller).
+  Tag `:heuristic`; values from SAPN's published zone-substation data
+  (DAPR/zone substation data file, the same source as the telemetry) where
+  given.
+- **OLTC**: tap fixed at the value that puts the 11 kV bus at the recipe set
+  point in the base PF (1.00–1.03 pu), with range ±10 % in 1.25 % steps. The
+  `zone_oltc` scenario makes it a continuous decision (§3.2).
+- **Zone firm rating**: the N−1 capacity (one transformer out) is recorded for
+  the `n1_firm` scenario.
+
+### 2.7 Voltage bounds
+
+Same as ScalingOPF: 216–253 V phase-neutral on LV, ±6 % on 11 kV. 66 kV/33 kV
+buses get ±5 %. The solver envelope decision (Tier 1 D5) carries over.
+
+### 2.8 Upstream asks (energex-network-model)
+
+- Extend #6 (G-NAF address proxies) to the nine.
+- The annual-maximum boundary observation per zone.
+- Duplicate-conductor and inferred-link fixes at the source.
+- Normally-open points, if the GIS carries them anywhere.
+- Zone substation transformer data and capacitor banks (Queenstown,
+  Cheltenham).
+- Whether Cheltenham's 33 kV feeders can be added.
+
+Once a fix lands upstream, re-copy the file into `output/SAPN/` and drop the
+matching recipe pass.
+
+---
+
+## 3. Part 2: Augment into OPF benchmarks
+
+Networks `sapn_<zone>` (underscores), output to
+`benchmarks/ScalingOPF/sapn_<zone>/`, the same family as Tier 1 and the older
+zones, so the size-ladder plots stay in one place.
+
+### 3.1 Replicated scenarios
+
+From ScalingOPF (same seeds logic, prices, calibration gates, solve matrix):
+
+| Scenario | Notes for the nine |
+|---|---|
+| `pv_export_p30/p60/p100` | Metro LV is shorter than rural, so transformers and LV cables bind more than voltage; a different binding mix from Tier 1. |
+| `evening_peak_ev30/ev70` | With the annual-max state (§2.3) as the base when available. |
+| `pv_vuf_p60`, `evening_vuf_ev30` | Phase allocation from §2.2. |
+| `pv_taps_p60` | Distribution transformer taps. |
+| `pv_voltvar_p60/p100` | AS/NZS 4777.2 Aus_A. |
+| `pv_stack_p100`, `evening_stack_ev70` | As in ScalingOPF. |
+| `pv_meshed_p60` | **Now meaningful for all nine**: close the normally-open points that §2.1 created (`close_ties!`), giving the as-drawn meshed MV/LV. |
+
+From Tier 1 phase 3 (once it lands): `pv_legacy_mix`, `min_demand`,
+`doe_export`, `loss_min`, and the `stress_λ` ladders (`stress.jl`).
+
+That makes 9 × 13 ScalingOPF scenarios = 117 cases, plus 9 × 4 Tier 1
+scenarios = 36, plus 9 × 2 ladders × 5 levels = 90 stress cases.
+
+### 3.2 New scenarios (what only urban multi-feeder zones can carry)
+
+Ordered by value per effort. "Exists" means a BMOPFTools feature that is
+already there; "hook" means `model_hook!`/objective work in `solve.jl`.
+
+| Id | Operating point | Decisions | Objective | What is new | Tooling |
+|---|---|---|---|---|---|
+| `observed_state` | the calibrated p95 state itself | none beyond slack (PF-like OPF) | min import cost | a reference case with a measured boundary; the anchor for every other scenario | exists |
+| `zone_oltc` | `pv_export_p60` and `evening_peak_ev70` | zone OLTC tap continuous in [0.9, 1.1] + PV/EV | as parent | one tap couples every feeder: co-optimising the zone voltage against curtailment; differs from `pv_taps` (many local taps) | `free_taps` on the zone transformer only |
+| `n1_firm` | annual-max evening | EV, C&I demand response | min import cost + DR cost | one zone transformer out: the firm rating binds and the binding constraint is at the top of the network, not on LV | new pass (remove one transformer) |
+| `feeder_head` | evening peak with uneven feeder loading | EV + battery | as parent | the feeder-head (CB) ratings from §2.5 as the binding set; multi-feeder interaction through the shared 11 kV bus | ratings only |
+| `ci_daytime` | weekday midday (North Adelaide, Glanville, Cavan, Kilburn South, Woodville) | three-phase C&I PV + curtailable C&I load (demand response, seeded value) | min import + DR cost | unbalanced three-phase C&I loads with low pf; DR as a decision | `add_ibrs` three-phase; flexible load as negative generator |
+| `hot_water_soak` | spring midday, `min_demand` operating point | controlled-load hot water 0–3.6 kW per system as a flexible load with a value | min import cost − value of soaked energy | SA's "solar sponge" controlled-load shift: flexible demand that **absorbs** PV, the mirror image of curtailment; Port Lincoln's 00:30 state makes the fleet explicit | flexible load, as EV |
+| `community_battery` | midday and evening (two cases) | one battery IBR per k busiest LV zones (100–300 kVA, three-phase) | min import cost + small cycling cost | shared LV storage: a large controllable three-phase device on the LV side of a transformer | `add_statcom!`-style IBR with P range, `prime_mover = BATTERY` |
+| `zip_loads` | evening and summer afternoon (Glanville 15:30) | as parent | as parent | `LoadLawEdit` presets: aircon/motor (constant P, low pf), resistive hot water (constant Z), residential mix | exists (`load_law_presets`, `mix_zip`) |
+| `phase_rebalance` | `evening_vuf_ev30` | none new | as parent | `ServicePhaseEdit` `:balance_greedy` vs seeded random phases: the effect of phase allocation on VUF-bound cost | exists |
+| `ev_fleet` | Cavan, Kilburn South evening | 3 to 10 three-phase depot chargers (50–150 kW) on industrial transformers | min import − charging value | large lumpy three-phase loads on single transformers | as `add_ev!`, three-phase |
+
+Ship `observed_state`, `zone_oltc`, `n1_firm`, `hot_water_soak` and
+`zip_loads` in the first release. The rest come after, together with the
+`battery_vpp`/`source_vset`/`unbalance_min` rows still open in the Tier 1 plan,
+which apply here unchanged.
+
+### 3.3 Variant axes (controlled, not fixed)
+
+- Topology: **radial** (default) vs as-drawn **meshed** vs meshed **with the
+  duplicates kept** (the original electrical content). This measures the cost
+  of the GIS defects in OPF terms (objective, binding set, solver time).
+- Neutral: explicit with MEN vs Kron-reduced (`kron_reduce_neutrals`). Also
+  a reduced-size variant through OptiKron (`opti_kron_reduction`) for the two
+  largest zones, so solvers can be compared on 10k-bus and reduced versions of
+  the same network.
+- Short lines as built vs merged below 0.1 m (`merge_series_lines`).
+- Source: zone transformer (default) vs the Tier 1 Thevenin `supply`, for
+  comparison with Tier 1.
+
+### 3.4 Experiments
+
+The Tier 1 sparse-limit and STATCOM series (`experiments.jl`) run unchanged on
+built parents. Add two zones (Woodville as the smallest, Cavan as the most
+loaded) to the confirmation set. One new question fits the zones: **sparse
+limits with feeder-head ratings only** (the level a DSO really monitors),
+`I0 + feeder head`, against the full set.
+
+---
+
+## 4. Part 3: Validation through BMOPFTools
+
+Gates V0–V9 of the Tier 1 plan apply. The zone-specific gates and the BMOPFTools
+entry point for each:
+
+| Gate | Check | BMOPFTools |
+|---|---|---|
+| Z1 | **Source fidelity.** A PF of each unchanged file reproduces the PR #14 native OpenDSS check (table in §1: per-zone V range and max winding) within 0.1 V and 0.5 pp. Extend `check_source_pf.jl` to the nine. | `solve_pf` |
+| Z2 | **Static analysis before/after.** Diff finding codes on the source and on each built case; no new `E.*`; expected new codes listed per pass. | `analyze`, `schema_check`, `completeness_check`, `integrity_check`, `domain_rules_check`, `redundancy_check`, `spec_conformance_check`, `benchmark_readiness_check` |
+| Z3 | **Topology clean-up.** Loops before/after per zone (target: 0 in radial cases); every dropped duplicate and opened point listed; radial vs meshed base PF within 1 V at customers; parallel-member limits preserved wherever merged; spatial review re-run with dispositions, no new `S.*` review candidates. | `check_parallel_member_limit_preservation`, `apply_spatial_review`, `export_spatial_review`, `solve_pf` |
+| Z4 | **Calibration.** Boundary P within 1 %, Q within 5 % of `zone_boundary_observation`; transformer utilisation distribution (no LV zone above 90 % at p95); customers per transformer against the ABS dwelling counts; class mix per zone; legacy PV share against APVI; Port Lincoln hot-water share. Written as `ZONE9_PREPARATION.md` by a `zone_sanity.jl` (as `tier1_sanity.jl` did). | `solve_pf`, `profile_solution` |
+| Z5 | **Independent solution verification on every solve.** Re-check each OPF result against its case with the verify-solution path, not just the solver status: bound violations, power balance, a pinned-dispatch PF. | `execute_solution_verification` (the `verify_solution` recipe), `solution_check`, `check_solved_network_feasibility`, `profile_solution` |
+| Z6 | **OPF acceptance** (main plan §7): local optimum, ≥ 1 binding limit with positive multipliers, no symmetry, `classic` vs `zonal_ampacity` agree, Ipopt vs MadNLP agree. Global bound (`bound_opf_global_optimum`) tried on Woodville and Port Lincoln (3.4–4.4k buses). | `solve.jl`, `global_bound.jl` |
+| Z7 | **Transformation checks for variants.** Kron variants pass `check_kron_boundary_recovery` and `check_neutral_ground_reference_preservation`; the zone OLTC passes `check_transformer_tap_domain_preservation`; every derived case passes `check_decision_preservation_manifest`. | listed |
+| Z8 | **No regressions.** The 74 ScalingOPF cases and the Tier 1 cases rebuild byte-identically. | hashes |
+| Z9 | **External realism.** LV voltage distribution against published SAPN LV monitoring; ADMD and PV against public SA figures; zone transformer data against SAPN's published zone-substation data. Sources documented. | doc |
+| Z10 | **Docs, tags, licence.** README networks table, RESULTS, `LicenseRef-SAPN-composite` stamp (ABS Mesh Blocks: add the CC BY 4.0 attribution), `tag_cases.jl`, `INDEX.md`. | `tag_cases.jl` |
+
+---
+
+## 5. Work plan
+
+| Phase | Work | Output | Size | Depends on |
+|---|---|---|---|---|
+| 0 | Z1 fidelity on the nine; profile loops and duplicates per zone (scripts from this plan) | §7a note | S | – |
+| 1a | `clean_topology!` (duplicates, inferred links, radialise) + Z3 | `common.jl`, review dispositions | M | 0 |
+| 1b | ABS Mesh Block join → per-transformer dwellings and class (a `scripts/` preprocessing step, output under `test/data/SAPNmeshblocks/`) | CSV per zone | M | – (parallel with 1a) |
+| 1c | `spread_lv_classes`, `calibrate_boundary!`, net→gross, reactive residual, cable capacitance, zone substation + feeder heads; Z2, Z4 | `ZONE9_PREPARATION.md` | M–L | 1a, 1b |
+| 2 | Nine networks × replicated scenarios (153 cases + stress ladders); solve matrix; Z5, Z6, Z8 | `benchmarks/ScalingOPF/sapn_<zone>/`, RESULTS | M | 1c, and the Tier 1 phase 3 code merged |
+| 3 | New scenarios, first release: `observed_state`, `zone_oltc`, `n1_firm`, `hot_water_soak`, `zip_loads` | cases + results | M | 2 |
+| 4 | Variants (meshed/duplicates, Kron/OptiKron, short lines) + Z7 | variants, findings | M | 2 |
+| 5 | Remaining new scenarios; experiments on two zones; Z9, Z10 | | M | 3 |
+
+**Coordination.** Tier 1 phases 2–5 are being written in the main checkout
+(`recipe.toml`, `common.jl`, `build.jl`, `solve.jl`, `stress.jl`,
+`experiments.jl`, uncommitted on 2026-12-18). This plan touches the same files,
+so implementation starts from that work once it is committed, not in parallel
+with it. Phases 0 and 1b need none of those files and can start now.
+
+**Cost.** Build: about 9 × 13 PFs plus calibration loops on 3–10k-bus networks,
+minutes per zone. Solves: about 150 cases × 2 scalings × 2 solvers. Measure the time per solve
+on Woodville in phase 2 before running everything, and run one network per
+process as `solve.jl` requires.
+
+---
+
+## 6. Decisions needed
+
+- **DZ1, topology default.** Radialise (recommended: matches how SAPN operates,
+  removes GIS artefacts) with meshed as a variant, or keep as drawn by default?
+  Should the radialising pass also be applied retroactively to the five older
+  zones (it would change those 74 cases, so it would be a new recipe version)?
+- **DZ2, customer counts.** Use ABS Mesh Blocks now (recommended) and switch to
+  G-NAF when upstream delivers, or wait for G-NAF?
+- **DZ3, daytime net → gross.** Clear-sky irradiance (simple, reproducible) or
+  BoM daily solar exposure for the actual interval day?
+- **DZ4, annual-max state.** Ask upstream for it and wait before phase 2, or
+  build p95-only first and add annual max later?
+- **DZ5, zone substation.** Explicit 66/11 kV transformer with OLTC
+  (recommended) or the Tier 1 Thevenin source for comparability?
+- **DZ6, release-1 scope.** The five new scenarios in §3.2, or a different cut?
