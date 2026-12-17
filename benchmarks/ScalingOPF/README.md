@@ -95,6 +95,13 @@ Dyn1. Rebuilding from the repaired source changed objectives by at most
   `f45c61663`, with Ipopt (`<case>__zonal_ampacity.json`) and MadNLP
   (`<case>__zonal_ampacity__madnlp.json`), and Ipopt with AMD ordering
   (`<case>__zonal_ampacity__ipopt_amd.json`). Findings: plan doc, section 11.
+- `results_788/` — reruns with BMOPFTools `e67ac50403`, after #788 (scaled device
+  P/Q rows, adaptive μ for Ipopt):
+  - Ipopt AMD and MadNLP under `zonal_ampacity` on all 74 cases;
+  - on 16 hard cases: Ipopt AMD with monotone μ (`__mu_monotone`), default Ipopt,
+    and Ipopt AMD under classic.
+
+  Findings: plan doc, section 11.
 
 ## Solving
 
