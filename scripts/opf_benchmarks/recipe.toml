@@ -360,3 +360,64 @@ pv_sizes_va = [6600.0, 8000.0, 10000.0, 13000.0, 15000.0]
 pv_size_weights = [0.25, 0.25, 0.25, 0.15, 0.10]
 irradiance = 0.85
 voltvar_region = "Aus_A"
+
+# ── New scenarios (docs/SAPN_TIER1_OPF_PLAN.md §3.2), on the spread_lv feeders ──
+# They need legacy PV or a custom objective (meta.opf_objective, applied by
+# solve.jl), so they are limited to the SAPN Tier 1 networks for now.
+
+# Mixed fleet: the legacy PV (fixed, from [legacy_pv]) plus new controllable PV
+# on 30 % of the customers without it; half of the new inverters follow the
+# AS/NZS 4777.2 Aus_A volt-var/volt-watt curves.
+[[scenario]]
+id = "pv_legacy_mix"
+kind = "pv_export"
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+load_factor = [0.2, 0.45]
+legacy_pv = true
+pv_share = 0.30
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.85
+voltvar_region = "Aus_A"
+voltvar_share = 0.5
+
+# Minimum demand: spring midday at 10-25 % of evening demand (SA minimum system
+# load), legacy PV plus new PV on every other single-phase customer.
+[[scenario]]
+id = "min_demand"
+kind = "pv_export"
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+load_factor = [0.10, 0.25]
+legacy_pv = true
+pv_share = 1.0
+pv_sizes_va = [6600.0, 8000.0, 10000.0, 13000.0, 15000.0]
+pv_size_weights = [0.25, 0.25, 0.25, 0.15, 0.10]
+irradiance = 0.85
+
+# Dynamic operating envelopes: every single-phase customer's export capacity
+# (inverter rating, irradiance 1) is a decision; maximise proportional fairness
+# Σ log(P_i/1 kW + 0.1). The optimum is the fair simultaneous export envelope.
+[[scenario]]
+id = "doe_export"
+kind = "pv_export"
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+load_factor = [0.2, 0.45]
+pv_share = 1.0
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 1.0
+objective = { terms = [ { kind = "export_fairness", prefix = "pv_", eps = 0.1, weight = 1.0 } ] }
+
+# Loss minimisation: shoulder demand, PV active power fixed at availability,
+# PV reactive power the only decision; minimise network losses (W).
+[[scenario]]
+id = "loss_min"
+kind = "pv_export"
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+load_factor = [0.5, 0.7]
+pv_share = 0.60
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.6
+pv_p_fixed = true
+objective = { terms = [ { kind = "losses", weight = 1.0 } ] }
