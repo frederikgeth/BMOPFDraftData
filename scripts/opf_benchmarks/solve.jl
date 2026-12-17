@@ -1,5 +1,5 @@
 """
-    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv,zonal_ampacity] [--solver=ipopt|ipopt_amd|pounce|madnlp] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
+    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv,zonal_ampacity] [--solver=ipopt|ipopt_amd|pounce|madnlp] [--mu=monotone|adaptive] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
 
 Solve ScalingOPF cases with plain Ipopt (MUMPS, default options apart from the
 wall-time and iteration caps) in two coordinate systems:
@@ -26,6 +26,12 @@ with MadNLP (default options, its default sparse solver MUMPS, same caps; MadNLP
 must be in the active environment) and appends `__madnlp`.
 `--solver=ipopt_amd` is Ipopt with `mumps_pivot_order = 0` (MUMPS's AMD
 ordering, as MadNLP uses) and appends `__ipopt_amd`.
+
+`--mu=monotone` or `--mu=adaptive` passes `mu_strategy` to the solver (Ipopt or
+POUNCE) through `solve_opf`'s `solver_options`, and appends `__mu_<strategy>`.
+Without it the BMOPFTools default applies: since BMOPFTools #788 a per-unit
+`solve_opf` with Ipopt uses `adaptive`, before it Ipopt's own `monotone`.
+The environment variable `BMOPFTOOLS_COMMIT`, if set, is recorded in each result.
 
 For each case and scaling it writes `benchmarks/ScalingOPF/results/<case>__<scaling>.json`
 with the status, objective, timings, allocations, model size, solution profile,
@@ -59,6 +65,8 @@ function parse_args(args)
         elseif startswith(a, "--wall="); opts["wall"] = parse(Float64, a[8:end])
         elseif startswith(a, "--max-iter="); opts["max-iter"] = parse(Int, a[12:end])
         elseif startswith(a, "--solver="); opts["solver"] = a[10:end]
+        elseif startswith(a, "--mu="); opts["mu"] = a[6:end]
+            opts["mu"] in ("monotone", "adaptive") || error("unknown mu strategy $(opts["mu"])")
             opts["solver"] in ("ipopt", "ipopt_amd", "pounce", "madnlp") || error("unknown solver $(opts["solver"])")
         elseif a == "--no-verify"; opts["verify"] = false
         elseif startswith(a, "--results-dir="); opts["results-dir"] = a[15:end]
@@ -143,7 +151,9 @@ solver_for(opts; kw...) = opts["solver"] == "pounce" ? Base.invokelatest(pounce;
 solver_label(opts) = opts["solver"] == "pounce" ? "POUNCE $(Base.invokelatest(Pounce.GetIpoptVersion)) (feral)" :
                      opts["solver"] == "madnlp" ? "MadNLP $(pkgversion(MadNLP)) (MUMPS)" :
                      opts["solver"] == "ipopt_amd" ? "Ipopt (MUMPS, AMD ordering)" : "Ipopt (MUMPS)"
-solver_suffix(opts) = opts["solver"] == "ipopt" ? "" : "__" * opts["solver"]
+solver_suffix(opts) = (opts["solver"] == "ipopt" ? "" : "__" * opts["solver"]) *
+                      (haskey(opts, "mu") ? "__mu_" * opts["mu"] : "")
+solver_options(opts) = haskey(opts, "mu") ? ["mu_strategy" => opts["mu"]] : Pair{String,Any}[]
 
 function solve_case(path, scaling, opts, outdir)
     name = replace(basename(path), ".json.gz" => "")
@@ -152,12 +162,13 @@ function solve_case(path, scaling, opts, outdir)
         "ipopt_options" => Dict("max_wall_time" => opts["wall"], "max_iter" => opts["max-iter"]),
         "buses" => length(net["bus"]), "started_at" => string(now()),
         "bmopftools_version" => string(pkgversion(BMOPFTools)), "julia" => string(VERSION),
-        "threads" => Threads.nthreads())
+        "threads" => Threads.nthreads(), "bmopftools_commit" => get(ENV, "BMOPFTOOLS_COMMIT", nothing),
+        "mu_strategy" => get(opts, "mu", "default"))
     try
         tp = @elapsed policy = policy_for(net, scaling)
         rec["policy_setup_s"] = tp
         st = @timed BMOPFTools.solve_opf(net; optimizer=solver_for(opts; max_iter=opts["max-iter"], wall=opts["wall"]),
-                                         scaling_policy=policy)
+                                         scaling_policy=policy, solver_options=solver_options(opts))
         res = st.value
         rec["status"] = string(res["termination_status"])
         rec["objective"] = get(res, "objective", nothing)
