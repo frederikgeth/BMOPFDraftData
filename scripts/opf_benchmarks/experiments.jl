@@ -519,4 +519,6 @@ function experiments_main(args)
     end
 end
 
-experiments_main(ARGS)
+if abspath(PROGRAM_FILE) == @__FILE__
+    experiments_main(ARGS)
+end

@@ -39,7 +39,7 @@
             10000
         ]
     },
-    "generated_at": "2026-12-18T09:09:30.638",
+    "generated_at": "2026-12-18T09:45:29.011",
     "counts": {
         "line": 1976,
         "ibr": 558,
@@ -87,6 +87,12 @@
     "network": "sapn_edithburgh",
     "log": {
         "lines": 1976,
+        "pv_p_fixed_calibration": {
+            "steps": [
+            ],
+            "factor": 1,
+            "output_w": 1.2537337313406882e6
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
@@ -118,7 +124,7 @@
             "status": "LOCALLY_SOLVED",
             "vpn_min_V": 229.55164175258125,
             "violation": null,
-            "wall_s": 1.453955625
+            "wall_s": 1.312998
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -179,6 +185,14 @@
             "total_p_w": 956040.8034486173
         },
         "loads_in": 50,
+        "pv_p_fixed_zone_repair": {
+            "zones_cut": 11,
+            "factor_min": 0.2058911320946491,
+            "factor_median_of_cut": 0.47829690000000014,
+            "power_flows": 16,
+            "rule": "PF with pinned PV at Q = 0; LV zones with overvoltage or thermal violation have their PV P x step, repeated",
+            "output_w": 1.2537337313406882e6
+        },
         "customers": {
             "lv_zones": 50,
             "total_rating_va": 12095000,
@@ -414,7 +428,7 @@
             "r_ohm": 0.7652711937607477
         },
         "augmentation": {
-            "created_at": "2026-12-18T09:09:29.082",
+            "created_at": "2026-12-18T09:45:00.886",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 2005,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 1680,
