@@ -884,6 +884,90 @@ cases, BMOPFTools `f45c61663`, `zonal_ampacity`:
 
 Recommendation: for Ipopt on these cases, set `mumps_pivot_order = 0`.
 
+### BMOPFTools #788: scaled device rows and adaptive μ
+
+BMOPFTools #788 (main `e67ac50403`) changes two things:
+
+- **Scaled P/Q rows.** Each generator, IBR and voltage-source P/Q bound row is
+  divided by the device's largest rating.
+- **Adaptive μ for Ipopt.** A per-unit `solve_opf` with Ipopt now uses
+  `mu_strategy = "adaptive"`. POUNCE and MadNLP keep their own default.
+
+None of the other changes since `f45c61663` reaches these cases: tap bounds,
+transformer neutral grounding, zero ratings and degenerate line data are all
+unaffected. The `zonal_ampacity` bases are identical on all 74 cases.
+
+All runs were overnight on an otherwise idle machine, one solve at a time
+(`results_788/`; each result records `bmopftools_commit`).
+
+**All 74 cases, `zonal_ampacity`** (iterations, solver time):
+
+| Network | Ipopt AMD, `f45c61663` | Ipopt AMD, `e67ac50403` | MadNLP, `f45c61663` | MadNLP, `e67ac50403` |
+|---|--:|--:|--:|--:|
+| MVLV | 743, 131 s | 620, 114 s | 777, 126 s | 729, 102 s |
+| Harrow | 842, 497 s | 713, 449 s | 856, 381 s | 816, 374 s |
+| Hackham | 885, 614 s | 769, 583 s | 933, 524 s | 953, 701 s |
+| Norwood | 777, 1489 s | 677, 1311 s | 798, 1060 s | 754, 1178 s |
+| Golden Grove | 901, 1577 s | 779, 1329 s | 1031, 1300 s | 1046, 1556 s |
+| Campbelltown | 1449, 5647 s* | 1188, 2606 s | 1557, 2704 s | 1410, 2637 s |
+| **Total** | 5597, 9955 s* | **4746, 6391 s** | 5952, 6095 s | 5708, 6548 s |
+
+\* The earlier Campbelltown timings overlapped other runs.
+
+- **Ipopt.** Every solve ends `LOCALLY_SOLVED`. Iterations fall by 15 %
+  overall, and on 62 of 74 cases. Ipopt AMD's total time is now 2 % below
+  MadNLP's, and it is faster on 28 cases.
+- **MadNLP.** Iterations fall 4 % overall, with mixed effects on time.
+  Hackham and Golden Grove are slower (701 s against 524 s, 1556 s against
+  1300 s).
+  - Three cases now stop at `ALMOST_LOCALLY_SOLVED` (Hackham
+    `pv_stack_p100`, Golden Grove `pv_export_p100`, Campbelltown
+    `evening_peak_ev70`). Before #788, none did.
+  - Their objectives still agree with Ipopt's to 10⁻⁸, and the loadings
+    are within limits.
+- **Accuracy.** The objectives of the two solvers agree to 4.3·10⁻⁷
+  everywhere except MVLV `pv_voltvar_p100`. The worst line or transformer
+  loading over all 197 new solves is 1 + 5·10⁻⁹.
+- **MVLV `pv_voltvar_p100` has a new best optimum.** Ipopt with adaptive μ
+  reaches −286.992, 0.9 % below the −284.35 that every earlier run reached
+  (and below POUNCE's −284.394). It reaches it with AMD, with the default
+  ordering and under classic scaling. MadNLP and Ipopt with monotone μ still
+  stop at −284.349.
+
+**Which change does what** (16 hard cases; iterations, solver time):
+
+| Configuration, `e67ac50403` | Iterations | Solver s |
+|---|--:|--:|
+| Ipopt AMD, adaptive μ (default) | 1332 | 2192 |
+| Ipopt AMD, monotone μ (row scaling only) | 1485 | 3699 |
+| Ipopt default ordering, adaptive μ | 1400 | 5458 |
+| Ipopt AMD, classic 1 MVA | 1376 | 2581 |
+| MadNLP | 1557 | 1956 |
+| *Before #788: Ipopt AMD* | *1575* | *4680\** |
+| *Before #788: default Ipopt* | *1701* | *4621* |
+
+- **Row scaling alone** takes about 6 % off the iterations (1575 to 1485).
+  **Adaptive μ** takes another 10 % (1485 to 1332).
+- **AMD ordering still matters.** With adaptive μ, the default MUMPS ordering
+  needs 2.5× AMD's solver time for about the same iterations.
+- **Time per iteration depends on the iterates.** With the ordering fixed (AMD,
+  monotone μ), Norwood `pv_taps_p60` took 1143 s for 70 iterations, against
+  181 s for 74 with adaptive μ. Different iterates change MUMPS's pivoting, as
+  in the profiling above, so time totals on few cases are noisy.
+- **Zone-local per unit no longer pays in iterations.** With #788, classic
+  1 MVA solves all 16 cases in about the same iterations as `zonal_ampacity`
+  (1376 against 1332), and the objectives agree to 3·10⁻¹⁰.
+  - Before #788 and before AMD, classic timed out on one of the 16 parent
+    cases.
+  - Classic is still 18 % slower in total, and up to 40 % per case
+    (Golden Grove `pv_stack_p100`: 380 s against 271 s). Presumably that is
+    pivoting again, but it was not profiled.
+
+Recommendation: Ipopt with `mumps_pivot_order = 0` and BMOPFTools' new
+defaults (adaptive μ), under `zonal_ampacity`. It needs the fewest iterations,
+is now slightly faster than MadNLP in total, and finds the better optimum on MVLV
+`pv_voltvar_p100`.
+
 ### Second solver: POUNCE
 
 POUNCE 0.20.0 (Pounce.jl, default options including its FERAL linear solver,
