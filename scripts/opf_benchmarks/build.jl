@@ -33,9 +33,16 @@ function prepare_network(recipe, nw)
     mode = nw["load_mode"]
     mode == "disaggregate_balanced" ? disaggregate_balanced!(net, recipe, nid, log) :
     mode == "resample_single_phase" ? resample_single_phase!(net, recipe, nid, log) :
+    mode == "spread_lv" ? spread_lv!(net, recipe, nw, nid, log) :
         error("unknown load_mode $mode")
+    haskey(nw, "supply") && set_source!(net, nw["supply"], log)
+    if mode == "spread_lv"                       # thermal ratings first: the zone repairs check LV lines
+        add_linecode_ratings!(net, recipe, log)
+        repair_zone_demand!(net, recipe, log)
+        log["_legacy_pv_plan"] = plan_legacy_pv(net, recipe, nid, log)
+    end
     haskey(nw, "bond_lv_neutral_g") && bond_lv_neutrals!(net, nw["bond_lv_neutral_g"], log)
-    add_linecode_ratings!(net, recipe, log)
+    mode == "spread_lv" || add_linecode_ratings!(net, recipe, log)
     net, log
 end
 
@@ -51,7 +58,8 @@ end
 
 function base_pf(net)
     base = deepcopy(net)
-    delete!(base, "ibr")
+    haskey(base, "ibr") && filter!(((id, _),) -> startswith(id, "legacy_pv_"), base["ibr"])   # legacy PV is fixed, not flexible
+    haskey(base, "ibr") && isempty(base["ibr"]) && delete!(base, "ibr")
     for (_, group) in get(base, "transformer", Dict()), (_, t) in group   # a PF needs fixed taps
         delete!(t, "tap_min"); delete!(t, "tap_max")
     end
@@ -102,10 +110,15 @@ function build_scenario(recipe, nw, sc, prepared, prep_log)
     nid, sid = nw["id"], sc["id"]
     net = deepcopy(prepared)
     log = deepcopy(prep_log)
+    plan = pop!(log, "_legacy_pv_plan", nothing)
     rng = case_rng(recipe, nid, seed_id(sc), "load_factor")
     scale_loads!(net, rng, sc["load_factor"]...)
     log["load_factor"] = Dict("range" => sc["load_factor"], "total_p_w" => total_load(net))
     cap_zone_demand!(net, recipe["calibration"]["zone_demand_cap"], log)
+    if get(sc, "legacy_pv", false)
+        plan === nothing && error("scenario $sid needs legacy PV, which only spread_lv networks plan")
+        add_legacy_pv!(net, recipe, plan, log; irradiance_scale=get(sc, "legacy_pv_scale", 1.0))
+    end
     sc["kind"] == "pv_export"    ? add_pv!(net, recipe, sc, nid, log) :
     sc["kind"] == "evening_peak" ? add_ev!(net, recipe, sc, nid, log) :
         error("unknown scenario kind $(sc["kind"])")
@@ -172,4 +185,6 @@ function main(args)
     end
 end
 
-main(ARGS)
+if abspath(PROGRAM_FILE) == @__FILE__   # not when included by tier1_sanity.jl or experiments
+    main(ARGS)
+end

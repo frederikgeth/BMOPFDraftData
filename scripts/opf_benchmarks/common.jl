@@ -59,6 +59,13 @@ function galvanic_zones(net)
     Dict(b => find(b) for b in keys(parent))
 end
 
+"""Galvanic zones labelled by their smallest bus id, so labels agree between a network and its copies."""
+function canonical_zones(net)
+    z = galvanic_zones(net); lab = Dict{String,String}()
+    for (b, r) in z; lab[r] = min(get(lab, r, b), b); end
+    Dict(b => lab[r] for (b, r) in z)
+end
+
 function transformers(net)
     out = Pair{String,Dict}[]
     for (_, group) in get(net, "transformer", Dict()), (id, t) in group
@@ -126,6 +133,305 @@ function resample_single_phase!(net, recipe, nid, log)
 end
 
 total_load(net) = sum(sum(Float64.(l["p_nom"])) for l in values(net["load"]); init=0.0)
+
+# ── Preparation: SAPN Tier 1 feeders (one aggregate load per transformer) ────
+"""
+LV zone of every distribution transformer: its LV terminal bus, the 4-wire buses
+galvanically joined to it, their degree and the LV route length. Returns a
+vector of NamedTuples sorted by transformer id.
+"""
+function lv_zones(net)
+    zone = canonical_zones(net)
+    members = Dict{String,Vector{String}}()
+    for b in sort!(collect(keys(net["bus"]))); push!(get!(members, zone[b], String[]), b); end
+    deg = Dict{String,Int}(); len = Dict{String,Float64}()
+    for l in values(net["line"])
+        for b in (l["bus_from"], l["bus_to"]); deg[b] = get(deg, b, 0) + 1; end
+        z = zone[l["bus_from"]]; len[z] = get(len, z, 0.0) + Float64(l["length"])
+    end
+    out = []
+    for (tid, t) in sort!(transformers(net), by=first)
+        z = zone[t["bus_to"]]
+        buses = filter(b -> length(net["bus"][b]["terminal_names"]) >= 4, members[z])
+        push!(out, (tid=tid, t=t, secondary=t["bus_to"], zone=z, buses=buses,
+                    deg=Dict(b => get(deg, b, 0) for b in buses), lv_m=get(len, z, 0.0),
+                    rating=Float64(get(t, "s_rating", 0.0))))
+    end
+    out
+end
+
+"""Address proxies per LV bus from a CSV with header `lv_bus,transformer,class[,units]` (frederikgeth/energex-network-model#6)."""
+function read_address_proxies(path)
+    rows = Dict{String,Vector{Tuple{String,Int}}}()   # transformer => [(lv_bus, units)]
+    lines = readlines(path); hdr = split(lines[1], ",")
+    ib, it = findfirst(==("lv_bus"), hdr), findfirst(==("transformer"), hdr)
+    iu = findfirst(==("units"), hdr)
+    for ln in lines[2:end]
+        isempty(strip(ln)) && continue
+        f = split(ln, ",")
+        u = iu === nothing ? 1 : max(1, something(tryparse(Int, f[iu]), 1))
+        push!(get!(rows, String(f[it]), Tuple{String,Int}[]), (String(f[ib]), u))
+    end
+    rows
+end
+
+"""
+Replace the one balanced aggregate load per transformer with customers spread
+over that transformer's LV network (`load_mode = "spread_lv"`).
+
+Customer count per LV zone: from address proxies when the network entry names an
+`addresses` CSV, else one customer per `m_per_customer` of LV route, clipped to
+[1, rating·zone_demand_cap / peak_median_w]. A zone with no LV conductors (a
+transformer feeding one point: farm, pump, commercial) gets one three-phase
+customer of `single_bus_zone_util` × rating with seeded unbalanced shares.
+Customers sit on existing 4-wire buses (leaf buses weighted `leaf_weight`, the
+transformer terminal only when it is the zone's only bus), single-phase on the
+least-loaded phase of their zone (greedy balance per transformer), with the same
+lognormal demand and power-factor draw as `resample_single_phase!`. If the feeder's
+total |S| falls outside `peak_util_range` × total transformer rating, all customer
+demand is scaled to the nearest bound. The source's aggregate loads are recorded.
+"""
+function spread_lv!(net, recipe, nw, nid, log)
+    c = recipe["customers"]; sp = recipe["lv_spread"]
+    rng = case_rng(recipe, nid, "customers")
+    pf_lo, pf_hi = c["power_factor"]; lo, hi = c["peak_clip_w"]
+    zones = lv_zones(net)
+    agg = Dict{String,Any}()          # transformer => original aggregate load
+    by_bus = Dict{String,Vector{String}}()
+    for (id, l) in net["load"]; push!(get!(by_bus, l["bus"], String[]), id); end
+    src_p = total_load(net); src_q = sum(sum(Float64.(l["q_nom"])) for l in values(net["load"]); init=0.0)
+    addr = haskey(nw, "addresses") && isfile(joinpath(REPO, nw["addresses"])) ?
+           read_address_proxies(joinpath(REPO, nw["addresses"])) : nothing
+    new = Dict{String,Any}()
+    draw_p() = clamp(c["peak_median_w"] * exp(c["peak_log_sd"] * randn(rng)), lo, hi)
+    draw_tan() = tan(acos(pf_lo + (pf_hi - pf_lo) * rand(rng)))
+    nsingle = n3 = nzone_addr = 0; counts = Int[]
+    for z in zones
+        ids = get(by_bus, z.secondary, String[])
+        tmpl = isempty(ids) ? nothing : net["load"][ids[1]]
+        agg[z.tid] = Dict("p_w" => sum((sum(Float64.(net["load"][i]["p_nom"])) for i in ids); init=0.0),
+                          "q_var" => sum((sum(Float64.(net["load"][i]["q_nom"])) for i in ids); init=0.0))
+        neutral = tmpl === nothing ? "4" : load_neutral(tmpl)
+        phases = tmpl === nothing ? ["1", "2", "3"] : load_phases(tmpl)
+        short = split(z.tid, ":")[end]
+        if length(z.buses) <= 1 || z.lv_m == 0.0
+            p = sp["single_bus_zone_util"] * z.rating
+            w = [1 + c["three_phase_share_spread"] * (2rand(rng) - 1) for _ in phases]
+            pp = p .* w ./ sum(w); tphi = draw_tan()
+            new["cust_$(short)_3ph"] = Dict{String,Any}("bus" => z.secondary, "configuration" => "WYE",
+                "model" => "CONSTANT_POWER", "terminal_map" => vcat(phases, neutral),
+                "p_nom" => pp, "q_nom" => pp .* tphi, "v_nom" => fill(Float64(recipe["voltage"]["declared_lv"]), length(phases)))
+            n3 += 1; push!(counts, 1); continue
+        end
+        cand = filter(b -> b != z.secondary, z.buses)
+        isempty(cand) && (cand = [z.secondary])
+        slots = if addr !== nothing && haskey(addr, z.tid)
+            nzone_addr += 1
+            vcat([fill(b, u) for (b, u) in addr[z.tid] if b in z.buses]...)
+        else
+            nmax = max(1, floor(Int, recipe["calibration"]["zone_demand_cap"] * z.rating / c["peak_median_w"]))
+            n = clamp(round(Int, z.lv_m / sp["m_per_customer"]), 1, nmax)
+            w = [z.deg[b] == 1 ? sp["leaf_weight"] : 1.0 for b in cand]
+            [weighted_choice(rng, cand, w) for _ in 1:n]
+        end
+        isempty(slots) && (slots = [cand[1]])
+        load_ph = Dict(ph => 0.0 for ph in phases)
+        for (k, b) in enumerate(slots)
+            p = draw_p()
+            ph = argmin(ph -> (load_ph[ph], ph), phases)   # greedy phase balance per zone
+            load_ph[ph] += p
+            new["cust_$(short)_$(k)"] = Dict{String,Any}("bus" => b, "configuration" => "SINGLE_PHASE",
+                "model" => "CONSTANT_POWER", "terminal_map" => [ph, neutral],
+                "p_nom" => [p], "q_nom" => [p * draw_tan()], "v_nom" => [Float64(recipe["voltage"]["declared_lv"])])
+            nsingle += 1
+        end
+        push!(counts, length(slots))
+    end
+    net["load"] = new
+    rating = sum(z.rating for z in zones)
+    s_tot = sum(sum(abs.(complex.(Float64.(l["p_nom"]), Float64.(l["q_nom"])))) for l in values(new))
+    ulo, uhi = sp["peak_util_range"]
+    f = s_tot < ulo * rating ? ulo * rating / s_tot : s_tot > uhi * rating ? uhi * rating / s_tot : 1.0
+    f == 1.0 || scale_loads!(net, nothing, f, f)
+    log["customers"] = Dict("mode" => "spread_lv", "single_phase" => nsingle, "three_phase_single_bus_zones" => n3,
+        "lv_zones" => length(zones), "zones_from_address_proxies" => nzone_addr,
+        "address_file" => addr === nothing ? nothing : nw["addresses"],
+        "customers_per_zone" => Dict("min" => minimum(counts), "median" => median(counts), "max" => maximum(counts)),
+        "peak_util_scale" => f, "total_p_w" => total_load(net), "total_rating_va" => rating,
+        "source_aggregate" => Dict("total_p_w" => src_p, "total_q_var" => src_q, "per_transformer" => agg),
+        "rule" => "aggregate load per transformer -> customers on the transformer's LV buses " *
+                  "(count from address proxies, else LV route length / m_per_customer, clipped by rating); " *
+                  "single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; " *
+                  "single-bus zones -> one three-phase customer at single_bus_zone_util x rating; " *
+                  "feeder |S| scaled into peak_util_range x total rating")
+end
+
+"""
+Per-LV-zone limit violations of a solved power flow, against the recipe's base-case
+margins: customer Vpn below 216 + margin or above 253 − margin, transformer loading
+or a rated LV line above `thermal_margin`. Returns zone root => reason.
+"""
+function zone_violations(net, res, recipe)
+    c = recipe["calibration"]; v = recipe["voltage"]
+    vlo = v["declared_lv"] * v["vpn_lv_pu"][1] + c["voltage_margin_v"]
+    vhi = v["declared_lv"] * v["vpn_lv_pu"][2] - c["voltage_margin_v"]
+    zone = canonical_zones(net); bad = Dict{String,String}()
+    for l in values(net["load"])
+        b = res["bus"][l["bus"]]; n = load_neutral(l); vn = complex(b[n]["vr"], b[n]["vi"])
+        for t in load_phases(l)
+            vm = abs(complex(b[t]["vr"], b[t]["vi"]) - vn)
+            vm < vlo && (bad[zone[l["bus"]]] = "undervoltage")
+            vm > vhi && (bad[zone[l["bus"]]] = "overvoltage")
+        end
+    end
+    for (id, t) in transformers(net)
+        r = get(get(res, "transformer", Dict()), id, nothing); r === nothing && continue
+        any(ph -> haskey(ph, "s_max") && ph["s"] > c["thermal_margin"] * ph["s_max"], values(r["to"])) &&
+            (bad[zone[t["bus_to"]]] = "transformer")
+    end
+    for (id, l) in net["line"]
+        imax = get(net["linecode"][l["linecode"]], "i_max", nothing); imax === nothing && continue
+        length(net["bus"][l["bus_from"]]["terminal_names"]) >= 4 || continue      # LV lines only
+        r = get(res["line"], id, nothing); r === nothing && continue
+        for (k, t) in enumerate(string.(l["terminal_map_from"]))
+            haskey(r, t) && max(r[t]["cm_fr"], r[t]["cm_to"]) > c["thermal_margin"] * imax[k] && (bad[zone[l["bus_from"]]] = "line")
+        end
+    end
+    bad
+end
+
+"""
+Local repair of the spread demand: power flow at full customer demand (Thevenin
+source, no flexible devices); every LV zone that violates a limit (see
+`zone_violations`) has its customers' demand scaled by `calibration.step`;
+repeat (at most `lv_spread.repair_max_steps` times). A zone is cut only as far as
+its own LV network needs, so one long, weak LV run does not throttle the feeder.
+"""
+function repair_zone_demand!(net, recipe, log)
+    step = recipe["calibration"]["step"]; zone = canonical_zones(net)
+    factor = Dict{String,Float64}(); reasons = Dict{String,String}(); iters = 0
+    for it in 1:recipe["lv_spread"]["repair_max_steps"]
+        _, res, _ = base_pf(net)
+        bad = zone_violations(net, res, recipe)
+        iters = it
+        isempty(bad) && break
+        for l in values(net["load"])
+            z = zone[l["bus"]]; haskey(bad, z) || continue
+            l["p_nom"] = Float64.(l["p_nom"]) .* step; l["q_nom"] = Float64.(l["q_nom"]) .* step
+        end
+        for (z, why) in bad; factor[z] = get(factor, z, 1.0) * step; reasons[z] = why; end
+    end
+    _, res, _ = base_pf(net); left = zone_violations(net, res, recipe)
+    fs = collect(values(factor))
+    log["zone_demand_repair"] = Dict("zones_cut" => length(factor), "power_flows" => iters + 1,
+        "factor_min" => isempty(fs) ? 1.0 : minimum(fs), "factor_median_of_cut" => isempty(fs) ? 1.0 : median(fs),
+        "reasons" => Dict(r => count(==(r), values(reasons)) for r in unique(values(reasons))),
+        "still_violating" => length(left), "total_p_w" => total_load(net),
+        "rule" => "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated")
+end
+
+"""
+Existing (legacy) rooftop PV for the SAPN Tier 1 feeders: fixed output, unity
+power factor, no curtailment. Customers are visited in a seeded order; each gets a
+system from `legacy_pv.sizes_va`. When the source's aggregate demand is net export
+(the first p95 zone-substation state is reverse flow), PV is added until midday
+net feeder demand (`midday_factor` × customer demand − PV output) reaches the
+source's net value; otherwise `legacy_pv.share` of customers get PV. Returns the
+plan (customer id => size); `add_legacy_pv!` turns it into devices.
+"""
+function plan_legacy_pv(net, recipe, nid, log)
+    lp = recipe["legacy_pv"]; step = recipe["calibration"]["step"]
+    rng = case_rng(recipe, nid, "legacy_pv")
+    ids = single_phase_customers(net)
+    order = ids[sortperm(rand(rng, length(ids)))]
+    sizes = Dict(id => weighted_choice(rng, lp["sizes_va"], lp["size_weights"]) for id in order)
+    want = Dict(id => rand(rng) < lp["share"] for id in order)       # used in share mode
+    src_net = log["customers"]["source_aggregate"]["total_p_w"]
+    midday = lp["midday_factor"] * total_load(net)
+    matched = src_net < 0
+    target = matched ? midday - src_net : Inf                          # PV output for midday net = src_net
+    zone = canonical_zones(net)
+    plan = Dict{String,Float64}(); full = Set{String}(); rounds = 0
+    out() = lp["irradiance"] * sum(values(plan); init=0.0)
+    mid = deepcopy(net); scale_loads!(mid, nothing, lp["midday_factor"], lp["midday_factor"])
+    for r in 1:recipe["lv_spread"]["repair_max_steps"]
+        rounds = r
+        for id in order                                                 # fill
+            haskey(plan, id) && continue
+            zone[net["load"][id]["bus"]] in full && continue
+            if matched
+                out() >= target && break
+                plan[id] = sizes[id]
+            elseif r == 1 && want[id]
+                plan[id] = sizes[id]
+            end
+        end
+        m = deepcopy(mid); add_legacy_pv!(m, recipe, plan, Dict{String,Any}())
+        _, res, _ = base_pf(m)
+        bad = zone_violations(m, res, recipe)
+        isempty(bad) && (!matched || out() >= target - 1.0) && break
+        isempty(bad) && break
+        for id in collect(keys(plan))                                   # repair: shrink PV in violating zones
+            z = zone[net["load"][id]["bus"]]
+            haskey(bad, z) || continue
+            plan[id] *= step; push!(full, z)
+        end
+    end
+    m = deepcopy(mid); add_legacy_pv!(m, recipe, plan, Dict{String,Any}())
+    _, res, _ = base_pf(m); left = zone_violations(m, res, recipe)
+    log["legacy_pv"] = Dict("mode" => matched ? "matched to net-export telemetry" : "share",
+        "count" => length(plan), "share_of_customers" => length(plan) / max(1, length(ids)),
+        "total_s_va" => sum(values(plan); init=0.0), "midday_output_w" => out(),
+        "midday_demand_w" => midday, "midday_net_w" => midday - out(), "source_net_w" => src_net,
+        "zones_limited" => length(full), "rounds" => rounds, "still_violating" => length(left),
+        "rule" => "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until " *
+                  "midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit " *
+                  "have their systems x step and take no more, repeated")
+    plan
+end
+
+"""Add the planned legacy PV as IBRs with P pinned at irradiance_scale × irradiance × s_max and Q = 0."""
+function add_legacy_pv!(net, recipe, plan, log; irradiance_scale=1.0)
+    lp = recipe["legacy_pv"]
+    ibr = get!(net, "ibr", Dict{String,Any}())
+    tot = 0.0
+    for id in sort!(collect(keys(plan)))
+        l = net["load"][id]; s = plan[id]
+        p = min(s, irradiance_scale * lp["irradiance"] * s)
+        ibr["legacy_pv_" * id] = Dict{String,Any}("bus" => l["bus"], "terminal_map" => copy(l["terminal_map"]),
+            "topology" => "SINGLE_PHASE", "prime_mover" => "PV", "s_max" => [s], "p_avail" => p,
+            "p_min" => [p], "p_max" => [p], "q_min" => [0.0], "q_max" => [0.0], "cost" => [0.0])
+        tot += p
+    end
+    log["legacy_pv_devices"] = Dict("count" => length(plan), "output_w" => tot, "irradiance_scale" => irradiance_scale)
+end
+
+"""
+Source set point and Thevenin impedance (`supply` in a `[[network]]` entry): the voltage source's
+magnitude is multiplied by `vm_pu`, and the source lead line gets the positive-
+sequence impedance of a `fault_mva` short-circuit level at the source bus with
+ratio `x_r` (diagonal, no mutual coupling: the 11 kV network is three-wire).
+"""
+function set_source!(net, src, log)
+    vs = first(values(net["voltage_source"]))
+    vs["v_magnitude"] = Float64.(vs["v_magnitude"]) .* src["vm_pu"]
+    lead = [(id, l) for (id, l) in net["line"] if l["bus_from"] == vs["bus"] || l["bus_to"] == vs["bus"]]
+    length(lead) == 1 || error("expected one source lead line, found $(length(lead))")
+    id, l = lead[1]
+    vll = Float64(vs["v_magnitude"][1]) * sqrt(3) / src["vm_pu"]
+    z = vll^2 / (src["fault_mva"] * 1e6)
+    r = z / sqrt(1 + src["x_r"]^2); x = r * src["x_r"]
+    L = Float64(l["length"])
+    lc = Dict{String,Any}()
+    for i in 1:3, j in 1:3, (k, v) in (("R_series", r), ("X_series", x), ("G_from", 0.0), ("B_from", 0.0), ("G_to", 0.0), ("B_to", 0.0))
+        lc["$(k)_$(i)_$(j)"] = (i == j && k in ("R_series", "X_series")) ? v / L : 0.0
+    end
+    net["linecode"]["SOURCE_THEVENIN_123"] = lc
+    l["linecode"] = "SOURCE_THEVENIN_123"
+    log["source"] = Dict("vm_pu" => src["vm_pu"], "fault_mva" => src["fault_mva"], "x_r" => src["x_r"],
+        "z_ohm" => z, "r_ohm" => r, "x_ohm" => x, "lead_line" => id, "lead_length_m" => L,
+        "rule" => "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line")
+end
 
 # ── Preparation: thermal ratings ────────────────────────────────────────────
 n_conductors(lc) = count(k -> startswith(k, "R_series_") && (p = split(k, "_"); p[3] == p[4]), keys(lc))
@@ -199,6 +505,7 @@ function add_pv!(net, recipe, sc, nid, log)
     ibr = get!(net, "ibr", Dict{String,Any}())
     n = 0; s_tot = 0.0
     for id in single_phase_customers(net)
+        haskey(ibr, "legacy_pv_" * id) && continue      # a customer with legacy PV gets no new system
         rand(rng) < sc["pv_share"] || continue
         l = net["load"][id]
         s = weighted_choice(rng, sc["pv_sizes_va"], sc["pv_size_weights"])
