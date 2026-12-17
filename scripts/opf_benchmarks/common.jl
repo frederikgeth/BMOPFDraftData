@@ -513,9 +513,12 @@ function add_pv!(net, recipe, sc, nid, log)
             "topology" => "SINGLE_PHASE", "prime_mover" => "PV",
             "s_max" => [s], "p_avail" => sc["irradiance"] * s,
             "cost" => [spread(rng, pr["pv_cost"], pr["spread"])])
+        if get(sc, "pv_p_fixed", false)              # reactive-power decisions only (loss_min)
+            ibr["pv_" * id]["p_min"] = [sc["irradiance"] * s]; ibr["pv_" * id]["p_max"] = [sc["irradiance"] * s]
+        end
         n += 1; s_tot += s
     end
-    log["pv"] = Dict("count" => n, "total_s_va" => s_tot, "share" => sc["pv_share"],
+    log["pv"] = Dict("count" => n, "total_s_va" => s_tot, "share" => sc["pv_share"], "p_fixed" => get(sc, "pv_p_fixed", false),
         "rule" => "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; " *
                   "p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case")
 end

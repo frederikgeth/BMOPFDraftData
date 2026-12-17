@@ -130,14 +130,44 @@ function build_scenario(recipe, nw, sc, prepared, prep_log)
     if haskey(sc, "voltvar_region")      # blank curves, filled by augment_case from the regional preset
         net["control_profile"] = Dict{String,Any}("vvw" => Dict{String,Any}(
             "volt_var" => Dict{String,Any}(), "volt_watt" => Dict{String,Any}()))
-        for (_, inv) in get(net, "ibr", Dict()); inv["control_profile"] = "vvw"; end
-        log["voltvar"] = Dict("region" => sc["voltvar_region"], "ibrs" => length(get(net, "ibr", Dict())))
+        share = get(sc, "voltvar_share", 1.0)
+        vrng = case_rng(recipe, nid, seed_id(sc), "voltvar")
+        n = 0
+        for id in sort!(collect(keys(get(net, "ibr", Dict()))))
+            startswith(id, "legacy_pv_") && continue          # fixed legacy output: no control curve
+            share < 1.0 && rand(vrng) >= share && continue
+            net["ibr"][id]["control_profile"] = "vvw"; n += 1
+        end
+        log["voltvar"] = Dict("region" => sc["voltvar_region"], "ibrs" => n, "share" => share)
     end
     net, m = BMOPFTools.augment_case(net; recipe=augmentation_recipe(recipe, sc),
                                      config=augmentation_config(sc))
     log["augmentation"] = summarise_manifest(m)
+    get(sc, "legacy_pv", false) && calibrate_legacy_pv!(net, recipe, log)
     log["base_pf_devices_off"] = calibrate!(net, recipe, log)
     net, log
+end
+
+"""
+With fixed legacy PV a base-case violation can come from PV (overvoltage, reverse
+loading), which scaling demand down would worsen. Scale the legacy PV output by
+`calibration.step` until the base case has no overvoltage or thermal violation.
+"""
+function calibrate_legacy_pv!(net, recipe, log)
+    c = recipe["calibration"]; f = 1.0; steps = Any[]
+    for _ in 1:c["max_steps"]
+        why = base_violation(base_check(net), recipe)
+        (why === nothing || startswith(why, "Vpn min") || startswith(why, "power flow")) && break
+        push!(steps, Dict("factor" => f, "violation" => why))
+        f *= c["step"]
+        for (id, d) in net["ibr"]
+            startswith(id, "legacy_pv_") || continue
+            d["p_min"] = Float64.(d["p_min"]) .* c["step"]; d["p_max"] = copy(d["p_min"])
+            d["p_avail"] = d["p_min"][1]
+        end
+    end
+    log["legacy_pv_calibration"] = Dict("factor" => f, "steps" => steps,
+        "output_w" => sum((d["p_min"][1] for (id, d) in net["ibr"] if startswith(id, "legacy_pv_")); init=0.0))
 end
 
 function main(args)
@@ -165,6 +195,7 @@ function main(args)
                         "license" => nw["license"],
                         "case_study_generator" => "BMOPFDraftData scripts/opf_benchmarks/build.jl (recipe v$(recipe["recipe_version"]))",
                         "data_sources" => [Dict("name" => nw["source"], "format" => "BMOPF JSON")])
+            haskey(sc, "objective") && (meta["opf_objective"] = sc["objective"])   # applied by solve.jl
             write_case(net, joinpath(outdir, nw["id"], name * ".json.gz"); meta=meta)
             write_json(joinpath(outdir, nw["id"], name * ".manifest.json"), Dict(
                 "case" => name, "network" => nw["id"], "scenario" => sc, "family" => recipe["family"],
