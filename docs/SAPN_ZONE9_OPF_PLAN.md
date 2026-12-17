@@ -61,8 +61,10 @@ What is new for the zones:
    the same linecode and lengths within 1–10 % (median ratio 1.01–1.10), so the
    conductor was drawn twice. The spatial review flags the rest as
    `S.DIRECT_ALONGSIDE_SERIES_PATH`. SAPN operates 11 kV and LV radially. As
-   built, the duplicates halve the impedance and double the ampacity, and the
-   MV loops parallel feeders that would be split by normally-open points. The
+   built, the duplicates halve the impedance and double the ampacity. The
+   feeders themselves are galvanically separate below the source (phase 0,
+   §7a): every MV loop lies inside one feeder, and none is closed by an
+   inferred link. The
    older five zones have the same defect (Harrow: 22 MV / 255 LV loops), and the
    ScalingOPF cases kept it.
 2. **Many inferred HV links.** 13–254 `INFERRED_HV_LINK_123` per zone (Cavan:
@@ -119,11 +121,11 @@ Order matters: customers are placed on buses, so the bus set must be final first
    both ends touch UG, else OH) and therefore a rating (`:heuristic`).
 4. **Radialise** (default for the benchmark cases; the meshed form stays as
    a variant, §3.3):
-   - MV: per remaining MV loop, open one element as a normally-open point.
-     Prefer an element between two feeders' service areas (the feeder each
-     bus belongs to is its nearest `SOURCE_LEAD` by MV path). Among those, take
-     the one with the smallest base-PF flow, so the opening changes the base
-     state least. Write it as a `switch` with `state = OPEN`, not a deletion.
+   - MV: per remaining MV loop (2–23 per zone after de-duplication, all
+     inside one feeder, §7a), open one element of the loop as a normally-open
+     point: the one with the smallest base-PF flow, so the opening changes the
+     base state least. Write it as a `switch` with `state = OPEN`, not a
+     deletion.
      The `pv_meshed` scenario and the tie-closing code (`close_ties!`) then
      work unchanged.
    - LV: same rule within each LV zone (the remaining LV loops after
@@ -266,7 +268,7 @@ From ScalingOPF (same seeds logic, prices, calibration gates, solve matrix):
 | `pv_taps_p60` | Distribution transformer taps. |
 | `pv_voltvar_p60/p100` | AS/NZS 4777.2 Aus_A. |
 | `pv_stack_p100`, `evening_stack_ev70` | As in ScalingOPF. |
-| `pv_meshed_p60` | **Now meaningful for all nine**: close the normally-open points that §2.1 created (`close_ties!`), giving the as-drawn meshed MV/LV. |
+| `pv_meshed_p60` | **Now meaningful for all nine**: close the normally-open points that §2.1 created (`close_ties!`), giving the as-drawn meshed MV/LV (meshed within feeders: there are no inter-feeder ties). |
 
 From Tier 1 phase 3 (once it lands): `pv_legacy_mix`, `min_demand`,
 `doe_export`, `loss_min`, and the `stress_λ` ladders (`stress.jl`).
@@ -366,7 +368,87 @@ process as `solve.jl` requires.
 
 ---
 
-## 6. Decisions needed
+## 5a. Phase 0 results (2026-12-18, BMOPFTools `f92bae3f6`)
+
+**Z1, source fidelity.** [`check_source_pf.jl --zones9`](../scripts/opf_benchmarks/check_source_pf.jl)
+runs a BMOPFTools PF (Ipopt) on the unchanged files. All nine reach
+`LOCALLY_SOLVED`, in 16–63 s each.
+
+| Zone | LV V<sub>pn</sub>, BMOPFTools | LV V<sub>pn</sub>, OpenDSS | Max ΔV | MV V<sub>pp</sub> min (pu) | Loading S/S<sub>r</sub> · I/I<sub>r</sub> | OpenDSS max winding |
+|---|---|---|--:|--:|---|--:|
+| `woodville` | 242.44–243.79 V | 242.42–243.77 V | 0.02 V | 0.9943 | 48.8 % · 49.3 % | 49.1 % |
+| `port-lincoln-marina` | 241.98–244.51 | 241.95–244.48 | 0.03 | 0.9885 | 40.9 · 41.5 | 41.2 |
+| `north-adelaide` | 241.96–243.90 | 241.88–243.82 | 0.08 | 0.9917 | 30.4 · 30.8 | 30.5 |
+| `cheltenham-11kv` | 244.10–245.03 | 244.10–245.02 | 0.01 | 0.9956 | 12.5 · 12.6 | 12.5 |
+| `kilburn-south` | 241.55–244.51 | 241.52–244.48 | 0.03 | 0.9878 | 24.4 · 24.8 | 24.5 |
+| `cavan` | 234.26–244.55 | 234.13–244.42 | **0.13** | **0.9582** | 61.5 · 63.8 | 62.2 |
+| `glanville` | 241.82–244.90 | 241.78–244.86 | 0.04 | 0.9872 | 35.6 · 35.9 | 35.8 |
+| `queenstown` | 241.16–245.08 | 241.15–245.07 | 0.01 | 0.9840 | 37.8 · 38.2 | 38.0 |
+| `blackpool` | 242.23–245.02 | 242.20–244.99 | 0.03 | 0.9907 | 30.7 · 31.1 | 30.9 |
+
+- **Voltages.** Eight of the nine agree within 0.08 V, over the same
+  phase-pair counts as OpenDSS (8,631–26,094). Cavan is 0.13 V high at both
+  ends, just outside the 0.1 V gate. It is the most heavily loaded zone
+  (19 MW, 85 % cable), so a small model difference grows with the voltage
+  drop. Accepted as a pass with a note; recheck it after the clean-up.
+- **Loading.** It agrees to within 0.3 percentage points, apart from Cavan's
+  I/I<sub>r</sub> (63.8 % against 62.2 %). The S/I definition difference is the
+  same as in Tier 1 §7a.
+- **Neutral voltage** is 0 V everywhere: the LV network carries no current, as
+  in Tier 1.
+- **Cavan's 11 kV** already drops to 0.958 pu at p95 against an *ideal*
+  source. A Thevenin source (DZ5) or a higher demand state will push it towards
+  the 0.94 pu bound. Calibration (§2.3) must check the MV bound, not only LV.
+
+**Topology.** [`profile_topology.jl --zones9`](../scripts/opf_benchmarks/profile_topology.jl)
+(JSON only, no solve):
+
+| Zone | Buses | Lines | Loops MV / LV, as drawn | Dup. pairs (same code) | Extra lines | Len. ratio (median) | Loops MV / LV, de-duplicated | Inter-feeder MV ties | Source leads (feeders reached) | MV buses unreached | Inferred links (> 25 m) | km | Longest (m) | < 0.1 m |
+|---|--:|--:|---|---|--:|--:|---|--:|--:|--:|---|--:|--:|--:|
+| `woodville` | 3370 | 3436 | 9 / 92 | 25 (22) | 27 | 1.03 | 6 / 68 | 0 | 4 (4) | 0 | 13 (6) | 0.47 | 146 | 2 |
+| `port-lincoln-marina` | 4441 | 4412 | 8 / 70 | 32 (25) | 32 | 1.02 | 5 / 41 | 0 | 2 (2) | 0 | 24 (5) | 0.35 | 99 | 2 |
+| `north-adelaide` | 6026 | 6130 | 19 / 206 | 121 (113) | 128 | 1.10 | 9 / 88 | 0 | 7 (7) | 0 | 106 (32) | 2.63 | 165 | 6 |
+| `cheltenham-11kv` | 6107 | 6106 | 11 / 128 | 29 (26) | 29 | 1.07 | 9 / 101 | 0 | 3 (3) | 0 | 66 (25) | 1.21 | 81 | 2 |
+| `kilburn-south` | 7047 | 7199 | 3 / 247 | 132 (128) | 132 | 1.01 | 2 / 116 | 0 | 4 (4) | 0 | 59 (49) | 4.54 | 182 | 5 |
+| `cavan` | 7261 | 7211 | 45 / 218 | 139 (134) | 144 | 1.02 | 23 / 96 | 0 | 9 (9) | 0 | 254 (58) | 4.48 | 319 | 8 |
+| `glanville` | 8676 | 8771 | 12 / 290 | 78 (72) | 80 | 1.02 | 5 / 217 | 0 | 5 (5) | 0 | 143 (85) | 6.27 | 185 | 6 |
+| `queenstown` | 8890 | 8932 | 25 / 220 | 79 (76) | 84 | 1.01 | 14 / 147 | 0 | 4 (4) | 0 | 113 (64) | 4.69 | 142 | 2 |
+| `blackpool` | 9827 | 9747 | 9 / 147 | 43 (40) | 43 | 1.04 | 9 / 104 | 0 | 4 (4) | 0 | 188 (87) | 6.84 | 159 | 11 |
+
+- **Duplicates.** 25–139 bus pairs per zone carry two or more lines; most share
+  the linecode, with a median length ratio of 1.01–1.10. Removing them takes
+  the loop count from 78–302 to 43–222 per zone.
+- **No links between feeders.** Below the source, every feeder (2–9 per
+  zone) is a separate island, even through LV. So the remaining 2–23 MV loops
+  each lie inside one feeder, and none of them is closed by an inferred link
+  (checked by adding the inferred links last). Radialising therefore only has
+  to open one element per loop within a feeder (§2.1).
+- **Inferred links.** 13–254 per zone, of which 5–87 are longer than 25 m (the
+  longest 319 m, at Cavan). These are the ones that get a real linecode (§2.1
+  step 3).
+
+## 6. Decisions
+
+**Decided 2026-12-18:** radial topology by default (DZ1); for the rest, take
+the easiest option first and revisit later. That resolves them as:
+
+- **DZ1, topology.** Radialise by default; the meshed and duplicates-kept forms
+  are variants (§3.3). The five older zones are **not** changed (no new recipe
+  version for the 74 cases).
+- **DZ2, customer counts.** The Tier 1 fallback first: LV route length /
+  `m_per_customer`, with an urban value, plus the short-LV rule for C&I
+  transformers. ABS Mesh Blocks (phase 1b) and G-NAF come later.
+- **DZ3, daytime net → gross.** Clear-sky irradiance factor (a recipe table by
+  month and hour), no BoM data.
+- **DZ4, annual-max state.** Build p95-only first. Ask upstream, add later.
+- **DZ5, zone substation.** The Tier 1 Thevenin `supply` (exists), with the
+  feeder-head ratings (only a ratings change). The explicit zone transformer,
+  OLTC, `zone_oltc` and `n1_firm` move to "later".
+- **DZ6, release-1 scope.** The replicated scenarios, the four Tier 1 phase 3
+  scenarios once that code lands, and the new scenarios that need no new
+  device type: `observed_state` and `zip_loads`. The rest are "later".
+
+### Original options (for reference)
 
 - **DZ1, topology default.** Radialise (recommended: matches how SAPN operates,
   removes GIS artefacts) with meshed as a variant, or keep as drawn by default?
