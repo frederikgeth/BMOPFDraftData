@@ -1,6 +1,6 @@
-SAPN models — 2026-12-14
+SAPN models — 2026-12-18
 
-Eleven BMOPF JSON models of SA Power Networks (South Australia) distribution
+Twenty BMOPF JSON models of SA Power Networks (South Australia) distribution
 networks, one representative scenario per network. All are provisional,
 qualified=false, and are not as-operated asset registers.
 
@@ -18,8 +18,22 @@ Six Tier 1 feeder models (added 2026-12-14):
   every loaded case at 400 V, and passed a fresh fixed-demand OpenDSS check at
   425 V: 241.5–246.9 V, nothing outside 207–253 V, transformers at or below 40%.
   Scenario: equal-territory allocation of the first p95 zone-substation state,
-  one aggregate load per transformer. These feeders are lightly loaded; they are
-  good correctness cases, not stress cases.
+  one aggregate load per transformer. The p95 state is chosen by apparent power:
+  for Cadell, Edithburgh and Williamstown South it is a midday reverse-flow
+  (export) interval, and for Nangwarry it is reactive-dominated. manifest.json
+  gives each case's signed zone-boundary observation.
+
+Nine whole-zone models (added 2026-12-18):
+  cavan, north-adelaide, glanville, blackpool, kilburn-south, queenstown,
+  woodville, cheltenham-11kv, port-lincoln-marina
+  Metropolitan and regional zone substations modelled as whole 11 kV zones;
+  installed feeder coverage is not verified (Cheltenham: its three 11 kV
+  feeders only; its 33 kV feeders are out of scope). Both the p95-state-01 and the annual-maximum equal-territory cases
+  passed every proxy operating check at 400 V, and the p95 interval is an import
+  (4.3–19.2 MW). Converted to 425 V and freshly checked at fixed demand:
+  234.1–245.1 V, nothing outside 207–253 V, transformers at or below 62%.
+  Same scenario and load placement as Tier 1 (aggregate load per transformer;
+  the LV conductors carry no load current).
 
 Common modelling choices: 11 kV / 425 V distribution transformers with fixed
 percentage impedance; 230 V service reference with 207–253 V limits; explicit
