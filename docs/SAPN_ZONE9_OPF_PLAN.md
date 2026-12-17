@@ -108,10 +108,10 @@ Order matters: customers are placed on buses, so the bus set must be final first
    linecode and a length ratio below `dup_len_ratio` (default 1.15), keep one
    line and drop the others (`:heuristic`, ID list in the manifest). Pairs with
    different linecodes (OH + UG: likely undergrounding with the old line left in
-   the GIS) keep the UG line. Any duplicate the recipe keeps on purpose is
-   merged with BMOPFTools `merge_series_lines` semantics and checked with
-   `check_parallel_member_limit_preservation`, so a parallel pair does not get
-   a single member's rating.
+   the GIS) keep the UG line. Pairs whose lengths or terminal maps differ stay,
+   and the radialising step opens them instead. Nothing is merged, so
+   `check_parallel_member_limit_preservation` does not apply; it does apply if
+   a later variant merges real parallel circuits.
 2. **Spatial-review dispositions.** Feed the PR #14 review queues
    (`<zone>_spatial_review.geojson`) through `apply_spatial_review` with the
    decisions from step 1 recorded as reviewer dispositions, so the clean-up
@@ -121,15 +121,17 @@ Order matters: customers are placed on buses, so the bus set must be final first
    both ends touch UG, else OH) and therefore a rating (`:heuristic`).
 4. **Radialise** (default for the benchmark cases; the meshed form stays as
    a variant, §3.3):
-   - MV: per remaining MV loop (2–23 per zone after de-duplication, all
-     inside one feeder, §7a), open one element of the loop as a normally-open
-     point: the one with the smallest base-PF flow, so the opening changes the
-     base state least. Write it as a `switch` with `state = OPEN`, not a
-     deletion.
+   - MV and LV alike (2–23 MV loops per zone after de-duplication, all
+     inside one feeder, §5a): keep the **shortest-path tree** by line length
+     from the source, crossing transformers at zero length. Every line off
+     the tree becomes a normally-open point. A smallest-flow rule was
+     planned first but cannot work on the source cases, because their LV
+     carries no current. The line is not deleted: it ends at a new stub bus
+     behind an open `switch`, so closing the switch restores the drawn
+     network exactly. Implemented in
+     [`topology.jl`](../scripts/opf_benchmarks/topology.jl).
      The `pv_meshed` scenario and the tie-closing code (`close_ties!`) then
      work unchanged.
-   - LV: same rule within each LV zone (the remaining LV loops after
-     de-duplication). SAPN LV is radial.
    - Gate: the radial base PF must stay within 1 V of the meshed one at every
      customer, or the opening is reviewed by hand.
 
@@ -331,7 +333,7 @@ entry point for each:
 |---|---|---|
 | Z1 | **Source fidelity.** A PF of each unchanged file reproduces the PR #14 native OpenDSS check (table in §1: per-zone V range and max winding) within 0.1 V and 0.5 pp. Extend `check_source_pf.jl` to the nine. | `solve_pf` |
 | Z2 | **Static analysis before/after.** Diff finding codes on the source and on each built case; no new `E.*`; expected new codes listed per pass. | `analyze`, `schema_check`, `completeness_check`, `integrity_check`, `domain_rules_check`, `redundancy_check`, `spec_conformance_check`, `benchmark_readiness_check` |
-| Z3 | **Topology clean-up.** Loops before/after per zone (target: 0 in radial cases); every dropped duplicate and opened point listed; radial vs meshed base PF within 1 V at customers; parallel-member limits preserved wherever merged; spatial review re-run with dispositions, no new `S.*` review candidates. | `check_parallel_member_limit_preservation`, `apply_spatial_review`, `export_spatial_review`, `solve_pf` |
+| Z3 | **Topology clean-up** ([`check_topology.jl`](../scripts/opf_benchmarks/check_topology.jl)). Loops before/after per zone (target: 0); re-closing every new open point gives back the de-duplicated network; source vs cleaned base PF within 1 V at load buses; no new `E.*` `analyze` codes; every dropped duplicate and opened point listed. Later: spatial review re-run with dispositions; parallel-member limits if a variant merges parallel circuits. | `solve_pf`, `analyze`; later `apply_spatial_review`, `check_parallel_member_limit_preservation` |
 | Z4 | **Calibration.** Boundary P within 1 %, Q within 5 % of `zone_boundary_observation`; transformer utilisation distribution (no LV zone above 90 % at p95); customers per transformer against the ABS dwelling counts; class mix per zone; legacy PV share against APVI; Port Lincoln hot-water share. Written as `ZONE9_PREPARATION.md` by a `zone_sanity.jl` (as `tier1_sanity.jl` did). | `solve_pf`, `profile_solution` |
 | Z5 | **Independent solution verification on every solve.** Re-check each OPF result against its case with the verify-solution path, not just the solver status: bound violations, power balance, a pinned-dispatch PF. | `execute_solution_verification` (the `verify_solution` recipe), `solution_check`, `check_solved_network_feasibility`, `profile_solution` |
 | Z6 | **OPF acceptance** (main plan §7): local optimum, ≥ 1 binding limit with positive multipliers, no symmetry, `classic` vs `zonal_ampacity` agree, Ipopt vs MadNLP agree. Global bound (`bound_opf_global_optimum`) tried on Woodville and Port Lincoln (3.4–4.4k buses). | `solve.jl`, `global_bound.jl` |
@@ -426,6 +428,42 @@ runs a BMOPFTools PF (Ipopt) on the unchanged files. All nine reach
 - **Inferred links.** 13–254 per zone, of which 5–87 are longer than 25 m (the
   longest 319 m, at Cavan). These are the ones that get a real linecode (§2.1
   step 3).
+
+## 5b. Phase 1a results: topology clean-up (2026-12-18, BMOPFTools `f92bae3f6`)
+
+[`topology.jl`](../scripts/opf_benchmarks/topology.jl) (`clean_topology!`) is
+checked by [`check_topology.jl --zones9`](../scripts/opf_benchmarks/check_topology.jl)
+(gate Z3). The full log, with every dropped, re-coded and opened line, is in
+[`zone9_topology_check.json`](../benchmarks/ScalingOPF/zone9_topology_check.json).
+It is a separate file so that it does not collide with the open Tier 1 work in
+`common.jl`. Once that work lands, `common.jl` includes it and `build.jl` calls
+it for networks that carry a `topology` table.
+
+| Zone | Loops MV / LV before | After | Duplicates dropped | Inferred links re-coded | Opened MV / LV | Max ΔV LV (V) | Max ΔV MV, phase-phase (V) | PF time source / cleaned (s) | Gate |
+|---|---|---|--:|--:|---|--:|--:|---|---|
+| `woodville` | 9 / 92 | 0 / 0 | 24 | 6 | 6 / 71 | 0.04 | 1.7 | 9 / 2 | pass |
+| `port-lincoln-marina` | 8 / 70 | 0 / 0 | 29 | 5 | 5 / 44 | 0.15 | 7.2 | 3 / 3 | pass |
+| `north-adelaide` | 19 / 206 | 0 / 0 | 78 | 32 | 10 / 137 | 0.09 | 4.1 | 4 / 3 | pass |
+| `cheltenham-11kv` | 11 / 128 | 0 / 0 | 21 | 25 | 10 / 108 | 0.03 | 1.5 | 4 / 5 | pass |
+| `kilburn-south` | 3 / 247 | 0 / 0 | 117 | 49 | 2 / 131 | 0.01 | 0.7 | 5 / 9 | pass |
+| `cavan` | 45 / 218 | 0 / 0 | 135 | 58 | 25 / 103 | 0.37 | 17.9 | 6 / 6 | pass |
+| `glanville` | 12 / 290 | 0 / 0 | 69 | 85 | 8 / 225 | 0.08 | 3.5 | 14 / 20 | pass |
+| `queenstown` | 25 / 220 | 0 / 0 | 78 | 64 | 15 / 152 | 0.05 | 2.8 | 12 / 18 | pass |
+| `blackpool` | 9 / 147 | 0 / 0 | 37 | 87 | 9 / 110 | 0.17 | 7.4 | 16 / 23 | pass |
+
+- Every zone is radial afterwards. Re-closing all new open points gives the
+  same loop count as de-duplication alone, so nothing else was lost. The PF
+  solves, and `analyze` reports no new finding codes.
+- The duplicates that were not dropped (different lengths, terminal maps or
+  linecodes; for example 9 of Cavan's 144 extra lines) are opened by the
+  radialising step instead.
+- **ΔV is small only because the source LV carries no current.** The largest
+  change is at Cavan: 0.37 V on LV and 17.9 V phase-phase on 11 kV (0.16 %).
+  Once customers are spread over the LV network (§2.2), radial and meshed
+  will differ more. Re-run the comparison on built cases, as a radial vs
+  `pv_meshed` check.
+- PF times are single runs that include compilation for the first zone; they
+  are not benchmarks.
 
 ## 6. Decisions
 
