@@ -27,7 +27,7 @@
                 "lambda": 4
             },
             {
-                "status": "ITERATION_LIMIT",
+                "status": "ITERATION_LIMIT -> ITERATION_LIMIT",
                 "lambda": 3
             },
             {
@@ -43,7 +43,7 @@
                 "lambda": 2.875
             },
             {
-                "status": "TIME_LIMIT",
+                "status": "TIME_LIMIT -> ITERATION_LIMIT",
                 "lambda": 2.9375
             },
             {
@@ -51,7 +51,7 @@
                 "lambda": 2.90625
             },
             {
-                "status": "TIME_LIMIT",
+                "status": "ITERATION_LIMIT -> ITERATION_LIMIT",
                 "lambda": 2.921875
             },
             {
@@ -59,10 +59,10 @@
                 "lambda": 2.9140625
             }
         ],
-        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; unsolved = infeasible",
+        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; on a cap re-solved with max_iter 3000, wall 1800.0 s; unsolved = infeasible",
         "rel_tol": 0.005
     },
-    "generated_at": "2026-12-18T09:34:25.165",
+    "generated_at": "2026-12-18T15:16:41.713",
     "counts": {
         "line": 1066,
         "ibr": 464,
@@ -108,7 +108,7 @@
             "status": "LOCALLY_SOLVED",
             "vpn_min_V": 238.54545729887596,
             "violation": null,
-            "wall_s": 0.89034425
+            "wall_s": 1.507906125
         },
         "thermal": {
             "unrated_by_pattern": 0,
@@ -371,29 +371,29 @@
             }
         },
         "source": {
-            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477,
             "x_r": 3,
             "lead_line": "sapn:eudunda-r02:source-lead:93bb714c2aa38e6b1192",
             "vm_pu": 1,
             "fault_mva": 50,
             "lead_length_m": 2.918838731732375,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 2.295813581282243,
-            "r_ohm": 0.7652711937607477
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
         },
         "augmentation": {
-            "created_at": "2026-12-18T09:27:28.132",
+            "created_at": "2026-12-18T14:46:54.382",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 264,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 1104,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 1104,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 264,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 1105,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 833,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 264,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 264,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 833,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 1104,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 1104,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_max [solver_regularisation, heuristic]": 1105
             },
             "findings_after": [

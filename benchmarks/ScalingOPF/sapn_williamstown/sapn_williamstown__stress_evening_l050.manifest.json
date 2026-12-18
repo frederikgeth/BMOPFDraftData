@@ -31,7 +31,7 @@
                 "lambda": 1.25
             },
             {
-                "status": "TIME_LIMIT",
+                "status": "TIME_LIMIT -> LOCALLY_INFEASIBLE",
                 "lambda": 1.125
             },
             {
@@ -39,15 +39,15 @@
                 "lambda": 1.0625
             },
             {
-                "status": "LOCALLY_INFEASIBLE",
+                "status": "TIME_LIMIT -> LOCALLY_INFEASIBLE",
                 "lambda": 1.09375
             },
             {
-                "status": "TIME_LIMIT",
+                "status": "TIME_LIMIT -> LOCALLY_INFEASIBLE",
                 "lambda": 1.078125
             },
             {
-                "status": "TIME_LIMIT",
+                "status": "ITERATION_LIMIT -> ITERATION_LIMIT",
                 "lambda": 1.0703125
             },
             {
@@ -55,10 +55,10 @@
                 "lambda": 1.06640625
             }
         ],
-        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; unsolved = infeasible",
+        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; on a cap re-solved with max_iter 3000, wall 1800.0 s; unsolved = infeasible",
         "rel_tol": 0.005
     },
-    "generated_at": "2026-12-18T10:19:35.453",
+    "generated_at": "2026-12-18T12:37:03.082",
     "counts": {
         "line": 1945,
         "ibr": 0,
@@ -97,7 +97,7 @@
             "status": "LOCALLY_SOLVED",
             "vpn_min_V": 217.19795046304478,
             "violation": null,
-            "wall_s": 1.825970667
+            "wall_s": 2.078509125
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -546,18 +546,18 @@
             }
         },
         "source": {
-            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477,
             "x_r": 3,
             "lead_line": "sapn:williamstown-south-ga08:source-lead:2b1887426a93fc7ebdad",
             "vm_pu": 1,
             "fault_mva": 50,
             "lead_length_m": 2.236171802087163,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 2.295813581282243,
-            "r_ohm": 0.7652711937607477
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
         },
         "augmentation": {
-            "created_at": "2026-12-18T10:08:49.828",
+            "created_at": "2026-12-18T11:57:49.547",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 2015,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 1556,

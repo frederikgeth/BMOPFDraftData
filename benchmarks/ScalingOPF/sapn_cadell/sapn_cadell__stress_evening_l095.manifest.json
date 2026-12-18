@@ -31,7 +31,7 @@
                 "lambda": 1.25
             },
             {
-                "status": "ITERATION_LIMIT",
+                "status": "ITERATION_LIMIT -> LOCALLY_INFEASIBLE",
                 "lambda": 1.125
             },
             {
@@ -47,7 +47,7 @@
                 "lambda": 1.109375
             },
             {
-                "status": "ITERATION_LIMIT",
+                "status": "ITERATION_LIMIT -> LOCALLY_INFEASIBLE",
                 "lambda": 1.1171875
             },
             {
@@ -55,10 +55,10 @@
                 "lambda": 1.11328125
             }
         ],
-        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; unsolved = infeasible",
+        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; on a cap re-solved with max_iter 3000, wall 1800.0 s; unsolved = infeasible",
         "rel_tol": 0.005
     },
-    "generated_at": "2026-12-18T09:37:54.628",
+    "generated_at": "2026-12-18T13:58:02.877",
     "counts": {
         "line": 1056,
         "ibr": 0,
@@ -97,7 +97,7 @@
             "status": "LOCALLY_SOLVED",
             "vpn_min_V": 217.65888439647205,
             "violation": null,
-            "wall_s": 0.846386709
+            "wall_s": 0.833382375
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -202,11 +202,11 @@
                         "p_w": -12354.324030097672,
                         "q_var": 2329.0466273958095
                     },
-                    "sapn:cadell-wk11:inferred-transformer:8238fcff879e836a15dd": {
+                    "sapn:cadell-wk11:inferred-transformer:764f2a598781ec5ff6b3": {
                         "p_w": -12354.324030097672,
                         "q_var": 2329.0466273958095
                     },
-                    "sapn:cadell-wk11:inferred-transformer:764f2a598781ec5ff6b3": {
+                    "sapn:cadell-wk11:inferred-transformer:8238fcff879e836a15dd": {
                         "p_w": -12354.324030097672,
                         "q_var": 2329.0466273958095
                     },
@@ -454,18 +454,18 @@
             }
         },
         "source": {
-            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477,
             "x_r": 3,
             "lead_line": "sapn:cadell-wk11:source-lead:064a20400f97a29f9757",
             "vm_pu": 1,
             "fault_mva": 50,
             "lead_length_m": 5.384851960002627,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 2.295813581282243,
-            "r_ohm": 0.7652711937607477
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
         },
         "augmentation": {
-            "created_at": "2026-12-18T09:35:04.694",
+            "created_at": "2026-12-18T13:38:35.912",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 1119,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 728,

@@ -27,7 +27,7 @@
                 "lambda": 1.5
             },
             {
-                "status": "ITERATION_LIMIT",
+                "status": "ITERATION_LIMIT -> LOCALLY_INFEASIBLE",
                 "lambda": 1.25
             },
             {
@@ -55,10 +55,10 @@
                 "lambda": 1.10546875
             }
         ],
-        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; unsolved = infeasible",
+        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; on a cap re-solved with max_iter 3000, wall 1800.0 s; unsolved = infeasible",
         "rel_tol": 0.005
     },
-    "generated_at": "2026-12-18T09:05:08.950",
+    "generated_at": "2026-12-18T14:47:58.989",
     "counts": {
         "line": 1039,
         "ibr": 0,
@@ -97,7 +97,7 @@
             "status": "LOCALLY_SOLVED",
             "vpn_min_V": 217.17227299182184,
             "violation": null,
-            "wall_s": 0.603629917
+            "wall_s": 1.103847791
         },
         "thermal": {
             "unrated_by_pattern": 0,
@@ -198,11 +198,11 @@
                         "p_w": 11709.829972901101,
                         "q_var": 1814.026604641207
                     },
-                    "sapn:morgan-wk61:inferred-transformer:a46643fa1f62c348fc17": {
+                    "sapn:morgan-wk61:inferred-transformer:629b3b7a83e773cf1cd1": {
                         "p_w": 11709.829972901101,
                         "q_var": 1814.026604641207
                     },
-                    "sapn:morgan-wk61:inferred-transformer:7e7ee17937c3cd24bc62": {
+                    "sapn:morgan-wk61:inferred-transformer:5179c210973327b8b11c": {
                         "p_w": 11709.829972901101,
                         "q_var": 1814.026604641207
                     },
@@ -210,11 +210,11 @@
                         "p_w": 11709.829972901101,
                         "q_var": 1814.026604641207
                     },
-                    "sapn:morgan-wk61:inferred-transformer:629b3b7a83e773cf1cd1": {
+                    "sapn:morgan-wk61:inferred-transformer:a46643fa1f62c348fc17": {
                         "p_w": 11709.829972901101,
                         "q_var": 1814.026604641207
                     },
-                    "sapn:morgan-wk61:inferred-transformer:5179c210973327b8b11c": {
+                    "sapn:morgan-wk61:inferred-transformer:7e7ee17937c3cd24bc62": {
                         "p_w": 11709.829972901101,
                         "q_var": 1814.026604641207
                     },
@@ -330,18 +330,18 @@
             }
         },
         "source": {
-            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477,
             "x_r": 3,
             "lead_line": "sapn:morgan-wk61:source-lead:34a2a5b3df9d2b9f2af3",
             "vm_pu": 1,
             "fault_mva": 50,
             "lead_length_m": 4.074190374004978,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 2.295813581282243,
-            "r_ohm": 0.7652711937607477
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
         },
         "augmentation": {
-            "created_at": "2026-12-18T09:01:52.433",
+            "created_at": "2026-12-18T14:39:26.523",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 1074,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 789,
