@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T10:13:37.547",
+    "at_optimum": {
+        "max_transformer_loading": 0.5733675987106408,
+        "vpn_max_V": 243.72858360223023,
+        "n_customer_phases": 254,
+        "max_line_loading": 1.0000000049947235,
+        "vpn_min_V": 215.9999906069977
+    },
+    "case": "sapn_nangwarry__evening_peak_ev70",
+    "solver_time_s": 1.8866848945617676,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 210,
+        "n_ineq_constraints": 15112,
+        "degrees_of_freedom": 182,
+        "solve_time_s": 1.8866848945617676,
+        "barrier_iterations": 28,
+        "n_weakly_active": 9,
+        "n_eq_constraints": 9270,
+        "objective_scale": 1,
+        "n_variables": 9452,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 2.3804473876953125,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 0,
+            "n": 0
+        },
+        "source": {
+            "total_p_w": 1.0137639659721161e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": -430210.58726177,
+            "n": 182
+        }
+    },
+    "barrier": "default",
+    "objective": 73.8191800669492,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 545,
+    "wall_s": 2.351209167,
+    "scaling": "classic",
+    "policy_setup_s": 3.33e-7,
+    "mu_strategy": "default",
+    "allocated_GB": 0.451760396361351,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 0.5733675987187802,
+        "vpn_max_V": 243.72858360248588,
+        "n_customer_phases": 254,
+        "max_line_loading": 1.0000000050260773,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 215.99999059636838,
+        "wall_s": 0.71026725
+    },
+    "extra_options": {
+    },
+    "gc_s": 0.096266875
+}

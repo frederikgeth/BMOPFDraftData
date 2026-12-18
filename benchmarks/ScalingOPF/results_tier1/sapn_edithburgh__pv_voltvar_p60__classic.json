@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T10:04:18.583",
+    "at_optimum": {
+        "max_transformer_loading": 0.8114750810189301,
+        "vpn_max_V": 252.44829894613028,
+        "n_customer_phases": 951,
+        "max_line_loading": 1.0000000049983746,
+        "vpn_min_V": 237.490191043105
+    },
+    "case": "sapn_edithburgh__pv_voltvar_p60",
+    "solver_time_s": 13.609389781951904,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 650,
+        "n_ineq_constraints": 65222,
+        "degrees_of_freedom": 596,
+        "solve_time_s": 13.609389781951904,
+        "barrier_iterations": 50,
+        "n_weakly_active": 38,
+        "n_eq_constraints": 35840,
+        "objective_scale": 1,
+        "n_variables": 36436,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 2.3804473876953125,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 2.596200243015989e6,
+            "n": 596
+        },
+        "source": {
+            "total_p_w": -1.9195066500371648e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    },
+    "barrier": "default",
+    "objective": -428.06053475921004,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 2005,
+    "wall_s": 16.514321584,
+    "scaling": "classic",
+    "policy_setup_s": 1.416e-6,
+    "mu_strategy": "default",
+    "allocated_GB": 1.6017641127109528,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 0.8114750810189301,
+        "vpn_max_V": 252.44829894613048,
+        "n_customer_phases": 951,
+        "max_line_loading": 1.0000000049983737,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 237.49019104310517,
+        "wall_s": 2.032329291
+    },
+    "extra_options": {
+    },
+    "gc_s": 1.117324292
+}

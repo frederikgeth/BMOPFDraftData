@@ -1,0 +1,74 @@
+{
+    "scaling": "classic",
+    "rounds": [
+        {
+            "status": "LOCALLY_SOLVED",
+            "restored_lines": 29,
+            "objective": -503.8368862388009,
+            "restored_bus_limit_fields": 0,
+            "wall_s": 5.769266709,
+            "full_check": {
+                "max_transformer_loading": 1.0000000047257969,
+                "max_undervoltage_V": 0,
+                "safe": false,
+                "buses_violating": 0,
+                "max_overvoltage_V": 0.0015538849569054491,
+                "max_line_loading": 1.7638169128244932,
+                "buses_vuf_violating": 0,
+                "pf_status": "LOCALLY_SOLVED",
+                "vuf_max": 0.020000255223126897,
+                "lines_overloaded": 29
+            },
+            "round": 1,
+            "iters": 51
+        },
+        {
+            "status": "LOCALLY_SOLVED",
+            "objective": -453.49460245501035,
+            "wall_s": 5.704217916,
+            "full_check": {
+                "max_transformer_loading": 0.8157879586204966,
+                "max_undervoltage_V": 0,
+                "safe": true,
+                "buses_violating": 0,
+                "max_overvoltage_V": 0.027539024969257753,
+                "max_line_loading": 1.0000001784885557,
+                "buses_vuf_violating": 0,
+                "pf_status": "LOCALLY_SOLVED",
+                "vuf_max": 0.020000249887091908,
+                "lines_overloaded": 0
+            },
+            "round": 2,
+            "iters": 51
+        }
+    ],
+    "total_wall_s": 11.473484625000001,
+    "case": "sapn_edithburgh__pv_vuf_p60",
+    "start": {
+        "envelope": true,
+        "ilevel": "I1",
+        "lv_backbone_lines_rated": 0,
+        "lv_buses_with_v_limits": 700,
+        "lv_buses": 1680,
+        "vlevel": "V1"
+    },
+    "objective": -453.49460245501035,
+    "parent": "pv_vuf_p60",
+    "network": "sapn_edithburgh",
+    "variant": "lazy",
+    "status": "LOCALLY_SOLVED",
+    "wall_s": 11.473484625000001,
+    "full_check": {
+        "max_transformer_loading": 0.8157879586204966,
+        "max_undervoltage_V": 0,
+        "safe": true,
+        "buses_violating": 0,
+        "max_overvoltage_V": 0.027539024969257753,
+        "max_line_loading": 1.0000001784885557,
+        "buses_vuf_violating": 0,
+        "pf_status": "LOCALLY_SOLVED",
+        "vuf_max": 0.020000249887091908,
+        "lines_overloaded": 0
+    },
+    "final_lv_buses_with_v_limits": 700
+}

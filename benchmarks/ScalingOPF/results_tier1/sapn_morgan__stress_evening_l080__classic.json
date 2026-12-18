@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "barrier": "default",
+    "objective": 96.8037071920788,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 1074,
+    "solver": "Ipopt (MUMPS)",
+    "wall_s": 3.827896709,
+    "started_at": "2026-12-18T16:01:46.692",
+    "scaling": "classic",
+    "policy_setup_s": 3.34e-7,
+    "at_optimum": {
+        "max_transformer_loading": 1.0000000049425655,
+        "vpn_max_V": 243.86433664987706,
+        "n_customer_phases": 540,
+        "max_line_loading": 1.0000000049653799,
+        "vpn_min_V": 215.99999060781008
+    },
+    "case": "sapn_morgan__stress_evening_l080",
+    "solver_time_s": 2.893721103668213,
+    "mu_strategy": "default",
+    "allocated_GB": 0.8346146047115326,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 195,
+        "n_ineq_constraints": 29795,
+        "degrees_of_freedom": 185,
+        "solve_time_s": 2.893721103668213,
+        "barrier_iterations": 35,
+        "n_weakly_active": 4,
+        "n_eq_constraints": 17775,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 17960
+    },
+    "Sys.maxrss_GB": 2.1725311279296875,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 1.0000000049500044,
+        "vpn_max_V": 243.86433665020252,
+        "n_customer_phases": 540,
+        "max_line_loading": 1.0000000049623203,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 215.99999059794547,
+        "wall_s": 0.849159833
+    },
+    "extra_options": {
+    },
+    "gc_s": 0.361982748,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 0,
+            "n": 0
+        },
+        "source": {
+            "total_p_w": 1.6089100631749406e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": -751609.5135446345,
+            "n": 185
+        }
+    }
+}

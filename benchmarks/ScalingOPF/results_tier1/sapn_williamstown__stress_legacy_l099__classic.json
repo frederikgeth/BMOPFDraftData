@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "barrier": "default",
+    "objective": -642.8949168588508,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 2015,
+    "solver": "Ipopt (MUMPS)",
+    "wall_s": 23.074423417,
+    "started_at": "2026-12-18T16:09:18.656",
+    "scaling": "classic",
+    "policy_setup_s": 4.16e-7,
+    "at_optimum": {
+        "max_transformer_loading": 0.8970210787995987,
+        "vpn_max_V": 253.00000118988785,
+        "n_customer_phases": 972,
+        "max_line_loading": 1.0000000049997675,
+        "vpn_min_V": 215.9999906064397
+    },
+    "case": "sapn_williamstown__stress_legacy_l099",
+    "solver_time_s": 21.432371139526367,
+    "mu_strategy": "default",
+    "allocated_GB": 1.511818304657936,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 765,
+        "n_ineq_constraints": 68589,
+        "degrees_of_freedom": 726,
+        "solve_time_s": 21.432371139526367,
+        "barrier_iterations": 118,
+        "n_weakly_active": 36,
+        "n_eq_constraints": 36758,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 37484
+    },
+    "Sys.maxrss_GB": 2.1725311279296875,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 0.8970210787995991,
+        "vpn_max_V": 253.0000011898884,
+        "n_customer_phases": 972,
+        "max_line_loading": 1.0000000049997921,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 215.99999060641036,
+        "wall_s": 1.740002041
+    },
+    "extra_options": {
+    },
+    "gc_s": 0.535708167,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 460846.8054113482,
+            "n": 363
+        },
+        "source": {
+            "total_p_w": -2.607943969928911e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    }
+}

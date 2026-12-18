@@ -1,0 +1,70 @@
+{
+    "vpn_min_V": 230.6036705511104,
+    "parent": "pv_vuf_p60",
+    "pv": {
+        "total_p_w": 2.993819883744759e6,
+        "n": 570
+    },
+    "objective_without_effort": -435.9360541965781,
+    "full_check": {
+        "max_transformer_loading": 0.8791955224525803,
+        "max_undervoltage_V": 0,
+        "safe": false,
+        "buses_violating": 0,
+        "max_overvoltage_V": 0.00011274634383084958,
+        "max_line_loading": 1.4298443271958632,
+        "buses_vuf_violating": 0,
+        "pf_status": "LOCALLY_SOLVED",
+        "vuf_max": 0.020000249960192635,
+        "lines_overloaded": 16
+    },
+    "vpn_max_V": 253.00000111525645,
+    "placement": "worst",
+    "case": "sapn_williamstown__pv_vuf_p60__B5_lv_worst_qonly_I1V1",
+    "solver_time_s": 36.76810097694397,
+    "parent_objective": -424.9968763070162,
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 987,
+        "n_ineq_constraints": 35837,
+        "degrees_of_freedom": 1160,
+        "solve_time_s": 36.76810097694397,
+        "barrier_iterations": 107,
+        "n_weakly_active": 20,
+        "n_eq_constraints": 34796,
+        "objective_scale": 1,
+        "n_variables": 35956,
+        "strict_complementarity": false
+    },
+    "control_effort_A2": 6510.141464387779,
+    "statcom": {
+        "q_abs_var": 109038.72796859349,
+        "q_net_var": -53658.13254335273,
+        "p_circulated_abs_w": 3.130162826041943e-10,
+        "n": 5
+    },
+    "customer_vuf_max": 0.020000249961171203,
+    "objective_term_values": {
+        "control_effort": 6510.141464387779,
+        "generation_cost": -435.9360541965779
+    },
+    "objective": -435.8709527819342,
+    "status": "LOCALLY_SOLVED",
+    "buses": 2015,
+    "wall_s": 39.371830958,
+    "series": "B5",
+    "devices": 5,
+    "scaling": "classic",
+    "sparsity": {
+        "envelope": true,
+        "ilevel": "I1",
+        "lv_backbone_lines_rated": 0,
+        "lv_buses_with_v_limits": 696,
+        "lv_buses": 1556,
+        "vlevel": "V1"
+    },
+    "ev": {
+        "total_p_w": 0,
+        "n": 0
+    }
+}

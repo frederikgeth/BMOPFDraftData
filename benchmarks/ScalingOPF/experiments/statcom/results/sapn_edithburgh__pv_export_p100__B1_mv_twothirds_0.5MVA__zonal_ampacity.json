@@ -1,0 +1,63 @@
+{
+    "vpn_min_V": 239.73340987160122,
+    "parent": "pv_export_p100",
+    "s_total_va": 500000,
+    "pv": {
+        "total_p_w": 4.233233214731868e6,
+        "n": 951
+    },
+    "objective_without_effort": -757.704641780559,
+    "full_check": {
+        "max_transformer_loading": 1.0000000049113587,
+        "max_undervoltage_V": 0,
+        "safe": true,
+        "buses_violating": 0,
+        "max_overvoltage_V": 7.766486811533468e-5,
+        "max_line_loading": 1.0000002648867798,
+        "buses_vuf_violating": 0,
+        "pf_status": "LOCALLY_SOLVED",
+        "vuf_max": 0,
+        "lines_overloaded": 0
+    },
+    "vpn_max_V": 253.00000114201742,
+    "placement": "twothirds",
+    "case": "sapn_edithburgh__pv_export_p100__B1_mv_twothirds_0.5MVA",
+    "solver_time_s": 13.307652950286865,
+    "parent_objective": -753.8927951708312,
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 1507,
+        "n_ineq_constraints": 65814,
+        "degrees_of_freedom": 1905,
+        "solve_time_s": 13.307652950286865,
+        "barrier_iterations": 60,
+        "n_weakly_active": 231,
+        "n_eq_constraints": 35367,
+        "objective_scale": 1,
+        "n_variables": 37272,
+        "strict_complementarity": false
+    },
+    "control_effort_A2": 711.3942343604733,
+    "statcom": {
+        "q_abs_var": 499999.9917164484,
+        "q_net_var": -499999.9917164484,
+        "p_circulated_abs_w": 0,
+        "n": 1
+    },
+    "customer_vuf_max": 0.025100690112528325,
+    "objective_term_values": {
+        "control_effort": 711.3942343604733,
+        "generation_cost": -757.7046417805591
+    },
+    "objective": -757.6975278382154,
+    "status": "LOCALLY_SOLVED",
+    "buses": 2005,
+    "wall_s": 16.017362,
+    "series": "B1",
+    "scaling": "zonal_ampacity",
+    "bus_distance_m": 5202.516830887444,
+    "ev": {
+        "total_p_w": 0,
+        "n": 0
+    }
+}

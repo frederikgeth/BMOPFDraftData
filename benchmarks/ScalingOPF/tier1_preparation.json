@@ -1,0 +1,2036 @@
+{
+    "sapn_williamstown": {
+        "source_supply": {
+            "r_ohm": 0.7652711937607477,
+            "x_r": 3,
+            "lead_line": "sapn:williamstown-south-ga08:source-lead:2b1887426a93fc7ebdad",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 2.236171802087163,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "z_ohm": 2.42
+        },
+        "zone_util_max": 0.5692894048462976,
+        "worst_zones": [
+            {
+                "zone": "men_route_0aec1be3b1df413576f3",
+                "customers": 116,
+                "vmin_V": 217.19795046304478,
+                "rating": 315000,
+                "lv_m": 4627.548951635426
+            },
+            {
+                "zone": "men_route_06a686ac227bd86ecea5",
+                "customers": 107,
+                "vmin_V": 217.87267352693166,
+                "rating": 315000,
+                "lv_m": 4278.745095203052
+            },
+            {
+                "zone": "men_route_016be64f524886e49ed3",
+                "customers": 57,
+                "vmin_V": 218.87345078198953,
+                "rating": 315000,
+                "lv_m": 2286.1970139021755
+            }
+        ],
+        "zones": 91,
+        "midday_pf": {
+            "max_transformer_loading": 0.41210686516096573,
+            "vpn_max_V": 251.9933272330345,
+            "n_customer_phases": 972,
+            "max_line_loading": 0.37385545604982445,
+            "vpn_min_V": 238.68502806692152
+        },
+        "midday_source_p_w": 0,
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "matched to net-export telemetry",
+            "midday_net_w": -1.0168971136956721e6,
+            "count": 609,
+            "zones_limited": 28,
+            "rounds": 22,
+            "midday_demand_w": 795451.3902497248,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 1.812348503945397e6,
+            "total_s_va": 2.1321747105239965e6,
+            "share_of_customers": 0.6265432098765432,
+            "source_net_w": -1.138680855703867e6
+        },
+        "full_demand_pf": {
+            "max_transformer_loading": 0.609427222979236,
+            "vpn_max_V": 239.71754835821295,
+            "n_customer_phases": 972,
+            "max_line_loading": 0.48996280734347497,
+            "vpn_min_V": 217.19795046304478
+        },
+        "phase_imbalance_max": 1.5076677925959738,
+        "customers": {
+            "lv_zones": 91,
+            "total_rating_va": 20495000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 2.3415844466067055,
+            "total_p_w": 4.9704406598573495e6,
+            "customers_per_zone": {
+                "median": 5,
+                "max": 116,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 972,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 125074.59582106641,
+                "total_p_w": -1.138680855703867e6,
+                "per_transformer": {
+                    "sapn:williamstown-south-ga08:inferred-transformer:b49de461e1e2c192e8c1": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:fe09276eba7db1b0959c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:87f0f5d1955dc91b2f38": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:140dfca3b044e055c7f5": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:88829fa2bb5a0170de39": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:90e7a2f38b8aaf758c0d": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:40da838e0c523d778a81": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:69711d20e28ba6a7544c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:208b74ef1df132c3e20d": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:992da40b0aa684fbcada": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:58ae72a51b72fc87f862": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:0bc3e4303bc58eef2fd3": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:19714a1961e59b1aa928": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:71009b0f4abf5404a8ce": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:75dd4fdb5c0668adb180": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:c22e8c30795ba025e859": {
+                        "p_w": -12512.976436304503,
+                        "q_var": 1374.4461079236016
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4749452679a1d49cd053": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8504709931493c31a0eb": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:bfa5dddc960f54a81500": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ea83e38f8d653a42152c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:49378681a6bb72520dfc": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:fc51290d89221a9c501e": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:56f1dc14c110114472e2": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:9d182a5787607ec7e20b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6928c152a36013b5e074": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6eba2bc93ec2d724c5bf": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:b451bd1ca2763201f50f": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8daefe2a2ed36d5206d9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ed64686ca75184487345": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:2fde6654e6b1a140891a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:83b95b08749dd209c00b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:c7077f863c5b7a115b49": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:cac622e58d4fedd5302a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:df8d62f87be95a535e89": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8206c561053bddf02fd3": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ca65879a4e789568940b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:7808dcddef018dadf2eb": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1b264a6555e45b474542": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6300d7b949cfe89f5e7b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1a2520522ebbbaa63cd9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:b6fda302aaf730e6c901": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4eae3eec03880956ddaa": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:f234df0106087bbe3947": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:3a62da74fe75a5b3705c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:800ffbd99322872f096a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4bf680cf44692b9a870c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:eac079916b2cecb0b84c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:111e13ade8959c374534": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:d627fb42d01e8b614521": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6a69f1e4a1020db102a1": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:362e6a8580dfac62c396": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:48b530ea3492da91db5e": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:e3289af7733af1a12292": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4a92d07c53c31100adac": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:017163f35842ab36bce1": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6ccb848b78043023af0a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:897ee088e44896e99569": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ca7133b2904f5858d4dc": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:3060445d8782b4cd5129": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6c28938c0a0e6186e231": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:0d0b0a64a51df9ffa236": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:a17de6680ecc6d4d1429": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:5e2a845a7935475fd762": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:eb8daf6399b8c3bd810b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:2b845a13d4ff7885cee7": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:330888436989febe4c58": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:27c49af70a2688c13841": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8f044ec1e653905db7d7": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:55d940c17784ac18047a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:5a208563fe799e5ddc1a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ca60a10452c4c34193cf": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:3cb71e58c1466baae4b8": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:da7383b900b5073064a1": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:e833597204edee32aca2": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:594094764f6891951de9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1895b2ff329d7bf38efa": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:dd5c26bfe7eb5dc5e2d9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:96866d6d25dab04c0bd9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1ed1273ec4b9e86a5c0c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1eb5a99dc852fc7541e8": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:53c7a7d6cfcd4ae2fca5": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:93de906e839e11e90f45": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:237cc8603ff0b66ceeea": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:90361d0ddfe139cafcd6": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:47fd11f1c3fda8595b00": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:c3add0e8cff94443aaf5": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4c8237a7b57f68c5810d": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:81effc8a006fc2012bc4": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:97411758292ace6bf51f": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8907cc42544a233ec368": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:b017d674dd71ad83f961": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    }
+                }
+            }
+        },
+        "readiness": {
+            "source": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_CV_LOW",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.DOM.NEGATIVE_LOAD",
+                "I.PRE.NO_VOLT_BOUNDS",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.LINE_SWITCH_LIKE",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.PARALLEL_LINES",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "I.SCHEMA.VERSION_UNKNOWN",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DIV.LOAD_SYMMETRIC",
+                "W.DOM.LINE_LOW_IMPEDANCE",
+                "W.PROV.I_MAX_ABSENT",
+                "W.SCALE.ZONE_CURRENT_BASE_FALLBACK"
+            ],
+            "built": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.OPS.UNLOADED_PHASE",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.DECOUPLED_PHASES",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.LINE_SWITCH_LIKE",
+                "I.PROV.OVERLAPPING_VOLTAGE_BOUNDS",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.LOAD_MERGEABLE",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.PARALLEL_LINES",
+                "I.RED.UNUSED_LINECODES",
+                "I.SCHEMA.META_LICENSE_URI",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DOM.LINE_LOW_IMPEDANCE",
+                "W.PROV.I_MAX_ABSENT"
+            ]
+        }
+    },
+    "sapn_cadell": {
+        "source_supply": {
+            "r_ohm": 0.7652711937607477,
+            "x_r": 3,
+            "lead_line": "sapn:cadell-wk11:source-lead:064a20400f97a29f9757",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 5.384851960002627,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "z_ohm": 2.42
+        },
+        "zone_util_max": 0.6905861439938733,
+        "worst_zones": [
+            {
+                "zone": "men_route_0ccc0a31ab4fae5727d6",
+                "customers": 45,
+                "vmin_V": 217.65888439647205,
+                "rating": 100000,
+                "lv_m": 1785.707662765221
+            },
+            {
+                "zone": "men_route_02ca21d2ded4e186999a",
+                "customers": 85,
+                "vmin_V": 217.6601556520177,
+                "rating": 315000,
+                "lv_m": 3394.7385739025076
+            },
+            {
+                "zone": "men_route_8b8a747711f1fe959371",
+                "customers": 34,
+                "vmin_V": 218.07414466387382,
+                "rating": 100000,
+                "lv_m": 1365.4500215305602
+            }
+        ],
+        "zones": 68,
+        "midday_pf": {
+            "max_transformer_loading": 0.47900065913213075,
+            "vpn_max_V": 251.87509529615414,
+            "n_customer_phases": 606,
+            "max_line_loading": 0.2122752354471903,
+            "vpn_min_V": 239.05826951840834
+        },
+        "midday_source_p_w": 0,
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "matched to net-export telemetry",
+            "midday_net_w": -698355.8992971461,
+            "count": 397,
+            "zones_limited": 19,
+            "rounds": 13,
+            "midday_demand_w": 454341.9418415577,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 1.1526978411387037e6,
+            "total_s_va": 1.3561151072220043e6,
+            "share_of_customers": 0.6551155115511551,
+            "source_net_w": -840094.0340466417
+        },
+        "full_demand_pf": {
+            "max_transformer_loading": 0.7328425146951361,
+            "vpn_max_V": 241.83859234792826,
+            "n_customer_phases": 606,
+            "max_line_loading": 0.5312592019635033,
+            "vpn_min_V": 217.65888439647205
+        },
+        "phase_imbalance_max": 1.1655537475106486,
+        "customers": {
+            "lv_zones": 68,
+            "total_rating_va": 7875000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1.4590511278083385,
+            "total_p_w": 1.9094838305821768e6,
+            "customers_per_zone": {
+                "median": 4,
+                "max": 85,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 606,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 158375.17066291504,
+                "total_p_w": -840094.0340466417,
+                "per_transformer": {
+                    "sapn:cadell-wk11:inferred-transformer:0952bd5dcb4160acbf14": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:6540a7de496153010243": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:f688d5808d8f1b2c14b8": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:07761c30398f2fb3b6bf": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:d3517c558c52975a05cb": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:02f966641c8324f904ff": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:764f2a598781ec5ff6b3": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:8238fcff879e836a15dd": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:e19bec462267aa83c688": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:4d2394a22b52c66cd510": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:4b17af84647b2e2b16e9": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:74e9ac2844dded071657": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3927ee9cdf9bf9b0ba1b": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:45e398f2cf755e2c3cc4": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:dc1d4c2269d8a277487a": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:d4a0d92a578b596902fa": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:a01a49cd3d688df59fe3": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:8b5a2410dc8b1637771d": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:92899a308fdc37d55474": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:00a0f701ff2a4b261a27": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:37695c4470fc2e35d144": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3cbe4bb194dafba5ae1e": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:93a6a7aac43deb57627c": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:f8986ad0ebdbd34246e7": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:49e67f12fe27142ebf5d": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:8f1263106487da559401": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:84960e121b333da891d3": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:cc22b1b66110fd5d9c4f": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:283c98658dc706add237": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:be5775020fce0b19de80": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:fdb76522a40f4b305902": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:d4c2fcee20c5ccee2d6b": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:5bc06904267fc254a59c": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:fd1d84a2b3eb889f70a0": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:705e2a6f57ce05619059": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:9a593145ee8c5d5fb230": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:c06917a8286573e17252": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:6f52d3ec891d5e19437b": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3e772f531e4a5eb30559": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:6b4e4a4c2bd9ad5a2593": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:62d98bb8f6ef6ee17bc2": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:de8834088bfb446145ce": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3d4809f889a498f1bebf": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:c93a21b87a47444b57f0": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:977741e41f79259e71db": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:2d0b482254269b2c47f6": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:78c8fd1aa9dfd2058c28": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:ece2e3cb487c467a08ce": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:54dab0fb4ed3d6229788": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3dca01f35d69e6e65a39": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:40e59d149437dd2b3b15": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3d58d8420de5f8cf9665": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:dca5d1c76133360e8688": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:8df8fa94a1fc8af489ba": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:c9805a6a57b13c967b79": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:c0e97dbd80c9a54e10b8": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:ca020ea683b073b022e9": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:35a10daa42b256d832b7": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:62c41c8e7685aeaf93e8": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:984e68a0c2d1edebb2a9": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:21637d346bef10b7a46e": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:0e4edd6b157a63b9a3c2": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:05fd16b931e461a9e91a": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:63b449cb105c6cd465e0": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:72a723dbd1e1c9b85d28": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:4afe42c1a7d8f9de25f3": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:43365e9b8c128eb2b9cf": {
+                        "p_w": -12354.324030096883,
+                        "q_var": 2329.0466273955994
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:68614806c5cf4ea9f657": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    }
+                }
+            }
+        },
+        "readiness": {
+            "source": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_CV_LOW",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.DOM.NEGATIVE_LOAD",
+                "I.PRE.NO_VOLT_BOUNDS",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.LINE_SWITCH_LIKE",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.MERGEABLE_LINES",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "I.SCHEMA.VERSION_UNKNOWN",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DIV.LOAD_SYMMETRIC",
+                "W.DOM.LINE_LOW_IMPEDANCE",
+                "W.INT.LOW_IMPEDANCE_LINE",
+                "W.PROV.I_MAX_ABSENT",
+                "W.SCALE.ZONE_CURRENT_BASE_FALLBACK"
+            ],
+            "built": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_PHASE_BALANCED",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.OPS.UNLOADED_PHASE",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.DECOUPLED_PHASES",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.LINE_SWITCH_LIKE",
+                "I.PROV.OVERLAPPING_VOLTAGE_BOUNDS",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.LOAD_MERGEABLE",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.UNUSED_LINECODES",
+                "I.SCHEMA.META_LICENSE_URI",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DOM.LINE_LOW_IMPEDANCE",
+                "W.INT.LOW_IMPEDANCE_LINE",
+                "W.PROV.I_MAX_ABSENT"
+            ]
+        }
+    },
+    "sapn_nangwarry": {
+        "source_supply": {
+            "r_ohm": 0.7652711937607477,
+            "x_r": 3,
+            "lead_line": "sapn:nangwarry-mg23:source-lead:e5ca4151c3c6c31a513d",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 2.796616213298573,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "z_ohm": 2.42
+        },
+        "zone_util_max": 0.44655262205317403,
+        "worst_zones": [
+            {
+                "zone": "men_route_17195a6bc3e8133233e2",
+                "customers": 43,
+                "vmin_V": 219.28028716401658,
+                "rating": 315000,
+                "lv_m": 1720.7655463525946
+            },
+            {
+                "zone": "men_route_0b9661dd507039916021",
+                "customers": 66,
+                "vmin_V": 221.8082030432727,
+                "rating": 315000,
+                "lv_m": 2645.7442782659705
+            },
+            {
+                "zone": "men_route_005d4934936ee5c89e20",
+                "customers": 53,
+                "vmin_V": 227.53403348165074,
+                "rating": 315000,
+                "lv_m": 2131.7015413330355
+            }
+        ],
+        "zones": 8,
+        "midday_pf": {
+            "max_transformer_loading": 0.10181648130454928,
+            "vpn_max_V": 251.78467400022748,
+            "n_customer_phases": 254,
+            "max_line_loading": 0.18991005718656404,
+            "vpn_min_V": 237.78254193992026
+        },
+        "midday_source_p_w": 0,
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -22696.93810369051,
+            "count": 108,
+            "zones_limited": 6,
+            "rounds": 13,
+            "midday_demand_w": 172160.38281012018,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 194857.3209138107,
+            "total_s_va": 229243.90695742436,
+            "share_of_customers": 0.4251968503937008,
+            "source_net_w": 35279.88306785752
+        },
+        "full_demand_pf": {
+            "max_transformer_loading": 0.47260561349111374,
+            "vpn_max_V": 243.5815684144653,
+            "n_customer_phases": 254,
+            "max_line_loading": 0.8223892846271073,
+            "vpn_min_V": 219.28028716401658
+        },
+        "phase_imbalance_max": 0.44136690053831157,
+        "customers": {
+            "lv_zones": 8,
+            "total_rating_va": 2090000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 555589.0534297836,
+            "customers_per_zone": {
+                "median": 37.5,
+                "max": 66,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 254,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 305705.3975656448,
+                "total_p_w": 35279.88306785752,
+                "per_transformer": {
+                    "sapn:nangwarry-mg23:inferred-transformer:40264a392637176d933a": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:6528c113301e220d4483": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:9b8a653e6b08554899e6": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:7d387b520af69caac1b3": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:c69f2b754b8e1d2d60ee": {
+                        "p_w": 4409.985383482182,
+                        "q_var": 38213.17469570566
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:9d35a0f6da0603d1bb7b": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:74c1b2ddaa333e5be14b": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:b554fa8ef4a2369a11c8": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    }
+                }
+            }
+        },
+        "readiness": {
+            "source": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_CV_LOW",
+                "I.DIV.LOAD_PHASE_BALANCED",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.PRE.NO_VOLT_BOUNDS",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.PARALLEL_LINES",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "I.SCHEMA.VERSION_UNKNOWN",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DIV.LOAD_SYMMETRIC",
+                "W.DOM.LOAD_PF_LOW",
+                "W.PROV.I_MAX_ABSENT",
+                "W.SCALE.ZONE_CURRENT_BASE_FALLBACK"
+            ],
+            "built": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.OPS.UNLOADED_PHASE",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.DECOUPLED_PHASES",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.OVERLAPPING_VOLTAGE_BOUNDS",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.LOAD_MERGEABLE",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.PARALLEL_LINES",
+                "I.RED.UNUSED_LINECODES",
+                "I.SCHEMA.META_LICENSE_URI",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.PROV.I_MAX_ABSENT"
+            ]
+        }
+    },
+    "sapn_morgan": {
+        "source_supply": {
+            "r_ohm": 0.7652711937607477,
+            "x_r": 3,
+            "lead_line": "sapn:morgan-wk61:source-lead:34a2a5b3df9d2b9f2af3",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 4.074190374004978,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "z_ohm": 2.42
+        },
+        "zone_util_max": 0.7431135724673894,
+        "worst_zones": [
+            {
+                "zone": "men_route_018bc92917992d03b4c6",
+                "customers": 133,
+                "vmin_V": 217.17227299182184,
+                "rating": 315000,
+                "lv_m": 5312.285720546351
+            },
+            {
+                "zone": "men_route_0c9101c94518f18e8d94",
+                "customers": 83,
+                "vmin_V": 217.35659669060942,
+                "rating": 315000,
+                "lv_m": 3322.4266550389834
+            },
+            {
+                "zone": "men_route_2065701afd4db2837a54",
+                "customers": 88,
+                "vmin_V": 219.78138773424874,
+                "rating": 315000,
+                "lv_m": 3510.7631759856445
+            }
+        ],
+        "zones": 37,
+        "midday_pf": {
+            "max_transformer_loading": 0.26942318795965026,
+            "vpn_max_V": 251.77171187186224,
+            "n_customer_phases": 540,
+            "max_line_loading": 0.2043614232636001,
+            "vpn_min_V": 239.13972510766183
+        },
+        "midday_source_p_w": 0,
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -203714.2160020395,
+            "count": 226,
+            "zones_limited": 6,
+            "rounds": 17,
+            "midday_demand_w": 288955.0911518953,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 492669.3071539348,
+            "total_s_va": 579610.9495928645,
+            "share_of_customers": 0.4185185185185185,
+            "source_net_w": 433263.7089973407
+        },
+        "full_demand_pf": {
+            "max_transformer_loading": 0.8442685858341641,
+            "vpn_max_V": 243.07503358321088,
+            "n_customer_phases": 540,
+            "max_line_loading": 0.6305127502036186,
+            "vpn_min_V": 217.17227299182184
+        },
+        "phase_imbalance_max": 0.8977174431801523,
+        "customers": {
+            "lv_zones": 37,
+            "total_rating_va": 5850000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1.1910638604975585,
+            "total_p_w": 1.4186709862672281e6,
+            "customers_per_zone": {
+                "median": 3,
+                "max": 133,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 540,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 67118.98437172465,
+                "total_p_w": 433263.7089973407,
+                "per_transformer": {
+                    "sapn:morgan-wk61:inferred-transformer:3912b27f882b045a7e4a": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:ce48b0b99bcd36075dd3": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:39aa142ab4a3a80b0c61": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:95287f1725c0b3fdbc49": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:71c87f8fa9b62bc5247a": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:629b3b7a83e773cf1cd1": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:5179c210973327b8b11c": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:5f1c02779d4105c51bed": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:7e7ee17937c3cd24bc62": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:a46643fa1f62c348fc17": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:2bc3bad9801a97ca8aeb": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:aa468b498c5e345912f5": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:ede96b041bb093098caa": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:76000e745c57b3944027": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:49f5da18284f8c975736": {
+                        "p_w": 11709.829972901287,
+                        "q_var": 1814.0266046411998
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:888ffb3ea21b9846e8dc": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:dbafb4e031332893d142": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:84bbe31d35c27db3b5a9": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:fa04728e1cdae092dc42": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:0825d78d9492075dfff4": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:88365176cd46ef67402f": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:dc9d5b47af18b47a46d6": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:dc820df175bfd7736528": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:049671ada4f301f0bb82": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:0b6ed3735eb4cf15602d": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:8eb80a60d7567732b4dc": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:f6b297a08dec5a003baa": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:3131ec8d4d16c7d372e1": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:66c9d8edbfe6ac2f009f": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:9d2cd6bf176e717b0dbb": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:e71de72bc0d556b3dfed": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:58b09ff04cab88697e52": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:4b4e3fa689624fbb5980": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:1f01c2f8dbd8007f7763": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:3746a99793b406591279": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:678adb77bc3634d9ac14": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:36262ea5613e4e273643": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    }
+                }
+            }
+        },
+        "readiness": {
+            "source": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_CV_LOW",
+                "I.DIV.LOAD_PHASE_BALANCED",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.PRE.NO_VOLT_BOUNDS",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.MERGEABLE_LINES",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "I.SCHEMA.VERSION_UNKNOWN",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DIV.LOAD_SYMMETRIC",
+                "W.PROV.I_MAX_ABSENT",
+                "W.SCALE.ZONE_CURRENT_BASE_FALLBACK"
+            ],
+            "built": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_PHASE_BALANCED",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.OPS.UNLOADED_PHASE",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.DECOUPLED_PHASES",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.OVERLAPPING_VOLTAGE_BOUNDS",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.LOAD_MERGEABLE",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.UNUSED_LINECODES",
+                "I.SCHEMA.META_LICENSE_URI",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.PROV.I_MAX_ABSENT"
+            ]
+        }
+    },
+    "sapn_edithburgh": {
+        "source_supply": {
+            "r_ohm": 0.7652711937607477,
+            "x_r": 3,
+            "lead_line": "sapn:edithburgh-yk03:source-lead:88338d2ddf07395d884c",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 2.5919974260413983,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "z_ohm": 2.42
+        },
+        "zone_util_max": 0.4265587901140163,
+        "worst_zones": [
+            {
+                "zone": "men_route_0d2027f2717b865f3cd4",
+                "customers": 76,
+                "vmin_V": 217.41186887963073,
+                "rating": 315000,
+                "lv_m": 3029.3997980002164
+            },
+            {
+                "zone": "men_route_5df380ba10998187efc0",
+                "customers": 54,
+                "vmin_V": 217.4980355353708,
+                "rating": 315000,
+                "lv_m": 2168.3640137485722
+            },
+            {
+                "zone": "men_route_1da16296e9474ab5e94d",
+                "customers": 141,
+                "vmin_V": 218.45385642367128,
+                "rating": 315000,
+                "lv_m": 5643.437034027912
+            }
+        ],
+        "zones": 50,
+        "midday_pf": {
+            "max_transformer_loading": 0.36149569282665833,
+            "vpn_max_V": 251.87025771672472,
+            "n_customer_phases": 951,
+            "max_line_loading": 0.39705984487625845,
+            "vpn_min_V": 240.2501232575683
+        },
+        "midday_source_p_w": 0,
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "matched to net-export telemetry",
+            "midday_net_w": -605030.5383545425,
+            "count": 437,
+            "zones_limited": 19,
+            "rounds": 18,
+            "midday_demand_w": 517765.4657851941,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 1.1227960041397365e6,
+            "total_s_va": 1.3209364754585135e6,
+            "share_of_customers": 0.45951629863301785,
+            "source_net_w": -867727.6523867951
+        },
+        "full_demand_pf": {
+            "max_transformer_loading": 0.4654837705866749,
+            "vpn_max_V": 240.56581405217074,
+            "n_customer_phases": 951,
+            "max_line_loading": 0.7995328279713718,
+            "vpn_min_V": 217.41186887963073
+        },
+        "phase_imbalance_max": 0.8908163331534449,
+        "customers": {
+            "lv_zones": 50,
+            "total_rating_va": 12095000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1.3720378217269844,
+            "total_p_w": 2.93156074778628e6,
+            "customers_per_zone": {
+                "median": 6.5,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 951,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 276489.848280889,
+                "total_p_w": -867727.6523867951,
+                "per_transformer": {
+                    "sapn:edithburgh-yk03:inferred-transformer:87d5038009fc320eb772": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:1542498f3bc29fadbd10": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:f46391b1c0de844f3293": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:a2d498aaeb421e62ea23": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:e3d1a1d24bf7f7c069be": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:3601f9d447a8456a1462": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:302d2c145fd74802f187": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:bbef71b11d1bddc84472": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:2c94deced97b951fd5cf": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:9a74c5891382eb74dae8": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:06b66103a4af49a58c1f": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:55105e125397d11470b0": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:e3dc46ee3b9d8efa5a01": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:3f0b0e394c718725bf8b": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:25a18c623ca5102546d3": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:62f83e4d6efbdba49d39": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:1d5da46018d34fc4b224": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:23d777c015fd69cefa04": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:de7c3005465cc65eeed9": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:8acc1c6e2735eaf421bc": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:5b97de98823e55e6a77b": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:dea317f8ba1bfbc9c2ac": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:6d3652ebe913b472ca1b": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:212a1259f614133a72b1": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:4aa53e8cb5249c5cf10b": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:75d17c0d8207162a39f8": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:c6ab1aa950eb6ef40cdb": {
+                        "p_w": -17354.55304773537,
+                        "q_var": 5529.7969656179275
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:ec238d53e858713f67c4": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:264829cba4d197b13863": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:341a7749175a8ba5808d": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:042592964ca0e9786fb4": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:a659cad30146e2a2576f": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:4c51c0433300c69c79e9": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:bb255c9a670a06f89adb": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:b8c70e227c6335133011": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:bb78bd8c5dbd293a9255": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:e4ceb8ad0453d2f42042": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:16dd5df48ad588e44af8": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:c1b5396d086f9d73b5ff": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:8056102e6548a7ee5287": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:a659c01cbbadc6f77604": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:a70a2ec1bcc45be02877": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:7450013dfe7da5ea71d7": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:7cfa56cf60d5bd50f77a": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:c6f10f72ee13158b2aae": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:c25459d5f329e49269bb": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:2938aa01a4dddeec1c28": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:d14464abaf6aa06f55c6": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:d8a9fd0ca2f0fedd8870": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:127b0267b4c56fc2bfdc": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    }
+                }
+            }
+        },
+        "readiness": {
+            "source": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_CV_LOW",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.DOM.NEGATIVE_LOAD",
+                "I.PRE.NO_VOLT_BOUNDS",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.LINE_SWITCH_LIKE",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.PARALLEL_LINES",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "I.SCHEMA.VERSION_UNKNOWN",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DIV.LOAD_SYMMETRIC",
+                "W.DOM.LINE_LOW_IMPEDANCE",
+                "W.PROV.I_MAX_ABSENT",
+                "W.SCALE.ZONE_CURRENT_BASE_FALLBACK"
+            ],
+            "built": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_PHASE_BALANCED",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.OPS.UNLOADED_PHASE",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.DECOUPLED_PHASES",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.LINE_SWITCH_LIKE",
+                "I.PROV.OVERLAPPING_VOLTAGE_BOUNDS",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.LOAD_MERGEABLE",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.PARALLEL_LINES",
+                "I.RED.UNUSED_LINECODES",
+                "I.SCHEMA.META_LICENSE_URI",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DOM.LINE_LOW_IMPEDANCE",
+                "W.PROV.I_MAX_ABSENT"
+            ]
+        }
+    },
+    "sapn_eudunda": {
+        "source_supply": {
+            "r_ohm": 0.7652711937607477,
+            "x_r": 3,
+            "lead_line": "sapn:eudunda-r02:source-lead:93bb714c2aa38e6b1192",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 2.918838731732375,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "z_ohm": 2.42
+        },
+        "zone_util_max": 0.6132695957142392,
+        "worst_zones": [
+            {
+                "zone": "men_route_2440ea36e24a15456361",
+                "customers": 67,
+                "vmin_V": 217.60000488938064,
+                "rating": 315000,
+                "lv_m": 2688.7548990535543
+            },
+            {
+                "zone": "men_route_16d3aa5d6f2fa04e7338",
+                "customers": 67,
+                "vmin_V": 218.2262502211222,
+                "rating": 315000,
+                "lv_m": 2661.0664999021556
+            },
+            {
+                "zone": "men_route_097e8cf7ac07233e3050",
+                "customers": 39,
+                "vmin_V": 218.9942225977298,
+                "rating": 315000,
+                "lv_m": 1543.8936475510957
+            }
+        ],
+        "zones": 43,
+        "midday_pf": {
+            "max_transformer_loading": 0.2334596133254555,
+            "vpn_max_V": 251.84005073804948,
+            "n_customer_phases": 464,
+            "max_line_loading": 0.2481280122972373,
+            "vpn_min_V": 234.2900549625975
+        },
+        "midday_source_p_w": 0,
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -177589.6782880184,
+            "count": 200,
+            "zones_limited": 6,
+            "rounds": 14,
+            "midday_demand_w": 388927.68071562407,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 566517.3590036425,
+            "total_s_va": 666491.0105925206,
+            "share_of_customers": 0.43103448275862066,
+            "source_net_w": 975040.4438498053
+        },
+        "full_demand_pf": {
+            "max_transformer_loading": 0.7225193845807776,
+            "vpn_max_V": 240.63800471306035,
+            "n_customer_phases": 464,
+            "max_line_loading": 0.9402611507967863,
+            "vpn_min_V": 217.60000488938064
+        },
+        "phase_imbalance_max": 1.6496407038326069,
+        "customers": {
+            "lv_zones": 43,
+            "total_rating_va": 6665000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1.533252785055167,
+            "total_p_w": 1.6158248717336429e6,
+            "customers_per_zone": {
+                "median": 3,
+                "max": 67,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 464,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 140984.48218232332,
+                "total_p_w": 975040.4438498053,
+                "per_transformer": {
+                    "sapn:eudunda-r02:inferred-transformer:0be0dc1ca4b8eb20163b": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:04c954c5171884760ea2": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:2d6571d2279d99573b37": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:f082baf1ed101730bbe8": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:8c8236e1aaefb640cfdb": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:33d4127967764dd11bda": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:80da7656a11fded6ad92": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:9baba9c54124e6dad0dc": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:c2ce65c33974939d6a31": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:08d97037dc7384392f78": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:6a925d84a19c5d0cd9dd": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:31624059b51cd9797341": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:4c994e35e87955448a34": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:a3a4202fd2231440c9f7": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:7dbeaf4a405c59a30bf9": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:ef95aae4635c36f80697": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:bc806570a4c054de040f": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:efc6c1f6de015c9a83d0": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:9502ed9c508920a1d5a7": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:e5b2ad4635e97e952590": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:d13a5b00030d25f91773": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:a48bfa79b4b364db3548": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:93070030f11ce456d323": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:eff1c1a47bc12ff6edfa": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:9f50a8ee6a627a117ba2": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:f095552dc4b11fbddb12": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:8ec3502053e9a83fc351": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:38147ea92346ebe37406": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:0d99d9cd2686ee72820a": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:886a0dd3c822295ceff0": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:a8bf67303e51bf8417fb": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:d342785195604c1926d3": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:ad87f838ea38eb1019fa": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:81c48d389816b3afbb19": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:e5250dde5dbf95b24fe0": {
+                        "p_w": 22675.35915929834,
+                        "q_var": 3278.708887961011
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:63ac975ef4b44d961837": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:a9157123327b51a400da": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:cfcb89df05f95a04cdc5": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:b741da4fc570c54346a4": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:905eb2c2ec9d00ee5681": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:91e539fe7c60a58cec2d": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:d7dfc71ba3eff1a8807c": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:177e8420129e9dd32a7b": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    }
+                }
+            }
+        },
+        "readiness": {
+            "source": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_CV_LOW",
+                "I.DIV.LOAD_PHASE_BALANCED",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.PRE.NO_VOLT_BOUNDS",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.PARALLEL_LINES",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "I.SCHEMA.VERSION_UNKNOWN",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.DIV.LOAD_SYMMETRIC",
+                "W.PROV.I_MAX_ABSENT",
+                "W.SCALE.ZONE_CURRENT_BASE_FALLBACK"
+            ],
+            "built": [
+                "I.BENCH.AUGMENTATION",
+                "I.DIV.LOAD_PHASE_BALANCED",
+                "I.DIV.LOAD_UNIFORM_CONFIG",
+                "I.DIV.LOAD_UNIFORM_MODEL",
+                "I.DOM.LINE_IMPEDANCE_SPREAD",
+                "I.OPS.UNLOADED_PHASE",
+                "I.PRE.XFMR_COIL_UNASSESSED",
+                "I.PROV.DECOUPLED_PHASES",
+                "I.PROV.IMPEDANCE_TRANSFORM_KR",
+                "I.PROV.LINE_MODEL_MIXED",
+                "I.PROV.OVERLAPPING_VOLTAGE_BOUNDS",
+                "I.PROV.SEQ_DERIVED",
+                "I.RED.DUPLICATE_LINECODES",
+                "I.RED.LOAD_MERGEABLE",
+                "I.RED.MERGEABLE_LINES",
+                "I.RED.PARALLEL_LINES",
+                "I.RED.UNUSED_LINECODES",
+                "I.SCHEMA.META_LICENSE_URI",
+                "I.SCHEMA.UNKNOWN_FIELDS",
+                "W.CONN.DANGLING",
+                "W.CONN.MESHED",
+                "W.PROV.I_MAX_ABSENT"
+            ]
+        }
+    }
+}

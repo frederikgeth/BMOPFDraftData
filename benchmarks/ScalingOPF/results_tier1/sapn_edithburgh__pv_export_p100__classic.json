@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T10:00:24.649",
+    "at_optimum": {
+        "max_transformer_loading": 1.0000000049961655,
+        "vpn_max_V": 253.00000118972574,
+        "n_customer_phases": 951,
+        "max_line_loading": 1.0000000049986857,
+        "vpn_min_V": 242.06838974889817
+    },
+    "case": "sapn_edithburgh__pv_export_p100",
+    "solver_time_s": 14.360013008117676,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 1678,
+        "n_ineq_constraints": 65805,
+        "degrees_of_freedom": 1902,
+        "solve_time_s": 14.360013008117676,
+        "barrier_iterations": 61,
+        "n_weakly_active": 333,
+        "n_eq_constraints": 35358,
+        "objective_scale": 1,
+        "n_variables": 37260,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 2.3804473876953125,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 4.203463796681369e6,
+            "n": 951
+        },
+        "source": {
+            "total_p_w": -3.3465423967769686e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    },
+    "barrier": "default",
+    "objective": -753.8922904095276,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 2005,
+    "wall_s": 16.349594042,
+    "scaling": "classic",
+    "policy_setup_s": 1.041e-6,
+    "mu_strategy": "default",
+    "allocated_GB": 1.5742282569408417,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 1.0000000049961653,
+        "vpn_max_V": 253.00000118972574,
+        "n_customer_phases": 951,
+        "max_line_loading": 1.0000000049986857,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 242.06838974889826,
+        "wall_s": 2.049040959
+    },
+    "extra_options": {
+    },
+    "gc_s": 0.815855792
+}

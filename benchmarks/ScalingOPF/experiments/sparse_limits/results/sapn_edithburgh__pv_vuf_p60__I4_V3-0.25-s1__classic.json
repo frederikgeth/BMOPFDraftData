@@ -1,0 +1,45 @@
+{
+    "sparsity": {
+        "envelope": true,
+        "ilevel": "I4",
+        "lv_backbone_lines_rated": 0,
+        "lv_buses_with_v_limits": 425,
+        "lv_buses": 1680,
+        "vlevel": "V3:0.25:1"
+    },
+    "scaling": "classic",
+    "case": "sapn_edithburgh__pv_vuf_p60",
+    "solver_time_s": 6.443392992019653,
+    "objective": -454.29383147758244,
+    "parent": "pv_vuf_p60",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 1166,
+        "n_ineq_constraints": 49719,
+        "degrees_of_freedom": 1192,
+        "solve_time_s": 6.443392992019653,
+        "barrier_iterations": 51,
+        "n_weakly_active": 51,
+        "n_eq_constraints": 34648,
+        "objective_scale": 1,
+        "n_variables": 35840,
+        "strict_complementarity": false
+    },
+    "network": "sapn_edithburgh",
+    "variant": "I4_V3-0.25-s1",
+    "buses": 2005,
+    "status": "LOCALLY_SOLVED",
+    "wall_s": 7.936115167,
+    "full_check": {
+        "max_transformer_loading": 0.8112990333293019,
+        "max_undervoltage_V": 0,
+        "safe": false,
+        "buses_violating": 130,
+        "max_overvoltage_V": 3.1047003933733492,
+        "max_line_loading": 1.0000001687699889,
+        "buses_vuf_violating": 3,
+        "pf_status": "LOCALLY_SOLVED",
+        "vuf_max": 0.02155272161488438,
+        "lines_overloaded": 0
+    }
+}

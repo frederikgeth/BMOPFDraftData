@@ -33,9 +33,16 @@ function prepare_network(recipe, nw)
     mode = nw["load_mode"]
     mode == "disaggregate_balanced" ? disaggregate_balanced!(net, recipe, nid, log) :
     mode == "resample_single_phase" ? resample_single_phase!(net, recipe, nid, log) :
+    mode == "spread_lv" ? spread_lv!(net, recipe, nw, nid, log) :
         error("unknown load_mode $mode")
+    haskey(nw, "supply") && set_source!(net, nw["supply"], log)
+    if mode == "spread_lv"                       # thermal ratings first: the zone repairs check LV lines
+        add_linecode_ratings!(net, recipe, log)
+        repair_zone_demand!(net, recipe, log)
+        log["_legacy_pv_plan"] = plan_legacy_pv(net, recipe, nid, log)
+    end
     haskey(nw, "bond_lv_neutral_g") && bond_lv_neutrals!(net, nw["bond_lv_neutral_g"], log)
-    add_linecode_ratings!(net, recipe, log)
+    mode == "spread_lv" || add_linecode_ratings!(net, recipe, log)
     net, log
 end
 
@@ -49,9 +56,19 @@ function summarise_manifest(m)
          "findings_after" => sort!(unique([f.code for f in m.findings_after])))
 end
 
-function base_pf(net)
+"""
+Power flow with the flexible devices off. Devices whose id starts with one of `keep`
+stay in at their fixed P: legacy PV always; with `keep=("legacy_pv_", "pv_")` also the
+P-pinned PV of `pv_p_fixed` scenarios, at Q = 0 (a point inside their OPF box).
+"""
+function base_pf(net; keep=("legacy_pv_",))
     base = deepcopy(net)
-    delete!(base, "ibr")
+    haskey(base, "ibr") && filter!(((id, _),) -> any(startswith(id, k) for k in keep), base["ibr"])
+    for (id, d) in get(base, "ibr", Dict())
+        startswith(id, "legacy_pv_") && continue
+        d["q_min"] = zero.(Float64.(d["q_min"])); d["q_max"] = copy(d["q_min"]); delete!(d, "control_profile")
+    end
+    haskey(base, "ibr") && isempty(base["ibr"]) && delete!(base, "ibr")
     for (_, group) in get(base, "transformer", Dict()), (_, t) in group   # a PF needs fixed taps
         delete!(t, "tap_min"); delete!(t, "tap_max")
     end
@@ -60,8 +77,8 @@ function base_pf(net)
     base, res, t
 end
 
-function base_check(net)
-    base, res, t = base_pf(net)
+function base_check(net; keep=("legacy_pv_",))
+    base, res, t = base_pf(net; keep=keep)
     s = operating_summary(base, res)
     s["status"] = string(res["termination_status"]); s["wall_s"] = t
     s
@@ -102,10 +119,15 @@ function build_scenario(recipe, nw, sc, prepared, prep_log)
     nid, sid = nw["id"], sc["id"]
     net = deepcopy(prepared)
     log = deepcopy(prep_log)
+    plan = pop!(log, "_legacy_pv_plan", nothing)
     rng = case_rng(recipe, nid, seed_id(sc), "load_factor")
     scale_loads!(net, rng, sc["load_factor"]...)
     log["load_factor"] = Dict("range" => sc["load_factor"], "total_p_w" => total_load(net))
     cap_zone_demand!(net, recipe["calibration"]["zone_demand_cap"], log)
+    if get(sc, "legacy_pv", false)
+        plan === nothing && error("scenario $sid needs legacy PV, which only spread_lv networks plan")
+        add_legacy_pv!(net, recipe, plan, log; irradiance_scale=get(sc, "legacy_pv_scale", 1.0))
+    end
     sc["kind"] == "pv_export"    ? add_pv!(net, recipe, sc, nid, log) :
     sc["kind"] == "evening_peak" ? add_ev!(net, recipe, sc, nid, log) :
         error("unknown scenario kind $(sc["kind"])")
@@ -117,14 +139,79 @@ function build_scenario(recipe, nw, sc, prepared, prep_log)
     if haskey(sc, "voltvar_region")      # blank curves, filled by augment_case from the regional preset
         net["control_profile"] = Dict{String,Any}("vvw" => Dict{String,Any}(
             "volt_var" => Dict{String,Any}(), "volt_watt" => Dict{String,Any}()))
-        for (_, inv) in get(net, "ibr", Dict()); inv["control_profile"] = "vvw"; end
-        log["voltvar"] = Dict("region" => sc["voltvar_region"], "ibrs" => length(get(net, "ibr", Dict())))
+        share = get(sc, "voltvar_share", 1.0)
+        vrng = case_rng(recipe, nid, seed_id(sc), "voltvar")
+        n = 0
+        for id in sort!(collect(keys(get(net, "ibr", Dict()))))
+            startswith(id, "legacy_pv_") && continue          # fixed legacy output: no control curve
+            share < 1.0 && rand(vrng) >= share && continue
+            net["ibr"][id]["control_profile"] = "vvw"; n += 1
+        end
+        log["voltvar"] = Dict("region" => sc["voltvar_region"], "ibrs" => n, "share" => share)
     end
     net, m = BMOPFTools.augment_case(net; recipe=augmentation_recipe(recipe, sc),
                                      config=augmentation_config(sc))
     log["augmentation"] = summarise_manifest(m)
+    get(sc, "legacy_pv", false) && calibrate_legacy_pv!(net, recipe, log)
+    if get(sc, "pv_p_fixed", false)
+        repair_fixed_pv!(net, recipe, log)
+        calibrate_legacy_pv!(net, recipe, log; prefix="pv_", key="pv_p_fixed_calibration", keep=("legacy_pv_", "pv_"))
+    end
     log["base_pf_devices_off"] = calibrate!(net, recipe, log)
     net, log
+end
+
+"""
+With fixed legacy PV a base-case violation can come from PV (overvoltage, reverse
+loading), which scaling demand down would worsen. Scale the legacy PV output by
+`calibration.step` until the base case has no overvoltage or thermal violation.
+With `prefix="pv_"` the same for the P-pinned PV of `pv_p_fixed` scenarios, checked
+at Q = 0: a power flow inside every limit is a feasible point of the OPF.
+"""
+function calibrate_legacy_pv!(net, recipe, log; prefix="legacy_pv_", key="legacy_pv_calibration", keep=("legacy_pv_",))
+    c = recipe["calibration"]; f = 1.0; steps = Any[]
+    for _ in 1:c["max_steps"]
+        why = base_violation(base_check(net; keep=keep), recipe)
+        (why === nothing || startswith(why, "Vpn min") || startswith(why, "power flow")) && break
+        push!(steps, Dict("factor" => f, "violation" => why))
+        f *= c["step"]
+        for (id, d) in net["ibr"]
+            startswith(id, prefix) || continue
+            d["p_min"] = Float64.(d["p_min"]) .* c["step"]; d["p_max"] = copy(d["p_min"])
+            d["p_avail"] = d["p_min"][1]
+        end
+    end
+    log[key] = Dict("factor" => f, "steps" => steps,
+        "output_w" => sum((d["p_min"][1] for (id, d) in net["ibr"] if startswith(id, prefix)); init=0.0))
+end
+
+"""
+Local repair of the P-pinned PV of `pv_p_fixed` scenarios: power flow with that PV at
+Q = 0; in every LV zone with an overvoltage or a thermal violation (`zone_violations`)
+the pinned P of its PV is scaled by `calibration.step`; repeat (at most
+`lv_spread.repair_max_steps` times). `calibrate_legacy_pv!` then catches what is left
+(MV-level violations) with a uniform cut.
+"""
+function repair_fixed_pv!(net, recipe, log)
+    step = recipe["calibration"]["step"]; zone = canonical_zones(net)
+    factor = Dict{String,Float64}(); iters = 0
+    for it in 1:recipe["lv_spread"]["repair_max_steps"]
+        _, res, _ = base_pf(net; keep=("legacy_pv_", "pv_"))
+        iters = it
+        string(res["termination_status"]) in ("LOCALLY_SOLVED", "OPTIMAL", "ALMOST_LOCALLY_SOLVED") || break
+        bad = filter(((_, why),) -> why != "undervoltage", zone_violations(net, res, recipe))
+        isempty(bad) && break
+        for (id, d) in net["ibr"]
+            startswith(id, "pv_") && haskey(bad, zone[d["bus"]]) || continue
+            d["p_min"] = Float64.(d["p_min"]) .* step; d["p_max"] = copy(d["p_min"]); d["p_avail"] = d["p_min"][1]
+        end
+        for z in keys(bad); factor[z] = get(factor, z, 1.0) * step; end
+    end
+    fs = collect(values(factor))
+    log["pv_p_fixed_zone_repair"] = Dict("zones_cut" => length(factor), "power_flows" => iters,
+        "factor_min" => isempty(fs) ? 1.0 : minimum(fs), "factor_median_of_cut" => isempty(fs) ? 1.0 : median(fs),
+        "output_w" => sum((d["p_min"][1] for (id, d) in net["ibr"] if startswith(id, "pv_")); init=0.0),
+        "rule" => "PF with pinned PV at Q = 0; LV zones with overvoltage or thermal violation have their PV P x step, repeated")
 end
 
 function main(args)
@@ -152,6 +239,7 @@ function main(args)
                         "license" => nw["license"],
                         "case_study_generator" => "BMOPFDraftData scripts/opf_benchmarks/build.jl (recipe v$(recipe["recipe_version"]))",
                         "data_sources" => [Dict("name" => nw["source"], "format" => "BMOPF JSON")])
+            haskey(sc, "objective") && (meta["opf_objective"] = sc["objective"])   # applied by solve.jl
             write_case(net, joinpath(outdir, nw["id"], name * ".json.gz"); meta=meta)
             write_json(joinpath(outdir, nw["id"], name * ".manifest.json"), Dict(
                 "case" => name, "network" => nw["id"], "scenario" => sc, "family" => recipe["family"],
@@ -172,4 +260,6 @@ function main(args)
     end
 end
 
-main(ARGS)
+if abspath(PROGRAM_FILE) == @__FILE__   # not when included by tier1_sanity.jl or experiments
+    main(ARGS)
+end

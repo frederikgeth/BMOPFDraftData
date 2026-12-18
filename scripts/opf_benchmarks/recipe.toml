@@ -92,6 +92,31 @@ peak_median_w = 2000.0
 peak_log_sd = 0.5
 peak_clip_w = [300.0, 7000.0]
 
+[lv_spread]
+# SAPN Tier 1 feeders carry one balanced aggregate load per distribution
+# transformer, on its LV terminal, so the LV network carries no current.
+# `load_mode = "spread_lv"` replaces each with customers on that transformer's
+# LV buses (docs/SAPN_TIER1_OPF_PLAN.md, section 2.1). Customer demand is the
+# [customers] lognormal draw. Counts come from address proxies when a network
+# names an `addresses` CSV (requested upstream, energex-network-model#6), else:
+m_per_customer = 40.0         # m of LV route per customer (rural township street LV)
+leaf_weight = 2.0             # a leaf bus (end of an LV run) is twice as likely to hold a customer
+single_bus_zone_util = 0.30   # a transformer with no LV conductors feeds one three-phase customer of this × rating
+peak_util_range = [0.25, 0.90]  # feeder customer |S| / total transformer rating, scaled into this range if outside
+repair_max_steps = 30         # local repairs (zone demand, legacy PV): at most this many power flows, each cutting violating zones by [calibration] step
+
+[legacy_pv]
+# Existing rooftop PV on the spread_lv feeders: fixed output (not curtailable),
+# unity power factor (section 2.2, decision D1). Added only by scenarios with
+# `legacy_pv = true`. On the three feeders whose source state is net export,
+# PV is added until midday net demand matches the source value; elsewhere a
+# `share` of customers get it.
+share = 0.40                  # about the share of SA dwellings with rooftop PV
+sizes_va = [3000.0, 5000.0, 6600.0]
+size_weights = [0.3, 0.4, 0.3]
+irradiance = 0.85
+midday_factor = 0.325         # mean of the pv_export load_factor range [0.2, 0.45]
+
 # ── Networks ────────────────────────────────────────────────────────────────
 [[network]]
 id = "mvlvmeshed"
@@ -128,6 +153,57 @@ id = "sapn_campbelltown"
 source = "output/SAPN/campbelltown.bmopf.json"
 load_mode = "disaggregate_balanced"
 license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+
+# SAPN Tier 1 rural feeders (2026-12-14): one aggregate load per transformer
+# in the source, spread onto the LV network here; a Thevenin source for a weak
+# rural zone substation (the source models have an ideal 11 kV source).
+[[network]]
+id = "sapn_nangwarry"
+source = "output/SAPN/nangwarry-mg23.bmopf.json"
+load_mode = "spread_lv"
+addresses = "test/data/SAPNaddresses/nangwarry-mg23.csv"   # used when present (energex-network-model#6)
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+supply = { vm_pu = 1.0, fault_mva = 50.0, x_r = 3.0 }
+
+[[network]]
+id = "sapn_morgan"
+source = "output/SAPN/morgan-wk61.bmopf.json"
+load_mode = "spread_lv"
+addresses = "test/data/SAPNaddresses/morgan-wk61.csv"   # used when present (energex-network-model#6)
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+supply = { vm_pu = 1.0, fault_mva = 50.0, x_r = 3.0 }
+
+[[network]]
+id = "sapn_eudunda"
+source = "output/SAPN/eudunda-r02.bmopf.json"
+load_mode = "spread_lv"
+addresses = "test/data/SAPNaddresses/eudunda-r02.csv"   # used when present (energex-network-model#6)
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+supply = { vm_pu = 1.0, fault_mva = 50.0, x_r = 3.0 }
+
+[[network]]
+id = "sapn_cadell"
+source = "output/SAPN/cadell-wk11.bmopf.json"
+load_mode = "spread_lv"
+addresses = "test/data/SAPNaddresses/cadell-wk11.csv"   # used when present (energex-network-model#6)
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+supply = { vm_pu = 1.0, fault_mva = 50.0, x_r = 3.0 }
+
+[[network]]
+id = "sapn_edithburgh"
+source = "output/SAPN/edithburgh-yk03.bmopf.json"
+load_mode = "spread_lv"
+addresses = "test/data/SAPNaddresses/edithburgh-yk03.csv"   # used when present (energex-network-model#6)
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+supply = { vm_pu = 1.0, fault_mva = 50.0, x_r = 3.0 }
+
+[[network]]
+id = "sapn_williamstown"
+source = "output/SAPN/williamstown-south-ga08.bmopf.json"
+load_mode = "spread_lv"
+addresses = "test/data/SAPNaddresses/williamstown-south-ga08.csv"   # used when present (energex-network-model#6)
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+supply = { vm_pu = 1.0, fault_mva = 50.0, x_r = 3.0 }
 
 # ── Scenarios ───────────────────────────────────────────────────────────────
 # pv_export: midday, low demand, rooftop PV on a share of single-phase
@@ -284,3 +360,64 @@ pv_sizes_va = [6600.0, 8000.0, 10000.0, 13000.0, 15000.0]
 pv_size_weights = [0.25, 0.25, 0.25, 0.15, 0.10]
 irradiance = 0.85
 voltvar_region = "Aus_A"
+
+# ── New scenarios (docs/SAPN_TIER1_OPF_PLAN.md §3.2), on the spread_lv feeders ──
+# They need legacy PV or a custom objective (meta.opf_objective, applied by
+# solve.jl), so they are limited to the SAPN Tier 1 networks for now.
+
+# Mixed fleet: the legacy PV (fixed, from [legacy_pv]) plus new controllable PV
+# on 30 % of the customers without it; half of the new inverters follow the
+# AS/NZS 4777.2 Aus_A volt-var/volt-watt curves.
+[[scenario]]
+id = "pv_legacy_mix"
+kind = "pv_export"
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+load_factor = [0.2, 0.45]
+legacy_pv = true
+pv_share = 0.30
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.85
+voltvar_region = "Aus_A"
+voltvar_share = 0.5
+
+# Minimum demand: spring midday at 10-25 % of evening demand (SA minimum system
+# load), legacy PV plus new PV on every other single-phase customer.
+[[scenario]]
+id = "min_demand"
+kind = "pv_export"
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+load_factor = [0.10, 0.25]
+legacy_pv = true
+pv_share = 1.0
+pv_sizes_va = [6600.0, 8000.0, 10000.0, 13000.0, 15000.0]
+pv_size_weights = [0.25, 0.25, 0.25, 0.15, 0.10]
+irradiance = 0.85
+
+# Dynamic operating envelopes: every single-phase customer's export capacity
+# (inverter rating, irradiance 1) is a decision; maximise proportional fairness
+# Σ log(P_i/1 kW + 0.1). The optimum is the fair simultaneous export envelope.
+[[scenario]]
+id = "doe_export"
+kind = "pv_export"
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+load_factor = [0.2, 0.45]
+pv_share = 1.0
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 1.0
+objective = { terms = [ { kind = "export_fairness", prefix = "pv_", eps = 0.1, weight = 1.0 } ] }
+
+# Loss minimisation: shoulder demand, PV active power fixed at availability,
+# PV reactive power the only decision; minimise network losses (W).
+[[scenario]]
+id = "loss_min"
+kind = "pv_export"
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+load_factor = [0.5, 0.7]
+pv_share = 0.60
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.6
+pv_p_fixed = true
+objective = { terms = [ { kind = "losses", weight = 1.0 } ] }

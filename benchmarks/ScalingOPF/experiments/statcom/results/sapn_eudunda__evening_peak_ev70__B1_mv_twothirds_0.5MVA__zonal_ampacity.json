@@ -1,0 +1,63 @@
+{
+    "vpn_min_V": 215.99999062386692,
+    "parent": "evening_peak_ev70",
+    "s_total_va": 500000,
+    "pv": {
+        "total_p_w": 0,
+        "n": 0
+    },
+    "objective_without_effort": 165.39896675726757,
+    "full_check": {
+        "max_transformer_loading": 1.0000000036614858,
+        "max_undervoltage_V": 1.3708013284485787e-6,
+        "safe": true,
+        "buses_violating": 0,
+        "max_overvoltage_V": 0,
+        "max_line_loading": 1.000000003289315,
+        "buses_vuf_violating": 0,
+        "pf_status": "LOCALLY_SOLVED",
+        "vuf_max": 0,
+        "lines_overloaded": 0
+    },
+    "vpn_max_V": 243.90462894137335,
+    "placement": "twothirds",
+    "case": "sapn_eudunda__evening_peak_ev70__B1_mv_twothirds_0.5MVA",
+    "solver_time_s": 5.511892080307007,
+    "parent_objective": 192.5945550532432,
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 366,
+        "n_ineq_constraints": 30838,
+        "degrees_of_freedom": 341,
+        "solve_time_s": 5.511892080307007,
+        "barrier_iterations": 39,
+        "n_weakly_active": 0,
+        "n_eq_constraints": 18417,
+        "objective_scale": 1,
+        "n_variables": 18758,
+        "strict_complementarity": true
+    },
+    "control_effort_A2": 733.0551608398406,
+    "statcom": {
+        "q_abs_var": 500000.0003356666,
+        "q_net_var": 500000.0003356666,
+        "p_circulated_abs_w": 1.5612511283791264e-11,
+        "n": 1
+    },
+    "customer_vuf_max": 0.019361703462373897,
+    "objective_term_values": {
+        "control_effort": 733.0551608398406,
+        "generation_cost": 165.39896675726757
+    },
+    "objective": 165.40629730887596,
+    "status": "LOCALLY_SOLVED",
+    "buses": 1105,
+    "wall_s": 6.666334125,
+    "series": "B1",
+    "scaling": "zonal_ampacity",
+    "bus_distance_m": 6017.140803878849,
+    "ev": {
+        "total_p_w": -1.1081403762581064e6,
+        "n": 338
+    }
+}
