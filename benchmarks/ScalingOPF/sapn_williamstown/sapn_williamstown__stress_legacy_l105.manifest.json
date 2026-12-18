@@ -1,0 +1,617 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "stress",
+        "lambda_star": 2.265625,
+        "lambda_star_upper": 2.2734375,
+        "expected": "infeasible",
+        "ladder": "legacy",
+        "id": "stress_legacy_l105",
+        "lambda": 2.37890625,
+        "parent": "min_demand",
+        "rule": "every legacy PV system's capacity and fixed output x lambda",
+        "level": 1.05
+    },
+    "bisection": {
+        "trace": [
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 1
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2
+            },
+            {
+                "status": "LOCALLY_INFEASIBLE",
+                "lambda": 4
+            },
+            {
+                "status": "LOCALLY_INFEASIBLE",
+                "lambda": 3
+            },
+            {
+                "status": "TIME_LIMIT",
+                "lambda": 2.5
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2.25
+            },
+            {
+                "status": "TIME_LIMIT",
+                "lambda": 2.375
+            },
+            {
+                "status": "TIME_LIMIT",
+                "lambda": 2.3125
+            },
+            {
+                "status": "TIME_LIMIT",
+                "lambda": 2.28125
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2.265625
+            },
+            {
+                "status": "TIME_LIMIT",
+                "lambda": 2.2734375
+            }
+        ],
+        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; unsolved = infeasible",
+        "rel_tol": 0.005
+    },
+    "generated_at": "2026-12-18T10:39:42.300",
+    "counts": {
+        "line": 1945,
+        "ibr": 972,
+        "load": 972,
+        "generator": 0,
+        "bus": 2015
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_williamstown__stress_legacy_l105",
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "network": "sapn_williamstown",
+    "log": {
+        "lines": 1945,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 428136.9988578278,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 91,
+            "worst": [
+            ],
+            "total_p_w": 428136.9988578278,
+            "cap": 0.9
+        },
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 3449400,
+            "count": 363,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "buses": 2015,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.30143013184869166,
+            "vpn_max_V": 251.04710796575912,
+            "n_customer_phases": 972,
+            "max_line_loading": 0.251204258978067,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 241.70029839629532,
+            "violation": null,
+            "wall_s": 1.983722792
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 41,
+            "factor_min": 0.07178979876918531,
+            "still_violating": 0,
+            "factor_median_of_cut": 0.7290000000000001,
+            "total_p_w": 2.4475427392299226e6,
+            "power_flows": 27,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+                "undervoltage": 41
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "matched to net-export telemetry",
+            "midday_net_w": -1.0168971136956721e6,
+            "count": 609,
+            "zones_limited": 28,
+            "rounds": 22,
+            "midday_demand_w": 795451.3902497248,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 1.812348503945397e6,
+            "total_s_va": 2.1321747105239965e6,
+            "share_of_customers": 0.6265432098765432,
+            "source_net_w": -1.138680855703867e6
+        },
+        "legacy_pv_devices": {
+            "irradiance_scale": 1,
+            "count": 609,
+            "output_w": 1.812348503945397e6
+        },
+        "load_factor": {
+            "range": [
+                0.1,
+                0.25
+            ],
+            "total_p_w": 428136.9988578278
+        },
+        "loads_in": 91,
+        "customers": {
+            "lv_zones": 91,
+            "total_rating_va": 20495000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 2.3415844466067055,
+            "total_p_w": 4.9704406598573495e6,
+            "customers_per_zone": {
+                "median": 5,
+                "max": 116,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 972,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 125074.59582106641,
+                "total_p_w": -1.138680855703867e6,
+                "per_transformer": {
+                    "sapn:williamstown-south-ga08:inferred-transformer:b49de461e1e2c192e8c1": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:fe09276eba7db1b0959c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:87f0f5d1955dc91b2f38": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:140dfca3b044e055c7f5": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:88829fa2bb5a0170de39": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:90e7a2f38b8aaf758c0d": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:40da838e0c523d778a81": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:69711d20e28ba6a7544c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:208b74ef1df132c3e20d": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:992da40b0aa684fbcada": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:58ae72a51b72fc87f862": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:0bc3e4303bc58eef2fd3": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:19714a1961e59b1aa928": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:71009b0f4abf5404a8ce": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:75dd4fdb5c0668adb180": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:c22e8c30795ba025e859": {
+                        "p_w": -12512.976436304503,
+                        "q_var": 1374.4461079236016
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4749452679a1d49cd053": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8504709931493c31a0eb": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:bfa5dddc960f54a81500": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ea83e38f8d653a42152c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:49378681a6bb72520dfc": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:fc51290d89221a9c501e": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:56f1dc14c110114472e2": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:9d182a5787607ec7e20b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6928c152a36013b5e074": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6eba2bc93ec2d724c5bf": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:b451bd1ca2763201f50f": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8daefe2a2ed36d5206d9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ed64686ca75184487345": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:2fde6654e6b1a140891a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:83b95b08749dd209c00b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:c7077f863c5b7a115b49": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:cac622e58d4fedd5302a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:df8d62f87be95a535e89": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8206c561053bddf02fd3": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ca65879a4e789568940b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:7808dcddef018dadf2eb": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1b264a6555e45b474542": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6300d7b949cfe89f5e7b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1a2520522ebbbaa63cd9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:b6fda302aaf730e6c901": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4eae3eec03880956ddaa": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:f234df0106087bbe3947": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:3a62da74fe75a5b3705c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:800ffbd99322872f096a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4bf680cf44692b9a870c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:eac079916b2cecb0b84c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:111e13ade8959c374534": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:d627fb42d01e8b614521": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6a69f1e4a1020db102a1": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:362e6a8580dfac62c396": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:48b530ea3492da91db5e": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:e3289af7733af1a12292": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4a92d07c53c31100adac": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:017163f35842ab36bce1": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6ccb848b78043023af0a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:897ee088e44896e99569": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ca7133b2904f5858d4dc": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:3060445d8782b4cd5129": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:6c28938c0a0e6186e231": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:0d0b0a64a51df9ffa236": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:a17de6680ecc6d4d1429": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:5e2a845a7935475fd762": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:eb8daf6399b8c3bd810b": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:2b845a13d4ff7885cee7": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:330888436989febe4c58": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:27c49af70a2688c13841": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8f044ec1e653905db7d7": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:55d940c17784ac18047a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:5a208563fe799e5ddc1a": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:ca60a10452c4c34193cf": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:3cb71e58c1466baae4b8": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:da7383b900b5073064a1": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:e833597204edee32aca2": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:594094764f6891951de9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1895b2ff329d7bf38efa": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:dd5c26bfe7eb5dc5e2d9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:96866d6d25dab04c0bd9": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1ed1273ec4b9e86a5c0c": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:1eb5a99dc852fc7541e8": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:53c7a7d6cfcd4ae2fca5": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:93de906e839e11e90f45": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:237cc8603ff0b66ceeea": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:90361d0ddfe139cafcd6": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:47fd11f1c3fda8595b00": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:c3add0e8cff94443aaf5": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:4c8237a7b57f68c5810d": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:81effc8a006fc2012bc4": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:97411758292ace6bf51f": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:8907cc42544a233ec368": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    },
+                    "sapn:williamstown-south-ga08:inferred-transformer:b017d674dd71ad83f961": {
+                        "p_w": -12512.976436306231,
+                        "q_var": 1374.4461079238067
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 2.42,
+            "x_r": 3,
+            "lead_line": "sapn:williamstown-south-ga08:source-lead:2b1887426a93fc7ebdad",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 2.236171802087163,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "r_ohm": 0.7652711937607477
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T10:19:37.353",
+            "entries_by_rule": {
+                "ibr.p_max [ibr_p_bound, standard]": 363,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 363,
+                "bus.v_min [solver_regularisation, heuristic]": 2015,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 1556,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 363,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 363,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 1556,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 2014,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 2014,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "bus.v_max [solver_regularisation, heuristic]": 2015
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "legacy_pv_calibration": {
+            "steps": [
+                {
+                    "violation": "Vpn max 255.6 V",
+                    "factor": 1
+                },
+                {
+                    "violation": "Vpn max 254.3 V",
+                    "factor": 0.9
+                },
+                {
+                    "violation": "Vpn max 253.1 V",
+                    "factor": 0.81
+                },
+                {
+                    "violation": "Vpn max 252.0 V",
+                    "factor": 0.7290000000000001
+                }
+            ],
+            "factor": 0.6561000000000001,
+            "output_w": 1.189081853438579e6
+        }
+    }
+}

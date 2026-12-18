@@ -1,0 +1,422 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "stress",
+        "lambda_star": 2.9140625,
+        "lambda_star_upper": 2.921875,
+        "expected": "feasible",
+        "ladder": "legacy",
+        "id": "stress_legacy_l050",
+        "lambda": 1.45703125,
+        "parent": "min_demand",
+        "rule": "every legacy PV system's capacity and fixed output x lambda",
+        "level": 0.5
+    },
+    "bisection": {
+        "trace": [
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 1
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2
+            },
+            {
+                "status": "LOCALLY_INFEASIBLE",
+                "lambda": 4
+            },
+            {
+                "status": "ITERATION_LIMIT",
+                "lambda": 3
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2.5
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2.75
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2.875
+            },
+            {
+                "status": "TIME_LIMIT",
+                "lambda": 2.9375
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2.90625
+            },
+            {
+                "status": "TIME_LIMIT",
+                "lambda": 2.921875
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 2.9140625
+            }
+        ],
+        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; unsolved = infeasible",
+        "rel_tol": 0.005
+    },
+    "generated_at": "2026-12-18T09:34:25.165",
+    "counts": {
+        "line": 1066,
+        "ibr": 464,
+        "load": 464,
+        "generator": 0,
+        "bus": 1105
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_eudunda__stress_legacy_l050",
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "network": "sapn_eudunda",
+    "log": {
+        "lines": 1066,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 205201.6244951909,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 43,
+            "worst": [
+            ],
+            "total_p_w": 205201.6244951909,
+            "cap": 0.9
+        },
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 2545400,
+            "count": 264,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "buses": 1105,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.18747017596505428,
+            "vpn_max_V": 251.96757266319216,
+            "n_customer_phases": 464,
+            "max_line_loading": 0.211166227038959,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 238.54545729887596,
+            "violation": null,
+            "wall_s": 0.89034425
+        },
+        "thermal": {
+            "unrated_by_pattern": 0,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 6,
+            "factor_min": 0.34867844010000015,
+            "still_violating": 0,
+            "factor_median_of_cut": 0.5904900000000002,
+            "total_p_w": 1.196700556048074e6,
+            "power_flows": 12,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+                "line": 2,
+                "undervoltage": 4
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -177589.6782880184,
+            "count": 200,
+            "zones_limited": 6,
+            "rounds": 14,
+            "midday_demand_w": 388927.68071562407,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 566517.3590036425,
+            "total_s_va": 666491.0105925206,
+            "share_of_customers": 0.43103448275862066,
+            "source_net_w": 975040.4438498053
+        },
+        "legacy_pv_devices": {
+            "irradiance_scale": 1,
+            "count": 200,
+            "output_w": 566517.3590036422
+        },
+        "load_factor": {
+            "range": [
+                0.1,
+                0.25
+            ],
+            "total_p_w": 205201.6244951909
+        },
+        "loads_in": 43,
+        "customers": {
+            "lv_zones": 43,
+            "total_rating_va": 6665000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1.533252785055167,
+            "total_p_w": 1.6158248717336429e6,
+            "customers_per_zone": {
+                "median": 3,
+                "max": 67,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 464,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 140984.48218232332,
+                "total_p_w": 975040.4438498053,
+                "per_transformer": {
+                    "sapn:eudunda-r02:inferred-transformer:0be0dc1ca4b8eb20163b": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:04c954c5171884760ea2": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:2d6571d2279d99573b37": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:f082baf1ed101730bbe8": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:8c8236e1aaefb640cfdb": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:33d4127967764dd11bda": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:80da7656a11fded6ad92": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:9baba9c54124e6dad0dc": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:c2ce65c33974939d6a31": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:08d97037dc7384392f78": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:6a925d84a19c5d0cd9dd": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:31624059b51cd9797341": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:4c994e35e87955448a34": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:a3a4202fd2231440c9f7": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:7dbeaf4a405c59a30bf9": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:ef95aae4635c36f80697": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:bc806570a4c054de040f": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:efc6c1f6de015c9a83d0": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:9502ed9c508920a1d5a7": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:e5b2ad4635e97e952590": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:d13a5b00030d25f91773": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:a48bfa79b4b364db3548": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:93070030f11ce456d323": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:eff1c1a47bc12ff6edfa": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:9f50a8ee6a627a117ba2": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:f095552dc4b11fbddb12": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:8ec3502053e9a83fc351": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:38147ea92346ebe37406": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:0d99d9cd2686ee72820a": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:886a0dd3c822295ceff0": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:a8bf67303e51bf8417fb": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:d342785195604c1926d3": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:ad87f838ea38eb1019fa": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:81c48d389816b3afbb19": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:e5250dde5dbf95b24fe0": {
+                        "p_w": 22675.35915929834,
+                        "q_var": 3278.708887961011
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:63ac975ef4b44d961837": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:a9157123327b51a400da": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:cfcb89df05f95a04cdc5": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:b741da4fc570c54346a4": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:905eb2c2ec9d00ee5681": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:91e539fe7c60a58cec2d": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:d7dfc71ba3eff1a8807c": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    },
+                    "sapn:eudunda-r02:inferred-transformer:177e8420129e9dd32a7b": {
+                        "p_w": 22675.359159297794,
+                        "q_var": 3278.7088879610083
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 2.42,
+            "x_r": 3,
+            "lead_line": "sapn:eudunda-r02:source-lead:93bb714c2aa38e6b1192",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 2.918838731732375,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "r_ohm": 0.7652711937607477
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T09:27:28.132",
+            "entries_by_rule": {
+                "ibr.p_max [ibr_p_bound, standard]": 264,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 264,
+                "bus.v_min [solver_regularisation, heuristic]": 1105,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 833,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 264,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 264,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 833,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 1104,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 1104,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "bus.v_max [solver_regularisation, heuristic]": 1105
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "legacy_pv_calibration": {
+            "steps": [
+                {
+                    "violation": "Vpn max 255.4 V",
+                    "factor": 1
+                },
+                {
+                    "violation": "Vpn max 254.1 V",
+                    "factor": 0.9
+                },
+                {
+                    "violation": "Vpn max 253.0 V",
+                    "factor": 0.81
+                }
+            ],
+            "factor": 0.7290000000000001,
+            "output_w": 412991.1547136556
+        }
+    }
+}

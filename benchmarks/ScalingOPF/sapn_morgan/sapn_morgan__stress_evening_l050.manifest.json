@@ -1,0 +1,365 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "stress",
+        "lambda_star": 1.1015625,
+        "lambda_star_upper": 1.10546875,
+        "expected": "feasible",
+        "ladder": "evening",
+        "id": "stress_evening_l050",
+        "lambda": 0.55078125,
+        "parent": "evening_peak_ev30",
+        "rule": "every customer load x lambda",
+        "level": 0.5
+    },
+    "bisection": {
+        "trace": [
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 1
+            },
+            {
+                "status": "LOCALLY_INFEASIBLE",
+                "lambda": 2
+            },
+            {
+                "status": "LOCALLY_INFEASIBLE",
+                "lambda": 1.5
+            },
+            {
+                "status": "ITERATION_LIMIT",
+                "lambda": 1.25
+            },
+            {
+                "status": "LOCALLY_INFEASIBLE",
+                "lambda": 1.125
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 1.0625
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 1.09375
+            },
+            {
+                "status": "LOCALLY_INFEASIBLE",
+                "lambda": 1.109375
+            },
+            {
+                "status": "LOCALLY_SOLVED",
+                "lambda": 1.1015625
+            },
+            {
+                "status": "LOCALLY_INFEASIBLE",
+                "lambda": 1.10546875
+            }
+        ],
+        "solver": "Ipopt (MUMPS), classic per-unit, max_iter 500, wall 120.0 s; unsolved = infeasible",
+        "rel_tol": 0.005
+    },
+    "generated_at": "2026-12-18T09:05:08.950",
+    "counts": {
+        "line": 1039,
+        "ibr": 0,
+        "load": 540,
+        "generator": 185,
+        "bus": 1074
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_morgan__stress_evening_l050",
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "network": "sapn_morgan",
+    "log": {
+        "lines": 1039,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 889092.5881596775,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 37,
+            "worst": [
+            ],
+            "total_p_w": 889092.5881596775,
+            "cap": 0.9
+        },
+        "buses": 1074,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.8442685858341641,
+            "vpn_max_V": 243.07503358321088,
+            "n_customer_phases": 540,
+            "max_line_loading": 0.6305127502036186,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 217.17227299182184,
+            "violation": null,
+            "wall_s": 0.603629917
+        },
+        "thermal": {
+            "unrated_by_pattern": 0,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 3,
+            "factor_min": 0.22876792454961012,
+            "still_violating": 0,
+            "factor_median_of_cut": 0.34867844010000015,
+            "total_p_w": 889092.5881596778,
+            "power_flows": 16,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+                "undervoltage": 3
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -203714.2160020395,
+            "count": 226,
+            "zones_limited": 6,
+            "rounds": 17,
+            "midday_demand_w": 288955.0911518953,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 492669.3071539348,
+            "total_s_va": 579610.9495928645,
+            "share_of_customers": 0.4185185185185185,
+            "source_net_w": 433263.7089973407
+        },
+        "load_factor": {
+            "range": [
+                1,
+                1
+            ],
+            "total_p_w": 889092.5881596775
+        },
+        "loads_in": 37,
+        "customers": {
+            "lv_zones": 37,
+            "total_rating_va": 5850000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1.1910638604975585,
+            "total_p_w": 1.4186709862672281e6,
+            "customers_per_zone": {
+                "median": 3,
+                "max": 133,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 540,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 67118.98437172465,
+                "total_p_w": 433263.7089973407,
+                "per_transformer": {
+                    "sapn:morgan-wk61:inferred-transformer:3912b27f882b045a7e4a": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:ce48b0b99bcd36075dd3": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:39aa142ab4a3a80b0c61": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:95287f1725c0b3fdbc49": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:71c87f8fa9b62bc5247a": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:a46643fa1f62c348fc17": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:7e7ee17937c3cd24bc62": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:5f1c02779d4105c51bed": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:629b3b7a83e773cf1cd1": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:5179c210973327b8b11c": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:2bc3bad9801a97ca8aeb": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:aa468b498c5e345912f5": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:ede96b041bb093098caa": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:76000e745c57b3944027": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:49f5da18284f8c975736": {
+                        "p_w": 11709.829972901287,
+                        "q_var": 1814.0266046411998
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:888ffb3ea21b9846e8dc": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:dbafb4e031332893d142": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:84bbe31d35c27db3b5a9": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:fa04728e1cdae092dc42": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:0825d78d9492075dfff4": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:88365176cd46ef67402f": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:dc9d5b47af18b47a46d6": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:dc820df175bfd7736528": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:049671ada4f301f0bb82": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:0b6ed3735eb4cf15602d": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:8eb80a60d7567732b4dc": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:f6b297a08dec5a003baa": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:3131ec8d4d16c7d372e1": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:66c9d8edbfe6ac2f009f": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:9d2cd6bf176e717b0dbb": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:e71de72bc0d556b3dfed": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:58b09ff04cab88697e52": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:4b4e3fa689624fbb5980": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:1f01c2f8dbd8007f7763": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:3746a99793b406591279": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:678adb77bc3634d9ac14": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    },
+                    "sapn:morgan-wk61:inferred-transformer:36262ea5613e4e273643": {
+                        "p_w": 11709.829972901101,
+                        "q_var": 1814.026604641207
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 2.42,
+            "x_r": 3,
+            "lead_line": "sapn:morgan-wk61:source-lead:34a2a5b3df9d2b9f2af3",
+            "vm_pu": 1,
+            "fault_mva": 50,
+            "lead_length_m": 4.074190374004978,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 2.295813581282243,
+            "r_ohm": 0.7652711937607477
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T09:01:52.433",
+            "entries_by_rule": {
+                "bus.v_min [solver_regularisation, heuristic]": 1074,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 789,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 1073,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 1073,
+                "bus.v_max [solver_regularisation, heuristic]": 1074,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 789,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "ev": {
+            "count": 185,
+            "share": 0.3,
+            "max_w": 7200,
+            "rule": "seeded Bernoulli(ev_share) per single-phase customer; flexible charger as a generator with P in [-ev_max_w, 0], unity power factor; cost = ev_value * U(1±spread) (positive cost on negative P = value of charging)"
+        }
+    }
+}
