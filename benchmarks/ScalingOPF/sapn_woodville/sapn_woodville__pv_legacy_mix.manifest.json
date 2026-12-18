@@ -1,0 +1,1164 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "irradiance": 0.85,
+        "pv_share": 0.3,
+        "networks": [
+            "sapn_nangwarry",
+            "sapn_morgan",
+            "sapn_eudunda",
+            "sapn_cadell",
+            "sapn_edithburgh",
+            "sapn_williamstown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
+        ],
+        "id": "pv_legacy_mix",
+        "voltvar_region": "Aus_A",
+        "voltvar_share": 0.5,
+        "pv_sizes_va": [
+            5000,
+            6600,
+            8000,
+            10000
+        ],
+        "legacy_pv": true,
+        "load_factor": [
+            0.2,
+            0.45
+        ],
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.3,
+            0.4,
+            0.2,
+            0.1
+        ]
+    },
+    "generated_at": "2026-12-18T09:59:36.300",
+    "counts": {
+        "line": 3413,
+        "ibr": 1091,
+        "load": 1932,
+        "generator": 0,
+        "bus": 3448
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_woodville__pv_legacy_mix",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_woodville",
+    "log": {
+        "feeder_heads": {
+            "lines": 4,
+            "rule": "every feeder-head lead rated at a typical 11 kV feeder CB setting (heuristic)",
+            "linecode": "SOURCE_LEAD_123",
+            "i_max_A": 400
+        },
+        "lines": 3436,
+        "voltvar": {
+            "share": 0.5,
+            "region": "Aus_A",
+            "ibrs": 130
+        },
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 1.598499261634846e6,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 34,
+            "worst": [
+            ],
+            "total_p_w": 1.598499261634846e6,
+            "cap": 0.9
+        },
+        "boundary_rounds": 4,
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 2058000,
+            "count": 305,
+            "share": 0.3,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "cable_capacitance": {
+            "uf_per_km": 0.3,
+            "rule": "per-phase shunt capacitance of typical 11 kV XLPE cable, half at each end (heuristic)",
+            "linecode": "MV_UG_123",
+            "charging_var_at_11kV": 37634.0102914768,
+            "mv_ug_km": 3.300076455239555
+        },
+        "buses": 3370,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.31565875021087464,
+            "vpn_max_V": 250.99899996904884,
+            "n_customer_phases": 1944,
+            "vpp_mv_min_pu": 0.998799382013849,
+            "max_line_loading": 0.3704315892586248,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 237.09619598274145,
+            "violation": null,
+            "vpp_mv_max_pu": 1.0007769846157668,
+            "wall_s": 8.616496833
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "boundary_calibration": {
+            "power_flows": 1,
+            "observation": {
+                "p_w": 5250400,
+                "interval": "18/06/2025 18:00",
+                "q_var": 467300,
+                "direction": "import"
+            },
+            "legacy_pv_expected_w": 0,
+            "target_q_var": 467300,
+            "source_q_var": 488016.85456955887,
+            "target_p_w": 5250400,
+            "customer_p_w": 5.063969260091447e6,
+            "p_error": -0.002751555680738285,
+            "clear_sky_factor": 0,
+            "trace": [
+                {
+                    "source_p_w": 5.235953232053852e6,
+                    "source_q_var": 488016.85456955887,
+                    "status": "LOCALLY_SOLVED"
+                }
+            ],
+            "zone_capacitor_bus": "sapn:woodville:bus:804d66d5f60d98a5bcaa",
+            "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
+            "source_p_w": 5.235953232053852e6,
+            "q_error_var": 20716.85456955887,
+            "frozen_loads": 1926,
+            "zone_capacitor_var": 302724.2686282937
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "factor_min": 1,
+            "still_violating": 0,
+            "factor_median_of_cut": 1,
+            "total_p_w": 5.063969260091447e6,
+            "power_flows": 2,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": 457445.82145524235,
+            "count": 786,
+            "zones_limited": 13,
+            "rounds": 20,
+            "midday_demand_w": 1.6457900095297205e6,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 1.1883441880744782e6,
+            "total_s_va": 1.3980519859699744e6,
+            "share_of_customers": 0.40809968847352024,
+            "source_net_w": 5.209272821487886e6
+        },
+        "rating_allocation": {
+            "lv_zones": 34,
+            "zone_factor_max": 23.315624990616264,
+            "rule": "zone demand proportional to transformer rating (equal territory per kVA); customers keep their relative demand within the zone",
+            "zone_factor_min": 0.4131012906285197,
+            "zone_factor_median": 1.5446707212016089
+        },
+        "topology": {
+            "options": {
+                "dedup": true,
+                "inferred_link_max_m": 25,
+                "dup_len_ratio": 1.15,
+                "radialise": true,
+                "recode_inferred": true
+            },
+            "dedup": {
+                "dropped": 24,
+                "groups_by_reason": {
+                    "lengths differ": 3,
+                    "OH + UG, UG kept": 3,
+                    "same linecode": 19
+                },
+                "dropped_to_kept": {
+                    "sapn:woodville:lv-line:b5cdd2cdaf70eb00674d": "sapn:woodville:lv-line:28f2475294ff53e8b8c6",
+                    "sapn:woodville:lv-line:e6fde69a49b2b2a548b0": "sapn:woodville:lv-line:35e215cc8ec4ce00f54b",
+                    "sapn:woodville:lv-line:f4eed675dd66658c4232": "sapn:woodville:lv-line:98c8e80771fa8bfa551c",
+                    "sapn:woodville:lv-line:3917142c6676e9e9f5e0": "sapn:woodville:lv-line:2120e535e79636e42af9",
+                    "sapn:woodville:lv-line:679346f3e54e002685de": "sapn:woodville:lv-line:05e5b918203e2fa1ccd0",
+                    "sapn:woodville:lv-line:2d26b16c7680eff4dc37": "sapn:woodville:lv-line:1caba56b7959e8695663",
+                    "sapn:woodville:hv-line:fa5919d56bc6640f2e98": "sapn:woodville:hv-line:bf9ded9fa9b0d153aeee",
+                    "sapn:woodville:lv-line:db44b7ee0403aaadf950": "sapn:woodville:lv-line:cc3eb22920fd066bcde9",
+                    "sapn:woodville:hv-line:3eb8ed9b376da4d55b02": "sapn:woodville:hv-line:c0b7a614b10b4cb4013a",
+                    "sapn:woodville:lv-line:ea3b53813603a6faf34f": "sapn:woodville:lv-line:1f0a6a15dd4231b6a771",
+                    "sapn:woodville:lv-line:7921d8b7a314b1202347": "sapn:woodville:lv-line:1cd135c1c0fefdff291b",
+                    "sapn:woodville:lv-line:c841a787bd4eb1f7caa7": "sapn:woodville:lv-line:b5317585c9e4b5342598",
+                    "sapn:woodville:hv-line:93032b1bd1e8e47ce6ee": "sapn:woodville:hv-line:6b7f1dc2aba275b8fc44",
+                    "sapn:woodville:lv-line:b0d76130af4d407e614b": "sapn:woodville:lv-line:9636435d347117dcf742",
+                    "sapn:woodville:lv-line:7843aada0e64eece2658": "sapn:woodville:lv-line:05e5b918203e2fa1ccd0",
+                    "sapn:woodville:lv-line:e1cae036fa8b0c930c69": "sapn:woodville:lv-line:cc8657b8f9ac6b7fd769",
+                    "sapn:woodville:lv-line:96c0b9977cfbcee14be4": "sapn:woodville:lv-line:89b0189200954f576108",
+                    "sapn:woodville:lv-line:c07fc9a1b663c0a466a6": "sapn:woodville:lv-line:7657e90bca7ded85d8dc",
+                    "sapn:woodville:lv-line:d4d104ea9ac60b699eb8": "sapn:woodville:lv-line:03a0b340454a51e456f9",
+                    "sapn:woodville:lv-line:b52a344a89af29e1163e": "sapn:woodville:lv-line:4921ba5fb8ccb8581355",
+                    "sapn:woodville:lv-line:376f11930ab66841ab64": "sapn:woodville:lv-line:05e5b918203e2fa1ccd0",
+                    "sapn:woodville:lv-line:9ea4577219d199b5b561": "sapn:woodville:lv-line:20a2bfc4a7cfa72bef21",
+                    "sapn:woodville:lv-line:df08fde09627dc9b842e": "sapn:woodville:lv-line:d590a9db56ca22196bee",
+                    "sapn:woodville:lv-line:ecdd047ba834442be824": "sapn:woodville:lv-line:de1c9835d389c1be0c1a"
+                },
+                "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
+                "kept_parallel_groups": [
+                    [
+                        "sapn:woodville:lv-line:611a284fd1ecbe7066ae",
+                        "sapn:woodville:lv-line:c3fa0522ffdea185f1ec"
+                    ],
+                    [
+                        "sapn:woodville:lv-line:ac22e5b59aa58d5823d7",
+                        "sapn:woodville:lv-line:d66f38499ed74725f6e1"
+                    ],
+                    [
+                        "sapn:woodville:lv-line:99f9c54033ba062027e8",
+                        "sapn:woodville:lv-line:daf508ea9292bce50fb5"
+                    ]
+                ]
+            },
+            "loops_after": {
+                "mv": 0,
+                "lv": 0
+            },
+            "radialise": {
+                "opened_mv": 6,
+                "opened_lv": 71,
+                "buses_unreached": 0,
+                "rule": "shortest-path tree by line length from the voltage sources (transformers and closed switches at 0 m); each line off the tree ends at a stub bus behind a new open switch, at its end farther from the source",
+                "opened": {
+                    "sapn:woodville:lv-line:152e112727aac2b1065f": {
+                        "length_m": 2.151591908054881,
+                        "end_bus": "sapn:woodville:bus:6f44dab6e62a6d33f0ad",
+                        "switch": "nop_152e112727aac2b1065f",
+                        "stub_bus": "sapn:woodville:bus:6f44dab6e62a6d33f0ad~nop~152e112727aac2b1065f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:3a1f41903949cd69e6c7": {
+                        "length_m": 62.377269526104556,
+                        "end_bus": "sapn:woodville:bus:2d89f6d83eecbdea419e",
+                        "switch": "nop_3a1f41903949cd69e6c7",
+                        "stub_bus": "sapn:woodville:bus:2d89f6d83eecbdea419e~nop~3a1f41903949cd69e6c7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:c2e630c263e02dff97ba": {
+                        "length_m": 15.29738681406038,
+                        "end_bus": "sapn:woodville:bus:61f5f5412ccf14ad4610",
+                        "switch": "nop_c2e630c263e02dff97ba",
+                        "stub_bus": "sapn:woodville:bus:61f5f5412ccf14ad4610~nop~c2e630c263e02dff97ba",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:74da4ed158a43c93b6eb": {
+                        "length_m": 1.0398484638068681,
+                        "end_bus": "sapn:woodville:bus:15fe0bc652f84149c991",
+                        "switch": "nop_74da4ed158a43c93b6eb",
+                        "stub_bus": "sapn:woodville:bus:15fe0bc652f84149c991~nop~74da4ed158a43c93b6eb",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:44d383603a14a3088c57": {
+                        "length_m": 14.09406305050536,
+                        "end_bus": "sapn:woodville:bus:dc3cab1da0950fd881e2",
+                        "switch": "nop_44d383603a14a3088c57",
+                        "stub_bus": "sapn:woodville:bus:dc3cab1da0950fd881e2~nop~44d383603a14a3088c57",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:7cbdd70bac47e1d7b50c": {
+                        "length_m": 25.714383445288398,
+                        "end_bus": "sapn:woodville:bus:efea34cbe0b2b245a303",
+                        "switch": "nop_7cbdd70bac47e1d7b50c",
+                        "stub_bus": "sapn:woodville:bus:efea34cbe0b2b245a303~nop~7cbdd70bac47e1d7b50c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:42e569863c4c9b6ef071": {
+                        "length_m": 35.925896845771234,
+                        "end_bus": "sapn:woodville:bus:3ab58c4538815bbe761f",
+                        "switch": "nop_42e569863c4c9b6ef071",
+                        "stub_bus": "sapn:woodville:bus:3ab58c4538815bbe761f~nop~42e569863c4c9b6ef071",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:9507bf92aa007a9a5f3c": {
+                        "length_m": 19.503005532096054,
+                        "end_bus": "sapn:woodville:bus:e9e652374f83622dfc83",
+                        "switch": "nop_9507bf92aa007a9a5f3c",
+                        "stub_bus": "sapn:woodville:bus:e9e652374f83622dfc83~nop~9507bf92aa007a9a5f3c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:ac982db33039854ec3de": {
+                        "length_m": 36.83091076893487,
+                        "end_bus": "sapn:woodville:bus:9c3bc6114858cb5494d6",
+                        "switch": "nop_ac982db33039854ec3de",
+                        "stub_bus": "sapn:woodville:bus:9c3bc6114858cb5494d6~nop~ac982db33039854ec3de",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:da51ec548c9fcf7ab7e6": {
+                        "length_m": 39.064282668416254,
+                        "end_bus": "sapn:woodville:bus:f2e5619faf4665b2b1ab",
+                        "switch": "nop_da51ec548c9fcf7ab7e6",
+                        "stub_bus": "sapn:woodville:bus:f2e5619faf4665b2b1ab~nop~da51ec548c9fcf7ab7e6",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:e30b10fdd1eb6be2c538": {
+                        "length_m": 26.333453291410823,
+                        "end_bus": "sapn:woodville:bus:7cf9d51958571a8896fc",
+                        "switch": "nop_e30b10fdd1eb6be2c538",
+                        "stub_bus": "sapn:woodville:bus:7cf9d51958571a8896fc~nop~e30b10fdd1eb6be2c538",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:73d3ad6191ddbccee795": {
+                        "length_m": 28.08009110328948,
+                        "end_bus": "sapn:woodville:bus:694f6a0f189678fe04cb",
+                        "switch": "nop_73d3ad6191ddbccee795",
+                        "stub_bus": "sapn:woodville:bus:694f6a0f189678fe04cb~nop~73d3ad6191ddbccee795",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:cfeb04af45accca11280": {
+                        "length_m": 21.558543291504787,
+                        "end_bus": "sapn:woodville:bus:51433442457ee0326838",
+                        "switch": "nop_cfeb04af45accca11280",
+                        "stub_bus": "sapn:woodville:bus:51433442457ee0326838~nop~cfeb04af45accca11280",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:c48f7db1dd61eabb6347": {
+                        "length_m": 26.616031316479294,
+                        "end_bus": "sapn:woodville:bus:b4ddb5a2cd16fd3a5f67",
+                        "switch": "nop_c48f7db1dd61eabb6347",
+                        "stub_bus": "sapn:woodville:bus:b4ddb5a2cd16fd3a5f67~nop~c48f7db1dd61eabb6347",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:fc695342b9954a8bfeca": {
+                        "length_m": 21.355907748799776,
+                        "end_bus": "sapn:woodville:bus:84a46ee90503ef09bfba",
+                        "switch": "nop_fc695342b9954a8bfeca",
+                        "stub_bus": "sapn:woodville:bus:84a46ee90503ef09bfba~nop~fc695342b9954a8bfeca",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:bb89c612a8b293b96e3f": {
+                        "length_m": 14.741215852186789,
+                        "end_bus": "sapn:woodville:bus:2c198c9cf56d753a54d3",
+                        "switch": "nop_bb89c612a8b293b96e3f",
+                        "stub_bus": "sapn:woodville:bus:2c198c9cf56d753a54d3~nop~bb89c612a8b293b96e3f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:982e2f96e46a19749743": {
+                        "length_m": 17.199042328449693,
+                        "end_bus": "sapn:woodville:bus:26eb33a9cf7b44922589",
+                        "switch": "nop_982e2f96e46a19749743",
+                        "stub_bus": "sapn:woodville:bus:26eb33a9cf7b44922589~nop~982e2f96e46a19749743",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:hv-line:5b285a3c93bc25eba577": {
+                        "length_m": 30.602212885813955,
+                        "end_bus": "sapn:woodville:bus:04b4fc9b55fc227c2828",
+                        "switch": "nop_5b285a3c93bc25eba577",
+                        "stub_bus": "sapn:woodville:bus:04b4fc9b55fc227c2828~nop~5b285a3c93bc25eba577",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:woodville:hv-line:88adb89ea5fa7ef7b29c": {
+                        "length_m": 1.3582212457548979,
+                        "end_bus": "sapn:woodville:bus:de01f0c2155b5e3e6d15",
+                        "switch": "nop_88adb89ea5fa7ef7b29c",
+                        "stub_bus": "sapn:woodville:bus:de01f0c2155b5e3e6d15~nop~88adb89ea5fa7ef7b29c",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:woodville:lv-line:41981d1238e463af368c": {
+                        "length_m": 22.564000852518596,
+                        "end_bus": "sapn:woodville:bus:9748aa3870796a2b7107",
+                        "switch": "nop_41981d1238e463af368c",
+                        "stub_bus": "sapn:woodville:bus:9748aa3870796a2b7107~nop~41981d1238e463af368c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:2da05c78d6f848877742": {
+                        "length_m": 13.36419563665099,
+                        "end_bus": "sapn:woodville:bus:c7abfa049e643be630e5",
+                        "switch": "nop_2da05c78d6f848877742",
+                        "stub_bus": "sapn:woodville:bus:c7abfa049e643be630e5~nop~2da05c78d6f848877742",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:8caf48dd5e769b31ab54": {
+                        "length_m": 35.284107252455044,
+                        "end_bus": "sapn:woodville:bus:9388ccfc4b9206d533c2",
+                        "switch": "nop_8caf48dd5e769b31ab54",
+                        "stub_bus": "sapn:woodville:bus:9388ccfc4b9206d533c2~nop~8caf48dd5e769b31ab54",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:b515e537e0d1b617e015": {
+                        "length_m": 20.84644480609807,
+                        "end_bus": "sapn:woodville:bus:78c07adc8d29b391ff50",
+                        "switch": "nop_b515e537e0d1b617e015",
+                        "stub_bus": "sapn:woodville:bus:78c07adc8d29b391ff50~nop~b515e537e0d1b617e015",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:e2f4906f83266c48df59": {
+                        "length_m": 34.578867493962946,
+                        "end_bus": "sapn:woodville:bus:dbee3ba5aef64982e736",
+                        "switch": "nop_e2f4906f83266c48df59",
+                        "stub_bus": "sapn:woodville:bus:dbee3ba5aef64982e736~nop~e2f4906f83266c48df59",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:hv-line:04c707a8902c9f950eed": {
+                        "length_m": 2.3032309020040755,
+                        "end_bus": "sapn:woodville:bus:2f3e48f79eced6d544dc",
+                        "switch": "nop_04c707a8902c9f950eed",
+                        "stub_bus": "sapn:woodville:bus:2f3e48f79eced6d544dc~nop~04c707a8902c9f950eed",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:woodville:lv-line:774e3bd98aa1f183d8f8": {
+                        "length_m": 36.21552105347716,
+                        "end_bus": "sapn:woodville:bus:b42afeb44a9250f7b6c4",
+                        "switch": "nop_774e3bd98aa1f183d8f8",
+                        "stub_bus": "sapn:woodville:bus:b42afeb44a9250f7b6c4~nop~774e3bd98aa1f183d8f8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:c3fa0522ffdea185f1ec": {
+                        "length_m": 0.7641258586044315,
+                        "end_bus": "sapn:woodville:bus:0ef1db6d04225893ea23",
+                        "switch": "nop_c3fa0522ffdea185f1ec",
+                        "stub_bus": "sapn:woodville:bus:0ef1db6d04225893ea23~nop~c3fa0522ffdea185f1ec",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:68231e02408f1ab7eac8": {
+                        "length_m": 12.437398487202294,
+                        "end_bus": "sapn:woodville:bus:5fd1e2b4014996af4fe5",
+                        "switch": "nop_68231e02408f1ab7eac8",
+                        "stub_bus": "sapn:woodville:bus:5fd1e2b4014996af4fe5~nop~68231e02408f1ab7eac8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:ce95aef20f1a3ec826e7": {
+                        "length_m": 10.814730714570121,
+                        "end_bus": "sapn:woodville:bus:4230da69cdbc71a91f60",
+                        "switch": "nop_ce95aef20f1a3ec826e7",
+                        "stub_bus": "sapn:woodville:bus:4230da69cdbc71a91f60~nop~ce95aef20f1a3ec826e7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:b6ece673efc9d7fc9eea": {
+                        "length_m": 0.6487483733252802,
+                        "end_bus": "sapn:woodville:bus:ac7a4fd18de10fa9a153",
+                        "switch": "nop_b6ece673efc9d7fc9eea",
+                        "stub_bus": "sapn:woodville:bus:ac7a4fd18de10fa9a153~nop~b6ece673efc9d7fc9eea",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:de1545a1670119137b86": {
+                        "length_m": 42.168477061459974,
+                        "end_bus": "sapn:woodville:bus:85449f9442670b1dbf46",
+                        "switch": "nop_de1545a1670119137b86",
+                        "stub_bus": "sapn:woodville:bus:85449f9442670b1dbf46~nop~de1545a1670119137b86",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:99f9c54033ba062027e8": {
+                        "length_m": 46.153674254051836,
+                        "end_bus": "sapn:woodville:bus:c3e70895829a1c3c63ac",
+                        "switch": "nop_99f9c54033ba062027e8",
+                        "stub_bus": "sapn:woodville:bus:c3e70895829a1c3c63ac~nop~99f9c54033ba062027e8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:7d2853f572656df84dda": {
+                        "length_m": 41.165059029318485,
+                        "end_bus": "sapn:woodville:bus:1938970303fa96304a08",
+                        "switch": "nop_7d2853f572656df84dda",
+                        "stub_bus": "sapn:woodville:bus:1938970303fa96304a08~nop~7d2853f572656df84dda",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:bbe17cfb5ef2e7bea956": {
+                        "length_m": 35.3123394953563,
+                        "end_bus": "sapn:woodville:bus:c11d0c736797fcd4a8fa",
+                        "switch": "nop_bbe17cfb5ef2e7bea956",
+                        "stub_bus": "sapn:woodville:bus:c11d0c736797fcd4a8fa~nop~bbe17cfb5ef2e7bea956",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:68f013577dd5000c7adb": {
+                        "length_m": 19.788132095518318,
+                        "end_bus": "sapn:woodville:bus:f00c28500186e05eff01",
+                        "switch": "nop_68f013577dd5000c7adb",
+                        "stub_bus": "sapn:woodville:bus:f00c28500186e05eff01~nop~68f013577dd5000c7adb",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:1cdc8f0c3b382a8341e9": {
+                        "length_m": 1.374377373724169,
+                        "end_bus": "sapn:woodville:bus:0d5403af5a26997c0cbc",
+                        "switch": "nop_1cdc8f0c3b382a8341e9",
+                        "stub_bus": "sapn:woodville:bus:0d5403af5a26997c0cbc~nop~1cdc8f0c3b382a8341e9",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:429729459bb249887505": {
+                        "length_m": 18.0035798724151,
+                        "end_bus": "sapn:woodville:bus:0df64dc53d942b5062c3",
+                        "switch": "nop_429729459bb249887505",
+                        "stub_bus": "sapn:woodville:bus:0df64dc53d942b5062c3~nop~429729459bb249887505",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:685a7fb230086855429e": {
+                        "length_m": 39.8327902563572,
+                        "end_bus": "sapn:woodville:bus:bb6f1e96ac3bf24883dd",
+                        "switch": "nop_685a7fb230086855429e",
+                        "stub_bus": "sapn:woodville:bus:bb6f1e96ac3bf24883dd~nop~685a7fb230086855429e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:f910774889ab8fb77d11": {
+                        "length_m": 17.519633764296792,
+                        "end_bus": "sapn:woodville:bus:823ede79cda4408ec5ce",
+                        "switch": "nop_f910774889ab8fb77d11",
+                        "stub_bus": "sapn:woodville:bus:823ede79cda4408ec5ce~nop~f910774889ab8fb77d11",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:d66f38499ed74725f6e1": {
+                        "length_m": 0.7238757388590505,
+                        "end_bus": "sapn:woodville:bus:360425e4820d32a220de",
+                        "switch": "nop_d66f38499ed74725f6e1",
+                        "stub_bus": "sapn:woodville:bus:360425e4820d32a220de~nop~d66f38499ed74725f6e1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:hv-line:0ba00a6be2d962eec909": {
+                        "length_m": 24.50162816936802,
+                        "end_bus": "sapn:woodville:bus:d788dc5c89e051d4e1fb",
+                        "switch": "nop_0ba00a6be2d962eec909",
+                        "stub_bus": "sapn:woodville:bus:d788dc5c89e051d4e1fb~nop~0ba00a6be2d962eec909",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:woodville:lv-line:a9480e83c11442899c9e": {
+                        "length_m": 21.883386328845436,
+                        "end_bus": "sapn:woodville:bus:d395e00abfeca798a5b5",
+                        "switch": "nop_a9480e83c11442899c9e",
+                        "stub_bus": "sapn:woodville:bus:d395e00abfeca798a5b5~nop~a9480e83c11442899c9e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:53f30d0433e7d719b6e2": {
+                        "length_m": 28.450927516407514,
+                        "end_bus": "sapn:woodville:bus:99a8932c7d9967936728",
+                        "switch": "nop_53f30d0433e7d719b6e2",
+                        "stub_bus": "sapn:woodville:bus:99a8932c7d9967936728~nop~53f30d0433e7d719b6e2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:df07af1a3697df7f83f3": {
+                        "length_m": 123.97775915570756,
+                        "end_bus": "sapn:woodville:bus:fa2a4959a1fdeb5848a5",
+                        "switch": "nop_df07af1a3697df7f83f3",
+                        "stub_bus": "sapn:woodville:bus:fa2a4959a1fdeb5848a5~nop~df07af1a3697df7f83f3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:9b0aa077506e7bf64b26": {
+                        "length_m": 27.028434908444268,
+                        "end_bus": "sapn:woodville:bus:09c6cfc25d43e4f81ba1",
+                        "switch": "nop_9b0aa077506e7bf64b26",
+                        "stub_bus": "sapn:woodville:bus:09c6cfc25d43e4f81ba1~nop~9b0aa077506e7bf64b26",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:ea12f94c29b29082ba75": {
+                        "length_m": 21.006937392625908,
+                        "end_bus": "sapn:woodville:bus:ac4007b8667f717a4960",
+                        "switch": "nop_ea12f94c29b29082ba75",
+                        "stub_bus": "sapn:woodville:bus:ac4007b8667f717a4960~nop~ea12f94c29b29082ba75",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:1bd4e756a0d6eb6af4bd__men_2": {
+                        "length_m": 11.885234661398652,
+                        "end_bus": "men_route_068b2a9e72f9e04f892a",
+                        "switch": "nop_1bd4e756a0d6eb6af4bd__men_2",
+                        "stub_bus": "men_route_068b2a9e72f9e04f892a~nop~1bd4e756a0d6eb6af4bd__men_2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:597a05a77924ab846b66": {
+                        "length_m": 42.43333092701537,
+                        "end_bus": "sapn:woodville:bus:6e3f681fffccfd138324",
+                        "switch": "nop_597a05a77924ab846b66",
+                        "stub_bus": "sapn:woodville:bus:6e3f681fffccfd138324~nop~597a05a77924ab846b66",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:dbec36e64f335139f8fc": {
+                        "length_m": 25.792767781811182,
+                        "end_bus": "sapn:woodville:bus:fbdade78f3ec0f12da21",
+                        "switch": "nop_dbec36e64f335139f8fc",
+                        "stub_bus": "sapn:woodville:bus:fbdade78f3ec0f12da21~nop~dbec36e64f335139f8fc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:0f66309e2a4c9b7815ca": {
+                        "length_m": 38.89882659856551,
+                        "end_bus": "sapn:woodville:bus:d89cb00287ae403f764a",
+                        "switch": "nop_0f66309e2a4c9b7815ca",
+                        "stub_bus": "sapn:woodville:bus:d89cb00287ae403f764a~nop~0f66309e2a4c9b7815ca",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:44b8b451ee0f64f7f5e3": {
+                        "length_m": 22.469987099895,
+                        "end_bus": "sapn:woodville:bus:36ab7aa12f24a6e9e87b",
+                        "switch": "nop_44b8b451ee0f64f7f5e3",
+                        "stub_bus": "sapn:woodville:bus:36ab7aa12f24a6e9e87b~nop~44b8b451ee0f64f7f5e3",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:d927efcea5e070dd06cf": {
+                        "length_m": 3.037548442969185,
+                        "end_bus": "sapn:woodville:bus:f8694478da23fa762931",
+                        "switch": "nop_d927efcea5e070dd06cf",
+                        "stub_bus": "sapn:woodville:bus:f8694478da23fa762931~nop~d927efcea5e070dd06cf",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:b4155467f899c2319f3a": {
+                        "length_m": 18.530569916446286,
+                        "end_bus": "sapn:woodville:bus:bcbd08bd3739ecfa7fb3",
+                        "switch": "nop_b4155467f899c2319f3a",
+                        "stub_bus": "sapn:woodville:bus:bcbd08bd3739ecfa7fb3~nop~b4155467f899c2319f3a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:5f423a3bd9588d28e41c": {
+                        "length_m": 32.091507260519435,
+                        "end_bus": "sapn:woodville:bus:99e93f8079f39b809f70",
+                        "switch": "nop_5f423a3bd9588d28e41c",
+                        "stub_bus": "sapn:woodville:bus:99e93f8079f39b809f70~nop~5f423a3bd9588d28e41c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:ec0209f1e02642ac0e96": {
+                        "length_m": 33.30745842923376,
+                        "end_bus": "sapn:woodville:bus:6b259d4799cf88bf3d81",
+                        "switch": "nop_ec0209f1e02642ac0e96",
+                        "stub_bus": "sapn:woodville:bus:6b259d4799cf88bf3d81~nop~ec0209f1e02642ac0e96",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:1b5eeb3b3bdfe664858b": {
+                        "length_m": 10.98678977066263,
+                        "end_bus": "sapn:woodville:bus:479503e2e8a82f08fd0e",
+                        "switch": "nop_1b5eeb3b3bdfe664858b",
+                        "stub_bus": "sapn:woodville:bus:479503e2e8a82f08fd0e~nop~1b5eeb3b3bdfe664858b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:3ae118c7a1206177e879": {
+                        "length_m": 46.177265965739394,
+                        "end_bus": "sapn:woodville:bus:167447adad10ed3986e2",
+                        "switch": "nop_3ae118c7a1206177e879",
+                        "stub_bus": "sapn:woodville:bus:167447adad10ed3986e2~nop~3ae118c7a1206177e879",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:ff63d1466333e67589b5": {
+                        "length_m": 36.652309396868695,
+                        "end_bus": "sapn:woodville:bus:73cc7c516f9fe43bb21d",
+                        "switch": "nop_ff63d1466333e67589b5",
+                        "stub_bus": "sapn:woodville:bus:73cc7c516f9fe43bb21d~nop~ff63d1466333e67589b5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:ea0661f44843e10a5a7e": {
+                        "length_m": 38.73395317617935,
+                        "end_bus": "sapn:woodville:bus:a63c4636a84949456a0f",
+                        "switch": "nop_ea0661f44843e10a5a7e",
+                        "stub_bus": "sapn:woodville:bus:a63c4636a84949456a0f~nop~ea0661f44843e10a5a7e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:hv-line:f4b4ab3203e560a179f0": {
+                        "length_m": 7.323585937636827,
+                        "end_bus": "sapn:woodville:bus:d387cbdcb03cb28158ea",
+                        "switch": "nop_f4b4ab3203e560a179f0",
+                        "stub_bus": "sapn:woodville:bus:d387cbdcb03cb28158ea~nop~f4b4ab3203e560a179f0",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:woodville:lv-line:1580b3087bcfe26dcbc6": {
+                        "length_m": 21.871083323880953,
+                        "end_bus": "sapn:woodville:bus:36d11ca1e514429e8662",
+                        "switch": "nop_1580b3087bcfe26dcbc6",
+                        "stub_bus": "sapn:woodville:bus:36d11ca1e514429e8662~nop~1580b3087bcfe26dcbc6",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:4f9e7e1c453dc5267173": {
+                        "length_m": 39.326808717261905,
+                        "end_bus": "sapn:woodville:bus:a1361f92c8808d9c267c",
+                        "switch": "nop_4f9e7e1c453dc5267173",
+                        "stub_bus": "sapn:woodville:bus:a1361f92c8808d9c267c~nop~4f9e7e1c453dc5267173",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:b8e5c7afeafd3203abdf": {
+                        "length_m": 30.49249032730818,
+                        "end_bus": "sapn:woodville:bus:7f9053444b975f09a90d",
+                        "switch": "nop_b8e5c7afeafd3203abdf",
+                        "stub_bus": "sapn:woodville:bus:7f9053444b975f09a90d~nop~b8e5c7afeafd3203abdf",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:c40d31174ce641446f92": {
+                        "length_m": 48.53048646137114,
+                        "end_bus": "sapn:woodville:bus:cf090edf3ac9f6bea6d8",
+                        "switch": "nop_c40d31174ce641446f92",
+                        "stub_bus": "sapn:woodville:bus:cf090edf3ac9f6bea6d8~nop~c40d31174ce641446f92",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:298129c88bea65d8958f": {
+                        "length_m": 19.05914813787401,
+                        "end_bus": "sapn:woodville:bus:65e73d43139faf85fa0a",
+                        "switch": "nop_298129c88bea65d8958f",
+                        "stub_bus": "sapn:woodville:bus:65e73d43139faf85fa0a~nop~298129c88bea65d8958f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:442e7d48531ed7ad205d": {
+                        "length_m": 22.653995144771947,
+                        "end_bus": "sapn:woodville:bus:ce057ad60f13c6042a28",
+                        "switch": "nop_442e7d48531ed7ad205d",
+                        "stub_bus": "sapn:woodville:bus:ce057ad60f13c6042a28~nop~442e7d48531ed7ad205d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:043f771679f2fff0dd3c": {
+                        "length_m": 19.622152633709664,
+                        "end_bus": "sapn:woodville:bus:d291f9fe38102ccb0eec",
+                        "switch": "nop_043f771679f2fff0dd3c",
+                        "stub_bus": "sapn:woodville:bus:d291f9fe38102ccb0eec~nop~043f771679f2fff0dd3c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:b74c879115d03aa4e14a": {
+                        "length_m": 24.671184714047506,
+                        "end_bus": "sapn:woodville:bus:6c22bfd83a168462901a",
+                        "switch": "nop_b74c879115d03aa4e14a",
+                        "stub_bus": "sapn:woodville:bus:6c22bfd83a168462901a~nop~b74c879115d03aa4e14a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:hv-line:7c318d095e064d51e961": {
+                        "length_m": 1.7927710517599302,
+                        "end_bus": "sapn:woodville:bus:de01f0c2155b5e3e6d15",
+                        "switch": "nop_7c318d095e064d51e961",
+                        "stub_bus": "sapn:woodville:bus:de01f0c2155b5e3e6d15~nop~7c318d095e064d51e961",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:woodville:lv-line:22ff43cdf195b505d46c": {
+                        "length_m": 26.67257226078364,
+                        "end_bus": "sapn:woodville:bus:72844eec6024cc73ccbb",
+                        "switch": "nop_22ff43cdf195b505d46c",
+                        "stub_bus": "sapn:woodville:bus:72844eec6024cc73ccbb~nop~22ff43cdf195b505d46c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:95963cbde891a53ab1ba": {
+                        "length_m": 26.041551301747635,
+                        "end_bus": "sapn:woodville:bus:b88796098cfeb4601287",
+                        "switch": "nop_95963cbde891a53ab1ba",
+                        "stub_bus": "sapn:woodville:bus:b88796098cfeb4601287~nop~95963cbde891a53ab1ba",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:9ca4f0ee649aae373c75": {
+                        "length_m": 21.3578148469648,
+                        "end_bus": "sapn:woodville:bus:38aea64321e0441845b8",
+                        "switch": "nop_9ca4f0ee649aae373c75",
+                        "stub_bus": "sapn:woodville:bus:38aea64321e0441845b8~nop~9ca4f0ee649aae373c75",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:ee291fc9d787b0cd6783": {
+                        "length_m": 22.684581392550342,
+                        "end_bus": "sapn:woodville:bus:dbbfe55df3196acc9493",
+                        "switch": "nop_ee291fc9d787b0cd6783",
+                        "stub_bus": "sapn:woodville:bus:dbbfe55df3196acc9493~nop~ee291fc9d787b0cd6783",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:e01a738210c48c243465": {
+                        "length_m": 36.687698810081145,
+                        "end_bus": "sapn:woodville:bus:5dcc83740c72db889789",
+                        "switch": "nop_e01a738210c48c243465",
+                        "stub_bus": "sapn:woodville:bus:5dcc83740c72db889789~nop~e01a738210c48c243465",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:6895ac04b79ee69c5126": {
+                        "length_m": 2.743255858973808,
+                        "end_bus": "sapn:woodville:bus:7f64538fa03e7a2347d8",
+                        "switch": "nop_6895ac04b79ee69c5126",
+                        "stub_bus": "sapn:woodville:bus:7f64538fa03e7a2347d8~nop~6895ac04b79ee69c5126",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:970c6f7ab03af4c64ea4": {
+                        "length_m": 42.85719138572102,
+                        "end_bus": "sapn:woodville:bus:2440b7e64e0791bfaa2e",
+                        "switch": "nop_970c6f7ab03af4c64ea4",
+                        "stub_bus": "sapn:woodville:bus:2440b7e64e0791bfaa2e~nop~970c6f7ab03af4c64ea4",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:woodville:lv-line:4585c9e59b905bc614f9__men_2": {
+                        "length_m": 23.50624978106102,
+                        "end_bus": "sapn:woodville:bus:7961ad05913d747573b9",
+                        "switch": "nop_4585c9e59b905bc614f9__men_2",
+                        "stub_bus": "sapn:woodville:bus:7961ad05913d747573b9~nop~4585c9e59b905bc614f9__men_2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    }
+                }
+            },
+            "inferred_links": {
+                "max_m": 25,
+                "recoded": 6,
+                "to": {
+                    "sapn:woodville:inferred-transformer-primary-lead:7b138a83e503cc247e10": "MV_UG_123",
+                    "sapn:woodville:inferred-transformer-primary-lead:1830ab4102187b9d30ff": "MV_OH_123",
+                    "sapn:woodville:inferred-transformer-primary-lead:e3b0599d89cd84b50c84": "MV_UG_123",
+                    "sapn:woodville:inferred-transformer-primary-lead:1f615e19532db272c88f": "MV_UG_123",
+                    "sapn:woodville:inferred-transformer-primary-lead:6575035ee312667a5137": "MV_OH_123",
+                    "sapn:woodville:inferred-transformer-primary-lead:6debc1f0bf6af19e2b72": "MV_OH_123"
+                },
+                "rule": "INFERRED_HV_LINK longer than max_m -> MV_UG_123 if a non-inferred MV line at either end is UG, else MV_OH_123",
+                "no_mv_neighbour": 0
+            }
+        },
+        "legacy_pv_devices": {
+            "irradiance_scale": 1,
+            "count": 786,
+            "output_w": 1.1883441880744856e6
+        },
+        "load_factor": {
+            "range": [
+                0.2,
+                0.45
+            ],
+            "total_p_w": 1.598499261634846e6
+        },
+        "loads_in": 34,
+        "customers": {
+            "lv_zones": 34,
+            "total_rating_va": 10710000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 6,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 4.96302702722077e6,
+            "customers_per_zone": {
+                "median": 17,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 1926,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 366242.46276046534,
+                "total_p_w": 5.209272821487886e6,
+                "per_transformer": {
+                    "sapn:woodville:inferred-transformer:44758781a0dea4d99f76": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:58f790f8bda79d5ecd65": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:8c330eec9ae0c1dd7195": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:b3a4643b35efd777bb94": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:21e80ec460fd95c95b13": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:8a5ae0f4ccd2889d8c7d": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:8047cf8cb1cb990ebaf8": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:94d7e477671c167886f6": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:4a95ee073a6cf7900500": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:1da6ae71036dbd6a7c8d": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:1db6d67a8fb4567f83f2": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:8d0405abebe3c0ed68d6": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:e3b0599d89cd84b50c84": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:ef4c71218f1867fc0252": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:fe527a7f2a7aa3983c89": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:7b138a83e503cc247e10": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:d7910876767c888b1920": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:bf48a30ff454c16289f0": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:6575035ee312667a5137": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:84baaebdf45ed1c15281": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:1e9884e34129411be126": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:bf56774ee2d6ad4b8c36": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:1830ab4102187b9d30ff": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:c9745c21f462bbb77d94": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:f3ff20358462a9d4dba3": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:1f615e19532db272c88f": {
+                        "p_w": 153213.90651435292,
+                        "q_var": 10771.837140013511
+                    },
+                    "sapn:woodville:inferred-transformer:3401663e9cf12c1c7e34": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:9e61b21284a2bbbcd507": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:8a065f86f55bd4757ad3": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:6debc1f0bf6af19e2b72": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:67f28689f65f62427ffe": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:40fcbadf37608e60f371": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:2b866b09d849bbef6194": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
+                    "sapn:woodville:inferred-transformer:a63f967bb624cf16cfe3": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 0.484,
+            "x_r": 8,
+            "lead_line": "source_thevenin",
+            "vm_pu": 1,
+            "busbar": "sapn:woodville:bus:804d66d5f60d98a5bcaa",
+            "fault_mva": 250,
+            "lead_length_m": 1,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 0.48026249232941515,
+            "r_ohm": 0.06003281154117689
+        },
+        "boundary_final": {
+            "source_p_w": 5.235953232053852e6,
+            "source_q_var": 488016.85456955887,
+            "q_error_var": 20716.85456955887,
+            "frozen_loads": 1926,
+            "p_error": -0.002751555680738285
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T09:59:14.359",
+            "entries_by_rule": {
+                "control_profile.volt_var.q_unit [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "ibr.p_max [ibr_p_bound, standard]": 305,
+                "control_profile.volt_watt.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 305,
+                "control_profile.volt_watt.p_ref [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.v_min [solver_regularisation, heuristic]": 3448,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 2948,
+                "control_profile.volt_var.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 305,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 305,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 2948,
+                "control_profile.volt_var.q_limits [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_var.q_ref [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 3447,
+                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 3447,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.v_max [solver_regularisation, heuristic]": 3448
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "legacy_pv_calibration": {
+            "steps": [
+                {
+                    "violation": "Vpn max 252.2 V",
+                    "factor": 1
+                }
+            ],
+            "factor": 0.9,
+            "output_w": 1.0695097692670266e6
+        }
+    }
+}

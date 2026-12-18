@@ -1,0 +1,2842 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.15,
+            0.1
+        ],
+        "irradiance": 0.85,
+        "id": "pv_voltvar_p100",
+        "voltvar_region": "Aus_A",
+        "seed_as": "pv_export_p100",
+        "load_factor": [
+            0.2,
+            0.45
+        ],
+        "pv_share": 1,
+        "pv_sizes_va": [
+            6600,
+            8000,
+            10000,
+            13000,
+            15000
+        ]
+    },
+    "generated_at": "2026-12-18T10:12:22.305",
+    "counts": {
+        "line": 7077,
+        "ibr": 6260,
+        "load": 6368,
+        "generator": 0,
+        "bus": 7390
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_cavan__pv_voltvar_p100",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_cavan",
+    "log": {
+        "feeder_heads": {
+            "lines": 9,
+            "rule": "every feeder-head lead rated at a typical 11 kV feeder CB setting (heuristic)",
+            "linecode": "SOURCE_LEAD_123",
+            "i_max_A": 400
+        },
+        "lines": 7211,
+        "voltvar": {
+            "share": 1,
+            "region": "Aus_A",
+            "ibrs": 6260
+        },
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 6.903937334011806e6,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 312,
+            "worst": [
+            ],
+            "total_p_w": 6.903937334011806e6,
+            "cap": 0.9
+        },
+        "boundary_rounds": 2,
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 59911800,
+            "count": 6260,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "cable_capacitance": {
+            "uf_per_km": 0.3,
+            "rule": "per-phase shunt capacitance of typical 11 kV XLPE cable, half at each end (heuristic)",
+            "linecode": "MV_UG_123",
+            "charging_var_at_11kV": 923975.6010989561,
+            "mv_ug_km": 81.02219515768823
+        },
+        "buses": 7261,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.16280426781286084,
+            "vpn_max_V": 246.0177996170356,
+            "n_customer_phases": 6584,
+            "vpp_mv_min_pu": 0.9832560032177848,
+            "max_line_loading": 0.3683500559180055,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 236.9566532966112,
+            "violation": null,
+            "vpp_mv_max_pu": 0.9981691248665925,
+            "wall_s": 7.115439167
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "boundary_calibration": {
+            "power_flows": 2,
+            "observation": {
+                "p_w": 19200000,
+                "interval": "11/11/2024 17:30",
+                "q_var": 4330000,
+                "direction": "import"
+            },
+            "legacy_pv_expected_w": 3.3624801989229997e6,
+            "target_q_var": 4330000,
+            "source_q_var": 4.379248233216195e6,
+            "target_p_w": 2.2562480198923e7,
+            "customer_p_w": 2.1480133858769678e7,
+            "p_error": 0.0009006139067674156,
+            "clear_sky_factor": 0.27517285449207496,
+            "trace": [
+                {
+                    "source_p_w": 2.234721985879015e7,
+                    "source_q_var": 4.429385450152835e6,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 2.2582800282361314e7,
+                    "source_q_var": 4.379248233216195e6,
+                    "status": "LOCALLY_SOLVED"
+                }
+            ],
+            "zone_capacitor_bus": "sapn:cavan:bus:477a31d426a515dad1e1",
+            "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
+            "source_p_w": 2.2582800282361314e7,
+            "q_error_var": 49248.23321619537,
+            "frozen_loads": 1186,
+            "zone_capacitor_var": 666933.7336034244
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "factor_min": 1,
+            "still_violating": 0,
+            "factor_median_of_cut": 1,
+            "total_p_w": 2.1480133858769678e7,
+            "power_flows": 2,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": 1.6184606913497262e6,
+            "count": 2546,
+            "zones_limited": 67,
+            "rounds": 26,
+            "midday_demand_w": 6.981043504100146e6,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 5.36258281275042e6,
+            "total_s_va": 6.308920956176965e6,
+            "share_of_customers": 0.40670926517571887,
+            "source_net_w": 1.876027907041497e7
+        },
+        "rating_allocation": {
+            "lv_zones": 312,
+            "zone_factor_max": 23.86633996902034,
+            "rule": "zone demand proportional to transformer rating (equal territory per kVA); customers keep their relative demand within the zone",
+            "zone_factor_min": 0.22248707741152832,
+            "zone_factor_median": 0.8269701352229937
+        },
+        "topology": {
+            "options": {
+                "dedup": true,
+                "inferred_link_max_m": 25,
+                "dup_len_ratio": 1.15,
+                "radialise": true,
+                "recode_inferred": true
+            },
+            "dedup": {
+                "dropped": 135,
+                "groups_by_reason": {
+                    "lengths differ": 8,
+                    "OH + UG, UG kept": 5,
+                    "same linecode": 126
+                },
+                "dropped_to_kept": {
+                    "sapn:cavan:lv-line:afb05aa4a063ee4dacc8": "sapn:cavan:lv-line:8b499b13343b6a831220",
+                    "sapn:cavan:lv-line:52d531e75a36132dddd5": "sapn:cavan:lv-line:11cd7d2c843db50b3033",
+                    "sapn:cavan:lv-line:e8e4a111c75b632e933f": "sapn:cavan:lv-line:4e54fd59b4a2c6f8069c",
+                    "sapn:cavan:lv-line:697859869df221c66b04": "sapn:cavan:lv-line:3cf021c598d3a48079c7",
+                    "sapn:cavan:lv-line:67c06bee206b47fad073": "sapn:cavan:lv-line:634e83a0f1ff6b1e1bd1",
+                    "sapn:cavan:lv-line:b38145413bb497f0b367": "sapn:cavan:lv-line:7b17e1eb455e90acf668",
+                    "sapn:cavan:lv-line:b138625078a66fbe45ad": "sapn:cavan:lv-line:6c8d1e7347b4ffd0b855",
+                    "sapn:cavan:lv-line:de870c98519d8d8eacfa": "sapn:cavan:lv-line:9196f92cb81e7572f8fe",
+                    "sapn:cavan:lv-line:69c92faf54130d9bb136": "sapn:cavan:lv-line:24ecdcd91a510bde4bb6",
+                    "sapn:cavan:hv-line:3851c93f7c03c5e4cc42": "sapn:cavan:hv-line:297622f137ba5517e32c",
+                    "sapn:cavan:lv-line:bf4be6f2e7396b82cb5d": "sapn:cavan:lv-line:5c45e504258595464cc1",
+                    "sapn:cavan:lv-line:ff886faaf62a857e7d8b": "sapn:cavan:lv-line:585471f206ab96ff8d1e",
+                    "sapn:cavan:lv-line:d54edac7d0e88aa26029": "sapn:cavan:lv-line:ba4879cfa11ce43fbcd3",
+                    "sapn:cavan:lv-line:b9d3cf6516be4d0f22f7": "sapn:cavan:lv-line:190a06d8b74ead8ea458",
+                    "sapn:cavan:hv-line:ac832b140770df0b3f6a": "sapn:cavan:hv-line:0b5e546f1f3550af206f",
+                    "sapn:cavan:lv-line:c801f46fd4f9fc4f0948": "sapn:cavan:lv-line:b2afd2d083a5db5134eb",
+                    "sapn:cavan:lv-line:f11d2aedce1861441d12": "sapn:cavan:lv-line:2052642a6888dcb6c761",
+                    "sapn:cavan:lv-line:66abcb6bcc5df49e0518": "sapn:cavan:lv-line:413956a7d6b389f96aea",
+                    "sapn:cavan:lv-line:ba9936773eb8a644da52": "sapn:cavan:lv-line:2155e1fbf54befa6e053",
+                    "sapn:cavan:lv-line:479ddefdaba2938f3c7d": "sapn:cavan:lv-line:1dd8535c30674d206e8d",
+                    "sapn:cavan:lv-line:b3b625c5a8b43a9bea26": "sapn:cavan:lv-line:38a9cda1db3aa158bd91",
+                    "sapn:cavan:lv-line:efa56dc3e790da329256": "sapn:cavan:lv-line:722f6b66b9105dde439f",
+                    "sapn:cavan:lv-line:5bb69cf56e108da0e298": "sapn:cavan:lv-line:307652676ba8327a6923",
+                    "sapn:cavan:lv-line:a8d3f3fc6e17bc21c8c5": "sapn:cavan:lv-line:8066f2ee9b35d91ed304",
+                    "sapn:cavan:lv-line:d49eef5be211cbbd41d7": "sapn:cavan:lv-line:8e54327c5b349b5e691c",
+                    "sapn:cavan:lv-line:bc6a0af8075b5d108f86": "sapn:cavan:lv-line:aa6a4c1eda0064297d4b",
+                    "sapn:cavan:lv-line:88a7d3ef687481d99d60": "sapn:cavan:lv-line:813bec578a7a4895cc0f",
+                    "sapn:cavan:lv-line:ef5de5b658a15c94bdfd": "sapn:cavan:lv-line:e76aaeb05eaae1ed5ffe",
+                    "sapn:cavan:lv-line:f3f3b7924b83c2cb8fb7": "sapn:cavan:lv-line:b9a05f9deeac036365a8",
+                    "sapn:cavan:lv-line:63897004c0bf12f4b1b2": "sapn:cavan:lv-line:124e143429b0056fe8b1",
+                    "sapn:cavan:lv-line:e9a37d8af80d222547b6": "sapn:cavan:lv-line:ad56bf45a0e916c61702",
+                    "sapn:cavan:lv-line:d6889a95bb1bfdac0d7d": "sapn:cavan:lv-line:1d27903d82d607c98fdd",
+                    "sapn:cavan:lv-line:a58034f79a43a36a61ee": "sapn:cavan:lv-line:863020ca6a0c6a17a9e8",
+                    "sapn:cavan:lv-line:a726960b8603f093ea92": "sapn:cavan:lv-line:6f94240a83fb59810148",
+                    "sapn:cavan:lv-line:c6fe60b53235d7641527": "sapn:cavan:lv-line:73a00cf0238f5b624d24",
+                    "sapn:cavan:lv-line:cf98fa581c6e4859be1a": "sapn:cavan:lv-line:6a6326b54de78dc8e15b",
+                    "sapn:cavan:lv-line:326810e7f3c06407581f": "sapn:cavan:lv-line:0a051cc9a66d903e06f1",
+                    "sapn:cavan:hv-line:b31ed5f8583c4af9c9e0": "sapn:cavan:hv-line:1baab288f2883b77b166",
+                    "sapn:cavan:lv-line:5b1971bcaa05df55e1c0": "sapn:cavan:lv-line:0cb799b12f5e7cb7b09d",
+                    "sapn:cavan:lv-line:6b4cdda44d6f67037a41": "sapn:cavan:lv-line:4bb4caff10726573a410",
+                    "sapn:cavan:lv-line:7bd7bc820a9789a0acc2": "sapn:cavan:lv-line:07af7132ffdeeb1f1107",
+                    "sapn:cavan:lv-line:e7b4f0ab90f8de68ef49": "sapn:cavan:lv-line:106e2a6db091e2b67a97",
+                    "sapn:cavan:lv-line:da864fb71038d9d938d1": "sapn:cavan:lv-line:31f67d57c2c8ad0d962a",
+                    "sapn:cavan:hv-line:b3c80477938e70c8ed14": "sapn:cavan:hv-line:4b4cd4f9cca1868897c8",
+                    "sapn:cavan:lv-line:a1c40b5de332c8314fb6": "sapn:cavan:lv-line:9fa6739fc316b5ae8ff1",
+                    "sapn:cavan:lv-line:7841b3ce737ecdb45861": "sapn:cavan:lv-line:1f46bd7516c9a961a695",
+                    "sapn:cavan:lv-line:cff832b590c8f2295966": "sapn:cavan:lv-line:651ce4993f9cef124bfc",
+                    "sapn:cavan:lv-line:778078b8c0b8e9dd115e": "sapn:cavan:lv-line:73c2bcc162430091517a",
+                    "sapn:cavan:hv-line:b7c136a9e9da971f4df7": "sapn:cavan:hv-line:704228d28d6a8d23f145",
+                    "sapn:cavan:lv-line:ad77ace17fa01f00077b": "sapn:cavan:lv-line:54b1ba86240c2f18208c",
+                    "sapn:cavan:lv-line:d5969574ab05b691ac18": "sapn:cavan:lv-line:7003daa4faa9a56a19d7",
+                    "sapn:cavan:hv-line:a7a559110e0955de60c1": "sapn:cavan:hv-line:3803a584a0bbedae3a21",
+                    "sapn:cavan:lv-line:d36cb4b191465796427e": "sapn:cavan:lv-line:0990ea327198d9367ba2",
+                    "sapn:cavan:lv-line:5dd7c677093a2fd8358f": "sapn:cavan:lv-line:1c4acf389237386702e4",
+                    "sapn:cavan:lv-line:49e94ee0fe99e26710ce": "sapn:cavan:lv-line:084d2d0d4dbc8f861ddd",
+                    "sapn:cavan:lv-line:fcd69d2c61e58583f1fd": "sapn:cavan:lv-line:5c8ab72150d698f3ea0a",
+                    "sapn:cavan:lv-line:425788e3054398b02be6": "sapn:cavan:lv-line:34201b46976b1ff9eaac",
+                    "sapn:cavan:lv-line:4b87ead5ad7a7b29b24a": "sapn:cavan:lv-line:389e8feb59c797c8779d",
+                    "sapn:cavan:lv-line:7b49d6375d3c7c6cbc12": "sapn:cavan:lv-line:2860ceb36ff254a35352",
+                    "sapn:cavan:lv-line:f885a3e03a1161d2a3ff": "sapn:cavan:lv-line:585471f206ab96ff8d1e",
+                    "sapn:cavan:lv-line:d2805e056807eb111387": "sapn:cavan:lv-line:5efb06b59bd63bbf3b43",
+                    "sapn:cavan:lv-line:d30d20ef8563060830c6": "sapn:cavan:lv-line:135d2987087c9c5523bc",
+                    "sapn:cavan:lv-line:8503bfaad3c9748a3c13": "sapn:cavan:lv-line:552062a2a4668ddd743f",
+                    "sapn:cavan:lv-line:dc2c0d908a53311a5c42": "sapn:cavan:lv-line:7e446a4eb91c86ea242b",
+                    "sapn:cavan:lv-line:e59a75a6779ecac27965": "sapn:cavan:lv-line:2476238bb06ef022191f",
+                    "sapn:cavan:hv-line:a57960ce3c72611d968a": "sapn:cavan:hv-line:74942b3964336d990ccc",
+                    "sapn:cavan:lv-line:7bc2433b6475de6db1a7": "sapn:cavan:lv-line:6e722644e114daae79db",
+                    "sapn:cavan:lv-line:b57178790aca76e3af1c": "sapn:cavan:lv-line:34469454a2a875f442a1",
+                    "sapn:cavan:lv-line:6b7b44a64f78e0ac6b82": "sapn:cavan:lv-line:20d86952d1b10a571be2",
+                    "sapn:cavan:hv-line:e2f263a03ededb666a37": "sapn:cavan:hv-line:6e71fbc6a8d7c35e021d",
+                    "sapn:cavan:lv-line:3c2a8e22c9e9bb577ec1": "sapn:cavan:lv-line:02b64c316d878cd13ebc",
+                    "sapn:cavan:lv-line:d14969aa08234f24436c": "sapn:cavan:lv-line:0b011f2f5d60cbefc017",
+                    "sapn:cavan:lv-line:a2f0bce53397b11047ea": "sapn:cavan:lv-line:618a0f7414243d576d90",
+                    "sapn:cavan:hv-line:6bd1add0fd052bc2403f": "sapn:cavan:hv-line:5239bb415a095d613354",
+                    "sapn:cavan:lv-line:e30d2e0b2636021a61b3": "sapn:cavan:lv-line:442403a19b8982a6bc57",
+                    "sapn:cavan:lv-line:750c18f76fdd4dad64e9": "sapn:cavan:lv-line:04b0f69929257db9455b",
+                    "sapn:cavan:lv-line:ce836790bde77aa47543": "sapn:cavan:lv-line:aa6a4c1eda0064297d4b",
+                    "sapn:cavan:lv-line:b3e64fc5a7861051a140": "sapn:cavan:lv-line:03c3cb30fa4cf4c4ba33",
+                    "sapn:cavan:hv-line:f55261bdcd3a5ecf1a5c": "sapn:cavan:hv-line:3d972a193bd58186faea",
+                    "sapn:cavan:lv-line:c5db2c46e835de86d84d": "sapn:cavan:lv-line:abbd76941d073d49acf7",
+                    "sapn:cavan:lv-line:a8e4ab7421d0fa2bfd01": "sapn:cavan:lv-line:6fb46f369641d6a19043",
+                    "sapn:cavan:lv-line:b2b3969bfe227364e445": "sapn:cavan:lv-line:25c01e5177d1d02cfcb2",
+                    "sapn:cavan:lv-line:fa97de21abb339226292": "sapn:cavan:lv-line:135d2987087c9c5523bc",
+                    "sapn:cavan:hv-line:7f9eaa24bca8bc80d8a0": "sapn:cavan:hv-line:2c17e2c6154b68c5ab51",
+                    "sapn:cavan:lv-line:ec14ad9ef10a47bf9d20": "sapn:cavan:lv-line:106e2a6db091e2b67a97",
+                    "sapn:cavan:lv-line:d97fbb0d6a95521831a1": "sapn:cavan:lv-line:45b1a869fe4ffd75c44d",
+                    "sapn:cavan:lv-line:627706c68a57f202178a": "sapn:cavan:lv-line:286811d19992a00bf299",
+                    "sapn:cavan:lv-line:70b89dede0f75211ad89": "sapn:cavan:lv-line:12f410d291b53acfce39",
+                    "sapn:cavan:lv-line:6b31997c2e34b78a174c": "sapn:cavan:lv-line:0c4fd1974ab0ead20b68",
+                    "sapn:cavan:lv-line:ee491fb513d705165dbe": "sapn:cavan:lv-line:5c7390d979fc4a190afc",
+                    "sapn:cavan:lv-line:ba18170041702641636f": "sapn:cavan:lv-line:2e8f83c58b87ed22baae",
+                    "sapn:cavan:lv-line:c49229dc20a73a069b61": "sapn:cavan:lv-line:69435e6d732debe3e5c8",
+                    "sapn:cavan:hv-line:59060c12ec68ba0b4c31": "sapn:cavan:hv-line:389aef5cd50b39713f59",
+                    "sapn:cavan:lv-line:3fac9ec07c751e1fa19b": "sapn:cavan:lv-line:256e069272a4cb28d869",
+                    "sapn:cavan:lv-line:b7cc390d84d9e074c7e6": "sapn:cavan:lv-line:3a29f4a141f1ade80ffa",
+                    "sapn:cavan:lv-line:f27d09c4132210222dac": "sapn:cavan:lv-line:82de413c4c699996ee22",
+                    "sapn:cavan:lv-line:fe0b0dec2c023c25cf4e": "sapn:cavan:lv-line:285236c469956154679e",
+                    "sapn:cavan:hv-line:b2b6a1064657c2723d05": "sapn:cavan:hv-line:0d21c78aff49d64fea3a",
+                    "sapn:cavan:lv-line:9978c795a7c8c9a7f503": "sapn:cavan:lv-line:169c5b01b48aa57cb652",
+                    "sapn:cavan:lv-line:71d59521bd1d3b7422e5": "sapn:cavan:lv-line:2a9700dccfc1a79a737c",
+                    "sapn:cavan:lv-line:93c44a8cd5a1cf2e87e7": "sapn:cavan:lv-line:34eea58f30862d224bc8",
+                    "sapn:cavan:lv-line:85390e06abe0685a8f29": "sapn:cavan:lv-line:6f6047bebdec12758f20",
+                    "sapn:cavan:hv-line:24a9646b8a8995a36477": "sapn:cavan:hv-line:2145a4567342af3640b5",
+                    "sapn:cavan:hv-line:576358567fea300c0fa0": "sapn:cavan:hv-line:8e2a1ce4fbc111e370c3",
+                    "sapn:cavan:lv-line:e5c005a15bbdb4077e37": "sapn:cavan:lv-line:698a3ce444d32329821d",
+                    "sapn:cavan:lv-line:9c43562bc22b265cd949": "sapn:cavan:lv-line:7d4f61a9a783d78c6a32",
+                    "sapn:cavan:lv-line:b80225cb98d40e0b36d9": "sapn:cavan:lv-line:29b01cd3abcdd590e32c",
+                    "sapn:cavan:lv-line:5995826eb293198b7f09": "sapn:cavan:lv-line:12706e58f814af1038da",
+                    "sapn:cavan:lv-line:b656f15c852ec5f6e584": "sapn:cavan:lv-line:96fb57b36acb799775bc",
+                    "sapn:cavan:lv-line:6d6a2ee8b3164505b09e": "sapn:cavan:lv-line:113357af9c01e7a10fce",
+                    "sapn:cavan:lv-line:b51bfb91973963fe4c74": "sapn:cavan:lv-line:09c0c46a5f7deaa20934",
+                    "sapn:cavan:lv-line:3be78f9218da138b96f4": "sapn:cavan:lv-line:2d849dfe482c11acda1c",
+                    "sapn:cavan:lv-line:89a37cbfb7f7455c3976": "sapn:cavan:lv-line:6b1ddbf09fd2099bc9cf",
+                    "sapn:cavan:lv-line:b9a42a2facf251b7a433": "sapn:cavan:lv-line:31209648fa8cdaa2e300",
+                    "sapn:cavan:hv-line:cfb06c8b008aa5a851c9": "sapn:cavan:hv-line:cba3f543543a339c5030",
+                    "sapn:cavan:lv-line:889194106f163b7851ae": "sapn:cavan:lv-line:266abc77a8e04c005b0e",
+                    "sapn:cavan:lv-line:a83ecfdf2ee75e3ce27f": "sapn:cavan:lv-line:93e04074b1b302443896",
+                    "sapn:cavan:lv-line:e031b265a56c058f626e": "sapn:cavan:lv-line:09bcb595d689612e3208",
+                    "sapn:cavan:lv-line:6e650073fe528b6034c7": "sapn:cavan:lv-line:0876bf24d3df8e1a8117",
+                    "sapn:cavan:lv-line:c67eae61fd474ad9ba96": "sapn:cavan:lv-line:33533f188db774a68821",
+                    "sapn:cavan:hv-line:f598dc52a35723a8d0c6": "sapn:cavan:hv-line:3b83b7d8136240245a9d",
+                    "sapn:cavan:lv-line:dad8ba126f6650b5b341": "sapn:cavan:lv-line:a9905ecac2f236d3dabc",
+                    "sapn:cavan:lv-line:f4c97f5692c972421716": "sapn:cavan:lv-line:c5d2b399851cca844ad1",
+                    "sapn:cavan:hv-line:3a86350dcf3b7bd3ffa7": "sapn:cavan:hv-line:08ea7c348f53ff1d05d0",
+                    "sapn:cavan:lv-line:d51ae48d51b9fac9f7d3": "sapn:cavan:lv-line:600de93d66b27fd5190f",
+                    "sapn:cavan:lv-line:9bfe1b8aa56f82d8ac24": "sapn:cavan:lv-line:121c0c5e609660d402a8",
+                    "sapn:cavan:lv-line:e2710a42deee94ca8b76": "sapn:cavan:lv-line:ddd99a2b6de0718e9df7",
+                    "sapn:cavan:lv-line:733d5902d224ec146943": "sapn:cavan:lv-line:2e230e3ce8800ea0fa55",
+                    "sapn:cavan:lv-line:ec3ea21b0b6dc2fc60db": "sapn:cavan:lv-line:0d73c44878566bbdc2e5",
+                    "sapn:cavan:hv-line:1a8c04f952368b8003c6": "sapn:cavan:hv-line:0586d65b8acd677af244",
+                    "sapn:cavan:lv-line:ea07873ef24829bd725c": "sapn:cavan:lv-line:e3c1254121c58fdfeb6c",
+                    "sapn:cavan:lv-line:f6a9c9da6b9a8dddf5d8": "sapn:cavan:lv-line:98a075f22b6fdcf04bba",
+                    "sapn:cavan:hv-line:973a4672253261439407": "sapn:cavan:hv-line:20248722afbb27bf8689",
+                    "sapn:cavan:lv-line:f576fa50d4061d185cad": "sapn:cavan:lv-line:df59742723ec849d32e0",
+                    "sapn:cavan:lv-line:c70cc3faae8706df3de5": "sapn:cavan:lv-line:b9072849e0330fbd425e"
+                },
+                "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
+                "kept_parallel_groups": [
+                    [
+                        "sapn:cavan:lv-line:25a665411527cdc8cf68",
+                        "sapn:cavan:lv-line:bd7b370c0119816c6588"
+                    ],
+                    [
+                        "sapn:cavan:lv-line:1fd5f8ceefa646e2db35",
+                        "sapn:cavan:lv-line:b4949c2f8ba806ce150f"
+                    ],
+                    [
+                        "sapn:cavan:lv-line:3417ede810fc65df4a47",
+                        "sapn:cavan:lv-line:9b14b851a6620ec68e2e",
+                        "sapn:cavan:lv-line:f8e0c6551ea9faa0980c"
+                    ],
+                    [
+                        "sapn:cavan:hv-line:b8f1ca4173dbdb31b617",
+                        "sapn:cavan:hv-line:dfc821142ab4282054e0"
+                    ],
+                    [
+                        "sapn:cavan:lv-line:106383ebcda71319d5ea",
+                        "sapn:cavan:lv-line:1733ce605501a5a35f36"
+                    ],
+                    [
+                        "sapn:cavan:lv-line:78170c110117bb01d3f6",
+                        "sapn:cavan:lv-line:e92fb31ef8f17929c387"
+                    ],
+                    [
+                        "sapn:cavan:hv-line:59bd0491072ac5b09c6d",
+                        "sapn:cavan:hv-line:e77e6477e5d1b212ce7f"
+                    ],
+                    [
+                        "sapn:cavan:lv-line:1ec8c6b55dd6652dd42a",
+                        "sapn:cavan:lv-line:a02f842102a8e485b367"
+                    ]
+                ]
+            },
+            "loops_after": {
+                "mv": 0,
+                "lv": 0
+            },
+            "radialise": {
+                "opened_mv": 25,
+                "opened_lv": 103,
+                "buses_unreached": 0,
+                "rule": "shortest-path tree by line length from the voltage sources (transformers and closed switches at 0 m); each line off the tree ends at a stub bus behind a new open switch, at its end farther from the source",
+                "opened": {
+                    "sapn:cavan:lv-line:32bafe3d40fbb83c00da": {
+                        "length_m": 57.18859978004182,
+                        "end_bus": "sapn:cavan:bus:f8b0b337e706ab399c33",
+                        "switch": "nop_32bafe3d40fbb83c00da",
+                        "stub_bus": "sapn:cavan:bus:f8b0b337e706ab399c33~nop~32bafe3d40fbb83c00da",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:cc9467729bdebda6e3b6": {
+                        "length_m": 26.31098307458592,
+                        "end_bus": "sapn:cavan:bus:ab9861ca899235b51830",
+                        "switch": "nop_cc9467729bdebda6e3b6",
+                        "stub_bus": "sapn:cavan:bus:ab9861ca899235b51830~nop~cc9467729bdebda6e3b6",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:6c9e78cfeae627bcc268": {
+                        "length_m": 2.103691020195491,
+                        "end_bus": "sapn:cavan:bus:859aa5cec507d98857e5",
+                        "switch": "nop_6c9e78cfeae627bcc268",
+                        "stub_bus": "sapn:cavan:bus:859aa5cec507d98857e5~nop~6c9e78cfeae627bcc268",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:2cb7026c97291faaa01e__men_2": {
+                        "length_m": 34.475779450150554,
+                        "end_bus": "men_route_c9eae3aca9290b34b29a",
+                        "switch": "nop_2cb7026c97291faaa01e__men_2",
+                        "stub_bus": "men_route_c9eae3aca9290b34b29a~nop~2cb7026c97291faaa01e__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:f2c5389121c7869271d0": {
+                        "length_m": 248.38143577122307,
+                        "end_bus": "sapn:cavan:bus:be2bc074fdf80d93845a",
+                        "switch": "nop_f2c5389121c7869271d0",
+                        "stub_bus": "sapn:cavan:bus:be2bc074fdf80d93845a~nop~f2c5389121c7869271d0",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:0aeb54ffb28a88e691be": {
+                        "length_m": 19.34272257237429,
+                        "end_bus": "sapn:cavan:bus:489232baae4140efc007",
+                        "switch": "nop_0aeb54ffb28a88e691be",
+                        "stub_bus": "sapn:cavan:bus:489232baae4140efc007~nop~0aeb54ffb28a88e691be",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:0fb1b4be10c3e5052375": {
+                        "length_m": 32.934306622444815,
+                        "end_bus": "sapn:cavan:bus:efa88e59c3e9ec380d3b",
+                        "switch": "nop_0fb1b4be10c3e5052375",
+                        "stub_bus": "sapn:cavan:bus:efa88e59c3e9ec380d3b~nop~0fb1b4be10c3e5052375",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:3ac1ee6d1568e8b94d61": {
+                        "length_m": 53.574300550638235,
+                        "end_bus": "sapn:cavan:bus:12a04469fcf94019c6ad",
+                        "switch": "nop_3ac1ee6d1568e8b94d61",
+                        "stub_bus": "sapn:cavan:bus:12a04469fcf94019c6ad~nop~3ac1ee6d1568e8b94d61",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:c58552abcf08a180eb50": {
+                        "length_m": 19.79593886870019,
+                        "end_bus": "sapn:cavan:bus:18423be6dc70a4df92b1",
+                        "switch": "nop_c58552abcf08a180eb50",
+                        "stub_bus": "sapn:cavan:bus:18423be6dc70a4df92b1~nop~c58552abcf08a180eb50",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:fc578fa815e62dd57b04": {
+                        "length_m": 66.13130667355009,
+                        "end_bus": "sapn:cavan:bus:e2b08fc8e346d06559d2",
+                        "switch": "nop_fc578fa815e62dd57b04",
+                        "stub_bus": "sapn:cavan:bus:e2b08fc8e346d06559d2~nop~fc578fa815e62dd57b04",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:60c1fe8a169a67b24253": {
+                        "length_m": 3.5081024247634827,
+                        "end_bus": "sapn:cavan:bus:b700fc113af1c471bab7",
+                        "switch": "nop_60c1fe8a169a67b24253",
+                        "stub_bus": "sapn:cavan:bus:b700fc113af1c471bab7~nop~60c1fe8a169a67b24253",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:b9b222404da6cce67149": {
+                        "length_m": 44.21571106441758,
+                        "end_bus": "sapn:cavan:bus:777c809f7a7d721b73e8",
+                        "switch": "nop_b9b222404da6cce67149",
+                        "stub_bus": "sapn:cavan:bus:777c809f7a7d721b73e8~nop~b9b222404da6cce67149",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:7e446a4eb91c86ea242b": {
+                        "length_m": 48.81343183439897,
+                        "end_bus": "sapn:cavan:bus:5afad1992f4ec9a1b3ce",
+                        "switch": "nop_7e446a4eb91c86ea242b",
+                        "stub_bus": "sapn:cavan:bus:5afad1992f4ec9a1b3ce~nop~7e446a4eb91c86ea242b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:44d5a0616016c6b19f7d": {
+                        "length_m": 129.29486568276087,
+                        "end_bus": "sapn:cavan:bus:6ec5b3556b075d6e45b6",
+                        "switch": "nop_44d5a0616016c6b19f7d",
+                        "stub_bus": "sapn:cavan:bus:6ec5b3556b075d6e45b6~nop~44d5a0616016c6b19f7d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:c3ec9433893ccab9d89b": {
+                        "length_m": 6.649790667801605,
+                        "end_bus": "sapn:cavan:bus:acbb6590ce34c8c485d2",
+                        "switch": "nop_c3ec9433893ccab9d89b",
+                        "stub_bus": "sapn:cavan:bus:acbb6590ce34c8c485d2~nop~c3ec9433893ccab9d89b",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:8c16576c281508b153a3": {
+                        "length_m": 174.03235622213157,
+                        "end_bus": "sapn:cavan:bus:2dcbc756d2f724f638d9",
+                        "switch": "nop_8c16576c281508b153a3",
+                        "stub_bus": "sapn:cavan:bus:2dcbc756d2f724f638d9~nop~8c16576c281508b153a3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:4f0547bd7e342fbd79b8": {
+                        "length_m": 14.85252641727337,
+                        "end_bus": "sapn:cavan:bus:35760755909440a2ef0b",
+                        "switch": "nop_4f0547bd7e342fbd79b8",
+                        "stub_bus": "sapn:cavan:bus:35760755909440a2ef0b~nop~4f0547bd7e342fbd79b8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:e1edabe9b641ccd6b641": {
+                        "length_m": 19.65369155976309,
+                        "end_bus": "sapn:cavan:bus:c7c9091746741ffa73fe",
+                        "switch": "nop_e1edabe9b641ccd6b641",
+                        "stub_bus": "sapn:cavan:bus:c7c9091746741ffa73fe~nop~e1edabe9b641ccd6b641",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:20640df0ebcc9ee224d8": {
+                        "length_m": 34.301137419070045,
+                        "end_bus": "sapn:cavan:bus:d478f371b2e3d399e588",
+                        "switch": "nop_20640df0ebcc9ee224d8",
+                        "stub_bus": "sapn:cavan:bus:d478f371b2e3d399e588~nop~20640df0ebcc9ee224d8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:1ec8c6b55dd6652dd42a": {
+                        "length_m": 0.8913323332412777,
+                        "end_bus": "sapn:cavan:bus:cd6935459e36f519c9c4",
+                        "switch": "nop_1ec8c6b55dd6652dd42a",
+                        "stub_bus": "sapn:cavan:bus:cd6935459e36f519c9c4~nop~1ec8c6b55dd6652dd42a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:443c423ceb86bc9b7fa8": {
+                        "length_m": 28.10675013996184,
+                        "end_bus": "sapn:cavan:bus:1d4f7cf7d435f7f0ac57",
+                        "switch": "nop_443c423ceb86bc9b7fa8",
+                        "stub_bus": "sapn:cavan:bus:1d4f7cf7d435f7f0ac57~nop~443c423ceb86bc9b7fa8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:22a7d794d1f10ae773e7": {
+                        "length_m": 26.33694508422593,
+                        "end_bus": "sapn:cavan:bus:c79beb9d12bdbfa605d4",
+                        "switch": "nop_22a7d794d1f10ae773e7",
+                        "stub_bus": "sapn:cavan:bus:c79beb9d12bdbfa605d4~nop~22a7d794d1f10ae773e7",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:7fa29b3e3fe9cae9e83d": {
+                        "length_m": 127.16150122975299,
+                        "end_bus": "sapn:cavan:bus:fd840c06657652646b92",
+                        "switch": "nop_7fa29b3e3fe9cae9e83d",
+                        "stub_bus": "sapn:cavan:bus:fd840c06657652646b92~nop~7fa29b3e3fe9cae9e83d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:f176d5826995ffdf8adf": {
+                        "length_m": 69.04947563554343,
+                        "end_bus": "sapn:cavan:bus:815799bae8dababcacb6",
+                        "switch": "nop_f176d5826995ffdf8adf",
+                        "stub_bus": "sapn:cavan:bus:815799bae8dababcacb6~nop~f176d5826995ffdf8adf",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:1d3b71b7db6bd2e3e59f": {
+                        "length_m": 1.8597756099726417,
+                        "end_bus": "sapn:cavan:bus:ea1d9af780ead491a464",
+                        "switch": "nop_1d3b71b7db6bd2e3e59f",
+                        "stub_bus": "sapn:cavan:bus:ea1d9af780ead491a464~nop~1d3b71b7db6bd2e3e59f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:1d9011cc807273ac9f5c": {
+                        "length_m": 53.63937416479939,
+                        "end_bus": "sapn:cavan:bus:7c19a10280fd0a0a27fb",
+                        "switch": "nop_1d9011cc807273ac9f5c",
+                        "stub_bus": "sapn:cavan:bus:7c19a10280fd0a0a27fb~nop~1d9011cc807273ac9f5c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:59215cbe9f8b1a58b0b9": {
+                        "length_m": 3.5239416578594525,
+                        "end_bus": "sapn:cavan:bus:77263ffd86b490768de3",
+                        "switch": "nop_59215cbe9f8b1a58b0b9",
+                        "stub_bus": "sapn:cavan:bus:77263ffd86b490768de3~nop~59215cbe9f8b1a58b0b9",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:ff68df93372e225b28dd": {
+                        "length_m": 59.08324678667885,
+                        "end_bus": "sapn:cavan:bus:8e30afaf51e3f98c1161",
+                        "switch": "nop_ff68df93372e225b28dd",
+                        "stub_bus": "sapn:cavan:bus:8e30afaf51e3f98c1161~nop~ff68df93372e225b28dd",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:040028a857ac3652b548": {
+                        "length_m": 42.61154926008367,
+                        "end_bus": "sapn:cavan:bus:bfba3d47cf6bb703f234",
+                        "switch": "nop_040028a857ac3652b548",
+                        "stub_bus": "sapn:cavan:bus:bfba3d47cf6bb703f234~nop~040028a857ac3652b548",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:59bd0491072ac5b09c6d": {
+                        "length_m": 9.013006765448083,
+                        "end_bus": "sapn:cavan:bus:9123073e4f8da02f5dfb",
+                        "switch": "nop_59bd0491072ac5b09c6d",
+                        "stub_bus": "sapn:cavan:bus:9123073e4f8da02f5dfb~nop~59bd0491072ac5b09c6d",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:e713f49f89f309411a6b": {
+                        "length_m": 95.3930884058054,
+                        "end_bus": "sapn:cavan:bus:525727a9b62f7b08842f",
+                        "switch": "nop_e713f49f89f309411a6b",
+                        "stub_bus": "sapn:cavan:bus:525727a9b62f7b08842f~nop~e713f49f89f309411a6b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:67174dfb348f27551242": {
+                        "length_m": 25.62978273968737,
+                        "end_bus": "sapn:cavan:bus:fe63aca1a5019932a86c",
+                        "switch": "nop_67174dfb348f27551242",
+                        "stub_bus": "sapn:cavan:bus:fe63aca1a5019932a86c~nop~67174dfb348f27551242",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:e92fb31ef8f17929c387": {
+                        "length_m": 5.0694056572759765,
+                        "end_bus": "sapn:cavan:bus:6c867f8387762bff6cf4",
+                        "switch": "nop_e92fb31ef8f17929c387",
+                        "stub_bus": "sapn:cavan:bus:6c867f8387762bff6cf4~nop~e92fb31ef8f17929c387",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:d9f19178e9410117d5ce__men_2": {
+                        "length_m": 160.9412515849322,
+                        "end_bus": "men_route_aa0e313ee3226115591b",
+                        "switch": "nop_d9f19178e9410117d5ce__men_2",
+                        "stub_bus": "men_route_aa0e313ee3226115591b~nop~d9f19178e9410117d5ce__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:4bf0ec4d28377971fa66": {
+                        "length_m": 2.2807687061783026,
+                        "end_bus": "sapn:cavan:bus:b9984bc46d1409c3304f",
+                        "switch": "nop_4bf0ec4d28377971fa66",
+                        "stub_bus": "sapn:cavan:bus:b9984bc46d1409c3304f~nop~4bf0ec4d28377971fa66",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:hv-line:8b6af08c4aa0e83c6aa1": {
+                        "length_m": 2.4523936890314557,
+                        "end_bus": "sapn:cavan:bus:d6fbc498e685172202b7",
+                        "switch": "nop_8b6af08c4aa0e83c6aa1",
+                        "stub_bus": "sapn:cavan:bus:d6fbc498e685172202b7~nop~8b6af08c4aa0e83c6aa1",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:71f4562ddf146dca732c__men_2": {
+                        "length_m": 119.19112782626087,
+                        "end_bus": "men_route_97a36a35893848e7ad99",
+                        "switch": "nop_71f4562ddf146dca732c__men_2",
+                        "stub_bus": "men_route_97a36a35893848e7ad99~nop~71f4562ddf146dca732c__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:5cc26d108505cb9acaf6": {
+                        "length_m": 76.78842102329092,
+                        "end_bus": "sapn:cavan:bus:3617aca4a3ad1ac815d6",
+                        "switch": "nop_5cc26d108505cb9acaf6",
+                        "stub_bus": "sapn:cavan:bus:3617aca4a3ad1ac815d6~nop~5cc26d108505cb9acaf6",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:68f4b2a5cc4482305d9a": {
+                        "length_m": 96.73717834212265,
+                        "end_bus": "sapn:cavan:bus:fde230b68a015bf5a5a3",
+                        "switch": "nop_68f4b2a5cc4482305d9a",
+                        "stub_bus": "sapn:cavan:bus:fde230b68a015bf5a5a3~nop~68f4b2a5cc4482305d9a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:f8e0c6551ea9faa0980c": {
+                        "length_m": 16.57692720003869,
+                        "end_bus": "sapn:cavan:bus:38eb74f3803d11fd3266",
+                        "switch": "nop_f8e0c6551ea9faa0980c",
+                        "stub_bus": "sapn:cavan:bus:38eb74f3803d11fd3266~nop~f8e0c6551ea9faa0980c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:3df29be4b0dffb75a949": {
+                        "length_m": 18.935820682882593,
+                        "end_bus": "sapn:cavan:bus:78de62b1398e36163abb",
+                        "switch": "nop_3df29be4b0dffb75a949",
+                        "stub_bus": "sapn:cavan:bus:78de62b1398e36163abb~nop~3df29be4b0dffb75a949",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:106383ebcda71319d5ea": {
+                        "length_m": 2.6642804017972788,
+                        "end_bus": "sapn:cavan:bus:9cda401969f4561c2a53",
+                        "switch": "nop_106383ebcda71319d5ea",
+                        "stub_bus": "sapn:cavan:bus:9cda401969f4561c2a53~nop~106383ebcda71319d5ea",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:58d3be687331fac98a00": {
+                        "length_m": 303.9712145750169,
+                        "end_bus": "sapn:cavan:bus:cc441b76dcd1b4befbdc",
+                        "switch": "nop_58d3be687331fac98a00",
+                        "stub_bus": "sapn:cavan:bus:cc441b76dcd1b4befbdc~nop~58d3be687331fac98a00",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:94b3295174be60d8f2f3": {
+                        "length_m": 36.1339016109477,
+                        "end_bus": "sapn:cavan:bus:7ca31b76e632bf3acc06",
+                        "switch": "nop_94b3295174be60d8f2f3",
+                        "stub_bus": "sapn:cavan:bus:7ca31b76e632bf3acc06~nop~94b3295174be60d8f2f3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:b437f327d2fbae0b4a56": {
+                        "length_m": 19.39469091571745,
+                        "end_bus": "sapn:cavan:bus:3e451109e14b70f00a2c",
+                        "switch": "nop_b437f327d2fbae0b4a56",
+                        "stub_bus": "sapn:cavan:bus:3e451109e14b70f00a2c~nop~b437f327d2fbae0b4a56",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:33e3d5e88d0a63d0b33d": {
+                        "length_m": 3.134692195022226,
+                        "end_bus": "sapn:cavan:bus:b6dcb3aedeb32bbd2d47",
+                        "switch": "nop_33e3d5e88d0a63d0b33d",
+                        "stub_bus": "sapn:cavan:bus:b6dcb3aedeb32bbd2d47~nop~33e3d5e88d0a63d0b33d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:48cc2c40125dd6990bb8": {
+                        "length_m": 0.8083877743964434,
+                        "end_bus": "sapn:cavan:bus:181edc88a57dc23e04ef",
+                        "switch": "nop_48cc2c40125dd6990bb8",
+                        "stub_bus": "sapn:cavan:bus:181edc88a57dc23e04ef~nop~48cc2c40125dd6990bb8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:dcad6af27a65f9d94af3": {
+                        "length_m": 2.3111086300542287,
+                        "end_bus": "sapn:cavan:bus:c2b83ef763d779accaae",
+                        "switch": "nop_dcad6af27a65f9d94af3",
+                        "stub_bus": "sapn:cavan:bus:c2b83ef763d779accaae~nop~dcad6af27a65f9d94af3",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:f417f0e320e466062ddd": {
+                        "length_m": 2.5486578942753293,
+                        "end_bus": "sapn:cavan:bus:c111afff3634490f313c",
+                        "switch": "nop_f417f0e320e466062ddd",
+                        "stub_bus": "sapn:cavan:bus:c111afff3634490f313c~nop~f417f0e320e466062ddd",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:hv-line:7c9b6c0f6d42dc249a20": {
+                        "length_m": 2.2860735355906403,
+                        "end_bus": "sapn:cavan:bus:cb4bbdb1766bd62123e0",
+                        "switch": "nop_7c9b6c0f6d42dc249a20",
+                        "stub_bus": "sapn:cavan:bus:cb4bbdb1766bd62123e0~nop~7c9b6c0f6d42dc249a20",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:59905f40d239450bd406": {
+                        "length_m": 33.001965194241876,
+                        "end_bus": "sapn:cavan:bus:6f70563dab60011d8737",
+                        "switch": "nop_59905f40d239450bd406",
+                        "stub_bus": "sapn:cavan:bus:6f70563dab60011d8737~nop~59905f40d239450bd406",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:9aba26b092342e0bb74e__men_2": {
+                        "length_m": 36.90629648515463,
+                        "end_bus": "men_route_ddf0ec95f7a72b3edea2",
+                        "switch": "nop_9aba26b092342e0bb74e__men_2",
+                        "stub_bus": "men_route_ddf0ec95f7a72b3edea2~nop~9aba26b092342e0bb74e__men_2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:bea30f9b12f5939cf0da": {
+                        "length_m": 4.228898553031986,
+                        "end_bus": "sapn:cavan:bus:a56de1bac56123aeb8ac",
+                        "switch": "nop_bea30f9b12f5939cf0da",
+                        "stub_bus": "sapn:cavan:bus:a56de1bac56123aeb8ac~nop~bea30f9b12f5939cf0da",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:0a3ea05dcdea84356f1f": {
+                        "length_m": 50.82820085761208,
+                        "end_bus": "sapn:cavan:bus:c06cc862107c94f2f64f",
+                        "switch": "nop_0a3ea05dcdea84356f1f",
+                        "stub_bus": "sapn:cavan:bus:c06cc862107c94f2f64f~nop~0a3ea05dcdea84356f1f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:9f27748c503c928ab419": {
+                        "length_m": 22.625783471869674,
+                        "end_bus": "sapn:cavan:bus:9060df27ae31bc603931",
+                        "switch": "nop_9f27748c503c928ab419",
+                        "stub_bus": "sapn:cavan:bus:9060df27ae31bc603931~nop~9f27748c503c928ab419",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:8b1cdb376037fb46d5c1": {
+                        "length_m": 52.72719247399733,
+                        "end_bus": "sapn:cavan:bus:b3eefb7d2f6ad5396223",
+                        "switch": "nop_8b1cdb376037fb46d5c1",
+                        "stub_bus": "sapn:cavan:bus:b3eefb7d2f6ad5396223~nop~8b1cdb376037fb46d5c1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:4e5d0f908a47c0e2cb1c": {
+                        "length_m": 3.8832630839916904,
+                        "end_bus": "sapn:cavan:bus:10e270bf74bdd5f55302",
+                        "switch": "nop_4e5d0f908a47c0e2cb1c",
+                        "stub_bus": "sapn:cavan:bus:10e270bf74bdd5f55302~nop~4e5d0f908a47c0e2cb1c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:0ced85dd37ac68b043b8__men_2": {
+                        "length_m": 21.47698259090795,
+                        "end_bus": "men_route_4545893e5cc8177d4526",
+                        "switch": "nop_0ced85dd37ac68b043b8__men_2",
+                        "stub_bus": "men_route_4545893e5cc8177d4526~nop~0ced85dd37ac68b043b8__men_2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:382b998031fe9e718862": {
+                        "length_m": 33.34414839268001,
+                        "end_bus": "sapn:cavan:bus:e195c9cadf5861a25227",
+                        "switch": "nop_382b998031fe9e718862",
+                        "stub_bus": "sapn:cavan:bus:e195c9cadf5861a25227~nop~382b998031fe9e718862",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:bd7b370c0119816c6588": {
+                        "length_m": 15.280339845085365,
+                        "end_bus": "sapn:cavan:bus:2f44310777fce9495b46",
+                        "switch": "nop_bd7b370c0119816c6588",
+                        "stub_bus": "sapn:cavan:bus:2f44310777fce9495b46~nop~bd7b370c0119816c6588",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:a7893054e6ffe4fc6fec": {
+                        "length_m": 4.523771672764483,
+                        "end_bus": "sapn:cavan:bus:78704aa87689067d1152",
+                        "switch": "nop_a7893054e6ffe4fc6fec",
+                        "stub_bus": "sapn:cavan:bus:78704aa87689067d1152~nop~a7893054e6ffe4fc6fec",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:hv-line:c682d5795e5bf0359b64": {
+                        "length_m": 15.616677951138655,
+                        "end_bus": "sapn:cavan:bus:90eb848d35dfad2a7b2b",
+                        "switch": "nop_c682d5795e5bf0359b64",
+                        "stub_bus": "sapn:cavan:bus:90eb848d35dfad2a7b2b~nop~c682d5795e5bf0359b64",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:e0c7764cf5702298eb19": {
+                        "length_m": 22.756899575712424,
+                        "end_bus": "sapn:cavan:bus:fa0c7090b2ee5a16ec4c",
+                        "switch": "nop_e0c7764cf5702298eb19",
+                        "stub_bus": "sapn:cavan:bus:fa0c7090b2ee5a16ec4c~nop~e0c7764cf5702298eb19",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:05acee2aecced73d9a41": {
+                        "length_m": 27.66491691604714,
+                        "end_bus": "sapn:cavan:bus:9b3ac3ae3bdc21849cdd",
+                        "switch": "nop_05acee2aecced73d9a41",
+                        "stub_bus": "sapn:cavan:bus:9b3ac3ae3bdc21849cdd~nop~05acee2aecced73d9a41",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:e38073cab9db58a73eca": {
+                        "length_m": 66.2504101213063,
+                        "end_bus": "sapn:cavan:bus:15bb67e9f0e82d3206ba",
+                        "switch": "nop_e38073cab9db58a73eca",
+                        "stub_bus": "sapn:cavan:bus:15bb67e9f0e82d3206ba~nop~e38073cab9db58a73eca",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:f9492b8d721e799c3ca8": {
+                        "length_m": 45.156224574970665,
+                        "end_bus": "sapn:cavan:bus:48cde38b26e7040b0e14",
+                        "switch": "nop_f9492b8d721e799c3ca8",
+                        "stub_bus": "sapn:cavan:bus:48cde38b26e7040b0e14~nop~f9492b8d721e799c3ca8",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:7c93cca4d06f9a2724da": {
+                        "length_m": 3.8753480599284122,
+                        "end_bus": "sapn:cavan:bus:d5f60a29661ba38311aa",
+                        "switch": "nop_7c93cca4d06f9a2724da",
+                        "stub_bus": "sapn:cavan:bus:d5f60a29661ba38311aa~nop~7c93cca4d06f9a2724da",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:cd478945b5a4287b41fe": {
+                        "length_m": 3.1583550096015784,
+                        "end_bus": "sapn:cavan:bus:180948f013b85707b662",
+                        "switch": "nop_cd478945b5a4287b41fe",
+                        "stub_bus": "sapn:cavan:bus:180948f013b85707b662~nop~cd478945b5a4287b41fe",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:33eb7d5d8b956220891f": {
+                        "length_m": 15.378085911041767,
+                        "end_bus": "sapn:cavan:bus:4a291e0ae3a970618e1b",
+                        "switch": "nop_33eb7d5d8b956220891f",
+                        "stub_bus": "sapn:cavan:bus:4a291e0ae3a970618e1b~nop~33eb7d5d8b956220891f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:cbbcfd395e734b01fb25": {
+                        "length_m": 55.650455003457445,
+                        "end_bus": "sapn:cavan:bus:99e22be522b9e3dae8a1",
+                        "switch": "nop_cbbcfd395e734b01fb25",
+                        "stub_bus": "sapn:cavan:bus:99e22be522b9e3dae8a1~nop~cbbcfd395e734b01fb25",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:90cc218924cc87bf1c61__men_2": {
+                        "length_m": 6.397306141801778,
+                        "end_bus": "men_route_452f78166060916588f3",
+                        "switch": "nop_90cc218924cc87bf1c61__men_2",
+                        "stub_bus": "men_route_452f78166060916588f3~nop~90cc218924cc87bf1c61__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:ef311554e639902e832a": {
+                        "length_m": 31.749905269797324,
+                        "end_bus": "sapn:cavan:bus:2e07fb7a58ef66bdde73",
+                        "switch": "nop_ef311554e639902e832a",
+                        "stub_bus": "sapn:cavan:bus:2e07fb7a58ef66bdde73~nop~ef311554e639902e832a",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:836a13772e54d2af4422": {
+                        "length_m": 1.2047620227190967,
+                        "end_bus": "sapn:cavan:bus:68e34416f78275ffd5b3",
+                        "switch": "nop_836a13772e54d2af4422",
+                        "stub_bus": "sapn:cavan:bus:68e34416f78275ffd5b3~nop~836a13772e54d2af4422",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:10cda656e5f924a0bfdf": {
+                        "length_m": 1.5295402864648249,
+                        "end_bus": "sapn:cavan:bus:f918c932590d884dc6f5",
+                        "switch": "nop_10cda656e5f924a0bfdf",
+                        "stub_bus": "sapn:cavan:bus:f918c932590d884dc6f5~nop~10cda656e5f924a0bfdf",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:0257e4ae33d4b5081632__men_2": {
+                        "length_m": 76.6986250419366,
+                        "end_bus": "men_route_73d2f83b579d9e4b8631",
+                        "switch": "nop_0257e4ae33d4b5081632__men_2",
+                        "stub_bus": "men_route_73d2f83b579d9e4b8631~nop~0257e4ae33d4b5081632__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:3417ede810fc65df4a47": {
+                        "length_m": 19.095442251712576,
+                        "end_bus": "sapn:cavan:bus:38eb74f3803d11fd3266",
+                        "switch": "nop_3417ede810fc65df4a47",
+                        "stub_bus": "sapn:cavan:bus:38eb74f3803d11fd3266~nop~3417ede810fc65df4a47",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:627ee7b1a8cb459e5d8a": {
+                        "length_m": 59.77527870098061,
+                        "end_bus": "sapn:cavan:bus:c1581d57735c92cc6257",
+                        "switch": "nop_627ee7b1a8cb459e5d8a",
+                        "stub_bus": "sapn:cavan:bus:c1581d57735c92cc6257~nop~627ee7b1a8cb459e5d8a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:efdce0be4d6226493f57": {
+                        "length_m": 6.268168201957629,
+                        "end_bus": "sapn:cavan:bus:21a65bc58f8f4e1f78bd",
+                        "switch": "nop_efdce0be4d6226493f57",
+                        "stub_bus": "sapn:cavan:bus:21a65bc58f8f4e1f78bd~nop~efdce0be4d6226493f57",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:45e9c61afb7ae92e77ca": {
+                        "length_m": 104.25443191260418,
+                        "end_bus": "sapn:cavan:bus:961ac712ec18d21d4ee5",
+                        "switch": "nop_45e9c61afb7ae92e77ca",
+                        "stub_bus": "sapn:cavan:bus:961ac712ec18d21d4ee5~nop~45e9c61afb7ae92e77ca",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:c8c3b76e9c89aee81d27": {
+                        "length_m": 156.02957995994527,
+                        "end_bus": "sapn:cavan:bus:7072251385f14e45bc09",
+                        "switch": "nop_c8c3b76e9c89aee81d27",
+                        "stub_bus": "sapn:cavan:bus:7072251385f14e45bc09~nop~c8c3b76e9c89aee81d27",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:678ab09411f4709b0b26": {
+                        "length_m": 19.55559122644754,
+                        "end_bus": "sapn:cavan:bus:bbc4556976f85be1d4ad",
+                        "switch": "nop_678ab09411f4709b0b26",
+                        "stub_bus": "sapn:cavan:bus:bbc4556976f85be1d4ad~nop~678ab09411f4709b0b26",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:b8f1ca4173dbdb31b617": {
+                        "length_m": 6.812975710004794,
+                        "end_bus": "sapn:cavan:bus:52e4ac2decc8266ba41b",
+                        "switch": "nop_b8f1ca4173dbdb31b617",
+                        "stub_bus": "sapn:cavan:bus:52e4ac2decc8266ba41b~nop~b8f1ca4173dbdb31b617",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:25fbc50bf65751a9463e__men_2": {
+                        "length_m": 96.80269767146595,
+                        "end_bus": "men_route_d0efd7cdd4f2cf88d90e",
+                        "switch": "nop_25fbc50bf65751a9463e__men_2",
+                        "stub_bus": "men_route_d0efd7cdd4f2cf88d90e~nop~25fbc50bf65751a9463e__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:67a4cf7fe476cd8015ab": {
+                        "length_m": 19.680155403457764,
+                        "end_bus": "sapn:cavan:bus:e195c9cadf5861a25227",
+                        "switch": "nop_67a4cf7fe476cd8015ab",
+                        "stub_bus": "sapn:cavan:bus:e195c9cadf5861a25227~nop~67a4cf7fe476cd8015ab",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:0f84b398a7089e807cce": {
+                        "length_m": 7.918518756469444,
+                        "end_bus": "sapn:cavan:bus:52e4ac2decc8266ba41b",
+                        "switch": "nop_0f84b398a7089e807cce",
+                        "stub_bus": "sapn:cavan:bus:52e4ac2decc8266ba41b~nop~0f84b398a7089e807cce",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:e59723004a5f926340c7": {
+                        "length_m": 62.49669536930106,
+                        "end_bus": "sapn:cavan:bus:4e8eb3a98aae6d8abf7b",
+                        "switch": "nop_e59723004a5f926340c7",
+                        "stub_bus": "sapn:cavan:bus:4e8eb3a98aae6d8abf7b~nop~e59723004a5f926340c7",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:c68e0b06bc0a4e5c7b42": {
+                        "length_m": 88.65705002304279,
+                        "end_bus": "sapn:cavan:bus:9d73385924d448f5fb8f",
+                        "switch": "nop_c68e0b06bc0a4e5c7b42",
+                        "stub_bus": "sapn:cavan:bus:9d73385924d448f5fb8f~nop~c68e0b06bc0a4e5c7b42",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:1f955853bc426eaf1c87": {
+                        "length_m": 67.05068508672693,
+                        "end_bus": "sapn:cavan:bus:6c97e274e6a2298af11d",
+                        "switch": "nop_1f955853bc426eaf1c87",
+                        "stub_bus": "sapn:cavan:bus:6c97e274e6a2298af11d~nop~1f955853bc426eaf1c87",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:5e0110ace4ba4a320718": {
+                        "length_m": 4.045302626461775,
+                        "end_bus": "sapn:cavan:bus:32a322c3977aa0ef09de",
+                        "switch": "nop_5e0110ace4ba4a320718",
+                        "stub_bus": "sapn:cavan:bus:32a322c3977aa0ef09de~nop~5e0110ace4ba4a320718",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:d39a5c6f26391b4f7f0b": {
+                        "length_m": 58.06988211475527,
+                        "end_bus": "sapn:cavan:bus:3898dcb53e51103287e6",
+                        "switch": "nop_d39a5c6f26391b4f7f0b",
+                        "stub_bus": "sapn:cavan:bus:3898dcb53e51103287e6~nop~d39a5c6f26391b4f7f0b",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:600caf1b9d6d3d7727e8": {
+                        "length_m": 54.42241551093576,
+                        "end_bus": "sapn:cavan:bus:e5646ea194931e5a3a06",
+                        "switch": "nop_600caf1b9d6d3d7727e8",
+                        "stub_bus": "sapn:cavan:bus:e5646ea194931e5a3a06~nop~600caf1b9d6d3d7727e8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:8bb7661cc6a944b22ff6": {
+                        "length_m": 1.4718428889445674,
+                        "end_bus": "sapn:cavan:bus:1eb6fb91075aad44c1ed",
+                        "switch": "nop_8bb7661cc6a944b22ff6",
+                        "stub_bus": "sapn:cavan:bus:1eb6fb91075aad44c1ed~nop~8bb7661cc6a944b22ff6",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:297d02b645e15af40bbe": {
+                        "length_m": 34.71108913987944,
+                        "end_bus": "sapn:cavan:bus:14fa257a17b69c4de468",
+                        "switch": "nop_297d02b645e15af40bbe",
+                        "stub_bus": "sapn:cavan:bus:14fa257a17b69c4de468~nop~297d02b645e15af40bbe",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:94c77d9042dc9c851895": {
+                        "length_m": 64.7264040272203,
+                        "end_bus": "sapn:cavan:bus:7445ae48b3589e8a9636",
+                        "switch": "nop_94c77d9042dc9c851895",
+                        "stub_bus": "sapn:cavan:bus:7445ae48b3589e8a9636~nop~94c77d9042dc9c851895",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:2c5d13cb4b885b4dcbe8": {
+                        "length_m": 150.82744436438256,
+                        "end_bus": "sapn:cavan:bus:a9faca8eaba62e6ef045",
+                        "switch": "nop_2c5d13cb4b885b4dcbe8",
+                        "stub_bus": "sapn:cavan:bus:a9faca8eaba62e6ef045~nop~2c5d13cb4b885b4dcbe8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:7dcad473398d4c6e8f5f": {
+                        "length_m": 0.7068857076425535,
+                        "end_bus": "sapn:cavan:bus:c2b83ef763d779accaae",
+                        "switch": "nop_7dcad473398d4c6e8f5f",
+                        "stub_bus": "sapn:cavan:bus:c2b83ef763d779accaae~nop~7dcad473398d4c6e8f5f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:e5fa6d74e1a114217a1a": {
+                        "length_m": 3.83075879421484,
+                        "end_bus": "sapn:cavan:bus:2e68ccf9efe192fd2c91",
+                        "switch": "nop_e5fa6d74e1a114217a1a",
+                        "stub_bus": "sapn:cavan:bus:2e68ccf9efe192fd2c91~nop~e5fa6d74e1a114217a1a",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:d48f8adf73d63ab770ab": {
+                        "length_m": 19.14481844809824,
+                        "end_bus": "sapn:cavan:bus:7c93463b768e35715fc5",
+                        "switch": "nop_d48f8adf73d63ab770ab",
+                        "stub_bus": "sapn:cavan:bus:7c93463b768e35715fc5~nop~d48f8adf73d63ab770ab",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:ced4502e1ce3e6b7836a__men_2": {
+                        "length_m": 139.9792458263143,
+                        "end_bus": "men_route_2e17aaf33034d30585c4",
+                        "switch": "nop_ced4502e1ce3e6b7836a__men_2",
+                        "stub_bus": "men_route_2e17aaf33034d30585c4~nop~ced4502e1ce3e6b7836a__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:42d8fc1876a33bfe46c0": {
+                        "length_m": 29.165164305238278,
+                        "end_bus": "sapn:cavan:bus:105aaa0381356568ba4f",
+                        "switch": "nop_42d8fc1876a33bfe46c0",
+                        "stub_bus": "sapn:cavan:bus:105aaa0381356568ba4f~nop~42d8fc1876a33bfe46c0",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:cc24e9ba90f10e466505": {
+                        "length_m": 1.9306243161510936,
+                        "end_bus": "sapn:cavan:bus:89e46b4b746134e54920",
+                        "switch": "nop_cc24e9ba90f10e466505",
+                        "stub_bus": "sapn:cavan:bus:89e46b4b746134e54920~nop~cc24e9ba90f10e466505",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:8ae87d22a433de4cf8ff": {
+                        "length_m": 28.40359988097276,
+                        "end_bus": "sapn:cavan:bus:535c31cd8194ca23623e",
+                        "switch": "nop_8ae87d22a433de4cf8ff",
+                        "stub_bus": "sapn:cavan:bus:535c31cd8194ca23623e~nop~8ae87d22a433de4cf8ff",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:6f27c2cd323049a556d8": {
+                        "length_m": 25.26540796610023,
+                        "end_bus": "sapn:cavan:bus:3bd3c00605fdc60ee8ab",
+                        "switch": "nop_6f27c2cd323049a556d8",
+                        "stub_bus": "sapn:cavan:bus:3bd3c00605fdc60ee8ab~nop~6f27c2cd323049a556d8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:43a03586d3b113d6e6ca": {
+                        "length_m": 12.67572216452905,
+                        "end_bus": "sapn:cavan:bus:a0d34c0fe760d1d2c45b",
+                        "switch": "nop_43a03586d3b113d6e6ca",
+                        "stub_bus": "sapn:cavan:bus:a0d34c0fe760d1d2c45b~nop~43a03586d3b113d6e6ca",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:0b4cf132d17ff3ee060e": {
+                        "length_m": 4.10668045281188,
+                        "end_bus": "sapn:cavan:bus:bf8fb46cc6132e4cbb5b",
+                        "switch": "nop_0b4cf132d17ff3ee060e",
+                        "stub_bus": "sapn:cavan:bus:bf8fb46cc6132e4cbb5b~nop~0b4cf132d17ff3ee060e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:ebb82e735d14b44afd36__men_2": {
+                        "length_m": 44.668365497451305,
+                        "end_bus": "men_route_1df84b8f1905445ff1e7",
+                        "switch": "nop_ebb82e735d14b44afd36__men_2",
+                        "stub_bus": "men_route_1df84b8f1905445ff1e7~nop~ebb82e735d14b44afd36__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:269ab654dc3f6c2cf356": {
+                        "length_m": 96.93199532296553,
+                        "end_bus": "sapn:cavan:bus:c41f4634c2d5af48b5c9",
+                        "switch": "nop_269ab654dc3f6c2cf356",
+                        "stub_bus": "sapn:cavan:bus:c41f4634c2d5af48b5c9~nop~269ab654dc3f6c2cf356",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:75a7c9e1328bcb2c4a08": {
+                        "length_m": 11.781111098776584,
+                        "end_bus": "sapn:cavan:bus:c5720e8679ef7fce5983",
+                        "switch": "nop_75a7c9e1328bcb2c4a08",
+                        "stub_bus": "sapn:cavan:bus:c5720e8679ef7fce5983~nop~75a7c9e1328bcb2c4a08",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:a326114ae86a8c1efdf2__men_2": {
+                        "length_m": 209.9772937965249,
+                        "end_bus": "men_route_3a08fc25c623d3072ac1",
+                        "switch": "nop_a326114ae86a8c1efdf2__men_2",
+                        "stub_bus": "men_route_3a08fc25c623d3072ac1~nop~a326114ae86a8c1efdf2__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:158b6e51e4346c4898b0": {
+                        "length_m": 12.740830964930833,
+                        "end_bus": "sapn:cavan:bus:7eb84585f2972656d6cf",
+                        "switch": "nop_158b6e51e4346c4898b0",
+                        "stub_bus": "sapn:cavan:bus:7eb84585f2972656d6cf~nop~158b6e51e4346c4898b0",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:688de457df89447e2603": {
+                        "length_m": 16.02968440827765,
+                        "end_bus": "sapn:cavan:bus:445e533308c61edf1a49",
+                        "switch": "nop_688de457df89447e2603",
+                        "stub_bus": "sapn:cavan:bus:445e533308c61edf1a49~nop~688de457df89447e2603",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:63d6b0b584899087cdd7": {
+                        "length_m": 1.2113550453692399,
+                        "end_bus": "sapn:cavan:bus:9e27f54b2de28c385001",
+                        "switch": "nop_63d6b0b584899087cdd7",
+                        "stub_bus": "sapn:cavan:bus:9e27f54b2de28c385001~nop~63d6b0b584899087cdd7",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:5ab9915a752910729d09": {
+                        "length_m": 51.91826187401854,
+                        "end_bus": "sapn:cavan:bus:0a676068f96b8c3b14da",
+                        "switch": "nop_5ab9915a752910729d09",
+                        "stub_bus": "sapn:cavan:bus:0a676068f96b8c3b14da~nop~5ab9915a752910729d09",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:9b40ced2e5458d5036bd": {
+                        "length_m": 17.08815970175389,
+                        "end_bus": "sapn:cavan:bus:331e65e3d54acebd75e8",
+                        "switch": "nop_9b40ced2e5458d5036bd",
+                        "stub_bus": "sapn:cavan:bus:331e65e3d54acebd75e8~nop~9b40ced2e5458d5036bd",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:b0284a1dbd92bb420e22": {
+                        "length_m": 30.6193554837258,
+                        "end_bus": "sapn:cavan:bus:08180e0381bbbeb1b231",
+                        "switch": "nop_b0284a1dbd92bb420e22",
+                        "stub_bus": "sapn:cavan:bus:08180e0381bbbeb1b231~nop~b0284a1dbd92bb420e22",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:2a93a40265af8ed0ec85": {
+                        "length_m": 17.102652534764268,
+                        "end_bus": "sapn:cavan:bus:7defc03bbb125f9c71c8",
+                        "switch": "nop_2a93a40265af8ed0ec85",
+                        "stub_bus": "sapn:cavan:bus:7defc03bbb125f9c71c8~nop~2a93a40265af8ed0ec85",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:1f1c6e3b97e873dcf701": {
+                        "length_m": 44.7962252056754,
+                        "end_bus": "sapn:cavan:bus:623d050c8ab7214b7926",
+                        "switch": "nop_1f1c6e3b97e873dcf701",
+                        "stub_bus": "sapn:cavan:bus:623d050c8ab7214b7926~nop~1f1c6e3b97e873dcf701",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:530d15cba21bf6785847__men_2": {
+                        "length_m": 39.18129126466718,
+                        "end_bus": "men_route_3e17d934affb24e9e239",
+                        "switch": "nop_530d15cba21bf6785847__men_2",
+                        "stub_bus": "men_route_3e17d934affb24e9e239~nop~530d15cba21bf6785847__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:1030570fc4448a6ffa0a": {
+                        "length_m": 34.368098105777435,
+                        "end_bus": "sapn:cavan:bus:d0f10e05e2dc84fb5110",
+                        "switch": "nop_1030570fc4448a6ffa0a",
+                        "stub_bus": "sapn:cavan:bus:d0f10e05e2dc84fb5110~nop~1030570fc4448a6ffa0a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:871defefd565750f2a2b": {
+                        "length_m": 26.10486374816511,
+                        "end_bus": "sapn:cavan:bus:a7a4a4803cd4e8c1d64c",
+                        "switch": "nop_871defefd565750f2a2b",
+                        "stub_bus": "sapn:cavan:bus:a7a4a4803cd4e8c1d64c~nop~871defefd565750f2a2b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:hv-line:fabd74cc19d6e902a2b5": {
+                        "length_m": 322.3234132210955,
+                        "end_bus": "sapn:cavan:bus:f88b5ebad386a2c129b5",
+                        "switch": "nop_fabd74cc19d6e902a2b5",
+                        "stub_bus": "sapn:cavan:bus:f88b5ebad386a2c129b5~nop~fabd74cc19d6e902a2b5",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:hv-line:93cfad3b653f6c5473b8": {
+                        "length_m": 4.53792517679008,
+                        "end_bus": "sapn:cavan:bus:e17a591c11a3e4e8f232",
+                        "switch": "nop_93cfad3b653f6c5473b8",
+                        "stub_bus": "sapn:cavan:bus:e17a591c11a3e4e8f232~nop~93cfad3b653f6c5473b8",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:lv-line:1fd5f8ceefa646e2db35": {
+                        "length_m": 0.7894436367523809,
+                        "end_bus": "sapn:cavan:bus:32a322c3977aa0ef09de",
+                        "switch": "nop_1fd5f8ceefa646e2db35",
+                        "stub_bus": "sapn:cavan:bus:32a322c3977aa0ef09de~nop~1fd5f8ceefa646e2db35",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:159b5b1562d55ebd5d8b": {
+                        "length_m": 202.76823121911414,
+                        "end_bus": "sapn:cavan:bus:ed770f262bb80f7a430d",
+                        "switch": "nop_159b5b1562d55ebd5d8b",
+                        "stub_bus": "sapn:cavan:bus:ed770f262bb80f7a430d~nop~159b5b1562d55ebd5d8b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:0b21e5927fa0fcf76066": {
+                        "length_m": 23.435334607804357,
+                        "end_bus": "sapn:cavan:bus:d31a921ada8209cfed2d",
+                        "switch": "nop_0b21e5927fa0fcf76066",
+                        "stub_bus": "sapn:cavan:bus:d31a921ada8209cfed2d~nop~0b21e5927fa0fcf76066",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:a334e69212f1e6448a47": {
+                        "length_m": 0.9902085716580822,
+                        "end_bus": "sapn:cavan:bus:2fe0f536dbadda5999d1",
+                        "switch": "nop_a334e69212f1e6448a47",
+                        "stub_bus": "sapn:cavan:bus:2fe0f536dbadda5999d1~nop~a334e69212f1e6448a47",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:c65024d7d1167b940e7d__men_2": {
+                        "length_m": 124.89002516021185,
+                        "end_bus": "men_route_78cc2decf873169c176b",
+                        "switch": "nop_c65024d7d1167b940e7d__men_2",
+                        "stub_bus": "men_route_78cc2decf873169c176b~nop~c65024d7d1167b940e7d__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cavan:lv-line:a75d8b2bdf6dcee7603b": {
+                        "length_m": 35.70825044088566,
+                        "end_bus": "sapn:cavan:bus:77263ffd86b490768de3",
+                        "switch": "nop_a75d8b2bdf6dcee7603b",
+                        "stub_bus": "sapn:cavan:bus:77263ffd86b490768de3~nop~a75d8b2bdf6dcee7603b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    }
+                }
+            },
+            "inferred_links": {
+                "max_m": 25,
+                "recoded": 58,
+                "to": {
+                    "sapn:cavan:inferred-transformer-primary-lead:d7ca348d1f077e7b8950": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:04c474056d4d32d2aa51": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:96f07f54d0f647804c08": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:dbf05c884ad1acd8d5ac": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:726d768781a67bcc0090": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:ef07c6d163524c2bd63f": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:555b4e501302fd99ee27": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:431be26341a58ae63a90": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:becea8b1ea83e19cb9ab": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:5b85f8153043e323f3e0": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:b7a6c977852c62dbc8c4": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:83c8ab3edd252c1d7b51": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:d9968d9496e94006d842": "MV_UG_123",
+                    "sapn:cavan:inferred-hv-link:f5d24348013a97adb39b": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:f96738350beef9126003": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:244dba0f4f5cb99f6ec2": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:bb0afbcdc85de12474f9": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:1080caff25c268ac2628": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:02db8890b31aede75079": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:37cc52ab31ad7a1f7ee2": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:4820b14cdf4f31884e9c": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:414c5b49fda2b04d0dd7": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:119e2560fec2a854ce64": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:130022276e49a660beac": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7f46c7cb1082fabf2862": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:cbf9114bd10a2b4f3eb4": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:567c142e6e65abae1960": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:ff8bff0443821765b4a8": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:6713cc9d29c1c10583c5": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:05fc1fb178398c62c3e9": "MV_UG_123",
+                    "sapn:cavan:inferred-hv-link:3362602b5c57de541ec0": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:051b0126cb8ad2bef8cd": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:718e52a5b53d709fd287": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7a03e019e6c12cfbc66f": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:8eeda2646ff8eb6fa5fd": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:31fb3c8cf5d5dec68818": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:cc0c33200d76f17c00ff": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:5e14fb1a983f6ed4f2af": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:cc769d637ba515368336": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:1650b05e288dfbbaa079": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7a9d0389b79bcf2b61fa": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:fd45a0b3c96507667733": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7a3b47f567a13cb237de": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:ba221695f8f968225c39": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:162f63a97f8edeb6bd40": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7588548212fece88c013": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:b26d1e59f13911fde7f1": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:8476156aeb8aa60e8e8a": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:ad8a17ec6e7fe88de621": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7a43d6c191fc657a4576": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:c979536e6d10daf977ea": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:568434364aab0a83784a": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:4640a4cbbec8f0ef48c7": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:dc52b62e79356b0d6dcf": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:65452031462282b69f8f": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:bb22d3242dbb164d5230": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:e9186b1a09d7977999c9": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:68ffedad164a37670a3b": "MV_UG_123"
+                },
+                "rule": "INFERRED_HV_LINK longer than max_m -> MV_UG_123 if a non-inferred MV line at either end is UG, else MV_OH_123",
+                "no_mv_neighbour": 0
+            }
+        },
+        "load_factor": {
+            "range": [
+                0.2,
+                0.45
+            ],
+            "total_p_w": 6.903937334011806e6
+        },
+        "loads_in": 312,
+        "customers": {
+            "lv_zones": 312,
+            "total_rating_va": 98065000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 108,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 2.4329047893192805e7,
+            "customers_per_zone": {
+                "median": 6,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 6260,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 4.0144976946614534e6,
+                "total_p_w": 1.876027907041497e7,
+                "per_transformer": {
+                    "sapn:cavan:inferred-transformer:57bf9a803215a9ebed35": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:051b0126cb8ad2bef8cd": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ef07c6d163524c2bd63f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:34be8b39573eec0fceea": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:eb89a94af0a4460ea94c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:3b769f88d4b590701918": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:efd8879e330c086d248f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b460d8cb0cd2e7f14867": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:4af2d77c7855a3a15faa": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5b40b48f8fcc1fe33f1b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5c6a6a02f55a93c61acb": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d38f76ff5d75f714cba7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c40d1d65fb54fd72706f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9567e49a965164d35c09": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:305f4e54c885ae65a411": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d393a87fc6f835d90fb9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8c3c3c812effe8e3ac8f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7588548212fece88c013": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:dd4d6e1884fd9038b7e2": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:4820b14cdf4f31884e9c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5f739007d184927f2344": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:6d78e68e8b242c163684": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:276730902f3885b9826a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:51c8b5a2d952c59992c8": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:90bf49a97e40c625108f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:80b584d0f89b0273a258": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:55d29d77de07144b1787": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d5ae6713eaffd7a1b31b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:43cb3ca89a3b440df934": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5e14fb1a983f6ed4f2af": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:82bdd118f030ec725b54": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:1c76b87bcd5ee06ca5fe": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:1080caff25c268ac2628": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5f5e6ca4ffec94314e33": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a6db3b7be5410ddf976e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:162f63a97f8edeb6bd40": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c4d6748656e3cb6a1fb5": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:106ead503020fbb6279c": {
+                        "p_w": 60129.09958462814,
+                        "q_var": 12866.979790605166
+                    },
+                    "sapn:cavan:inferred-transformer:377dd4c1ba013c177fed": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ef66e09e31dc7600ddae": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:62bef2f8c76528041774": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f05b074ea488caf40f34": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:4640a4cbbec8f0ef48c7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:3e1041bcf500ad13db1d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:130022276e49a660beac": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9ec94d4aecec8b4417e3": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:2fb411f9724bc32a3c1f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9218dcdca0286f213352": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9c69ace9f8ec1f18d405": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7539f885636740555049": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8ccfe5c2d0325ba8d718": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:fcf36a39dede10c431a7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:07a60fc8b85c6db12d33": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:15b8f0bca845ac597e01": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:e9bfda22d44d9c72320c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f93454d3fc7f75f1af70": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:becea8b1ea83e19cb9ab": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d88317f7b1b65c34ba34": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:dadfcee8ec5897595e74": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a9c33359197c501d4b30": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:96f07f54d0f647804c08": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:60d01dfc8360b9571006": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:210a8520ac1a51020d5a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:619d31530d74960a693b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a4eaf897b4c9e4425c2a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:09ca00702c0e81591904": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:db60b11b387244beb515": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:02db8890b31aede75079": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9a244c0def04f95703bf": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ff8bff0443821765b4a8": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a2964c7ab977db407492": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:aca2550a97708cb17074": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:777202237eb8878cd51d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:30ed357a00cd9942c0ed": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:253428ecc4919a51e4f7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:dd1c8774f9b34ffa5220": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7f46c7cb1082fabf2862": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:73c0576bf99a42800cf0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d83c4f93ef5ea6450fbc": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:dbf05c884ad1acd8d5ac": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c87cc011904bc3b1e2ee": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:cc769d637ba515368336": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a685b60a74af0fd98f89": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b44147ca100a2bcd5fc5": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:33fe68f2f4f4dcfd3ffe": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:74395c08fd538736c201": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f3359a581bdfdccd82d0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:21844d5ed89612612fa9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:965c003f5b2a565a8c24": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:2190f3f6ec6dc18875eb": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:78dab7e8ef50577fa7eb": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:563eec2f8b6b899051eb": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7c0bafa846a38b760ea1": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d75962ca09e3193149b4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:3734f0a80d2fc45d1506": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8fdba4231a1b1b66f534": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:e45b75402765839698c0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:fb4239c0d16609a1a3da": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:35d39d9f293f7e8d8d1c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:3b869c5519cbd374ab5a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f700f4902803843c0912": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b6bed3fa4d0bdaa43f3d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:17645bb055a798f3bea1": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5fcf0074f48c0c3ace58": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:314af2083e55f9be7193": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f2d1202cb58d3bba5cfc": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ba221695f8f968225c39": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5e1fe10b30739a6146a8": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f9f8ffd8b914ddfb20ff": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c5bd77f536e407143c32": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:718e52a5b53d709fd287": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7a3b47f567a13cb237de": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b45424041af4fcac957f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5b85f8153043e323f3e0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:244dba0f4f5cb99f6ec2": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:cc0c33200d76f17c00ff": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:414c5b49fda2b04d0dd7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:31fb3c8cf5d5dec68818": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:04c474056d4d32d2aa51": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:6713cc9d29c1c10583c5": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:17b862329a7478e03955": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9fed03107f2baf40bb5e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:bf0eff89b9191a3ed83f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d5bf6b96ba538d98b72b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:af71e7167a2d7c3934ab": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:dc52b62e79356b0d6dcf": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9bfee9684b4896326e18": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f11a3652d7fd99c307ae": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:84d0124b6339d6d0b5ba": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:1320c0fee4225ca78e95": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ce513047a60f44459c43": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f96738350beef9126003": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:609263076377cd2393d5": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:82b1bd24a78d31d2180b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:657c9814540377285bf0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:90cb38406c8b5f823ae5": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7291754c5b0269400304": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:178804bb2be780be91a2": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:69dcb1910e1b3a659223": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:80d6d667967ec43f335a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c4c7ba1f94111e8c8280": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:cd12d7088e6abfe8a917": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d9968d9496e94006d842": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ed404200c9fe8a95c348": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:4a9f20fd7742db2e5bc4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:832b2277207f48e0a703": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:72c30ab9004650b4e5ca": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:04e4de8e208df7c5e0a4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9a81c0415152ba6383a4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c8bb6232e006f36d95dd": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:09ec6698df2dd61a49ce": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:59e018d3bf38bbbed907": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9c83a130fdced4b2aed9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b72b116078f291672a20": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:568434364aab0a83784a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:080997bb153f24be3699": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:602ab86ead9fd91c8879": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:0fcc34fbf9b5a528f19b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8eeda2646ff8eb6fa5fd": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9ebed71feaf11775b458": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ac4689a5f517b2c1313d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b7a6c977852c62dbc8c4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ce97b5ff6babec707393": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:086e8d9463e288a2e0d7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:44620a74f9932278400a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:4d1a7f3f0feb18d8a0c7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:0fa436e891977baf736c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8476156aeb8aa60e8e8a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:033f3997743ddfffa4a4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:37cc52ab31ad7a1f7ee2": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:17fcf8159245db1a9507": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7a43d6c191fc657a4576": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:80a08b9273f8eb18e5a8": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:726d768781a67bcc0090": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8cc6ac4746830282340e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ceea07d19e2dd3979fc1": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:6472e404067d2e644ea2": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:73c9c5ccb6b9ebbb854f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9d9869282a06e7836ee8": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f0815f5bc2b78ddafa96": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:291d5f1578646f2fb03c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9614fbd90ed4654d527e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:da0a63042114c7cea07d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8a07480016983318dcab": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8ed4615e1fda5171e28d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9020fe330be3f64a8db4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:3daf143a6b5b98675af0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:65452031462282b69f8f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:1c2f17c4313bcbcb9ace": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:431be26341a58ae63a90": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8a9a501d1ed08ce97990": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:03079780c549ded7792c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:433b82f5fde701f660ce": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:78839ded8809b226af69": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9ae95a8e5195c47f66f7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:29a3a772039b4ee6237d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ac2784cbdb2aa4a027a0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:bb22d3242dbb164d5230": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d4f9948ea148cf1ed586": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7865dde2cb7c4f89f73f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c2bcc4d6076bec63bd64": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9b02cc8ec0c02753f8e1": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:2a3fa117700b42615e7c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f71f0a437bbd8443037b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:211a0b52af9749f5f980": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7f396e3699719e728055": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b12fa2c185375f001761": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c5e3bb200f5573f9780c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:566522d5dd4591149b21": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b5bc205bb4afce5e0ce1": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5926193ba2af7df01d0c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ba2250743287d8c98cb1": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ebb4b3f69c4a7b477baa": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:01d9e4d8bb38eeb8c00e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:10fe85d6e6fc1e82100e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ed99d724fde9ce021783": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b26d1e59f13911fde7f1": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:48b3fafd4553fcb99798": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:0d5df6a8f51c241b426f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:6bdac7cf205e45ab9c77": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7a9d0389b79bcf2b61fa": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a5fc8e2ccddf6d70ad87": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:bfc14b120a8608682188": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:555b4e501302fd99ee27": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7a03e019e6c12cfbc66f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:93b27cd194b93069db3f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d3a0a0d47228fd71e950": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8e3f0b77e3276802a1b7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c979536e6d10daf977ea": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9601644a09d8caa7be9c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:88e819626728926c2ead": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:7fce45ee9b0f4af061d6": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:2f6d1d19e10b1544af34": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c42837fab353c46973ce": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:4ff95957ba1fb1b9d76a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:bb0afbcdc85de12474f9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:e67cb4e12de77b78a01e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:3430acdc01998d4bc203": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:661ff1889ea5ca03f5d9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:6d94060687fa1a189cd9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a434101c1508a134ab85": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ad6affe4e3e6958713ce": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f11ce37e180fe57428bd": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:1650b05e288dfbbaa079": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:e0e479e06a68511bb989": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:05fc1fb178398c62c3e9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:647db0c37bdd19d0adfc": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:78458d9ad2c5083e4ebc": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c0dbf0f8bbaba6de5044": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:86362cb2f8d2d62df051": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:4275b2e84eefcf62ae92": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:96b32b2668f19e44aed6": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5796eb3e9db6151244f5": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:0f89b8d1c77beb06fb0f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:69549bd2494797583702": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:83c8ab3edd252c1d7b51": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f981d6b0ff34fb31f5d7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:1bf6eb718a1f2c612315": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9a6c402a9305b5267228": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:0d5b0541adb3710eff9f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:276a510747204ebab5bd": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:88ac067f214ca6c9def2": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:646abe59cb8ff6af579b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:5a55a6c5f3b2ee9eb566": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a5a971e05acbe25cfc22": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:b3c7b492b82c60f229b5": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:6310bf859b1b5193310d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c748e945288ee82b173f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f826944631105476dbc8": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:fbde8579f16f520375d7": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ffee44a91d9fb1c5e967": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9fa2bfbf0865f17de46e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:119e2560fec2a854ce64": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:31c5a6711d138fdb8172": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d36c66e9a9530bc16558": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:a8ceea6b5e6c384a3a41": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:bd455b767be62ace9352": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:cb5875dd5cb9c836cf1c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:fd45a0b3c96507667733": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c06ff30f8b562940c68f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:1dc48f3ffccc13a9e87c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:68ffedad164a37670a3b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:57162b5217653ae7e59c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:86e141df443d5a11c0c3": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9a558ddf44fc10743cb8": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:cbf9114bd10a2b4f3eb4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:22d04e032bf0e5e4bb1c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:e185e5fa0688597c8e9e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:3863d04d5b07d1c22fe0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c64301d33fbf14435d2d": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:560f1cb22e73bd6ca49b": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:567c142e6e65abae1960": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:6a2eddea525a7e188689": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:e9186b1a09d7977999c9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:114a273aa9e9c558485e": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:9f59d94f0fdb4660b5b8": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:e8ff82c07d20fbb542c9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:e4ba1a5e850387079230": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f0914a5af1b29f6cc471": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d0170ae0639a7c5306d9": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:d7ca348d1f077e7b8950": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c9c5b3d4a2917396f4d6": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:207023deafb7200dc190": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c91a49e7969b35533798": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:f53da9bb97085551216c": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:084a7ee52ca6eaa8e20f": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:62c20f5ad63d80773add": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:c2c7d7f2276b5480eb95": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:ad8a17ec6e7fe88de621": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:79888cdf712acac7534a": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:8d7c58447231e795c1d0": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
+                    "sapn:cavan:inferred-transformer:3f16e73a017dc3b25770": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 0.484,
+            "x_r": 8,
+            "lead_line": "source_thevenin",
+            "vm_pu": 1,
+            "busbar": "sapn:cavan:bus:477a31d426a515dad1e1",
+            "fault_mva": 250,
+            "lead_length_m": 1,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 0.48026249232941515,
+            "r_ohm": 0.06003281154117689
+        },
+        "boundary_final": {
+            "source_p_w": 2.2582800282361314e7,
+            "source_q_var": 4.379248233216195e6,
+            "q_error_var": 49248.23321619537,
+            "frozen_loads": 1186,
+            "p_error": 0.0009006139067674156
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T10:12:14.276",
+            "entries_by_rule": {
+                "control_profile.volt_var.q_unit [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "ibr.p_max [ibr_p_bound, standard]": 6260,
+                "control_profile.volt_watt.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 6260,
+                "control_profile.volt_watt.p_ref [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.v_min [solver_regularisation, heuristic]": 7390,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 5793,
+                "control_profile.volt_var.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 6260,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 6260,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 5793,
+                "control_profile.volt_var.q_limits [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_var.q_ref [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 7389,
+                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 7389,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.v_max [solver_regularisation, heuristic]": 7390
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        }
+    }
+}

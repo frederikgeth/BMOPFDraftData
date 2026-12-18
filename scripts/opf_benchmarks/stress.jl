@@ -20,8 +20,9 @@ the bisection trace and the parent.
 include(joinpath(@__DIR__, "build.jl"))
 
 const LEVELS = [0.5, 0.8, 0.95, 0.99, 1.05]
-const PROBE_ITER = 500     # a probe that does not solve within these caps counts as infeasible,
-const PROBE_WALL = 120.0   # so λ* is conservative (a lower estimate of the feasibility boundary)
+const PROBE_ITER = parse(Int, get(ENV, "STRESS_PROBE_ITER", "500"))       # a probe that does not solve within these caps counts as infeasible,
+const PROBE_WALL = parse(Float64, get(ENV, "STRESS_PROBE_WALL", "120.0"))  # so λ* is conservative (a lower estimate of the feasibility boundary);
+                                                                           # the zones (3-10k buses) use larger caps through these variables
 const SOLVED = ("LOCALLY_SOLVED", "OPTIMAL", "ALMOST_LOCALLY_SOLVED")
 
 function apply_lambda!(net, ladder, λ)

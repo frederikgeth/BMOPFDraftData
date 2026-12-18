@@ -1,0 +1,1951 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "legacy_pv": true,
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.15,
+            0.1
+        ],
+        "networks": [
+            "sapn_nangwarry",
+            "sapn_morgan",
+            "sapn_eudunda",
+            "sapn_cadell",
+            "sapn_edithburgh",
+            "sapn_williamstown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
+        ],
+        "irradiance": 0.85,
+        "id": "min_demand",
+        "load_factor": [
+            0.1,
+            0.25
+        ],
+        "pv_share": 1,
+        "pv_sizes_va": [
+            6600,
+            8000,
+            10000,
+            13000,
+            15000
+        ]
+    },
+    "generated_at": "2026-12-18T10:05:41.669",
+    "counts": {
+        "line": 6086,
+        "ibr": 4732,
+        "load": 4775,
+        "generator": 0,
+        "bus": 6226
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_cheltenham_11kv__min_demand",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_cheltenham_11kv",
+    "log": {
+        "feeder_heads": {
+            "lines": 3,
+            "rule": "every feeder-head lead rated at a typical 11 kV feeder CB setting (heuristic)",
+            "linecode": "SOURCE_LEAD_123",
+            "i_max_A": 400
+        },
+        "lines": 6106,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 963789.9941906226,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 139,
+            "worst": [
+            ],
+            "total_p_w": 963789.9941906226,
+            "cap": 0.9
+        },
+        "boundary_rounds": 1,
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 27298200,
+            "count": 2833,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "cable_capacitance": {
+            "uf_per_km": 0.3,
+            "rule": "per-phase shunt capacitance of typical 11 kV XLPE cable, half at each end (heuristic)",
+            "linecode": "MV_UG_123",
+            "charging_var_at_11kV": 191504.70868516684,
+            "mv_ug_km": 16.792793946345853
+        },
+        "buses": 6107,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.21159751329607832,
+            "vpn_max_V": 251.4764129908734,
+            "n_customer_phases": 4861,
+            "vpp_mv_min_pu": 1.008770360152214,
+            "max_line_loading": 0.3110713291936727,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 244.9439635501459,
+            "violation": null,
+            "vpp_mv_max_pu": 1.0103062434527044,
+            "wall_s": 13.42285825
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "boundary_calibration": {
+            "power_flows": 3,
+            "observation": {
+                "p_w": 5470000,
+                "interval": "12/06/2025 18:00",
+                "q_var": -510000,
+                "direction": "import"
+            },
+            "legacy_pv_expected_w": 0,
+            "target_q_var": -510000,
+            "source_q_var": -463221.2784670531,
+            "target_p_w": 5470000,
+            "customer_p_w": 5.418540257580559e6,
+            "p_error": 0.002502041512279443,
+            "clear_sky_factor": 0,
+            "trace": [
+                {
+                    "source_p_w": 1.528063931458845e7,
+                    "source_q_var": 4.834404075011987e6,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 4.993598204235993e6,
+                    "source_q_var": -1.7834792087595384e6,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 5.483686167072169e6,
+                    "source_q_var": -463221.2784670531,
+                    "status": "LOCALLY_SOLVED"
+                }
+            ],
+            "zone_capacitor_bus": "sapn:cheltenham-11kv:bus:c943d479b8f7c31b4317",
+            "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
+            "source_p_w": 5.483686167072169e6,
+            "q_error_var": 46778.72153294692,
+            "frozen_loads": 0,
+            "zone_capacitor_var": 2.2118311291954825e6
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "factor_min": 1,
+            "still_violating": 0,
+            "factor_median_of_cut": 1,
+            "total_p_w": 5.418540257580559e6,
+            "power_flows": 2,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -1.0007079303571547e6,
+            "count": 1899,
+            "zones_limited": 56,
+            "rounds": 25,
+            "midday_demand_w": 1.7610255837136817e6,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 2.7617335140708364e6,
+            "total_s_va": 3.249098251848043e6,
+            "share_of_customers": 0.40131022823330514,
+            "source_net_w": 5.449139290514887e6
+        },
+        "rating_allocation": {
+            "lv_zones": 139,
+            "zone_factor_max": 20.965791711144472,
+            "rule": "zone demand proportional to transformer rating (equal territory per kVA); customers keep their relative demand within the zone",
+            "zone_factor_min": 0.3274432142654337,
+            "zone_factor_median": 1.1231226657839424
+        },
+        "topology": {
+            "options": {
+                "dedup": true,
+                "inferred_link_max_m": 25,
+                "dup_len_ratio": 1.15,
+                "radialise": true,
+                "recode_inferred": true
+            },
+            "dedup": {
+                "dropped": 21,
+                "groups_by_reason": {
+                    "lengths differ": 8,
+                    "OH + UG, UG kept": 2,
+                    "same linecode": 19
+                },
+                "dropped_to_kept": {
+                    "sapn:cheltenham-11kv:hv-line:d3ba4afba0c432ec3a68": "sapn:cheltenham-11kv:hv-line:84946875a053086dcdd4",
+                    "sapn:cheltenham-11kv:lv-line:7eed8687de25ce6e0776": "sapn:cheltenham-11kv:lv-line:1cb276d486b05aae84cb",
+                    "sapn:cheltenham-11kv:lv-line:b46bea3cd72f84090f11": "sapn:cheltenham-11kv:lv-line:1101594bb52ab4a1f60e",
+                    "sapn:cheltenham-11kv:lv-line:9db05033ae1f539c1801": "sapn:cheltenham-11kv:lv-line:19a8ceaaed8bdd0d3993",
+                    "sapn:cheltenham-11kv:lv-line:d9ca98bb32345ae9be18": "sapn:cheltenham-11kv:lv-line:7bf7290dedc86e843a1f",
+                    "sapn:cheltenham-11kv:lv-line:74dac6830f5e63966f2b": "sapn:cheltenham-11kv:lv-line:5f4a4cded932a91e5828",
+                    "sapn:cheltenham-11kv:lv-line:e9d294ed0f053b730a54": "sapn:cheltenham-11kv:lv-line:e72ea275b8645c228b03",
+                    "sapn:cheltenham-11kv:lv-line:2ad3fcb028137d42ae81": "sapn:cheltenham-11kv:lv-line:06c01e3cf5f9898e5be5",
+                    "sapn:cheltenham-11kv:lv-line:d86eafe01775a56c30e4": "sapn:cheltenham-11kv:lv-line:8e2b11ff20751f64c38e",
+                    "sapn:cheltenham-11kv:lv-line:e97af95aee3c976e629c": "sapn:cheltenham-11kv:lv-line:591b20951f33e015c42d",
+                    "sapn:cheltenham-11kv:lv-line:d73a7cddc111820acdb2": "sapn:cheltenham-11kv:lv-line:21e7263a8932d34cf79e",
+                    "sapn:cheltenham-11kv:lv-line:76ee7c2f2631ef250fe8": "sapn:cheltenham-11kv:lv-line:12b54343557094c5fe11",
+                    "sapn:cheltenham-11kv:lv-line:eb090eef18f931518e3f": "sapn:cheltenham-11kv:lv-line:86e5a374241417b48f05",
+                    "sapn:cheltenham-11kv:lv-line:c6586be5f8f21d7a2f78": "sapn:cheltenham-11kv:lv-line:2daebc47267a94cd060e",
+                    "sapn:cheltenham-11kv:lv-line:bfda61543f380a4d662b": "sapn:cheltenham-11kv:lv-line:302bb1a60fe1c454ddb8",
+                    "sapn:cheltenham-11kv:lv-line:ec1987166b52755c6ec8": "sapn:cheltenham-11kv:lv-line:1b14b0c0766ab6cc5ca6",
+                    "sapn:cheltenham-11kv:lv-line:fcd3ad697ba851102e73": "sapn:cheltenham-11kv:lv-line:ede1d65c813fc52e9b9c",
+                    "sapn:cheltenham-11kv:lv-line:7821b4261e419803ba58": "sapn:cheltenham-11kv:lv-line:67409dd5c4240bb91ef4",
+                    "sapn:cheltenham-11kv:lv-line:b3094a205b7cb8fc4100": "sapn:cheltenham-11kv:lv-line:24283b6059586dc11e68",
+                    "sapn:cheltenham-11kv:lv-line:e3a52c48c2640d3ab218": "sapn:cheltenham-11kv:lv-line:86dd4f842cd9612a8857",
+                    "sapn:cheltenham-11kv:lv-line:fc7c6237b21a6d48ffaa": "sapn:cheltenham-11kv:lv-line:9a228b5162d166813b9f"
+                },
+                "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
+                "kept_parallel_groups": [
+                    [
+                        "sapn:cheltenham-11kv:lv-line:58719c75bce605f15af2",
+                        "sapn:cheltenham-11kv:lv-line:d0442819dffb8996632a"
+                    ],
+                    [
+                        "sapn:cheltenham-11kv:lv-line:21dc4e0a432219b2a40f",
+                        "sapn:cheltenham-11kv:lv-line:f03cd4488b6f1e06a210"
+                    ],
+                    [
+                        "sapn:cheltenham-11kv:lv-line:3893b6d553c79e94754a",
+                        "sapn:cheltenham-11kv:lv-line:56e8b8ea0a6353094b4b"
+                    ],
+                    [
+                        "sapn:cheltenham-11kv:lv-line:8de70aaf5ce6176fd7c2",
+                        "sapn:cheltenham-11kv:lv-line:b21181bd70e53abe24de"
+                    ],
+                    [
+                        "sapn:cheltenham-11kv:hv-line:2be95917267c544501be",
+                        "sapn:cheltenham-11kv:hv-line:b60d16ed8b2acfdacd9d"
+                    ],
+                    [
+                        "sapn:cheltenham-11kv:lv-line:5f038f7ee48aefddb379",
+                        "sapn:cheltenham-11kv:lv-line:c1a132ab8202079a373f"
+                    ],
+                    [
+                        "sapn:cheltenham-11kv:lv-line:49b6c4b9cab7532e9ed0",
+                        "sapn:cheltenham-11kv:lv-line:9483e549727662c903ef"
+                    ],
+                    [
+                        "sapn:cheltenham-11kv:lv-line:ab6aefdfb6ef9bd97a8d",
+                        "sapn:cheltenham-11kv:lv-line:dc8fd2dcb4445b6c60f3"
+                    ]
+                ]
+            },
+            "loops_after": {
+                "mv": 0,
+                "lv": 0
+            },
+            "radialise": {
+                "opened_mv": 10,
+                "opened_lv": 108,
+                "buses_unreached": 0,
+                "rule": "shortest-path tree by line length from the voltage sources (transformers and closed switches at 0 m); each line off the tree ends at a stub bus behind a new open switch, at its end farther from the source",
+                "opened": {
+                    "sapn:cheltenham-11kv:hv-line:f5a7656951c304813a34": {
+                        "length_m": 46.91632591908592,
+                        "end_bus": "sapn:cheltenham-11kv:bus:f1663acfd820a61deef4",
+                        "switch": "nop_f5a7656951c304813a34",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:f1663acfd820a61deef4~nop~f5a7656951c304813a34",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:544718ebb05de85c8166": {
+                        "length_m": 16.719360088897187,
+                        "end_bus": "sapn:cheltenham-11kv:bus:eb27011b9fd3849111d4",
+                        "switch": "nop_544718ebb05de85c8166",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:eb27011b9fd3849111d4~nop~544718ebb05de85c8166",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:0c3f17a3d60ff662f71c": {
+                        "length_m": 12.808209644175443,
+                        "end_bus": "sapn:cheltenham-11kv:bus:40d5319d2d21a0cde60b",
+                        "switch": "nop_0c3f17a3d60ff662f71c",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:40d5319d2d21a0cde60b~nop~0c3f17a3d60ff662f71c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:4ca211a289de28171ad0": {
+                        "length_m": 35.31812779513263,
+                        "end_bus": "sapn:cheltenham-11kv:bus:5ed865a612a33e60e2cf",
+                        "switch": "nop_4ca211a289de28171ad0",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:5ed865a612a33e60e2cf~nop~4ca211a289de28171ad0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:dc79be8c572ffe69ea3a": {
+                        "length_m": 27.70080803255151,
+                        "end_bus": "sapn:cheltenham-11kv:bus:1473b3eb5a288c763b4e",
+                        "switch": "nop_dc79be8c572ffe69ea3a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:1473b3eb5a288c763b4e~nop~dc79be8c572ffe69ea3a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:a145055af062ae19e716": {
+                        "length_m": 22.211429795544696,
+                        "end_bus": "sapn:cheltenham-11kv:bus:adb1afd434c5b61e7e1d",
+                        "switch": "nop_a145055af062ae19e716",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:adb1afd434c5b61e7e1d~nop~a145055af062ae19e716",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:9ed125f0deea4387845a": {
+                        "length_m": 44.88132444008388,
+                        "end_bus": "sapn:cheltenham-11kv:bus:a9d9d7c7df3e8160b8e6",
+                        "switch": "nop_9ed125f0deea4387845a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:a9d9d7c7df3e8160b8e6~nop~9ed125f0deea4387845a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:d69682b87b29f3fb963d": {
+                        "length_m": 44.36734246594811,
+                        "end_bus": "sapn:cheltenham-11kv:bus:b79ff2a02c353593386a",
+                        "switch": "nop_d69682b87b29f3fb963d",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:b79ff2a02c353593386a~nop~d69682b87b29f3fb963d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:2845869741df323cb6b0": {
+                        "length_m": 17.479671502051925,
+                        "end_bus": "sapn:cheltenham-11kv:bus:2bf5ee85f15aa07922df",
+                        "switch": "nop_2845869741df323cb6b0",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:2bf5ee85f15aa07922df~nop~2845869741df323cb6b0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:31d0bd9af1aefe01bc88": {
+                        "length_m": 23.020722774344044,
+                        "end_bus": "sapn:cheltenham-11kv:bus:b154bb282e9289d40367",
+                        "switch": "nop_31d0bd9af1aefe01bc88",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:b154bb282e9289d40367~nop~31d0bd9af1aefe01bc88",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:b0b8be4f02d2d124a21a": {
+                        "length_m": 31.25464146878214,
+                        "end_bus": "sapn:cheltenham-11kv:bus:ed0ef301dab6ffbb58a2",
+                        "switch": "nop_b0b8be4f02d2d124a21a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:ed0ef301dab6ffbb58a2~nop~b0b8be4f02d2d124a21a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:c6f5eee558270a78fa33": {
+                        "length_m": 18.054653775944953,
+                        "end_bus": "sapn:cheltenham-11kv:bus:61235d5638624e10015b",
+                        "switch": "nop_c6f5eee558270a78fa33",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:61235d5638624e10015b~nop~c6f5eee558270a78fa33",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:fa6d27dc51af762cce22": {
+                        "length_m": 28.373307982308553,
+                        "end_bus": "sapn:cheltenham-11kv:bus:98fa3bb5c5bafd60abe3",
+                        "switch": "nop_fa6d27dc51af762cce22",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:98fa3bb5c5bafd60abe3~nop~fa6d27dc51af762cce22",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:adee7e51048521c76823": {
+                        "length_m": 14.36859360218229,
+                        "end_bus": "sapn:cheltenham-11kv:bus:b964eb06b8d6aea265fb",
+                        "switch": "nop_adee7e51048521c76823",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:b964eb06b8d6aea265fb~nop~adee7e51048521c76823",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:59bc97611e4ace4d1dec": {
+                        "length_m": 8.019768317367191,
+                        "end_bus": "sapn:cheltenham-11kv:bus:4bbc161d3fb9733c23b6",
+                        "switch": "nop_59bc97611e4ace4d1dec",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:4bbc161d3fb9733c23b6~nop~59bc97611e4ace4d1dec",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:78525141816527c4c8ab": {
+                        "length_m": 16.420282214950937,
+                        "end_bus": "sapn:cheltenham-11kv:bus:8ce589df93175c0863f0",
+                        "switch": "nop_78525141816527c4c8ab",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:8ce589df93175c0863f0~nop~78525141816527c4c8ab",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:dbe0adbb81a267984d21": {
+                        "length_m": 19.845355854709755,
+                        "end_bus": "sapn:cheltenham-11kv:bus:2183eaa4f9267a98d8b5",
+                        "switch": "nop_dbe0adbb81a267984d21",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:2183eaa4f9267a98d8b5~nop~dbe0adbb81a267984d21",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:54761173e681b0850da5": {
+                        "length_m": 25.752418329180692,
+                        "end_bus": "sapn:cheltenham-11kv:bus:ffaa214cd5dd2bef6c2d",
+                        "switch": "nop_54761173e681b0850da5",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:ffaa214cd5dd2bef6c2d~nop~54761173e681b0850da5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:2f4b8db528634bed674a": {
+                        "length_m": 20.24019544937543,
+                        "end_bus": "sapn:cheltenham-11kv:bus:73ac9c378bb83c8393d4",
+                        "switch": "nop_2f4b8db528634bed674a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:73ac9c378bb83c8393d4~nop~2f4b8db528634bed674a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:bdc8b08812fef2ce7364": {
+                        "length_m": 9.04348732152967,
+                        "end_bus": "sapn:cheltenham-11kv:bus:17912a2dde3c41b13e1b",
+                        "switch": "nop_bdc8b08812fef2ce7364",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:17912a2dde3c41b13e1b~nop~bdc8b08812fef2ce7364",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:36ba9789a4b71a694f2e": {
+                        "length_m": 21.084782538799754,
+                        "end_bus": "sapn:cheltenham-11kv:bus:a1f00ec0dabb582b6029",
+                        "switch": "nop_36ba9789a4b71a694f2e",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:a1f00ec0dabb582b6029~nop~36ba9789a4b71a694f2e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:21dc4e0a432219b2a40f": {
+                        "length_m": 0.7716981982699016,
+                        "end_bus": "sapn:cheltenham-11kv:bus:1348c77989f3e0f16092",
+                        "switch": "nop_21dc4e0a432219b2a40f",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:1348c77989f3e0f16092~nop~21dc4e0a432219b2a40f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:0e4ab88f9a7555c4aa03": {
+                        "length_m": 31.363756678365608,
+                        "end_bus": "sapn:cheltenham-11kv:bus:8c2553319b0209d952bb",
+                        "switch": "nop_0e4ab88f9a7555c4aa03",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:8c2553319b0209d952bb~nop~0e4ab88f9a7555c4aa03",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:d141cd15e797267840a5": {
+                        "length_m": 13.206637666764776,
+                        "end_bus": "sapn:cheltenham-11kv:bus:c31f7a906589682be5d1",
+                        "switch": "nop_d141cd15e797267840a5",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:c31f7a906589682be5d1~nop~d141cd15e797267840a5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:f2606ab9d2c69c1c01af": {
+                        "length_m": 30.41566924300048,
+                        "end_bus": "sapn:cheltenham-11kv:bus:1e3e77ef0240bec594cd",
+                        "switch": "nop_f2606ab9d2c69c1c01af",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:1e3e77ef0240bec594cd~nop~f2606ab9d2c69c1c01af",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:3f2940852869e86d3b77": {
+                        "length_m": 5.2274520524653845,
+                        "end_bus": "sapn:cheltenham-11kv:bus:135214a1967e3b241765",
+                        "switch": "nop_3f2940852869e86d3b77",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:135214a1967e3b241765~nop~3f2940852869e86d3b77",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:302617baabb47556d368": {
+                        "length_m": 20.940360012830304,
+                        "end_bus": "sapn:cheltenham-11kv:bus:59093a999093d6eac855",
+                        "switch": "nop_302617baabb47556d368",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:59093a999093d6eac855~nop~302617baabb47556d368",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:52040b48c05e5bd18a80": {
+                        "length_m": 17.442629816978382,
+                        "end_bus": "sapn:cheltenham-11kv:bus:965db5dbebbaa365a14b",
+                        "switch": "nop_52040b48c05e5bd18a80",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:965db5dbebbaa365a14b~nop~52040b48c05e5bd18a80",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:440b9749ab242da77d7a": {
+                        "length_m": 32.79782117888487,
+                        "end_bus": "sapn:cheltenham-11kv:bus:6aa14f7a7f6eee5a429c",
+                        "switch": "nop_440b9749ab242da77d7a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:6aa14f7a7f6eee5a429c~nop~440b9749ab242da77d7a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:4ac592074873eed1d089": {
+                        "length_m": 1.9065353386744968,
+                        "end_bus": "sapn:cheltenham-11kv:bus:606ad9a1152d0e8ef432",
+                        "switch": "nop_4ac592074873eed1d089",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:606ad9a1152d0e8ef432~nop~4ac592074873eed1d089",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:ea10b9a4e5fbf23f8713": {
+                        "length_m": 2.1295987052357637,
+                        "end_bus": "sapn:cheltenham-11kv:bus:6e1c5f1e80c8f24c40fc",
+                        "switch": "nop_ea10b9a4e5fbf23f8713",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:6e1c5f1e80c8f24c40fc~nop~ea10b9a4e5fbf23f8713",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:6f336ea5d898f3cf1bdf": {
+                        "length_m": 15.420702398345604,
+                        "end_bus": "sapn:cheltenham-11kv:bus:785f498cec962b7862fe",
+                        "switch": "nop_6f336ea5d898f3cf1bdf",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:785f498cec962b7862fe~nop~6f336ea5d898f3cf1bdf",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:04bbe17e97d9fbd09a32": {
+                        "length_m": 31.325175521515128,
+                        "end_bus": "sapn:cheltenham-11kv:bus:d28f963b4f304a75fed9",
+                        "switch": "nop_04bbe17e97d9fbd09a32",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:d28f963b4f304a75fed9~nop~04bbe17e97d9fbd09a32",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:662f5ece8af7e82a0fc0": {
+                        "length_m": 11.937047842533625,
+                        "end_bus": "sapn:cheltenham-11kv:bus:bb67c92122ec99e4f33c",
+                        "switch": "nop_662f5ece8af7e82a0fc0",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:bb67c92122ec99e4f33c~nop~662f5ece8af7e82a0fc0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:d3cb15b918939f095f7c": {
+                        "length_m": 2.265925015572347,
+                        "end_bus": "sapn:cheltenham-11kv:bus:7421c10a621fde1bf6e0",
+                        "switch": "nop_d3cb15b918939f095f7c",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:7421c10a621fde1bf6e0~nop~d3cb15b918939f095f7c",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:4c447c224b721ccdd1ea": {
+                        "length_m": 16.72740543961654,
+                        "end_bus": "sapn:cheltenham-11kv:bus:1b34f8d9d803323082c2",
+                        "switch": "nop_4c447c224b721ccdd1ea",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:1b34f8d9d803323082c2~nop~4c447c224b721ccdd1ea",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:3a2f1023f60a22f3ebd4": {
+                        "length_m": 1.281362382282424,
+                        "end_bus": "sapn:cheltenham-11kv:bus:3d2c95df51e55eeb294b",
+                        "switch": "nop_3a2f1023f60a22f3ebd4",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:3d2c95df51e55eeb294b~nop~3a2f1023f60a22f3ebd4",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:2316d8f41ac51f244ef9": {
+                        "length_m": 20.021322452511026,
+                        "end_bus": "sapn:cheltenham-11kv:bus:32e086f2fee30abc3b6b",
+                        "switch": "nop_2316d8f41ac51f244ef9",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:32e086f2fee30abc3b6b~nop~2316d8f41ac51f244ef9",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:767f4ff415e3d1fe3252": {
+                        "length_m": 25.90754912984445,
+                        "end_bus": "sapn:cheltenham-11kv:bus:435e25c71c20ac37a64a",
+                        "switch": "nop_767f4ff415e3d1fe3252",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:435e25c71c20ac37a64a~nop~767f4ff415e3d1fe3252",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:56c4250cae9e9017d733": {
+                        "length_m": 29.22387097202226,
+                        "end_bus": "sapn:cheltenham-11kv:bus:fa5e52ad220aca24eefd",
+                        "switch": "nop_56c4250cae9e9017d733",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:fa5e52ad220aca24eefd~nop~56c4250cae9e9017d733",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:b21181bd70e53abe24de": {
+                        "length_m": 0.8473178290800367,
+                        "end_bus": "sapn:cheltenham-11kv:bus:335a124b5dbdd5037433",
+                        "switch": "nop_b21181bd70e53abe24de",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:335a124b5dbdd5037433~nop~b21181bd70e53abe24de",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:16b8ccc96a7aeff65626": {
+                        "length_m": 52.37904722037994,
+                        "end_bus": "sapn:cheltenham-11kv:bus:56e1aeb7b0251fe19e64",
+                        "switch": "nop_16b8ccc96a7aeff65626",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:56e1aeb7b0251fe19e64~nop~16b8ccc96a7aeff65626",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:b74ef0f70e3b40c78789": {
+                        "length_m": 17.40528076382813,
+                        "end_bus": "sapn:cheltenham-11kv:bus:d3021b171a9da1e5e215",
+                        "switch": "nop_b74ef0f70e3b40c78789",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:d3021b171a9da1e5e215~nop~b74ef0f70e3b40c78789",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:2635420f9f3d29a32689": {
+                        "length_m": 17.66172475366883,
+                        "end_bus": "sapn:cheltenham-11kv:bus:292febb18c21afb65335",
+                        "switch": "nop_2635420f9f3d29a32689",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:292febb18c21afb65335~nop~2635420f9f3d29a32689",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:210b666f56419731a754": {
+                        "length_m": 26.598938091514103,
+                        "end_bus": "sapn:cheltenham-11kv:bus:30a9bcd0d7d7eb245ce6",
+                        "switch": "nop_210b666f56419731a754",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:30a9bcd0d7d7eb245ce6~nop~210b666f56419731a754",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:6ca38cbf7fc96939f2bc": {
+                        "length_m": 21.33081507916953,
+                        "end_bus": "sapn:cheltenham-11kv:bus:3626a1d4294accd7ba4f",
+                        "switch": "nop_6ca38cbf7fc96939f2bc",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:3626a1d4294accd7ba4f~nop~6ca38cbf7fc96939f2bc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:de7237874b0d971336b4": {
+                        "length_m": 14.526142966561395,
+                        "end_bus": "sapn:cheltenham-11kv:bus:797f98e7e7d5d0feed9a",
+                        "switch": "nop_de7237874b0d971336b4",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:797f98e7e7d5d0feed9a~nop~de7237874b0d971336b4",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:e1414572c48ac2b7d757": {
+                        "length_m": 30.667411899978553,
+                        "end_bus": "sapn:cheltenham-11kv:bus:a122ed702a25932e3347",
+                        "switch": "nop_e1414572c48ac2b7d757",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:a122ed702a25932e3347~nop~e1414572c48ac2b7d757",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:cc3eba078d6b8c4a6573": {
+                        "length_m": 9.391739143794,
+                        "end_bus": "sapn:cheltenham-11kv:bus:022c23b7856175fe7794",
+                        "switch": "nop_cc3eba078d6b8c4a6573",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:022c23b7856175fe7794~nop~cc3eba078d6b8c4a6573",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:f0140ac18f8bbf459378": {
+                        "length_m": 26.551178187341044,
+                        "end_bus": "sapn:cheltenham-11kv:bus:497ab591669bad81cd0c",
+                        "switch": "nop_f0140ac18f8bbf459378",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:497ab591669bad81cd0c~nop~f0140ac18f8bbf459378",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:1ed3dcf998dbb0ae370e": {
+                        "length_m": 10.481089378077009,
+                        "end_bus": "sapn:cheltenham-11kv:bus:9635b7e0f0faaa9ec9f6",
+                        "switch": "nop_1ed3dcf998dbb0ae370e",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:9635b7e0f0faaa9ec9f6~nop~1ed3dcf998dbb0ae370e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:3893b6d553c79e94754a": {
+                        "length_m": 0.8603877938455498,
+                        "end_bus": "sapn:cheltenham-11kv:bus:525c4f590c5670a33482",
+                        "switch": "nop_3893b6d553c79e94754a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:525c4f590c5670a33482~nop~3893b6d553c79e94754a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:421571ee36d6c7961ef5": {
+                        "length_m": 31.673481633440087,
+                        "end_bus": "sapn:cheltenham-11kv:bus:212c6c8df17447212557",
+                        "switch": "nop_421571ee36d6c7961ef5",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:212c6c8df17447212557~nop~421571ee36d6c7961ef5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:a42813cdc1b5a1bfe1c1__men_2": {
+                        "length_m": 128.8347435127318,
+                        "end_bus": "men_route_6eb1bca12a4dc700bf00",
+                        "switch": "nop_a42813cdc1b5a1bfe1c1__men_2",
+                        "stub_bus": "men_route_6eb1bca12a4dc700bf00~nop~a42813cdc1b5a1bfe1c1__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:5d23f9eadf9972838d40": {
+                        "length_m": 24.762748579758068,
+                        "end_bus": "sapn:cheltenham-11kv:bus:7ea6d702d7aaa1b75efb",
+                        "switch": "nop_5d23f9eadf9972838d40",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:7ea6d702d7aaa1b75efb~nop~5d23f9eadf9972838d40",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:768434c8d546372c332b": {
+                        "length_m": 36.1137114077569,
+                        "end_bus": "sapn:cheltenham-11kv:bus:78f28c9d5885d61495f2",
+                        "switch": "nop_768434c8d546372c332b",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:78f28c9d5885d61495f2~nop~768434c8d546372c332b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:c211b9d4bb28aab07aa2": {
+                        "length_m": 28.204711222954096,
+                        "end_bus": "sapn:cheltenham-11kv:bus:9121af54ef67b84ef710",
+                        "switch": "nop_c211b9d4bb28aab07aa2",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:9121af54ef67b84ef710~nop~c211b9d4bb28aab07aa2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:d83fcdfcc09d276ff254": {
+                        "length_m": 32.88099635305023,
+                        "end_bus": "sapn:cheltenham-11kv:bus:69421b74401d9467bb0f",
+                        "switch": "nop_d83fcdfcc09d276ff254",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:69421b74401d9467bb0f~nop~d83fcdfcc09d276ff254",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:d0442819dffb8996632a": {
+                        "length_m": 0.9020673269712599,
+                        "end_bus": "sapn:cheltenham-11kv:bus:bea5398b9f90cebe49d1",
+                        "switch": "nop_d0442819dffb8996632a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:bea5398b9f90cebe49d1~nop~d0442819dffb8996632a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:0c7e7971552e89ee1631": {
+                        "length_m": 13.335844967995317,
+                        "end_bus": "sapn:cheltenham-11kv:bus:d68e797e4c95718aef0b",
+                        "switch": "nop_0c7e7971552e89ee1631",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:d68e797e4c95718aef0b~nop~0c7e7971552e89ee1631",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:d71fc392143885d102b7": {
+                        "length_m": 26.5466463570966,
+                        "end_bus": "sapn:cheltenham-11kv:bus:80c0e068da452401e1ab",
+                        "switch": "nop_d71fc392143885d102b7",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:80c0e068da452401e1ab~nop~d71fc392143885d102b7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:b424d06ec721ee330c15__men_2": {
+                        "length_m": 9.108123696475516,
+                        "end_bus": "sapn:cheltenham-11kv:bus:d90f64337015f5a537b3",
+                        "switch": "nop_b424d06ec721ee330c15__men_2",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:d90f64337015f5a537b3~nop~b424d06ec721ee330c15__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:dc8fd2dcb4445b6c60f3": {
+                        "length_m": 0.9327860638018928,
+                        "end_bus": "sapn:cheltenham-11kv:bus:c436b2c2148ba97c070e",
+                        "switch": "nop_dc8fd2dcb4445b6c60f3",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:c436b2c2148ba97c070e~nop~dc8fd2dcb4445b6c60f3",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:06bf073b332cd4b056f2__men_2": {
+                        "length_m": 78.50621702989199,
+                        "end_bus": "men_route_940cbfa0e1686628d37a",
+                        "switch": "nop_06bf073b332cd4b056f2__men_2",
+                        "stub_bus": "men_route_940cbfa0e1686628d37a~nop~06bf073b332cd4b056f2__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:146b2440a94421c18eca": {
+                        "length_m": 25.920154233762975,
+                        "end_bus": "sapn:cheltenham-11kv:bus:1e65ab162115cd3c6a19",
+                        "switch": "nop_146b2440a94421c18eca",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:1e65ab162115cd3c6a19~nop~146b2440a94421c18eca",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:19e532b7d5bddb03a845": {
+                        "length_m": 1.0964222247513165,
+                        "end_bus": "sapn:cheltenham-11kv:bus:cbea34daa801f5549c68",
+                        "switch": "nop_19e532b7d5bddb03a845",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:cbea34daa801f5549c68~nop~19e532b7d5bddb03a845",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:c6adbc3b52a28ab85971": {
+                        "length_m": 24.30186015858522,
+                        "end_bus": "sapn:cheltenham-11kv:bus:bcc708f5f761ab1050ca",
+                        "switch": "nop_c6adbc3b52a28ab85971",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:bcc708f5f761ab1050ca~nop~c6adbc3b52a28ab85971",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:c88de7218ef216290bae": {
+                        "length_m": 28.247519932653898,
+                        "end_bus": "sapn:cheltenham-11kv:bus:72607ed936ea3cacbd43",
+                        "switch": "nop_c88de7218ef216290bae",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:72607ed936ea3cacbd43~nop~c88de7218ef216290bae",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:d916e13367ebeb217c7d": {
+                        "length_m": 23.821291510065894,
+                        "end_bus": "sapn:cheltenham-11kv:bus:c5b76867b492382abc18",
+                        "switch": "nop_d916e13367ebeb217c7d",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:c5b76867b492382abc18~nop~d916e13367ebeb217c7d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:f440b35ca5104a501343": {
+                        "length_m": 33.935667026478285,
+                        "end_bus": "sapn:cheltenham-11kv:bus:797f98e7e7d5d0feed9a",
+                        "switch": "nop_f440b35ca5104a501343",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:797f98e7e7d5d0feed9a~nop~f440b35ca5104a501343",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:a37b2f2970f23cd9f341": {
+                        "length_m": 27.307811020102683,
+                        "end_bus": "sapn:cheltenham-11kv:bus:fb970171594c4c9aaca3",
+                        "switch": "nop_a37b2f2970f23cd9f341",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:fb970171594c4c9aaca3~nop~a37b2f2970f23cd9f341",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:54d884b2d4ea3a2880b9": {
+                        "length_m": 19.425080072986624,
+                        "end_bus": "sapn:cheltenham-11kv:bus:58f86b5fc112deb4f1a2",
+                        "switch": "nop_54d884b2d4ea3a2880b9",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:58f86b5fc112deb4f1a2~nop~54d884b2d4ea3a2880b9",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:9621cfae5d1e8ce934c1": {
+                        "length_m": 25.967827132043336,
+                        "end_bus": "sapn:cheltenham-11kv:bus:85f1cbf115e2b4a0febc",
+                        "switch": "nop_9621cfae5d1e8ce934c1",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:85f1cbf115e2b4a0febc~nop~9621cfae5d1e8ce934c1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:80364f03aa5d0bfda8be": {
+                        "length_m": 20.57622624117943,
+                        "end_bus": "sapn:cheltenham-11kv:bus:797a8928204bfd99b599",
+                        "switch": "nop_80364f03aa5d0bfda8be",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:797a8928204bfd99b599~nop~80364f03aa5d0bfda8be",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:62b29beaf18563d1ce48": {
+                        "length_m": 23.2702494910208,
+                        "end_bus": "sapn:cheltenham-11kv:bus:0317b157cb543c618963",
+                        "switch": "nop_62b29beaf18563d1ce48",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:0317b157cb543c618963~nop~62b29beaf18563d1ce48",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:93a84ee7711d33b60c01__men_1": {
+                        "length_m": 19.818442416003194,
+                        "end_bus": "sapn:cheltenham-11kv:bus:29742263142174f639c5",
+                        "switch": "nop_93a84ee7711d33b60c01__men_1",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:29742263142174f639c5~nop~93a84ee7711d33b60c01__men_1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:318c561e0ea9ed033d50": {
+                        "length_m": 18.12202147890352,
+                        "end_bus": "sapn:cheltenham-11kv:bus:2c0c8536660e1d1b3a10",
+                        "switch": "nop_318c561e0ea9ed033d50",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:2c0c8536660e1d1b3a10~nop~318c561e0ea9ed033d50",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:72c6d9426b0156ea07d7": {
+                        "length_m": 28.20789699140173,
+                        "end_bus": "sapn:cheltenham-11kv:bus:73df2b42abf27b002587",
+                        "switch": "nop_72c6d9426b0156ea07d7",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:73df2b42abf27b002587~nop~72c6d9426b0156ea07d7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:77099237220010f2fe92": {
+                        "length_m": 16.448082758582824,
+                        "end_bus": "sapn:cheltenham-11kv:bus:2071c9bfe285af9cee8b",
+                        "switch": "nop_77099237220010f2fe92",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:2071c9bfe285af9cee8b~nop~77099237220010f2fe92",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:0c1494835f946d311893": {
+                        "length_m": 14.234967385298503,
+                        "end_bus": "sapn:cheltenham-11kv:bus:2b6980422a5991fe0aeb",
+                        "switch": "nop_0c1494835f946d311893",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:2b6980422a5991fe0aeb~nop~0c1494835f946d311893",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:770d3c12b53aef6ce87c": {
+                        "length_m": 22.143756920801295,
+                        "end_bus": "sapn:cheltenham-11kv:bus:2a666fb68568e6a6a268",
+                        "switch": "nop_770d3c12b53aef6ce87c",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:2a666fb68568e6a6a268~nop~770d3c12b53aef6ce87c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:873e8f50ab2e64f1932f": {
+                        "length_m": 17.418246703972297,
+                        "end_bus": "sapn:cheltenham-11kv:bus:e2f8a0f60952bd41f174",
+                        "switch": "nop_873e8f50ab2e64f1932f",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:e2f8a0f60952bd41f174~nop~873e8f50ab2e64f1932f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:db77b456f466de5cd6cd": {
+                        "length_m": 371.746249360772,
+                        "end_bus": "sapn:cheltenham-11kv:bus:79b5b83b833af67d9961",
+                        "switch": "nop_db77b456f466de5cd6cd",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:79b5b83b833af67d9961~nop~db77b456f466de5cd6cd",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:5167536a99d51e8baaa4": {
+                        "length_m": 11.443206534240623,
+                        "end_bus": "sapn:cheltenham-11kv:bus:60c1a441e70a71e7ca7f",
+                        "switch": "nop_5167536a99d51e8baaa4",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:60c1a441e70a71e7ca7f~nop~5167536a99d51e8baaa4",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:370b5a4ebeda2b7ac606": {
+                        "length_m": 65.79201630736354,
+                        "end_bus": "sapn:cheltenham-11kv:bus:502b5a07294a83004e19",
+                        "switch": "nop_370b5a4ebeda2b7ac606",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:502b5a07294a83004e19~nop~370b5a4ebeda2b7ac606",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:2be95917267c544501be": {
+                        "length_m": 3.229303128433782,
+                        "end_bus": "sapn:cheltenham-11kv:bus:8dc0b413cdb2401ac1aa",
+                        "switch": "nop_2be95917267c544501be",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:8dc0b413cdb2401ac1aa~nop~2be95917267c544501be",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:b96cf9dd15981abd9b0a": {
+                        "length_m": 19.709187879775286,
+                        "end_bus": "sapn:cheltenham-11kv:bus:f8386dd6813a301f8a9d",
+                        "switch": "nop_b96cf9dd15981abd9b0a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:f8386dd6813a301f8a9d~nop~b96cf9dd15981abd9b0a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:df6fd5239a69c178f8b9": {
+                        "length_m": 18.82667686734086,
+                        "end_bus": "sapn:cheltenham-11kv:bus:53eef6b935084680bd19",
+                        "switch": "nop_df6fd5239a69c178f8b9",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:53eef6b935084680bd19~nop~df6fd5239a69c178f8b9",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:12163f162fa897ca0a62": {
+                        "length_m": 1.18483274101686,
+                        "end_bus": "sapn:cheltenham-11kv:bus:bea1096e023e111f03d5",
+                        "switch": "nop_12163f162fa897ca0a62",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:bea1096e023e111f03d5~nop~12163f162fa897ca0a62",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:6ab1822d19d4f5982ba4": {
+                        "length_m": 12.261282060986176,
+                        "end_bus": "sapn:cheltenham-11kv:bus:01080ae066d4300cf048",
+                        "switch": "nop_6ab1822d19d4f5982ba4",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:01080ae066d4300cf048~nop~6ab1822d19d4f5982ba4",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:3785cf24292b9c02687d": {
+                        "length_m": 14.278158403131084,
+                        "end_bus": "sapn:cheltenham-11kv:bus:a3066553fd121135db08",
+                        "switch": "nop_3785cf24292b9c02687d",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:a3066553fd121135db08~nop~3785cf24292b9c02687d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:08ec5b59bcf30e4bc103": {
+                        "length_m": 23.26774675571648,
+                        "end_bus": "sapn:cheltenham-11kv:bus:4c924350946de249e7d8",
+                        "switch": "nop_08ec5b59bcf30e4bc103",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:4c924350946de249e7d8~nop~08ec5b59bcf30e4bc103",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:4199952739702dd186e8": {
+                        "length_m": 90.71629790161869,
+                        "end_bus": "sapn:cheltenham-11kv:bus:efcc892ea6e533efb974",
+                        "switch": "nop_4199952739702dd186e8",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:efcc892ea6e533efb974~nop~4199952739702dd186e8",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:a11c4e128c8483ecbb23": {
+                        "length_m": 25.63646776159044,
+                        "end_bus": "sapn:cheltenham-11kv:bus:3eba4a04c8c6f68aa6e8",
+                        "switch": "nop_a11c4e128c8483ecbb23",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:3eba4a04c8c6f68aa6e8~nop~a11c4e128c8483ecbb23",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:2b01f2c4e7db6e728e61": {
+                        "length_m": 20.42880982697333,
+                        "end_bus": "sapn:cheltenham-11kv:bus:fd13a7e9220d5ac18957",
+                        "switch": "nop_2b01f2c4e7db6e728e61",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:fd13a7e9220d5ac18957~nop~2b01f2c4e7db6e728e61",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:729aa65b923b177e97f5": {
+                        "length_m": 33.69555637968659,
+                        "end_bus": "sapn:cheltenham-11kv:bus:98e203a2413d72eede96",
+                        "switch": "nop_729aa65b923b177e97f5",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:98e203a2413d72eede96~nop~729aa65b923b177e97f5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:92455bc0ec449b4925d7": {
+                        "length_m": 18.399257647967218,
+                        "end_bus": "sapn:cheltenham-11kv:bus:7b9dd856c4b5e4a50b41",
+                        "switch": "nop_92455bc0ec449b4925d7",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:7b9dd856c4b5e4a50b41~nop~92455bc0ec449b4925d7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:49b6c4b9cab7532e9ed0": {
+                        "length_m": 0.8951363203585533,
+                        "end_bus": "sapn:cheltenham-11kv:bus:8057cd69626013d422f4",
+                        "switch": "nop_49b6c4b9cab7532e9ed0",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:8057cd69626013d422f4~nop~49b6c4b9cab7532e9ed0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:9b014662fc0418ec2dfe": {
+                        "length_m": 1.3577031638262456,
+                        "end_bus": "sapn:cheltenham-11kv:bus:1b83ac64c292f1e22aea",
+                        "switch": "nop_9b014662fc0418ec2dfe",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:1b83ac64c292f1e22aea~nop~9b014662fc0418ec2dfe",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:6243eaf4eb941f74ebcf": {
+                        "length_m": 25.570655898975044,
+                        "end_bus": "sapn:cheltenham-11kv:bus:8dd91915937d80a0bc16",
+                        "switch": "nop_6243eaf4eb941f74ebcf",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:8dd91915937d80a0bc16~nop~6243eaf4eb941f74ebcf",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:1a4c981a2074ee1e922b": {
+                        "length_m": 21.633844695645433,
+                        "end_bus": "sapn:cheltenham-11kv:bus:b30402219929564f69c2",
+                        "switch": "nop_1a4c981a2074ee1e922b",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:b30402219929564f69c2~nop~1a4c981a2074ee1e922b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:4328fcef89d348817e56": {
+                        "length_m": 16.146269973650774,
+                        "end_bus": "sapn:cheltenham-11kv:bus:7e5a1ef5bb5aa61f8c37",
+                        "switch": "nop_4328fcef89d348817e56",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:7e5a1ef5bb5aa61f8c37~nop~4328fcef89d348817e56",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:91f2c7242d24b73b385c": {
+                        "length_m": 16.91159131226557,
+                        "end_bus": "sapn:cheltenham-11kv:bus:e8cf985d0e4a774cefb6",
+                        "switch": "nop_91f2c7242d24b73b385c",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:e8cf985d0e4a774cefb6~nop~91f2c7242d24b73b385c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:a87fd27fd62761353e0d": {
+                        "length_m": 16.916959751304248,
+                        "end_bus": "sapn:cheltenham-11kv:bus:ab008ebee2500edc67f3",
+                        "switch": "nop_a87fd27fd62761353e0d",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:ab008ebee2500edc67f3~nop~a87fd27fd62761353e0d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:5f038f7ee48aefddb379": {
+                        "length_m": 0.8661517891705438,
+                        "end_bus": "sapn:cheltenham-11kv:bus:851f08cbc1e75463d119",
+                        "switch": "nop_5f038f7ee48aefddb379",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:851f08cbc1e75463d119~nop~5f038f7ee48aefddb379",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:5638577406cdf0f9d054": {
+                        "length_m": 11.706595488433067,
+                        "end_bus": "sapn:cheltenham-11kv:bus:adc53134c6e56c68a80d",
+                        "switch": "nop_5638577406cdf0f9d054",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:adc53134c6e56c68a80d~nop~5638577406cdf0f9d054",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:f6392a56d25b9fda3784": {
+                        "length_m": 14.409910443317774,
+                        "end_bus": "sapn:cheltenham-11kv:bus:742e2f65263cb7b54e4a",
+                        "switch": "nop_f6392a56d25b9fda3784",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:742e2f65263cb7b54e4a~nop~f6392a56d25b9fda3784",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:2ff82f25e51035eb8000": {
+                        "length_m": 13.763599799084972,
+                        "end_bus": "sapn:cheltenham-11kv:bus:40d2ab69ae523101baad",
+                        "switch": "nop_2ff82f25e51035eb8000",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:40d2ab69ae523101baad~nop~2ff82f25e51035eb8000",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:hv-line:a2a920025f6c0efb4c13": {
+                        "length_m": 2.1158580689869435,
+                        "end_bus": "sapn:cheltenham-11kv:bus:2aca840bac336e16ca90",
+                        "switch": "nop_a2a920025f6c0efb4c13",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:2aca840bac336e16ca90~nop~a2a920025f6c0efb4c13",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:1d8e0e9d8f2d242bab33": {
+                        "length_m": 19.503970480709793,
+                        "end_bus": "sapn:cheltenham-11kv:bus:bcc05d031dba137b3081",
+                        "switch": "nop_1d8e0e9d8f2d242bab33",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:bcc05d031dba137b3081~nop~1d8e0e9d8f2d242bab33",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:1f1b5fe3095373eefe2a": {
+                        "length_m": 34.702976431782105,
+                        "end_bus": "sapn:cheltenham-11kv:bus:d4b113c0f7d77f5d2bbd",
+                        "switch": "nop_1f1b5fe3095373eefe2a",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:d4b113c0f7d77f5d2bbd~nop~1f1b5fe3095373eefe2a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:10f81ba19800f01b534d": {
+                        "length_m": 16.042219082033238,
+                        "end_bus": "sapn:cheltenham-11kv:bus:78e9dae1f76d4931b8b0",
+                        "switch": "nop_10f81ba19800f01b534d",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:78e9dae1f76d4931b8b0~nop~10f81ba19800f01b534d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:95d06c250ea7e2d3a21c": {
+                        "length_m": 26.73328962312805,
+                        "end_bus": "sapn:cheltenham-11kv:bus:1b373dc29c50aef888aa",
+                        "switch": "nop_95d06c250ea7e2d3a21c",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:1b373dc29c50aef888aa~nop~95d06c250ea7e2d3a21c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:fc0f9645dc0339efed47": {
+                        "length_m": 17.948837764362942,
+                        "end_bus": "sapn:cheltenham-11kv:bus:6c0483a5b9fac2023eb4",
+                        "switch": "nop_fc0f9645dc0339efed47",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:6c0483a5b9fac2023eb4~nop~fc0f9645dc0339efed47",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:abd9e9144a5001cdf880": {
+                        "length_m": 16.959300865611553,
+                        "end_bus": "sapn:cheltenham-11kv:bus:5842cfaca6de977969bd",
+                        "switch": "nop_abd9e9144a5001cdf880",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:5842cfaca6de977969bd~nop~abd9e9144a5001cdf880",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:7c47e64e06dfad4917dc": {
+                        "length_m": 24.29966403043549,
+                        "end_bus": "sapn:cheltenham-11kv:bus:72ddfaa2a29623d2707b",
+                        "switch": "nop_7c47e64e06dfad4917dc",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:72ddfaa2a29623d2707b~nop~7c47e64e06dfad4917dc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:8da8ac78456c28959168": {
+                        "length_m": 30.05111743192709,
+                        "end_bus": "sapn:cheltenham-11kv:bus:9ae50909ae2d40440c01",
+                        "switch": "nop_8da8ac78456c28959168",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:9ae50909ae2d40440c01~nop~8da8ac78456c28959168",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:cheltenham-11kv:lv-line:56ea371a9d88fbb7157d": {
+                        "length_m": 21.633523049333217,
+                        "end_bus": "sapn:cheltenham-11kv:bus:6c488b3147cae4bd676e",
+                        "switch": "nop_56ea371a9d88fbb7157d",
+                        "stub_bus": "sapn:cheltenham-11kv:bus:6c488b3147cae4bd676e~nop~56ea371a9d88fbb7157d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    }
+                }
+            },
+            "inferred_links": {
+                "max_m": 25,
+                "recoded": 25,
+                "to": {
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:f34baa6408a1e86c2c69": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:642727ad9999d46f5da4": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:0697668d8fab73c64325": "MV_OH_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:db2e9e2bee380bf6c4b6": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:1dca31dcae814ae2de7b": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:7c58f5476c13ebf3dd08": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:88fa49ea6ba85f11cd30": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:2f0825aa53b0aa93a5b2": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:7f1fae2df5b532492043": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:52539d08f10343eecb49": "MV_OH_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:915a7c2da12a59f85891": "MV_OH_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:ec4eba72e56fac226a1e": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:d937ecfd5d345a9a5ecb": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:825fc787eb21c5c668a4": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:aa7855d811fcbef87f86": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:0d42b083a59d041a0b18": "MV_OH_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:d6cd1330decf6e5e6aee": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:b89aef0839b5d672edd4": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:4f7703136f1b7cf5eb32": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:dfc978dc2833ab060ced": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:2364125c5ce9b2b1a9db": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:1eb8672b0631a2acf72a": "MV_OH_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:38d508687432ec4be97e": "MV_UG_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:157f98b6037910fb3b8a": "MV_OH_123",
+                    "sapn:cheltenham-11kv:inferred-transformer-primary-lead:f152d9fb19742cdfdce3": "MV_UG_123"
+                },
+                "rule": "INFERRED_HV_LINK longer than max_m -> MV_UG_123 if a non-inferred MV line at either end is UG, else MV_OH_123",
+                "no_mv_neighbour": 0
+            }
+        },
+        "legacy_pv_devices": {
+            "irradiance_scale": 1,
+            "count": 1899,
+            "output_w": 2.761733514070837e6
+        },
+        "load_factor": {
+            "range": [
+                0.1,
+                0.25
+            ],
+            "total_p_w": 963789.9941906226
+        },
+        "loads_in": 139,
+        "customers": {
+            "lv_zones": 139,
+            "total_rating_va": 43785000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 43,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 1.4752777776404966e7,
+            "customers_per_zone": {
+                "median": 10,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 4732,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": -541497.8178825073,
+                "total_p_w": 5.449139290514887e6,
+                "per_transformer": {
+                    "sapn:cheltenham-11kv:inferred-transformer:a7a27a9ad557ce0a0652": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:e81e452b8c7571fad392": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:fd37212c935b754052af": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:a62ed6576733791ef79b": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:b4b13ff67c0c9dfa6d9d": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1beceb2c5490b2af2878": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:60ac38a099e86b628916": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:38d508687432ec4be97e": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:88fa49ea6ba85f11cd30": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:2f0825aa53b0aa93a5b2": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:db2e9e2bee380bf6c4b6": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:dbc85db7531b4359277e": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:f59fba8422357f73a1c6": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d11e287bdcc2c0ab456b": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:47246650edec66652eb2": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1dca31dcae814ae2de7b": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d6cd1330decf6e5e6aee": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:558423be0ee579515c30": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:52539d08f10343eecb49": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:9f527e8739cb15f8ed3a": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1097725fbd182854e40c": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:131943902f1eb26b79a2": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:825fc787eb21c5c668a4": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:9e59525c570ac45731e2": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:126b9933d917ff3aaaba": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:dfc978dc2833ab060ced": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:02fcb89e7a43b72a1f29": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:413859acc57cc42cb417": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:631e2f46d84dcd9ddcb3": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d88629a87672048ad1e1": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:68001fbf294754ead13d": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:507e85e6cdc51280fcac": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:690607bb8a600e5b5fc3": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:ff8a35233244627140ff": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:4768ba46c4986e2d9096": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:55898599a521fb5ffa98": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:ac057ce180c514e2ecc3": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:07df3c6117586cea92ed": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:59011edb79094c682c43": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:141481638b7787ccb02a": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:4f7703136f1b7cf5eb32": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:bd6dfec28f17b736ec47": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:83680a97882ef890fb9b": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:ed5d31f7335bbea55e74": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1f3c43e8a405e7cc873c": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:f152d9fb19742cdfdce3": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:e49a339c73fcc17d5883": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:467178be563200212f2f": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:ea3c43b7ee8096fcc391": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:048ad6124878f3de2065": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:4cc453cebcf50764c9de": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:a7f9bd302f68a2f1983a": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1eb8672b0631a2acf72a": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1f7ca3c8438208238477": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1be6a497c00918826a33": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1f8ebaf709a8279400f8": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:7fcd14d270d94d7b9716": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:efe45c4905c665b41462": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:984b2854548e77068025": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:0993d824befd3a4ef73e": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:7fd540dd47fb2af2c10b": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:651e8f81ac12fd44581d": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:b94e7dd7ae12c6991842": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:0697668d8fab73c64325": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:509e4f07dc5c87212d22": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:76431eb308cdfcc5feff": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:b0afbd66c5c0f3827acb": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:a7c5ae9bc0054655eda4": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:7c1a7c18b6ae7de704d0": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1c9f74a38a92615ca218": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d937ecfd5d345a9a5ecb": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:807bbc69c922b391c6a3": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:ce195597ec369879fbd9": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:157f98b6037910fb3b8a": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:136d119362e508cf2207": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:2364125c5ce9b2b1a9db": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:e9e9cde93a952095d90b": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:8c45459f59079f8cb8eb": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:b207a6e8227b09cd7ead": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:e25e217587d7467c1bf3": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:7cd87f49fdefff56a3e2": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:85acb84a2995880a8b38": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:0d42b083a59d041a0b18": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:aa7855d811fcbef87f86": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:c9bb93800b9656f23862": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:f34baa6408a1e86c2c69": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:08815889b1992b17a2b0": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:f0936e45357727404b95": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:8d4b30cd2e860eed2553": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:97ccfcb67faa177f6cde": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:ec4eba72e56fac226a1e": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:37d7cac7970988581848": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:7c58f5476c13ebf3dd08": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:c83f5148a878a7f0bfc1": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:915a7c2da12a59f85891": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:c5ea6b5838613d809393": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d306535f9c87cce6c5c5": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:3decb3c961e3f1d6ff37": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d86289fc3bb9c1f054cf": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:bb65aaf65ffd501a30ee": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:95e6f73fbd2f69cd8b62": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:51365531d17e40e54b8e": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d4bc94e3740e3553b9d9": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d03ffa0d67821ceac9c1": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1334ff61f2b7db62d7a4": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:3f811b158b1459b98011": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:ac7cccc342bf54684930": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:b93d92e95709c0bca817": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:7f1fae2df5b532492043": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:e4d36264a8d8fbfbfcf9": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:f09627913411bd9a0d1a": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:2a2d9141e6a37a32cc20": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:406ee5d517bf37c3e9ad": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:f674a4b02b13121dd0e5": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d3a4c61be24a21e34ca1": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:318eca61897b7a7f2e6c": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:e1e021b849b9e1e9b968": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:d8ba103945a9202da202": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:642727ad9999d46f5da4": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:e4dae8acb820a2b9731e": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:5746bd0d20692e875bf7": {
+                        "p_w": 39202.440938947366,
+                        "q_var": -3895.667754550932
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1dbe00d5e058fb8575a2": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:4966138292ff0c76777a": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:af5718e27c042f881f6b": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:a434cf8c6d3c2a1df3c2": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:42f4be9b5949a9f60e60": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1230644aff9dddd524fc": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:4be8117f7adbf0483639": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:74d9d957702eca1c19e0": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:b89aef0839b5d672edd4": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:e81f8727d6b0cf0f763f": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:1bde7a44fd247f763451": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:986b31571d323789d671": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:dfdf357b31d832bc7f3c": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:37292458255a4b43a108": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:9a7807057a8418eb0713": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:cf9678022526e567f588": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:7451b5457fccc75b21f2": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    },
+                    "sapn:cheltenham-11kv:inferred-transformer:089db43988a4c5f182e3": {
+                        "p_w": 39202.440938956024,
+                        "q_var": -3895.6677545504126
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 0.484,
+            "x_r": 8,
+            "lead_line": "source_thevenin",
+            "vm_pu": 1,
+            "busbar": "sapn:cheltenham-11kv:bus:c943d479b8f7c31b4317",
+            "fault_mva": 250,
+            "lead_length_m": 1,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 0.48026249232941515,
+            "r_ohm": 0.06003281154117689
+        },
+        "boundary_final": {
+            "source_p_w": 5.483686167072169e6,
+            "source_q_var": -463221.2784670531,
+            "q_error_var": 46778.72153294692,
+            "frozen_loads": 0,
+            "p_error": 0.002502041512279443
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T10:04:37.901",
+            "entries_by_rule": {
+                "ibr.p_max [ibr_p_bound, standard]": 2833,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 2833,
+                "bus.v_min [solver_regularisation, heuristic]": 6226,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 5510,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 2833,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 2833,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 5510,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 6225,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 6225,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "bus.v_max [solver_regularisation, heuristic]": 6226
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "legacy_pv_calibration": {
+            "steps": [
+                {
+                    "violation": "Vpn max 253.9 V",
+                    "factor": 1
+                },
+                {
+                    "violation": "Vpn max 253.0 V",
+                    "factor": 0.9
+                },
+                {
+                    "violation": "Vpn max 252.1 V",
+                    "factor": 0.81
+                }
+            ],
+            "factor": 0.7290000000000001,
+            "output_w": 2.0133037317576236e6
+        }
+    }
+}

@@ -1,0 +1,2622 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "evening_peak",
+        "ev_share": 0.3,
+        "id": "evening_peak_ev30",
+        "ev_max_w": 7200,
+        "load_factor": [
+            1,
+            1
+        ]
+    },
+    "generated_at": "2026-12-18T10:17:37.683",
+    "counts": {
+        "line": 8855,
+        "ibr": 0,
+        "load": 5589,
+        "generator": 1667,
+        "bus": 9058
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_queenstown__evening_peak_ev30",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_queenstown",
+    "log": {
+        "feeder_heads": {
+            "lines": 4,
+            "rule": "every feeder-head lead rated at a typical 11 kV feeder CB setting (heuristic)",
+            "linecode": "SOURCE_LEAD_123",
+            "i_max_A": 400
+        },
+        "lines": 8932,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 7.568392942796118e6,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 202,
+            "worst": [
+            ],
+            "total_p_w": 7.568392942796118e6,
+            "cap": 0.9
+        },
+        "boundary_rounds": 1,
+        "cable_capacitance": {
+            "uf_per_km": 0.3,
+            "rule": "per-phase shunt capacitance of typical 11 kV XLPE cable, half at each end (heuristic)",
+            "linecode": "MV_UG_123",
+            "charging_var_at_11kV": 231574.69455184636,
+            "mv_ug_km": 20.306477869378597
+        },
+        "buses": 8890,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.2305743037529056,
+            "vpn_max_V": 245.43904891889392,
+            "n_customer_phases": 5687,
+            "vpp_mv_min_pu": 0.9762972688506393,
+            "max_line_loading": 0.4139631989950169,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 232.66524961086006,
+            "violation": null,
+            "vpp_mv_max_pu": 0.9972138707370651,
+            "wall_s": 18.259163125
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "boundary_calibration": {
+            "power_flows": 4,
+            "observation": {
+                "p_w": 7710000,
+                "interval": "02/06/2025 19:30",
+                "q_var": -90000,
+                "direction": "import"
+            },
+            "legacy_pv_expected_w": 0,
+            "target_q_var": -90000,
+            "source_q_var": -96151.05564272164,
+            "target_p_w": 7710000,
+            "customer_p_w": 7.568392942796118e6,
+            "p_error": -0.0002714311530646879,
+            "clear_sky_factor": 0,
+            "trace": [
+                {
+                    "source_p_w": 1.808000969671953e7,
+                    "source_q_var": 5.984008697638947e6,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 7.011779739124646e6,
+                    "source_q_var": -1.840376096691832e6,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 7.742712801124682e6,
+                    "source_q_var": 8536.453620337485,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 7.707907265809871e6,
+                    "source_q_var": -96151.05564272164,
+                    "status": "LOCALLY_SOLVED"
+                }
+            ],
+            "zone_capacitor_bus": "sapn:queenstown:bus:98a760f8b080c713c715",
+            "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
+            "source_p_w": 7.707907265809871e6,
+            "q_error_var": -6151.055642721636,
+            "frozen_loads": 0,
+            "zone_capacitor_var": 2.5625141285320194e6
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "factor_min": 1,
+            "still_violating": 0,
+            "factor_median_of_cut": 1,
+            "total_p_w": 7.568392942796118e6,
+            "power_flows": 2,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -1.009586381800049e6,
+            "count": 2158,
+            "zones_limited": 61,
+            "rounds": 22,
+            "midday_demand_w": 2.459727706408738e6,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 3.469314088208787e6,
+            "total_s_va": 4.081545986127985e6,
+            "share_of_customers": 0.3895306859205776,
+            "source_net_w": 7.6436486615574015e6
+        },
+        "rating_allocation": {
+            "lv_zones": 202,
+            "zone_factor_max": 25.772109832394055,
+            "rule": "zone demand proportional to transformer rating (equal territory per kVA); customers keep their relative demand within the zone",
+            "zone_factor_min": 0.24228376340897562,
+            "zone_factor_median": 1.4683033769331344
+        },
+        "topology": {
+            "options": {
+                "dedup": true,
+                "inferred_link_max_m": 25,
+                "dup_len_ratio": 1.15,
+                "radialise": true,
+                "recode_inferred": true
+            },
+            "dedup": {
+                "dropped": 78,
+                "groups_by_reason": {
+                    "lengths differ": 4,
+                    "OH + UG, UG kept": 3,
+                    "same linecode": 72
+                },
+                "dropped_to_kept": {
+                    "sapn:queenstown:lv-line:f6f9e7301e37eaaf67aa": "sapn:queenstown:lv-line:0381f2019a69f1928757",
+                    "sapn:queenstown:hv-line:a9378a45942968efd86a": "sapn:queenstown:hv-line:39886d473aea82c166ba",
+                    "sapn:queenstown:lv-line:9d787d524fc87b378c68": "sapn:queenstown:lv-line:259b91ec57c1c27080b4",
+                    "sapn:queenstown:hv-line:27ccd80e99df13c286b8": "sapn:queenstown:hv-line:0ebadda88889b2d56423",
+                    "sapn:queenstown:lv-line:f3f9f69f1f6d72a466e4": "sapn:queenstown:lv-line:94738ac1f0b1f6b545de",
+                    "sapn:queenstown:lv-line:f7d8847a61e17c234258": "sapn:queenstown:lv-line:797833b04b7881d6c25e",
+                    "sapn:queenstown:lv-line:55992021d0b67ae5e375": "sapn:queenstown:lv-line:1f618de3d2442c00288c",
+                    "sapn:queenstown:lv-line:8e8816ba03fb6bdc7082": "sapn:queenstown:lv-line:7e50c4f1c2a0e0f7daf5",
+                    "sapn:queenstown:lv-line:6d4a4b02c04996d162af": "sapn:queenstown:lv-line:39f05a478f6c5ac218f8",
+                    "sapn:queenstown:lv-line:f28f86816e60fa2723a6": "sapn:queenstown:lv-line:e15308cf3c3e0da3ff75",
+                    "sapn:queenstown:lv-line:1d2b51ff89a6f797d6e1": "sapn:queenstown:lv-line:0d853f43a34dfc37b0c5",
+                    "sapn:queenstown:lv-line:b454bde489dae79930be": "sapn:queenstown:lv-line:7f995296a74dcc6d7d86",
+                    "sapn:queenstown:lv-line:54b0d1d92fcf7eab66fb": "sapn:queenstown:lv-line:2a82a70f57866fc3d3d4",
+                    "sapn:queenstown:lv-line:7b1c3aa9c27df5dc82fc": "sapn:queenstown:lv-line:797833b04b7881d6c25e",
+                    "sapn:queenstown:hv-line:3fb58e6a832c01b2a3ee": "sapn:queenstown:hv-line:3b46144c5d3a60f0c848",
+                    "sapn:queenstown:lv-line:cee93034ad9a596e1da2": "sapn:queenstown:lv-line:4ac05cdb0070ecf7e337",
+                    "sapn:queenstown:lv-line:43be266ffdb8c7ee715b": "sapn:queenstown:lv-line:03991a57c6c6ac94f8de",
+                    "sapn:queenstown:lv-line:ec96eb071b7cb3a64dcd": "sapn:queenstown:lv-line:2b6248ee5456cbbbf9d0",
+                    "sapn:queenstown:lv-line:813a713ddf67a594d887": "sapn:queenstown:lv-line:1b45443a941ab1decd6f",
+                    "sapn:queenstown:lv-line:7e0ad6274cb6bc5beb47": "sapn:queenstown:lv-line:6015b2d713f6d4a423ba",
+                    "sapn:queenstown:lv-line:ee14c4cd25eaa55718ad": "sapn:queenstown:lv-line:9c501972a69345123f25",
+                    "sapn:queenstown:lv-line:9b6d7c9f75e08deb5a01": "sapn:queenstown:lv-line:8a4f04c9427a45923569",
+                    "sapn:queenstown:lv-line:dd6fff599fae99f1fe35": "sapn:queenstown:lv-line:5177eca643072694a8f8",
+                    "sapn:queenstown:hv-line:f73187b55ec07a264b95": "sapn:queenstown:hv-line:9b86a52f56c72ce20899",
+                    "sapn:queenstown:lv-line:9c69d7cba98c195dc7fe": "sapn:queenstown:lv-line:15252095475a1b07be03",
+                    "sapn:queenstown:hv-line:ba4662847ea19a041457": "sapn:queenstown:hv-line:4d401ba986a69854143c",
+                    "sapn:queenstown:lv-line:ba879683d8a7b267b222": "sapn:queenstown:lv-line:37dadd5c437473dea6b7",
+                    "sapn:queenstown:lv-line:358e617e24bab443f572": "sapn:queenstown:lv-line:15d7e7db22b213d38f06",
+                    "sapn:queenstown:lv-line:b2f663730b5224d5443e": "sapn:queenstown:lv-line:248c4b67bb828e2a140b",
+                    "sapn:queenstown:lv-line:495c26f65662dc1015c6": "sapn:queenstown:lv-line:38ce0564885f4d8ec553",
+                    "sapn:queenstown:lv-line:3ccef82c3ff8a672a756": "sapn:queenstown:lv-line:077bb04080d5834774ee",
+                    "sapn:queenstown:lv-line:f47e2c7927777688dbfc": "sapn:queenstown:lv-line:4d5df512b223318a7c20",
+                    "sapn:queenstown:lv-line:77b55524014c09d962c9": "sapn:queenstown:lv-line:51b1e1d8c8a1a9d78ae6",
+                    "sapn:queenstown:lv-line:82caa03e95223c0c2cea": "sapn:queenstown:lv-line:785eaa3146cb55befa3d",
+                    "sapn:queenstown:lv-line:dc109625c4e0b5a78c82": "sapn:queenstown:lv-line:6044a143250d4c008899",
+                    "sapn:queenstown:lv-line:40915011e3a514ea3b44": "sapn:queenstown:lv-line:1c4745e5479bfc02ff96",
+                    "sapn:queenstown:lv-line:f32f8ef33ba68a537cd1": "sapn:queenstown:lv-line:ed90f488fb7b527dd120",
+                    "sapn:queenstown:lv-line:c4fd702301b2e1b54aa0": "sapn:queenstown:lv-line:8f9a9d04f8035a83b37b",
+                    "sapn:queenstown:lv-line:e9667b1f720f4dbc88c8": "sapn:queenstown:lv-line:1aaff5bb5fd32870fc95",
+                    "sapn:queenstown:hv-line:9754d89fb3d1273f8679": "sapn:queenstown:hv-line:2e689989ed1256a8e1f2",
+                    "sapn:queenstown:lv-line:68cbe6e5f3fbe0ea7f32": "sapn:queenstown:lv-line:288ce43437037c6f40a0",
+                    "sapn:queenstown:lv-line:9fa727d2c8275e6d98f1": "sapn:queenstown:lv-line:4f5f86c1f6007041318c",
+                    "sapn:queenstown:hv-line:c7a7b5810f63a4dfa358": "sapn:queenstown:hv-line:556a80a264409dbfcdef",
+                    "sapn:queenstown:lv-line:76a743304df7f6c4387f": "sapn:queenstown:lv-line:705ed06a1d577c2bf706",
+                    "sapn:queenstown:lv-line:7d82d8d89657aaa25c20": "sapn:queenstown:lv-line:1966c90aa697f8d6eda8",
+                    "sapn:queenstown:lv-line:e0be022839f8a24c6d11": "sapn:queenstown:lv-line:66bc44c20606cea7ba78",
+                    "sapn:queenstown:lv-line:46a4d8c9a11327520eb9": "sapn:queenstown:lv-line:0104ace3a6eede3d1d14",
+                    "sapn:queenstown:lv-line:849099dee7c9fdc9fc54": "sapn:queenstown:lv-line:1035184ded4f74ef5e74",
+                    "sapn:queenstown:lv-line:ace3cf4f94ea5e8da64f": "sapn:queenstown:lv-line:974fca931af2e51a731a",
+                    "sapn:queenstown:lv-line:98b74d5ea27f41e297d5": "sapn:queenstown:lv-line:1ff932be4174ff552202",
+                    "sapn:queenstown:lv-line:47fd1645f58bb002b9f7": "sapn:queenstown:lv-line:4586a8389403fbe047fa",
+                    "sapn:queenstown:lv-line:57bad0eb851825438ff7": "sapn:queenstown:lv-line:4d5df512b223318a7c20",
+                    "sapn:queenstown:lv-line:ce42b62d1ce001f6a466": "sapn:queenstown:lv-line:5c0a271a4b7c9cdf11f5",
+                    "sapn:queenstown:lv-line:f960e9f7bb85462f8a0d": "sapn:queenstown:lv-line:6d67417347a72a6013a5",
+                    "sapn:queenstown:lv-line:98f1e1ca728591f407c9": "sapn:queenstown:lv-line:387d3d5b5d82e22a21c6",
+                    "sapn:queenstown:lv-line:e5b6d902ded1a39386f9": "sapn:queenstown:lv-line:0a56e8795be689b9c56f",
+                    "sapn:queenstown:hv-line:4dd49fff55a041b14ccb": "sapn:queenstown:hv-line:39886d473aea82c166ba",
+                    "sapn:queenstown:lv-line:7e04e87ba7ffd48391fe": "sapn:queenstown:lv-line:60780e137f9e1785e227",
+                    "sapn:queenstown:lv-line:a64d3fc34596968068ef": "sapn:queenstown:lv-line:6677a48df3d604522e71",
+                    "sapn:queenstown:lv-line:9ef2101fae7d57cadc1c": "sapn:queenstown:lv-line:8f503b5f13cfb4999204",
+                    "sapn:queenstown:hv-line:233d8447e5265bafa76e": "sapn:queenstown:hv-line:0b130b2b493076e0c7fd",
+                    "sapn:queenstown:lv-line:a16efdbf1034c4b2c32e": "sapn:queenstown:lv-line:6af42a8b98ec37f5f5c9",
+                    "sapn:queenstown:lv-line:464954fc92128df86128": "sapn:queenstown:lv-line:0af2460205ee15dfeaa0",
+                    "sapn:queenstown:lv-line:b13162f0de66cf026179": "sapn:queenstown:lv-line:36d8f712e68d77582834",
+                    "sapn:queenstown:lv-line:950987cbe35efab106b0": "sapn:queenstown:lv-line:35c733ae2e720b6d4842",
+                    "sapn:queenstown:lv-line:c138f44b82093ab6139d": "sapn:queenstown:lv-line:16631af8ab973bbe9672",
+                    "sapn:queenstown:lv-line:d39bc325c8a60901b592": "sapn:queenstown:lv-line:978f8e9226d3255beffb",
+                    "sapn:queenstown:lv-line:a3ad7f3155851ec9951d": "sapn:queenstown:lv-line:5fd88d81bf9515473cb9",
+                    "sapn:queenstown:lv-line:b1b71f9808c903d929d8": "sapn:queenstown:lv-line:172b11734e2cc98936aa",
+                    "sapn:queenstown:hv-line:cdff98b5924cf0463b74": "sapn:queenstown:hv-line:c3b21329004ee7833fd6",
+                    "sapn:queenstown:lv-line:c79db21ea64703f14678": "sapn:queenstown:lv-line:6d0b7e70486d64968309",
+                    "sapn:queenstown:lv-line:8bf982d4c8a54a2d17a8": "sapn:queenstown:lv-line:370c229a1636820dbd46",
+                    "sapn:queenstown:lv-line:877f9061be539098f093": "sapn:queenstown:lv-line:2aa5ceffa1d628d5b332",
+                    "sapn:queenstown:lv-line:9e9fed9e5129557aedf8": "sapn:queenstown:lv-line:3f2c664ec85b57dbb127",
+                    "sapn:queenstown:lv-line:209b5f9a707aa42228b8": "sapn:queenstown:lv-line:03c784e6793874330aea",
+                    "sapn:queenstown:lv-line:b96dc66b31e023c276e6": "sapn:queenstown:lv-line:287efa274c2a77abada6",
+                    "sapn:queenstown:lv-line:913922f2c8691122f2ab": "sapn:queenstown:lv-line:42e35dea015d15a9962e",
+                    "sapn:queenstown:lv-line:8e1590626145107d45d3": "sapn:queenstown:lv-line:02a2623cc427a0cbd181"
+                },
+                "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
+                "kept_parallel_groups": [
+                    [
+                        "sapn:queenstown:hv-line:610ee5f7f805413e3a96",
+                        "sapn:queenstown:hv-line:b6fa932ca5a591d66061"
+                    ],
+                    [
+                        "sapn:queenstown:lv-line:16907bfc1004a3015413",
+                        "sapn:queenstown:lv-line:55e4a1a16285e16e8ca6",
+                        "sapn:queenstown:lv-line:73f11832b7aacaa796df"
+                    ],
+                    [
+                        "sapn:queenstown:lv-line:3dde80d1608182c26cb5",
+                        "sapn:queenstown:lv-line:4517e0331ccfb9600ca8",
+                        "sapn:queenstown:lv-line:bfbe7775687223aa8ca1"
+                    ],
+                    [
+                        "sapn:queenstown:lv-line:6671162eaeca1c9af0ea",
+                        "sapn:queenstown:lv-line:76d8e70434b0f051d256"
+                    ]
+                ]
+            },
+            "loops_after": {
+                "mv": 0,
+                "lv": 0
+            },
+            "radialise": {
+                "opened_mv": 15,
+                "opened_lv": 152,
+                "buses_unreached": 0,
+                "rule": "shortest-path tree by line length from the voltage sources (transformers and closed switches at 0 m); each line off the tree ends at a stub bus behind a new open switch, at its end farther from the source",
+                "opened": {
+                    "sapn:queenstown:lv-line:a0b5cf48ab30670bc58b": {
+                        "length_m": 27.710791314738252,
+                        "end_bus": "sapn:queenstown:bus:4d6068a1dc2e2ac227ef",
+                        "switch": "nop_a0b5cf48ab30670bc58b",
+                        "stub_bus": "sapn:queenstown:bus:4d6068a1dc2e2ac227ef~nop~a0b5cf48ab30670bc58b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:259b91ec57c1c27080b4": {
+                        "length_m": 0.6066227795885527,
+                        "end_bus": "sapn:queenstown:bus:b588fc5bbdf1820ecf67",
+                        "switch": "nop_259b91ec57c1c27080b4",
+                        "stub_bus": "sapn:queenstown:bus:b588fc5bbdf1820ecf67~nop~259b91ec57c1c27080b4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:931dc013959f0c140c70": {
+                        "length_m": 32.96513799670867,
+                        "end_bus": "sapn:queenstown:bus:63bc352fdb89b49faa6e",
+                        "switch": "nop_931dc013959f0c140c70",
+                        "stub_bus": "sapn:queenstown:bus:63bc352fdb89b49faa6e~nop~931dc013959f0c140c70",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:0af2460205ee15dfeaa0": {
+                        "length_m": 1.4979194102101296,
+                        "end_bus": "sapn:queenstown:bus:633d1961b4a76a1408e6",
+                        "switch": "nop_0af2460205ee15dfeaa0",
+                        "stub_bus": "sapn:queenstown:bus:633d1961b4a76a1408e6~nop~0af2460205ee15dfeaa0",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:51ef4b5a1860ce16cfcc": {
+                        "length_m": 17.501188123287594,
+                        "end_bus": "sapn:queenstown:bus:4d397b8fdb0ea3264d1a",
+                        "switch": "nop_51ef4b5a1860ce16cfcc",
+                        "stub_bus": "sapn:queenstown:bus:4d397b8fdb0ea3264d1a~nop~51ef4b5a1860ce16cfcc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:22eaee129384dfe00435": {
+                        "length_m": 20.53862696603561,
+                        "end_bus": "sapn:queenstown:bus:9f836e56f651636a7190",
+                        "switch": "nop_22eaee129384dfe00435",
+                        "stub_bus": "sapn:queenstown:bus:9f836e56f651636a7190~nop~22eaee129384dfe00435",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:903bd8850ee5d33724a1__men_1": {
+                        "length_m": 103.81273344347971,
+                        "end_bus": "sapn:queenstown:bus:dc2ebcf600d4d555281e",
+                        "switch": "nop_903bd8850ee5d33724a1__men_1",
+                        "stub_bus": "sapn:queenstown:bus:dc2ebcf600d4d555281e~nop~903bd8850ee5d33724a1__men_1",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:dadd5a1e39c7ab56884f": {
+                        "length_m": 19.815583783404875,
+                        "end_bus": "sapn:queenstown:bus:7b89e954fd575409c596",
+                        "switch": "nop_dadd5a1e39c7ab56884f",
+                        "stub_bus": "sapn:queenstown:bus:7b89e954fd575409c596~nop~dadd5a1e39c7ab56884f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:905390162c189f902074": {
+                        "length_m": 17.16529236480387,
+                        "end_bus": "sapn:queenstown:bus:a832c5e8f79ae89a13c1",
+                        "switch": "nop_905390162c189f902074",
+                        "stub_bus": "sapn:queenstown:bus:a832c5e8f79ae89a13c1~nop~905390162c189f902074",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:10eaf10f53941679ddcd": {
+                        "length_m": 12.172908830184467,
+                        "end_bus": "sapn:queenstown:bus:22a793e0cdc3017e2e15",
+                        "switch": "nop_10eaf10f53941679ddcd",
+                        "stub_bus": "sapn:queenstown:bus:22a793e0cdc3017e2e15~nop~10eaf10f53941679ddcd",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:9b087ae12d57603cd89a": {
+                        "length_m": 27.25634844434106,
+                        "end_bus": "sapn:queenstown:bus:5df2311ea4460a9f7617",
+                        "switch": "nop_9b087ae12d57603cd89a",
+                        "stub_bus": "sapn:queenstown:bus:5df2311ea4460a9f7617~nop~9b087ae12d57603cd89a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:36e93de1bff656b0455d": {
+                        "length_m": 69.57768543435681,
+                        "end_bus": "sapn:queenstown:bus:71876a91ed017478e7b8",
+                        "switch": "nop_36e93de1bff656b0455d",
+                        "stub_bus": "sapn:queenstown:bus:71876a91ed017478e7b8~nop~36e93de1bff656b0455d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:a5f51d946c292ff2f080": {
+                        "length_m": 2.7170122265835275,
+                        "end_bus": "sapn:queenstown:bus:f0a2c14df493dbf7c23d",
+                        "switch": "nop_a5f51d946c292ff2f080",
+                        "stub_bus": "sapn:queenstown:bus:f0a2c14df493dbf7c23d~nop~a5f51d946c292ff2f080",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:1ac4cba93bb74e89fb60": {
+                        "length_m": 23.543644646624912,
+                        "end_bus": "sapn:queenstown:bus:60e9966ed58374b3592c",
+                        "switch": "nop_1ac4cba93bb74e89fb60",
+                        "stub_bus": "sapn:queenstown:bus:60e9966ed58374b3592c~nop~1ac4cba93bb74e89fb60",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:2ad487a7927b7dd108fd": {
+                        "length_m": 1.7889650066382772,
+                        "end_bus": "sapn:queenstown:bus:c368bb495e4b1805fd92",
+                        "switch": "nop_2ad487a7927b7dd108fd",
+                        "stub_bus": "sapn:queenstown:bus:c368bb495e4b1805fd92~nop~2ad487a7927b7dd108fd",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:24e07db06a27690eda4b": {
+                        "length_m": 25.09940812630557,
+                        "end_bus": "sapn:queenstown:bus:253607a0bd2b200ef038",
+                        "switch": "nop_24e07db06a27690eda4b",
+                        "stub_bus": "sapn:queenstown:bus:253607a0bd2b200ef038~nop~24e07db06a27690eda4b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d3aaa27352d84cd1ee5d": {
+                        "length_m": 18.606514122972843,
+                        "end_bus": "sapn:queenstown:bus:5a3f59675b6673d236fb",
+                        "switch": "nop_d3aaa27352d84cd1ee5d",
+                        "stub_bus": "sapn:queenstown:bus:5a3f59675b6673d236fb~nop~d3aaa27352d84cd1ee5d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:c8436b4fe0569ee370d1": {
+                        "length_m": 19.58830739220827,
+                        "end_bus": "sapn:queenstown:bus:76825bd03be78cd91009",
+                        "switch": "nop_c8436b4fe0569ee370d1",
+                        "stub_bus": "sapn:queenstown:bus:76825bd03be78cd91009~nop~c8436b4fe0569ee370d1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:4517e0331ccfb9600ca8": {
+                        "length_m": 1.1145270961449079,
+                        "end_bus": "sapn:queenstown:bus:b1f474d70eaa9216103a",
+                        "switch": "nop_4517e0331ccfb9600ca8",
+                        "stub_bus": "sapn:queenstown:bus:b1f474d70eaa9216103a~nop~4517e0331ccfb9600ca8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:11c1fac6b71ffcdf7e31": {
+                        "length_m": 12.163936130316012,
+                        "end_bus": "sapn:queenstown:bus:fbdd6372147094c0eee3",
+                        "switch": "nop_11c1fac6b71ffcdf7e31",
+                        "stub_bus": "sapn:queenstown:bus:fbdd6372147094c0eee3~nop~11c1fac6b71ffcdf7e31",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d190b30951d63994a146": {
+                        "length_m": 25.687453515278726,
+                        "end_bus": "sapn:queenstown:bus:6109828d80f378962bae",
+                        "switch": "nop_d190b30951d63994a146",
+                        "stub_bus": "sapn:queenstown:bus:6109828d80f378962bae~nop~d190b30951d63994a146",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:6382fdf925e928a1b078": {
+                        "length_m": 32.00850995414666,
+                        "end_bus": "sapn:queenstown:bus:b9c0a6ad9e6c5322b98b",
+                        "switch": "nop_6382fdf925e928a1b078",
+                        "stub_bus": "sapn:queenstown:bus:b9c0a6ad9e6c5322b98b~nop~6382fdf925e928a1b078",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:16da6c64941baf37734d": {
+                        "length_m": 27.72549972493352,
+                        "end_bus": "sapn:queenstown:bus:ef9171eb9bebb3b54ce9",
+                        "switch": "nop_16da6c64941baf37734d",
+                        "stub_bus": "sapn:queenstown:bus:ef9171eb9bebb3b54ce9~nop~16da6c64941baf37734d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:3729ec3d3bc0100af83f": {
+                        "length_m": 26.192421696618077,
+                        "end_bus": "sapn:queenstown:bus:3444aa0a84614fb21db0",
+                        "switch": "nop_3729ec3d3bc0100af83f",
+                        "stub_bus": "sapn:queenstown:bus:3444aa0a84614fb21db0~nop~3729ec3d3bc0100af83f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:eb3e1362fbc09f797e00": {
+                        "length_m": 29.791493704100464,
+                        "end_bus": "sapn:queenstown:bus:c018432ff95e132faa33",
+                        "switch": "nop_eb3e1362fbc09f797e00",
+                        "stub_bus": "sapn:queenstown:bus:c018432ff95e132faa33~nop~eb3e1362fbc09f797e00",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:24ea4bb90c0c7041579c": {
+                        "length_m": 21.52940146419823,
+                        "end_bus": "sapn:queenstown:bus:99fce459986c99a8f9cf",
+                        "switch": "nop_24ea4bb90c0c7041579c",
+                        "stub_bus": "sapn:queenstown:bus:99fce459986c99a8f9cf~nop~24ea4bb90c0c7041579c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:50a683211d4b5de8ec5c": {
+                        "length_m": 1.6606960553418744,
+                        "end_bus": "sapn:queenstown:bus:feb9a939b32e1fd174ce",
+                        "switch": "nop_50a683211d4b5de8ec5c",
+                        "stub_bus": "sapn:queenstown:bus:feb9a939b32e1fd174ce~nop~50a683211d4b5de8ec5c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:bc5370daedab17648fba": {
+                        "length_m": 43.66483838565898,
+                        "end_bus": "sapn:queenstown:bus:4585b8e116c424c6f957",
+                        "switch": "nop_bc5370daedab17648fba",
+                        "stub_bus": "sapn:queenstown:bus:4585b8e116c424c6f957~nop~bc5370daedab17648fba",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8e6fc9b1e8def3bb233d": {
+                        "length_m": 21.260363307148758,
+                        "end_bus": "sapn:queenstown:bus:2f457975f335aab6c7ef",
+                        "switch": "nop_8e6fc9b1e8def3bb233d",
+                        "stub_bus": "sapn:queenstown:bus:2f457975f335aab6c7ef~nop~8e6fc9b1e8def3bb233d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:ae50c261cc852df80560": {
+                        "length_m": 5.8709981367803605,
+                        "end_bus": "sapn:queenstown:bus:8e1e71cc69b7a5729373",
+                        "switch": "nop_ae50c261cc852df80560",
+                        "stub_bus": "sapn:queenstown:bus:8e1e71cc69b7a5729373~nop~ae50c261cc852df80560",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:e38064f1b50b8bc01727": {
+                        "length_m": 32.954854152323314,
+                        "end_bus": "sapn:queenstown:bus:0ae825560c017715bb4b",
+                        "switch": "nop_e38064f1b50b8bc01727",
+                        "stub_bus": "sapn:queenstown:bus:0ae825560c017715bb4b~nop~e38064f1b50b8bc01727",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:1059847205dee2fac747": {
+                        "length_m": 19.1376406227677,
+                        "end_bus": "sapn:queenstown:bus:27326f1ca222aebe7432",
+                        "switch": "nop_1059847205dee2fac747",
+                        "stub_bus": "sapn:queenstown:bus:27326f1ca222aebe7432~nop~1059847205dee2fac747",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d4f37b940b11084a70fa": {
+                        "length_m": 17.79942906297962,
+                        "end_bus": "sapn:queenstown:bus:681a1951a4d48b3ed628",
+                        "switch": "nop_d4f37b940b11084a70fa",
+                        "stub_bus": "sapn:queenstown:bus:681a1951a4d48b3ed628~nop~d4f37b940b11084a70fa",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a88ede87eee504eb0b6f": {
+                        "length_m": 30.701852661045177,
+                        "end_bus": "sapn:queenstown:bus:62c6ffdb2cf74b489a7a",
+                        "switch": "nop_a88ede87eee504eb0b6f",
+                        "stub_bus": "sapn:queenstown:bus:62c6ffdb2cf74b489a7a~nop~a88ede87eee504eb0b6f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:55e4a1a16285e16e8ca6": {
+                        "length_m": 0.6855654952818204,
+                        "end_bus": "sapn:queenstown:bus:aae455c26c69dff693b5",
+                        "switch": "nop_55e4a1a16285e16e8ca6",
+                        "stub_bus": "sapn:queenstown:bus:aae455c26c69dff693b5~nop~55e4a1a16285e16e8ca6",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:1acd6b351d4e69e25b2a": {
+                        "length_m": 41.86323481675143,
+                        "end_bus": "sapn:queenstown:bus:50d3eff26d16b3b23d79",
+                        "switch": "nop_1acd6b351d4e69e25b2a",
+                        "stub_bus": "sapn:queenstown:bus:50d3eff26d16b3b23d79~nop~1acd6b351d4e69e25b2a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:3d1659933cf581f49aa1": {
+                        "length_m": 20.557149950433793,
+                        "end_bus": "sapn:queenstown:bus:23b104e00a864cd45a04",
+                        "switch": "nop_3d1659933cf581f49aa1",
+                        "stub_bus": "sapn:queenstown:bus:23b104e00a864cd45a04~nop~3d1659933cf581f49aa1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d72220493c69ba0f02d2": {
+                        "length_m": 19.190571193461317,
+                        "end_bus": "sapn:queenstown:bus:f7979113c4aba57ec775",
+                        "switch": "nop_d72220493c69ba0f02d2",
+                        "stub_bus": "sapn:queenstown:bus:f7979113c4aba57ec775~nop~d72220493c69ba0f02d2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:ab598d1ebf9a1b2d7133": {
+                        "length_m": 28.746706576638367,
+                        "end_bus": "sapn:queenstown:bus:116982ddecc786da7d75",
+                        "switch": "nop_ab598d1ebf9a1b2d7133",
+                        "stub_bus": "sapn:queenstown:bus:116982ddecc786da7d75~nop~ab598d1ebf9a1b2d7133",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:25f97f456acf4e2a8623": {
+                        "length_m": 1.9448359539032036,
+                        "end_bus": "sapn:queenstown:bus:6c3d8ae4c30ee156204a",
+                        "switch": "nop_25f97f456acf4e2a8623",
+                        "stub_bus": "sapn:queenstown:bus:6c3d8ae4c30ee156204a~nop~25f97f456acf4e2a8623",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:02c215fe8649facb6611": {
+                        "length_m": 12.484263239074911,
+                        "end_bus": "sapn:queenstown:bus:66707b9ac2d98d13f44e",
+                        "switch": "nop_02c215fe8649facb6611",
+                        "stub_bus": "sapn:queenstown:bus:66707b9ac2d98d13f44e~nop~02c215fe8649facb6611",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:6a1d7085dbd217bb9cb8": {
+                        "length_m": 15.123906732949298,
+                        "end_bus": "sapn:queenstown:bus:d551039f26fdeb5b0475",
+                        "switch": "nop_6a1d7085dbd217bb9cb8",
+                        "stub_bus": "sapn:queenstown:bus:d551039f26fdeb5b0475~nop~6a1d7085dbd217bb9cb8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:02410e5de0d968680410": {
+                        "length_m": 2.706743282329477,
+                        "end_bus": "sapn:queenstown:bus:1e4f88a3afb1a0d5cf34",
+                        "switch": "nop_02410e5de0d968680410",
+                        "stub_bus": "sapn:queenstown:bus:1e4f88a3afb1a0d5cf34~nop~02410e5de0d968680410",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:fb6efcfd1edd8e51889c": {
+                        "length_m": 15.22891767986773,
+                        "end_bus": "sapn:queenstown:bus:bde01142cae4a0e6e397",
+                        "switch": "nop_fb6efcfd1edd8e51889c",
+                        "stub_bus": "sapn:queenstown:bus:bde01142cae4a0e6e397~nop~fb6efcfd1edd8e51889c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:828ff03a69d7c136dd3c": {
+                        "length_m": 13.317938224921178,
+                        "end_bus": "sapn:queenstown:bus:a39197c95317c2e392ec",
+                        "switch": "nop_828ff03a69d7c136dd3c",
+                        "stub_bus": "sapn:queenstown:bus:a39197c95317c2e392ec~nop~828ff03a69d7c136dd3c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:091d3e4e7cb52363874c": {
+                        "length_m": 12.576263844296541,
+                        "end_bus": "sapn:queenstown:bus:4e13609dcc70b18b0970",
+                        "switch": "nop_091d3e4e7cb52363874c",
+                        "stub_bus": "sapn:queenstown:bus:4e13609dcc70b18b0970~nop~091d3e4e7cb52363874c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:73926550c9683f6fd8ed": {
+                        "length_m": 20.363088342826025,
+                        "end_bus": "sapn:queenstown:bus:a1c88078b6ecbba505e3",
+                        "switch": "nop_73926550c9683f6fd8ed",
+                        "stub_bus": "sapn:queenstown:bus:a1c88078b6ecbba505e3~nop~73926550c9683f6fd8ed",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8940a90da8f4779aa8af": {
+                        "length_m": 47.91725328965457,
+                        "end_bus": "sapn:queenstown:bus:2041f66cfdabd8335ebe",
+                        "switch": "nop_8940a90da8f4779aa8af",
+                        "stub_bus": "sapn:queenstown:bus:2041f66cfdabd8335ebe~nop~8940a90da8f4779aa8af",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a664a21fabddddb1d094": {
+                        "length_m": 1.6224701025412582,
+                        "end_bus": "sapn:queenstown:bus:c5786ea72570ed45a25a",
+                        "switch": "nop_a664a21fabddddb1d094",
+                        "stub_bus": "sapn:queenstown:bus:c5786ea72570ed45a25a~nop~a664a21fabddddb1d094",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8cfccbf74f877e948bee": {
+                        "length_m": 21.949457836767998,
+                        "end_bus": "sapn:queenstown:bus:622199879761f26ba938",
+                        "switch": "nop_8cfccbf74f877e948bee",
+                        "stub_bus": "sapn:queenstown:bus:622199879761f26ba938~nop~8cfccbf74f877e948bee",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d88a45e8be6b96d4ea56": {
+                        "length_m": 21.31211027926029,
+                        "end_bus": "sapn:queenstown:bus:d243b76e842c6381e9a9",
+                        "switch": "nop_d88a45e8be6b96d4ea56",
+                        "stub_bus": "sapn:queenstown:bus:d243b76e842c6381e9a9~nop~d88a45e8be6b96d4ea56",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:757d820e0829d1e13fdd": {
+                        "length_m": 5.851320136987436,
+                        "end_bus": "sapn:queenstown:bus:0c55772669f8ac8998ea",
+                        "switch": "nop_757d820e0829d1e13fdd",
+                        "stub_bus": "sapn:queenstown:bus:0c55772669f8ac8998ea~nop~757d820e0829d1e13fdd",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:32fa7b4af67c1a1b4fad": {
+                        "length_m": 33.639276943516066,
+                        "end_bus": "sapn:queenstown:bus:3c0fd9e6c9628ebcbb3a",
+                        "switch": "nop_32fa7b4af67c1a1b4fad",
+                        "stub_bus": "sapn:queenstown:bus:3c0fd9e6c9628ebcbb3a~nop~32fa7b4af67c1a1b4fad",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:b6fa932ca5a591d66061": {
+                        "length_m": 7.058200442462045,
+                        "end_bus": "sapn:queenstown:bus:184682d657e2e766ac0f",
+                        "switch": "nop_b6fa932ca5a591d66061",
+                        "stub_bus": "sapn:queenstown:bus:184682d657e2e766ac0f~nop~b6fa932ca5a591d66061",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:e8063d91216954acba00": {
+                        "length_m": 25.498734762149773,
+                        "end_bus": "sapn:queenstown:bus:be683b95cb4e729a9758",
+                        "switch": "nop_e8063d91216954acba00",
+                        "stub_bus": "sapn:queenstown:bus:be683b95cb4e729a9758~nop~e8063d91216954acba00",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:40d7306c8d1ac8ec0e91": {
+                        "length_m": 62.910334292315554,
+                        "end_bus": "sapn:queenstown:bus:ea9795ec7f3ba03fa3f7",
+                        "switch": "nop_40d7306c8d1ac8ec0e91",
+                        "stub_bus": "sapn:queenstown:bus:ea9795ec7f3ba03fa3f7~nop~40d7306c8d1ac8ec0e91",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:6dfc31385cee5d7ff195": {
+                        "length_m": 14.008207594150065,
+                        "end_bus": "sapn:queenstown:bus:ec0a45d2fcd632b128e0",
+                        "switch": "nop_6dfc31385cee5d7ff195",
+                        "stub_bus": "sapn:queenstown:bus:ec0a45d2fcd632b128e0~nop~6dfc31385cee5d7ff195",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a5042a5eff2a2dbb5401": {
+                        "length_m": 20.834785078094725,
+                        "end_bus": "sapn:queenstown:bus:7a8a839b3e9c046a0ee1",
+                        "switch": "nop_a5042a5eff2a2dbb5401",
+                        "stub_bus": "sapn:queenstown:bus:7a8a839b3e9c046a0ee1~nop~a5042a5eff2a2dbb5401",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:1713d6d2bcb75f78268c": {
+                        "length_m": 3.053238729917723,
+                        "end_bus": "sapn:queenstown:bus:c07d620074b45b75e1c3",
+                        "switch": "nop_1713d6d2bcb75f78268c",
+                        "stub_bus": "sapn:queenstown:bus:c07d620074b45b75e1c3~nop~1713d6d2bcb75f78268c",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:6f5c04bfa3457810b4ae": {
+                        "length_m": 18.990311439468623,
+                        "end_bus": "sapn:queenstown:bus:cfba2401505b393341e8",
+                        "switch": "nop_6f5c04bfa3457810b4ae",
+                        "stub_bus": "sapn:queenstown:bus:cfba2401505b393341e8~nop~6f5c04bfa3457810b4ae",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a14cf5f2fa3df1526840": {
+                        "length_m": 21.906404043461038,
+                        "end_bus": "sapn:queenstown:bus:bbc00e73b5c66fed6027",
+                        "switch": "nop_a14cf5f2fa3df1526840",
+                        "stub_bus": "sapn:queenstown:bus:bbc00e73b5c66fed6027~nop~a14cf5f2fa3df1526840",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:f4b2c7bc4f989c9db843": {
+                        "length_m": 33.637023728874254,
+                        "end_bus": "sapn:queenstown:bus:f51c2b6fba230df1b3e7",
+                        "switch": "nop_f4b2c7bc4f989c9db843",
+                        "stub_bus": "sapn:queenstown:bus:f51c2b6fba230df1b3e7~nop~f4b2c7bc4f989c9db843",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:bed3320eec62c79185d9": {
+                        "length_m": 4.637116563791118,
+                        "end_bus": "sapn:queenstown:bus:52de54801324af70c938",
+                        "switch": "nop_bed3320eec62c79185d9",
+                        "stub_bus": "sapn:queenstown:bus:52de54801324af70c938~nop~bed3320eec62c79185d9",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:310d44d14bf662d50444": {
+                        "length_m": 22.730067929775412,
+                        "end_bus": "sapn:queenstown:bus:091ed5e9eaaa92e35431",
+                        "switch": "nop_310d44d14bf662d50444",
+                        "stub_bus": "sapn:queenstown:bus:091ed5e9eaaa92e35431~nop~310d44d14bf662d50444",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a8cf9b4dd4a0569fdc73": {
+                        "length_m": 19.81528251279407,
+                        "end_bus": "sapn:queenstown:bus:7824fdf14b4bf886f882",
+                        "switch": "nop_a8cf9b4dd4a0569fdc73",
+                        "stub_bus": "sapn:queenstown:bus:7824fdf14b4bf886f882~nop~a8cf9b4dd4a0569fdc73",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:2e80917195a9b50df71a": {
+                        "length_m": 31.304374877795052,
+                        "end_bus": "sapn:queenstown:bus:2ed0dd7735effe1c93ad",
+                        "switch": "nop_2e80917195a9b50df71a",
+                        "stub_bus": "sapn:queenstown:bus:2ed0dd7735effe1c93ad~nop~2e80917195a9b50df71a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d565c5886d6bcb71673b": {
+                        "length_m": 26.400612480792827,
+                        "end_bus": "sapn:queenstown:bus:8e538bdf220a290a6ad8",
+                        "switch": "nop_d565c5886d6bcb71673b",
+                        "stub_bus": "sapn:queenstown:bus:8e538bdf220a290a6ad8~nop~d565c5886d6bcb71673b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:717028deb374e005284f": {
+                        "length_m": 19.89210069794092,
+                        "end_bus": "sapn:queenstown:bus:2abceedd2f5062dd73f2",
+                        "switch": "nop_717028deb374e005284f",
+                        "stub_bus": "sapn:queenstown:bus:2abceedd2f5062dd73f2~nop~717028deb374e005284f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:59c430dcb770030bd9c5": {
+                        "length_m": 16.818202606325624,
+                        "end_bus": "sapn:queenstown:bus:4f80da6fa5299ef413f5",
+                        "switch": "nop_59c430dcb770030bd9c5",
+                        "stub_bus": "sapn:queenstown:bus:4f80da6fa5299ef413f5~nop~59c430dcb770030bd9c5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:df459a21fb2148e23256": {
+                        "length_m": 6.970250121749563,
+                        "end_bus": "sapn:queenstown:bus:fe446e192da7a242a4e8",
+                        "switch": "nop_df459a21fb2148e23256",
+                        "stub_bus": "sapn:queenstown:bus:fe446e192da7a242a4e8~nop~df459a21fb2148e23256",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:09c6a64bffa966531196": {
+                        "length_m": 26.726250274230864,
+                        "end_bus": "sapn:queenstown:bus:9c5779973b11bdfc45c0",
+                        "switch": "nop_09c6a64bffa966531196",
+                        "stub_bus": "sapn:queenstown:bus:9c5779973b11bdfc45c0~nop~09c6a64bffa966531196",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:42b3aa45a99e33766dc1": {
+                        "length_m": 2.788848297949369,
+                        "end_bus": "sapn:queenstown:bus:cef97123780a74691ffb",
+                        "switch": "nop_42b3aa45a99e33766dc1",
+                        "stub_bus": "sapn:queenstown:bus:cef97123780a74691ffb~nop~42b3aa45a99e33766dc1",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:55c91c1acca3a478b6e2": {
+                        "length_m": 16.928622093447686,
+                        "end_bus": "sapn:queenstown:bus:f01cbb1c1cbc83e6dc5b",
+                        "switch": "nop_55c91c1acca3a478b6e2",
+                        "stub_bus": "sapn:queenstown:bus:f01cbb1c1cbc83e6dc5b~nop~55c91c1acca3a478b6e2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:265d39d0360047860b59": {
+                        "length_m": 17.900369376480654,
+                        "end_bus": "sapn:queenstown:bus:4642e7f02c20b56e6cc0",
+                        "switch": "nop_265d39d0360047860b59",
+                        "stub_bus": "sapn:queenstown:bus:4642e7f02c20b56e6cc0~nop~265d39d0360047860b59",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:30acba00fa588bbb113e": {
+                        "length_m": 19.88055923351129,
+                        "end_bus": "sapn:queenstown:bus:bae0c6fee2260e5728b3",
+                        "switch": "nop_30acba00fa588bbb113e",
+                        "stub_bus": "sapn:queenstown:bus:bae0c6fee2260e5728b3~nop~30acba00fa588bbb113e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:1d525a76b3a67346e88c": {
+                        "length_m": 18.95851521544076,
+                        "end_bus": "sapn:queenstown:bus:35a20edc66ce592e480a",
+                        "switch": "nop_1d525a76b3a67346e88c",
+                        "stub_bus": "sapn:queenstown:bus:35a20edc66ce592e480a~nop~1d525a76b3a67346e88c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:6e1978de2f78fdaf3f4f": {
+                        "length_m": 38.679268522079916,
+                        "end_bus": "sapn:queenstown:bus:7a5cc03b51eb280e1def",
+                        "switch": "nop_6e1978de2f78fdaf3f4f",
+                        "stub_bus": "sapn:queenstown:bus:7a5cc03b51eb280e1def~nop~6e1978de2f78fdaf3f4f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:6a170b23f0bba0a12bd5": {
+                        "length_m": 15.4088238698986,
+                        "end_bus": "sapn:queenstown:bus:ef83a4008bcedcb82417",
+                        "switch": "nop_6a170b23f0bba0a12bd5",
+                        "stub_bus": "sapn:queenstown:bus:ef83a4008bcedcb82417~nop~6a170b23f0bba0a12bd5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a04a5ee0d7e205fe26dc": {
+                        "length_m": 16.664357015560544,
+                        "end_bus": "sapn:queenstown:bus:86d44669a1bcc3da1bf4",
+                        "switch": "nop_a04a5ee0d7e205fe26dc",
+                        "stub_bus": "sapn:queenstown:bus:86d44669a1bcc3da1bf4~nop~a04a5ee0d7e205fe26dc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:faaf4d55d1497f2e3827": {
+                        "length_m": 7.1464799660146445,
+                        "end_bus": "sapn:queenstown:bus:93c732754f4bcaaf8d3b",
+                        "switch": "nop_faaf4d55d1497f2e3827",
+                        "stub_bus": "sapn:queenstown:bus:93c732754f4bcaaf8d3b~nop~faaf4d55d1497f2e3827",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:73f11832b7aacaa796df": {
+                        "length_m": 0.744914767682818,
+                        "end_bus": "sapn:queenstown:bus:aae455c26c69dff693b5",
+                        "switch": "nop_73f11832b7aacaa796df",
+                        "stub_bus": "sapn:queenstown:bus:aae455c26c69dff693b5~nop~73f11832b7aacaa796df",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:f207ac583d0692b32a18": {
+                        "length_m": 41.0242974482819,
+                        "end_bus": "sapn:queenstown:bus:1eff984721557f2ccb6e",
+                        "switch": "nop_f207ac583d0692b32a18",
+                        "stub_bus": "sapn:queenstown:bus:1eff984721557f2ccb6e~nop~f207ac583d0692b32a18",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:ff6a2473edce0181186b": {
+                        "length_m": 14.377990158738747,
+                        "end_bus": "sapn:queenstown:bus:161a11544d05738d3a2b",
+                        "switch": "nop_ff6a2473edce0181186b",
+                        "stub_bus": "sapn:queenstown:bus:161a11544d05738d3a2b~nop~ff6a2473edce0181186b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:81cddcfbbe86b80b5bc5": {
+                        "length_m": 22.417285163708932,
+                        "end_bus": "sapn:queenstown:bus:9f0ef30c89d4061436cc",
+                        "switch": "nop_81cddcfbbe86b80b5bc5",
+                        "stub_bus": "sapn:queenstown:bus:9f0ef30c89d4061436cc~nop~81cddcfbbe86b80b5bc5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:4b160798dcf58f52f74b": {
+                        "length_m": 25.92959665473411,
+                        "end_bus": "sapn:queenstown:bus:1e42d11dfb40ed428640",
+                        "switch": "nop_4b160798dcf58f52f74b",
+                        "stub_bus": "sapn:queenstown:bus:1e42d11dfb40ed428640~nop~4b160798dcf58f52f74b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:7f81e84e98d2f285d1ab": {
+                        "length_m": 26.77567581664745,
+                        "end_bus": "sapn:queenstown:bus:fdce2e08928594ceccbb",
+                        "switch": "nop_7f81e84e98d2f285d1ab",
+                        "stub_bus": "sapn:queenstown:bus:fdce2e08928594ceccbb~nop~7f81e84e98d2f285d1ab",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:00b0b2bf613cddade226": {
+                        "length_m": 25.52285517318291,
+                        "end_bus": "sapn:queenstown:bus:2ea2c646ee648a69ee95",
+                        "switch": "nop_00b0b2bf613cddade226",
+                        "stub_bus": "sapn:queenstown:bus:2ea2c646ee648a69ee95~nop~00b0b2bf613cddade226",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:19714cd5bb40072320e9": {
+                        "length_m": 23.40790556806978,
+                        "end_bus": "sapn:queenstown:bus:f195efb05f4a6dbb3440",
+                        "switch": "nop_19714cd5bb40072320e9",
+                        "stub_bus": "sapn:queenstown:bus:f195efb05f4a6dbb3440~nop~19714cd5bb40072320e9",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:c2991ded2e1f709b7339": {
+                        "length_m": 20.987375357737108,
+                        "end_bus": "sapn:queenstown:bus:e157ce45123e54164e5b",
+                        "switch": "nop_c2991ded2e1f709b7339",
+                        "stub_bus": "sapn:queenstown:bus:e157ce45123e54164e5b~nop~c2991ded2e1f709b7339",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:91cffedf0074b608444e": {
+                        "length_m": 28.649115335250798,
+                        "end_bus": "sapn:queenstown:bus:68daee647c1ae3bc0166",
+                        "switch": "nop_91cffedf0074b608444e",
+                        "stub_bus": "sapn:queenstown:bus:68daee647c1ae3bc0166~nop~91cffedf0074b608444e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:04836dd3e815c07e45de": {
+                        "length_m": 2.9812661247730943,
+                        "end_bus": "sapn:queenstown:bus:c4442357c6d990e68931",
+                        "switch": "nop_04836dd3e815c07e45de",
+                        "stub_bus": "sapn:queenstown:bus:c4442357c6d990e68931~nop~04836dd3e815c07e45de",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:4d5df512b223318a7c20": {
+                        "length_m": 0.6978557482735138,
+                        "end_bus": "sapn:queenstown:bus:6e9de562747c2bd4ae19",
+                        "switch": "nop_4d5df512b223318a7c20",
+                        "stub_bus": "sapn:queenstown:bus:6e9de562747c2bd4ae19~nop~4d5df512b223318a7c20",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:182aa332f97d97cb7a3f": {
+                        "length_m": 2.9500926843477338,
+                        "end_bus": "sapn:queenstown:bus:ab8259d7a9ef193642ee",
+                        "switch": "nop_182aa332f97d97cb7a3f",
+                        "stub_bus": "sapn:queenstown:bus:ab8259d7a9ef193642ee~nop~182aa332f97d97cb7a3f",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:c93ebdb49576e3037da8": {
+                        "length_m": 30.14763493730955,
+                        "end_bus": "sapn:queenstown:bus:9d32f3f8a5ead64fa030",
+                        "switch": "nop_c93ebdb49576e3037da8",
+                        "stub_bus": "sapn:queenstown:bus:9d32f3f8a5ead64fa030~nop~c93ebdb49576e3037da8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:220e5ef058b87e7345a6": {
+                        "length_m": 29.740971770841032,
+                        "end_bus": "sapn:queenstown:bus:b2d17d31069d879c441c",
+                        "switch": "nop_220e5ef058b87e7345a6",
+                        "stub_bus": "sapn:queenstown:bus:b2d17d31069d879c441c~nop~220e5ef058b87e7345a6",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:c2505f2561a08c54c252": {
+                        "length_m": 62.63093443185271,
+                        "end_bus": "sapn:queenstown:bus:ab06f0b7f1f9688b5643",
+                        "switch": "nop_c2505f2561a08c54c252",
+                        "stub_bus": "sapn:queenstown:bus:ab06f0b7f1f9688b5643~nop~c2505f2561a08c54c252",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:004c765a5751a28d9c66": {
+                        "length_m": 16.54942321295628,
+                        "end_bus": "sapn:queenstown:bus:3ed443bffca768dcb94a",
+                        "switch": "nop_004c765a5751a28d9c66",
+                        "stub_bus": "sapn:queenstown:bus:3ed443bffca768dcb94a~nop~004c765a5751a28d9c66",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:582268b811b14e1db18d": {
+                        "length_m": 22.18700656089001,
+                        "end_bus": "sapn:queenstown:bus:475845b75e45e46f33c7",
+                        "switch": "nop_582268b811b14e1db18d",
+                        "stub_bus": "sapn:queenstown:bus:475845b75e45e46f33c7~nop~582268b811b14e1db18d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:0e19e9a79b87f8e65d94": {
+                        "length_m": 19.634159830912264,
+                        "end_bus": "sapn:queenstown:bus:64ec41023969bc6f6b8c",
+                        "switch": "nop_0e19e9a79b87f8e65d94",
+                        "stub_bus": "sapn:queenstown:bus:64ec41023969bc6f6b8c~nop~0e19e9a79b87f8e65d94",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:df9d9e92980e14a95ebd": {
+                        "length_m": 34.561230064338055,
+                        "end_bus": "sapn:queenstown:bus:a1da638456b922173729",
+                        "switch": "nop_df9d9e92980e14a95ebd",
+                        "stub_bus": "sapn:queenstown:bus:a1da638456b922173729~nop~df9d9e92980e14a95ebd",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:f17b5dde200b6fcdd7ec": {
+                        "length_m": 22.848561444096298,
+                        "end_bus": "sapn:queenstown:bus:af5722612cd0dd70e5b7",
+                        "switch": "nop_f17b5dde200b6fcdd7ec",
+                        "stub_bus": "sapn:queenstown:bus:af5722612cd0dd70e5b7~nop~f17b5dde200b6fcdd7ec",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a2128e0da51c9ffec096": {
+                        "length_m": 28.18252024478383,
+                        "end_bus": "sapn:queenstown:bus:bc787c4b475d7eda2415",
+                        "switch": "nop_a2128e0da51c9ffec096",
+                        "stub_bus": "sapn:queenstown:bus:bc787c4b475d7eda2415~nop~a2128e0da51c9ffec096",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:27218a2c87db815e1632": {
+                        "length_m": 2.2450585029620322,
+                        "end_bus": "sapn:queenstown:bus:2e21bd13f7b69a54c8e4",
+                        "switch": "nop_27218a2c87db815e1632",
+                        "stub_bus": "sapn:queenstown:bus:2e21bd13f7b69a54c8e4~nop~27218a2c87db815e1632",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:617909b1fa43986b034e": {
+                        "length_m": 21.22820948343032,
+                        "end_bus": "sapn:queenstown:bus:8c8688d2c5ac5ba175a5",
+                        "switch": "nop_617909b1fa43986b034e",
+                        "stub_bus": "sapn:queenstown:bus:8c8688d2c5ac5ba175a5~nop~617909b1fa43986b034e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:1279fafa7c532e0b9139": {
+                        "length_m": 212.60416569252303,
+                        "end_bus": "sapn:queenstown:bus:e1d4515e00bf1c360097",
+                        "switch": "nop_1279fafa7c532e0b9139",
+                        "stub_bus": "sapn:queenstown:bus:e1d4515e00bf1c360097~nop~1279fafa7c532e0b9139",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:b57554cad772a200db4d": {
+                        "length_m": 16.964952264877127,
+                        "end_bus": "sapn:queenstown:bus:d67926491b890e947634",
+                        "switch": "nop_b57554cad772a200db4d",
+                        "stub_bus": "sapn:queenstown:bus:d67926491b890e947634~nop~b57554cad772a200db4d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:a4bfb848d85bc3bc4eff": {
+                        "length_m": 2.1894914019844256,
+                        "end_bus": "sapn:queenstown:bus:97a7bdc29d6f903e2f25",
+                        "switch": "nop_a4bfb848d85bc3bc4eff",
+                        "stub_bus": "sapn:queenstown:bus:97a7bdc29d6f903e2f25~nop~a4bfb848d85bc3bc4eff",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:4efef5bd6b3dfb6bab86": {
+                        "length_m": 119.47603878172845,
+                        "end_bus": "sapn:queenstown:bus:27f49e0f8161a043857d",
+                        "switch": "nop_4efef5bd6b3dfb6bab86",
+                        "stub_bus": "sapn:queenstown:bus:27f49e0f8161a043857d~nop~4efef5bd6b3dfb6bab86",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:ec7e5a4b0691ed7559a2": {
+                        "length_m": 1.7605453103801565,
+                        "end_bus": "sapn:queenstown:bus:b9d20c3f0f5645a8fb32",
+                        "switch": "nop_ec7e5a4b0691ed7559a2",
+                        "stub_bus": "sapn:queenstown:bus:b9d20c3f0f5645a8fb32~nop~ec7e5a4b0691ed7559a2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:3dde80d1608182c26cb5": {
+                        "length_m": 1.1153820770813554,
+                        "end_bus": "sapn:queenstown:bus:b1f474d70eaa9216103a",
+                        "switch": "nop_3dde80d1608182c26cb5",
+                        "stub_bus": "sapn:queenstown:bus:b1f474d70eaa9216103a~nop~3dde80d1608182c26cb5",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:31200c2d259653ee000c": {
+                        "length_m": 23.787915910136586,
+                        "end_bus": "sapn:queenstown:bus:08c2452ce020aad99628",
+                        "switch": "nop_31200c2d259653ee000c",
+                        "stub_bus": "sapn:queenstown:bus:08c2452ce020aad99628~nop~31200c2d259653ee000c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:9215478937ba8e64f7ba": {
+                        "length_m": 24.209449519779138,
+                        "end_bus": "sapn:queenstown:bus:3c821057e9690c55f0ba",
+                        "switch": "nop_9215478937ba8e64f7ba",
+                        "stub_bus": "sapn:queenstown:bus:3c821057e9690c55f0ba~nop~9215478937ba8e64f7ba",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:200bf5d18d0dcda86c7b": {
+                        "length_m": 17.753811976369963,
+                        "end_bus": "sapn:queenstown:bus:3274516e3e0a565fbaa7",
+                        "switch": "nop_200bf5d18d0dcda86c7b",
+                        "stub_bus": "sapn:queenstown:bus:3274516e3e0a565fbaa7~nop~200bf5d18d0dcda86c7b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8ffe6e3783fca650e5f2": {
+                        "length_m": 17.21449154852711,
+                        "end_bus": "sapn:queenstown:bus:52d03270aaf558c272c7",
+                        "switch": "nop_8ffe6e3783fca650e5f2",
+                        "stub_bus": "sapn:queenstown:bus:52d03270aaf558c272c7~nop~8ffe6e3783fca650e5f2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:854745c173f131781269": {
+                        "length_m": 54.959975182013196,
+                        "end_bus": "sapn:queenstown:bus:38e25f96711be08bdea6",
+                        "switch": "nop_854745c173f131781269",
+                        "stub_bus": "sapn:queenstown:bus:38e25f96711be08bdea6~nop~854745c173f131781269",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:3ba3d5c92213ca672922": {
+                        "length_m": 9.513198211627138,
+                        "end_bus": "sapn:queenstown:bus:18c80f33c7638ad5f8cd",
+                        "switch": "nop_3ba3d5c92213ca672922",
+                        "stub_bus": "sapn:queenstown:bus:18c80f33c7638ad5f8cd~nop~3ba3d5c92213ca672922",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:4f25eee1cf53d013dbbf": {
+                        "length_m": 16.905276530367836,
+                        "end_bus": "sapn:queenstown:bus:089f5fca64c1fc18a6ab",
+                        "switch": "nop_4f25eee1cf53d013dbbf",
+                        "stub_bus": "sapn:queenstown:bus:089f5fca64c1fc18a6ab~nop~4f25eee1cf53d013dbbf",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:59e1ab22f351f1d19db2": {
+                        "length_m": 34.030045232863124,
+                        "end_bus": "sapn:queenstown:bus:4b1d683862c128fb51c6",
+                        "switch": "nop_59e1ab22f351f1d19db2",
+                        "stub_bus": "sapn:queenstown:bus:4b1d683862c128fb51c6~nop~59e1ab22f351f1d19db2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:572f36cd00e93181f1fc": {
+                        "length_m": 20.4431950433422,
+                        "end_bus": "sapn:queenstown:bus:4153b89a13c290ad5890",
+                        "switch": "nop_572f36cd00e93181f1fc",
+                        "stub_bus": "sapn:queenstown:bus:4153b89a13c290ad5890~nop~572f36cd00e93181f1fc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:14685d37704cc2f75d97": {
+                        "length_m": 87.69144455436901,
+                        "end_bus": "sapn:queenstown:bus:b82b96cce5ef516ecc7b",
+                        "switch": "nop_14685d37704cc2f75d97",
+                        "stub_bus": "sapn:queenstown:bus:b82b96cce5ef516ecc7b~nop~14685d37704cc2f75d97",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:06b828b61f660d59c813": {
+                        "length_m": 29.057506617508135,
+                        "end_bus": "sapn:queenstown:bus:d40d10648f12c3ceba42",
+                        "switch": "nop_06b828b61f660d59c813",
+                        "stub_bus": "sapn:queenstown:bus:d40d10648f12c3ceba42~nop~06b828b61f660d59c813",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8b90415263ce58058ead": {
+                        "length_m": 16.2923788783729,
+                        "end_bus": "sapn:queenstown:bus:d8253a024760105410e0",
+                        "switch": "nop_8b90415263ce58058ead",
+                        "stub_bus": "sapn:queenstown:bus:d8253a024760105410e0~nop~8b90415263ce58058ead",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:6d68013b258efc1e4e73": {
+                        "length_m": 17.884392801245106,
+                        "end_bus": "sapn:queenstown:bus:37028f8a2c837c6feafc",
+                        "switch": "nop_6d68013b258efc1e4e73",
+                        "stub_bus": "sapn:queenstown:bus:37028f8a2c837c6feafc~nop~6d68013b258efc1e4e73",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:b95a80c9f478f8fbc4ef": {
+                        "length_m": 1.6918645765110176,
+                        "end_bus": "sapn:queenstown:bus:a386f65ce4c4f1f0ddb2",
+                        "switch": "nop_b95a80c9f478f8fbc4ef",
+                        "stub_bus": "sapn:queenstown:bus:a386f65ce4c4f1f0ddb2~nop~b95a80c9f478f8fbc4ef",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:3db93e9fec84ebe229a8": {
+                        "length_m": 76.93073200196939,
+                        "end_bus": "sapn:queenstown:bus:9f80eb0f6cccb7e8051e",
+                        "switch": "nop_3db93e9fec84ebe229a8",
+                        "stub_bus": "sapn:queenstown:bus:9f80eb0f6cccb7e8051e~nop~3db93e9fec84ebe229a8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:0ae6c5692daa1fb770d7": {
+                        "length_m": 27.114511319656398,
+                        "end_bus": "sapn:queenstown:bus:b2531116923e5040b7b9",
+                        "switch": "nop_0ae6c5692daa1fb770d7",
+                        "stub_bus": "sapn:queenstown:bus:b2531116923e5040b7b9~nop~0ae6c5692daa1fb770d7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a8ea7dad1ae011784b84": {
+                        "length_m": 21.479958216844075,
+                        "end_bus": "sapn:queenstown:bus:2389c089583c8dd53082",
+                        "switch": "nop_a8ea7dad1ae011784b84",
+                        "stub_bus": "sapn:queenstown:bus:2389c089583c8dd53082~nop~a8ea7dad1ae011784b84",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:ed3deb08669aaacbb299": {
+                        "length_m": 23.80463118237376,
+                        "end_bus": "sapn:queenstown:bus:32d619ba20919241371e",
+                        "switch": "nop_ed3deb08669aaacbb299",
+                        "stub_bus": "sapn:queenstown:bus:32d619ba20919241371e~nop~ed3deb08669aaacbb299",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:f3b970b0a0babcd398fa": {
+                        "length_m": 23.696027887300907,
+                        "end_bus": "sapn:queenstown:bus:ad48106469daa11c4233",
+                        "switch": "nop_f3b970b0a0babcd398fa",
+                        "stub_bus": "sapn:queenstown:bus:ad48106469daa11c4233~nop~f3b970b0a0babcd398fa",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8620b84d1e5b10e8397a": {
+                        "length_m": 0.8807746065807432,
+                        "end_bus": "sapn:queenstown:bus:ffccf6c94f349b49733e",
+                        "switch": "nop_8620b84d1e5b10e8397a",
+                        "stub_bus": "sapn:queenstown:bus:ffccf6c94f349b49733e~nop~8620b84d1e5b10e8397a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:39bf93378a1202c5e896": {
+                        "length_m": 24.85093840164358,
+                        "end_bus": "sapn:queenstown:bus:a86cbcc18377df4ea2a5",
+                        "switch": "nop_39bf93378a1202c5e896",
+                        "stub_bus": "sapn:queenstown:bus:a86cbcc18377df4ea2a5~nop~39bf93378a1202c5e896",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:ff1c0f12b1ad1f6972e2": {
+                        "length_m": 23.16905845625901,
+                        "end_bus": "sapn:queenstown:bus:9b9525fb1734717c255c",
+                        "switch": "nop_ff1c0f12b1ad1f6972e2",
+                        "stub_bus": "sapn:queenstown:bus:9b9525fb1734717c255c~nop~ff1c0f12b1ad1f6972e2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8fc7bf43fad128418b44": {
+                        "length_m": 26.63984731021273,
+                        "end_bus": "sapn:queenstown:bus:b6205b37eae33e649261",
+                        "switch": "nop_8fc7bf43fad128418b44",
+                        "stub_bus": "sapn:queenstown:bus:b6205b37eae33e649261~nop~8fc7bf43fad128418b44",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:42ba2c2b58afb1c540ab": {
+                        "length_m": 24.266095854719968,
+                        "end_bus": "sapn:queenstown:bus:8c7d7005c4b37d99a3ad",
+                        "switch": "nop_42ba2c2b58afb1c540ab",
+                        "stub_bus": "sapn:queenstown:bus:8c7d7005c4b37d99a3ad~nop~42ba2c2b58afb1c540ab",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:cf9c6ad7317b4fd47c60": {
+                        "length_m": 18.98987367487881,
+                        "end_bus": "sapn:queenstown:bus:0b8b6639c78247a515e9",
+                        "switch": "nop_cf9c6ad7317b4fd47c60",
+                        "stub_bus": "sapn:queenstown:bus:0b8b6639c78247a515e9~nop~cf9c6ad7317b4fd47c60",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a19de37967acc470110f": {
+                        "length_m": 20.66930738429055,
+                        "end_bus": "sapn:queenstown:bus:e3126443a46d0a47ac21",
+                        "switch": "nop_a19de37967acc470110f",
+                        "stub_bus": "sapn:queenstown:bus:e3126443a46d0a47ac21~nop~a19de37967acc470110f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:2a3b0498f5a7aca1f6e1": {
+                        "length_m": 46.28328058759567,
+                        "end_bus": "sapn:queenstown:bus:1992fb9508954b20c403",
+                        "switch": "nop_2a3b0498f5a7aca1f6e1",
+                        "stub_bus": "sapn:queenstown:bus:1992fb9508954b20c403~nop~2a3b0498f5a7aca1f6e1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:7d2ade293d86043aae91": {
+                        "length_m": 1.0076499473702047,
+                        "end_bus": "sapn:queenstown:bus:11cf92cfdaf76201f383",
+                        "switch": "nop_7d2ade293d86043aae91",
+                        "stub_bus": "sapn:queenstown:bus:11cf92cfdaf76201f383~nop~7d2ade293d86043aae91",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:b9fa2c719ff94ebd4aa3": {
+                        "length_m": 43.12420707663428,
+                        "end_bus": "sapn:queenstown:bus:e6f425d57559056e5811",
+                        "switch": "nop_b9fa2c719ff94ebd4aa3",
+                        "stub_bus": "sapn:queenstown:bus:e6f425d57559056e5811~nop~b9fa2c719ff94ebd4aa3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d419c8a84c4735bb863e": {
+                        "length_m": 24.690842153411328,
+                        "end_bus": "sapn:queenstown:bus:dcb2dc9a7e932ccd6981",
+                        "switch": "nop_d419c8a84c4735bb863e",
+                        "stub_bus": "sapn:queenstown:bus:dcb2dc9a7e932ccd6981~nop~d419c8a84c4735bb863e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:fa0a4333d13da4cf84ed": {
+                        "length_m": 28.164534886759384,
+                        "end_bus": "sapn:queenstown:bus:58b7e480a0207153f5a3",
+                        "switch": "nop_fa0a4333d13da4cf84ed",
+                        "stub_bus": "sapn:queenstown:bus:58b7e480a0207153f5a3~nop~fa0a4333d13da4cf84ed",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:e3ae5d67454444a3211c": {
+                        "length_m": 20.118564013224216,
+                        "end_bus": "sapn:queenstown:bus:c4442357c6d990e68931",
+                        "switch": "nop_e3ae5d67454444a3211c",
+                        "stub_bus": "sapn:queenstown:bus:c4442357c6d990e68931~nop~e3ae5d67454444a3211c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:a2777d8cd107d4411fd8": {
+                        "length_m": 21.501572195404535,
+                        "end_bus": "sapn:queenstown:bus:48da3cd195e779fafc65",
+                        "switch": "nop_a2777d8cd107d4411fd8",
+                        "stub_bus": "sapn:queenstown:bus:48da3cd195e779fafc65~nop~a2777d8cd107d4411fd8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:429222cb5ce6d146e1be": {
+                        "length_m": 57.16001793560475,
+                        "end_bus": "sapn:queenstown:bus:b12d8fca8bffad251486",
+                        "switch": "nop_429222cb5ce6d146e1be",
+                        "stub_bus": "sapn:queenstown:bus:b12d8fca8bffad251486~nop~429222cb5ce6d146e1be",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:cb6c160b57720e43c973": {
+                        "length_m": 1.1362248715010141,
+                        "end_bus": "sapn:queenstown:bus:30dc35d88f480fe6df02",
+                        "switch": "nop_cb6c160b57720e43c973",
+                        "stub_bus": "sapn:queenstown:bus:30dc35d88f480fe6df02~nop~cb6c160b57720e43c973",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:0fc4ff36b60144d91a7b": {
+                        "length_m": 17.35656796382232,
+                        "end_bus": "sapn:queenstown:bus:5dde5e9b2e77404c92ff",
+                        "switch": "nop_0fc4ff36b60144d91a7b",
+                        "stub_bus": "sapn:queenstown:bus:5dde5e9b2e77404c92ff~nop~0fc4ff36b60144d91a7b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:5dd6eea0f8633f8b3fc2": {
+                        "length_m": 21.068473530624335,
+                        "end_bus": "sapn:queenstown:bus:9efb118360e8054df880",
+                        "switch": "nop_5dd6eea0f8633f8b3fc2",
+                        "stub_bus": "sapn:queenstown:bus:9efb118360e8054df880~nop~5dd6eea0f8633f8b3fc2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:1cb810c04d47b7a8e24c": {
+                        "length_m": 1.3391519992405327,
+                        "end_bus": "sapn:queenstown:bus:e9760c248bf7f9deee86",
+                        "switch": "nop_1cb810c04d47b7a8e24c",
+                        "stub_bus": "sapn:queenstown:bus:e9760c248bf7f9deee86~nop~1cb810c04d47b7a8e24c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:66582b53ed0dd51248fd": {
+                        "length_m": 1.7823948114161188,
+                        "end_bus": "sapn:queenstown:bus:e09fc7a412e0a5a581f6",
+                        "switch": "nop_66582b53ed0dd51248fd",
+                        "stub_bus": "sapn:queenstown:bus:e09fc7a412e0a5a581f6~nop~66582b53ed0dd51248fd",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:7e2ff9e62240efe2c180": {
+                        "length_m": 15.795275956902959,
+                        "end_bus": "sapn:queenstown:bus:723b5748263bec67b1ad",
+                        "switch": "nop_7e2ff9e62240efe2c180",
+                        "stub_bus": "sapn:queenstown:bus:723b5748263bec67b1ad~nop~7e2ff9e62240efe2c180",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:1cbdca20c1bb57399b24": {
+                        "length_m": 25.581208642455564,
+                        "end_bus": "sapn:queenstown:bus:7be2f9be6a299bf4b301",
+                        "switch": "nop_1cbdca20c1bb57399b24",
+                        "stub_bus": "sapn:queenstown:bus:7be2f9be6a299bf4b301~nop~1cbdca20c1bb57399b24",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8b0d0748f89f9cb76991": {
+                        "length_m": 179.83106737721928,
+                        "end_bus": "sapn:queenstown:bus:53a421525fbb5d3cce15",
+                        "switch": "nop_8b0d0748f89f9cb76991",
+                        "stub_bus": "sapn:queenstown:bus:53a421525fbb5d3cce15~nop~8b0d0748f89f9cb76991",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d0ddc8a17fd257839e01": {
+                        "length_m": 17.553082199579706,
+                        "end_bus": "sapn:queenstown:bus:006e142d972db4e0f5a8",
+                        "switch": "nop_d0ddc8a17fd257839e01",
+                        "stub_bus": "sapn:queenstown:bus:006e142d972db4e0f5a8~nop~d0ddc8a17fd257839e01",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:de8ecb8e0529d01b122d": {
+                        "length_m": 20.96476153237307,
+                        "end_bus": "sapn:queenstown:bus:0c25eb4f089214e09ae4",
+                        "switch": "nop_de8ecb8e0529d01b122d",
+                        "stub_bus": "sapn:queenstown:bus:0c25eb4f089214e09ae4~nop~de8ecb8e0529d01b122d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:19d2f0e8cd45489338aa": {
+                        "length_m": 105.21650097825527,
+                        "end_bus": "sapn:queenstown:bus:8bf6a057bce22c8f40bf",
+                        "switch": "nop_19d2f0e8cd45489338aa",
+                        "stub_bus": "sapn:queenstown:bus:8bf6a057bce22c8f40bf~nop~19d2f0e8cd45489338aa",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:4202bd35ed9064ef1182": {
+                        "length_m": 31.607585772351165,
+                        "end_bus": "sapn:queenstown:bus:b5529c904e670f6ac160",
+                        "switch": "nop_4202bd35ed9064ef1182",
+                        "stub_bus": "sapn:queenstown:bus:b5529c904e670f6ac160~nop~4202bd35ed9064ef1182",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:8e80af4624e95a2ba136": {
+                        "length_m": 1.7791996911733812,
+                        "end_bus": "sapn:queenstown:bus:bdf908d9af6bad7109f0",
+                        "switch": "nop_8e80af4624e95a2ba136",
+                        "stub_bus": "sapn:queenstown:bus:bdf908d9af6bad7109f0~nop~8e80af4624e95a2ba136",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:ee805205687f978414e4": {
+                        "length_m": 8.709342363070263,
+                        "end_bus": "sapn:queenstown:bus:c4442357c6d990e68931",
+                        "switch": "nop_ee805205687f978414e4",
+                        "stub_bus": "sapn:queenstown:bus:c4442357c6d990e68931~nop~ee805205687f978414e4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:70d4e1fcb032297ba3c2": {
+                        "length_m": 17.02653593199424,
+                        "end_bus": "sapn:queenstown:bus:153258c5458c2256c7cf",
+                        "switch": "nop_70d4e1fcb032297ba3c2",
+                        "stub_bus": "sapn:queenstown:bus:153258c5458c2256c7cf~nop~70d4e1fcb032297ba3c2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:hv-line:e65f1d54bd6d2e428457": {
+                        "length_m": 3.370322424026926,
+                        "end_bus": "sapn:queenstown:bus:21c29d89fffdc9098a08",
+                        "switch": "nop_e65f1d54bd6d2e428457",
+                        "stub_bus": "sapn:queenstown:bus:21c29d89fffdc9098a08~nop~e65f1d54bd6d2e428457",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:hv-line:db8fcb0aa2e67c304415": {
+                        "length_m": 4.516745453042709,
+                        "end_bus": "sapn:queenstown:bus:d1f0fb9eabca688056a9",
+                        "switch": "nop_db8fcb0aa2e67c304415",
+                        "stub_bus": "sapn:queenstown:bus:d1f0fb9eabca688056a9~nop~db8fcb0aa2e67c304415",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:queenstown:lv-line:c5a90c7638c78c877d9e": {
+                        "length_m": 35.81907640577316,
+                        "end_bus": "sapn:queenstown:bus:c7cab75cc213d86a28a5",
+                        "switch": "nop_c5a90c7638c78c877d9e",
+                        "stub_bus": "sapn:queenstown:bus:c7cab75cc213d86a28a5~nop~c5a90c7638c78c877d9e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:f9587121b234486729ac": {
+                        "length_m": 33.792912355454334,
+                        "end_bus": "sapn:queenstown:bus:4f7057494a575132eb08",
+                        "switch": "nop_f9587121b234486729ac",
+                        "stub_bus": "sapn:queenstown:bus:4f7057494a575132eb08~nop~f9587121b234486729ac",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:6671162eaeca1c9af0ea": {
+                        "length_m": 1.9942432646637673,
+                        "end_bus": "sapn:queenstown:bus:bb4ff4c329d62d2199f8",
+                        "switch": "nop_6671162eaeca1c9af0ea",
+                        "stub_bus": "sapn:queenstown:bus:bb4ff4c329d62d2199f8~nop~6671162eaeca1c9af0ea",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:7491b3b4d06f4cf50e28": {
+                        "length_m": 0.6150209864436517,
+                        "end_bus": "sapn:queenstown:bus:41878cddbe1c95fe400e",
+                        "switch": "nop_7491b3b4d06f4cf50e28",
+                        "stub_bus": "sapn:queenstown:bus:41878cddbe1c95fe400e~nop~7491b3b4d06f4cf50e28",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:d01f0fb3cae40b1af76c": {
+                        "length_m": 0.9151028104690704,
+                        "end_bus": "sapn:queenstown:bus:62c6c6d61c0185e15fba",
+                        "switch": "nop_d01f0fb3cae40b1af76c",
+                        "stub_bus": "sapn:queenstown:bus:62c6c6d61c0185e15fba~nop~d01f0fb3cae40b1af76c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:queenstown:lv-line:05ce78d58c6d17676d01": {
+                        "length_m": 31.793964161636502,
+                        "end_bus": "sapn:queenstown:bus:3ac8bddaad6f97cb1f3c",
+                        "switch": "nop_05ce78d58c6d17676d01",
+                        "stub_bus": "sapn:queenstown:bus:3ac8bddaad6f97cb1f3c~nop~05ce78d58c6d17676d01",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    }
+                }
+            },
+            "inferred_links": {
+                "max_m": 25,
+                "recoded": 64,
+                "to": {
+                    "sapn:queenstown:inferred-transformer-primary-lead:6e010d434ab7346a26cd": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:27c8501934af23a4f6fe": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:4cb60bb472a593f56346": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:d016e86c75c6d27f50cb": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:b6b1393a652cc442230b": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:40b924482e29de6ba7e9": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:bd6b6307a191b8567429": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:594571d1bb0f5b7b5d04": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:c38f2097d8f6d55b7eac": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:3cbf12d943262c581585": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:99319dc4a7f671c4c6f9": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:a0cf7d00ba22f6bc6fbe": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:ef3979248422779ff57c": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:4507a4eaccc836a903af": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:689eaf80403236dbe45b": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:6aa9d85b2c59151a2a68": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:9c73c0da4a5bc9d1a61a": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:225ac1290f0837142a9c": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:cbd621e6a5f1532d8512": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:1fc64c4e9a16ffb7f9a2": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:5636f708af12a4a5a974": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:a595aeca1143dd78ecce": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:2331e29d4e72833cd012": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:34d7991db8e64eeb8ae4": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:2037d46afdb9b3201f66": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:aea0c2628364ed1aad1d": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:e0acae9086553625fc06": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:0fb60164e7ecf572c2eb": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:9073792a6f53bad3cea8": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:c065b8f00aa2255d45f0": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:cb666f8269c12f374f19": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:1791e9fccd8c7b8e50f1": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:f79557843557f8e9170a": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:e1ec7a8d9ce65b87214d": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:9c3da1580d6d2f49075f": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:f371879214e8559b1308": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:102d9ed35e442fcf6850": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:2e373acb7c689f110795": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:abf5946b03c5a59678b6": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:bf55a50c597cf330ea1b": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:1905de9ff9c12cbad265": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:bb9c5dae17b11cacde9b": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:5ab85c9efb999a3c71ca": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:9b4d3772de8a1d4354f0": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:385c4d9a6685892e4b47": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:d82dd1c96b52dc09d934": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:e6e48ebed9bd48bb3bb9": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:21743691f66d10be37a3": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:bdf6fe1b6188a8441f47": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:c1aed73da6711ecc5676": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:636f2e6b1bb38a83e428": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:7002ba0e496f5e440931": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:e001f558ab76e73f67f7": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:a672e97a2d1f9d18e0ee": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:2bbc73c996907ab05c00": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:28de1fb66e312dd15aac": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:953f4d3bf377c1ac5fb6": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:258f686f296cc7061870": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:62b9ff68af5df4043c92": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:d833937c1d59dbfbd390": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:82b01d8678c25dc490ae": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:6cdac80178d48f80288f": "MV_OH_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:9f4e58ca729e0346f06e": "MV_UG_123",
+                    "sapn:queenstown:inferred-transformer-primary-lead:65acfc377341fc5d32c9": "MV_OH_123"
+                },
+                "rule": "INFERRED_HV_LINK longer than max_m -> MV_UG_123 if a non-inferred MV line at either end is UG, else MV_OH_123",
+                "no_mv_neighbour": 0
+            }
+        },
+        "load_factor": {
+            "range": [
+                1,
+                1
+            ],
+            "total_p_w": 7.568392942796118e6
+        },
+        "loads_in": 202,
+        "customers": {
+            "lv_zones": 202,
+            "total_rating_va": 63415000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 49,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 1.7272895179764982e7,
+            "customers_per_zone": {
+                "median": 7,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 5540,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": -165104.21521377465,
+                "total_p_w": 7.6436486615574015e6,
+                "per_transformer": {
+                    "sapn:queenstown:inferred-transformer:e001f558ab76e73f67f7": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:6c37fbdd68800fdf36eb": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:198974e16885093241ae": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:8685f6df054587db232e": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a595aeca1143dd78ecce": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:81ae043fbab183e30e4e": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d4649070d6c85f2b421c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:9c9e7edffbe451eca050": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:8c20d8f93bef47ae7bd0": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:f9dff0d11fdada06a124": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:655595f9b29c6ec4b176": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:ed46722b21d11999bc61": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:3db2bd7b0b91b5760706": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:cfe90a5f483386495951": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:4a07d61dfb134ec60709": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:58e31afe46f279c61816": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d3821f8a0af5be2565c3": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:02c381b648da1cc91f12": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a4651454bdb62a09b336": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:61b633ad3139c657887c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:b6b1393a652cc442230b": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:bb3af3bcb2ec716f307d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:16991a637fcdd606949a": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:2037d46afdb9b3201f66": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:1a61b212ca06c76d174c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:07e3070221f1d383b37d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:7ce324b9b1b6da48c344": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:05e06e064b5ebd1a1326": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:afefca94eaf11612ffcc": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:3c2d8449b9e145852f50": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:867dd68ea9a6f438dbc4": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:31a7592b011a99c8e19d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:0fb60164e7ecf572c2eb": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:5ddbfb32e4f770ea034c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:f823be7796dfa03479fc": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:6aa9d85b2c59151a2a68": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:e642f3e4751c5572b087": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:2e373acb7c689f110795": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:06e6e8ee1a4c3d083cec": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:225ac1290f0837142a9c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:c5273d1a1bdafbca4026": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:34d7991db8e64eeb8ae4": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:0141e490447f772a1c0b": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:27c8501934af23a4f6fe": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:b4e7a336c4914d8845a6": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d016e86c75c6d27f50cb": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:6a657ed969b712a17a36": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:0e8020a1eed249a03408": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:6e010d434ab7346a26cd": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:248ac1e6aa5b116c7403": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:8ba2b2abd19dbf40633c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:1791e9fccd8c7b8e50f1": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:aeb0240d9b8f62c7035f": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:8966fd8fe2c06d757f4d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:1d0d237381d263d56d6f": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:48c06edf100be4e528f5": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:975c6d4e0fa1efee8a7e": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:594571d1bb0f5b7b5d04": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:abf5946b03c5a59678b6": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:65acfc377341fc5d32c9": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:13eaad849dac4758ef87": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:7c1ef99c21c61ef10adb": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:c78474af007ac4a84334": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:ef3979248422779ff57c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:28de1fb66e312dd15aac": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:f371879214e8559b1308": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:c38f2097d8f6d55b7eac": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:6cdac80178d48f80288f": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:62b9ff68af5df4043c92": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:bd6b6307a191b8567429": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:728f7cca21e487651f11": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:39804ae9a4f906267fa6": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:69eda1c28bc392dc5860": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d82dd1c96b52dc09d934": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:edd655224c82c0a3233e": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:7e08af8e82d73e3de6db": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a0cf7d00ba22f6bc6fbe": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:c396b3659967a812eb71": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:467b4d7a2db836d5d739": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:4dd13950c11ef3a590b2": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:1f7e46174b4e58340553": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:bb9c5dae17b11cacde9b": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:82b01d8678c25dc490ae": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:102d9ed35e442fcf6850": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:00728f14b54cc34a27f8": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:2331e29d4e72833cd012": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:1a8ba5a377173bd3e2ab": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:f79557843557f8e9170a": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:58313b49f75313e2d5ac": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:3cbf12d943262c581585": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d02b1befc7cc33192983": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:283bf05f8fd6d034991a": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:913834872618386cd69e": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:b6f05e2b37bd50e24443": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:1905de9ff9c12cbad265": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:ae0ab832f3430474d98f": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:e68b64f9eddd269e7b9c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:e2bbf6c13dc9aaed0ec1": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:63fee22ae6d789920623": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:bdf6fe1b6188a8441f47": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d6ac1a746dd0195a5cef": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d904f06c766024586341": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:1910089992ce1e9adb8b": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:fb0c4ee860dcb5bb5dc4": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:aea0c2628364ed1aad1d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:13f3de3c69bc288d7864": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:33b8ebcf4c80cca926d1": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:32f17cbaa3f8e1043dcf": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:966a8274f692325d8a97": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:5ab85c9efb999a3c71ca": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a2ca4ad389bc832b6ee1": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:48e35a3554ce9d8c28f6": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:b7a4b7d42305ca59d8e7": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:df5b8aa9c5eec1127221": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:6bb7b024f6d6d1173a99": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:77d7622886d3c38150e4": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:1fc64c4e9a16ffb7f9a2": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:e6e48ebed9bd48bb3bb9": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:9073792a6f53bad3cea8": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:cf28992987d1e069d6c3": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:9b4d3772de8a1d4354f0": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:258f686f296cc7061870": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:49e3b13cc2cade9f714f": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:045dc1f871ed8b918fcd": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:7002ba0e496f5e440931": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:e86eda35ce02106a689f": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:90a205875f87fe881fe7": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:85a04ef4ddf9e7567c92": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:385c4d9a6685892e4b47": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:689eaf80403236dbe45b": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:29398c05e622bf3387aa": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:705584b89c5dc8392184": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:4507a4eaccc836a903af": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:733bce350d2e781bc969": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:8487552b2641dd70825d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:cbd621e6a5f1532d8512": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:8057c413239751a3d0f4": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:21a8023e13c4018332cc": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:9528da0ca741ebd5b9c2": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:bba1a45c077f6ae687c6": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:9c73c0da4a5bc9d1a61a": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:af8f4c735ec447bcecd1": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a3619b592cc9494a1acb": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:dc32075a08201286ab9d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:5636f708af12a4a5a974": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:810e92fdbd43a8d28957": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:eadb185c64a749b76e3c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:7ae002f4707404c1711a": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d9ebb264ea6bfe73e4a8": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d4bb6f5e0388547c9e67": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:82d4c879663a7d52fcd3": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:6e1d4e8d0d5fd4b97646": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:40b924482e29de6ba7e9": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:ee32dbefaa1efa8851fe": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:53a3ef454771e5a8bf50": {
+                        "p_w": 37839.84485921416,
+                        "q_var": -817.3476000673253
+                    },
+                    "sapn:queenstown:inferred-transformer:bf1d84c9c6f7795e2e8d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:7f451ef2937bcfdf2c4a": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:cc1f72500a4983eaf596": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:953f4d3bf377c1ac5fb6": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a794b9b3452355719c0e": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:e1ec7a8d9ce65b87214d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:636f2e6b1bb38a83e428": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:635c0d8c8c26b10f5436": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a4496939c18f6f67ab83": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:c1aed73da6711ecc5676": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:9c3da1580d6d2f49075f": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:3a239df810ca1be3279a": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:49442f344efcdcbd29b1": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:43daf0b0ca5141454efe": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:20de41be3a5c468f4b09": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:72854aa13d2de3b15c00": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:c7008f4066e101d37294": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:99319dc4a7f671c4c6f9": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a672e97a2d1f9d18e0ee": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:294e6eb847341868faff": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:7bc62f04932a60dba493": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:def85699f30bb8b7d0c8": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:24d5d11e79a436c09184": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:4cb60bb472a593f56346": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:5e1ef83931e3a824249d": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:2bbc73c996907ab05c00": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a26d27a50034f45a8617": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:6bf26d4079d64488db1b": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:4b387fc193cbb1a731be": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:7d23ba78b4d283a06d09": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:9f4e58ca729e0346f06e": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:bf55a50c597cf330ea1b": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:82d52732c1b69a96407a": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:0106b19b52cdd4c8d802": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:e0acae9086553625fc06": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:866d5d5eba21545c27ce": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:2e0fe991c418beb40b4c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:5bd2161f24a265e13407": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:d833937c1d59dbfbd390": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:b7c158f88d25d3e9a7a1": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:21743691f66d10be37a3": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:89390fed329ec2d115f4": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:402604c3cc6c511939dc": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:a2cd2b4c676be4c0ad1c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:707aa9ee396f4a9eeb3c": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:c065b8f00aa2255d45f0": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    },
+                    "sapn:queenstown:inferred-transformer:cb666f8269c12f374f19": {
+                        "p_w": 37839.84485919505,
+                        "q_var": -817.3476000681914
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 0.484,
+            "x_r": 8,
+            "lead_line": "source_thevenin",
+            "vm_pu": 1,
+            "busbar": "sapn:queenstown:bus:98a760f8b080c713c715",
+            "fault_mva": 250,
+            "lead_length_m": 1,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 0.48026249232941515,
+            "r_ohm": 0.06003281154117689
+        },
+        "boundary_final": {
+            "source_p_w": 7.707907265809871e6,
+            "source_q_var": -96151.05564272164,
+            "q_error_var": -6151.055642721636,
+            "frozen_loads": 0,
+            "p_error": -0.0002714311530646879
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T10:17:18.752",
+            "entries_by_rule": {
+                "bus.v_min [solver_regularisation, heuristic]": 9058,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 7907,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 9057,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 9057,
+                "bus.v_max [solver_regularisation, heuristic]": 9058,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 7907,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "ev": {
+            "count": 1667,
+            "share": 0.3,
+            "max_w": 7200,
+            "rule": "seeded Bernoulli(ev_share) per single-phase customer; flexible charger as a generator with P in [-ev_max_w, 0], unity power factor; cost = ev_value * U(1±spread) (positive cost on negative P = value of charging)"
+        }
+    }
+}

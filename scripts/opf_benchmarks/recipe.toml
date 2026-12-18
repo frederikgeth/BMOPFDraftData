@@ -80,6 +80,7 @@ thermal_margin = 0.95         # max loading allowed in the base case
 voltage_margin_v = 1.0        # base-case Vpn must lie inside [216+m, 253-m]
 step = 0.9
 max_steps = 12
+mv_margin_pu = 0.002          # zones (networks with `boundary`): base-case 11 kV Vpp inside [0.94+m, 1.06-m]
 
 [customers]
 power_factor = [0.95, 0.99]   # lagging, uniform per customer
@@ -205,6 +206,122 @@ addresses = "test/data/SAPNaddresses/williamstown-south-ga08.csv"   # used when 
 license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
 supply = { vm_pu = 1.0, fault_mva = 50.0, x_r = 3.0 }
 
+# SAPN whole-zone models (#14, 2026-12-18; docs/SAPN_ZONE9_OPF_PLAN.md). The same
+# aggregate-per-transformer source as Tier 1, plus: topology clean-up (duplicate
+# conductors dropped, long inferred links re-coded, radialised with open points),
+# MV cable capacitance, urban customer spread with one C&I customer behind
+# transformers with short LV, a shared Thevenin source for the multi-feeder zone
+# (decision DZ5), rated feeder heads, and demand calibrated to the zone-boundary
+# telemetry of output/SAPN/manifest.json (`boundary`).
+
+[[network]]
+id = "sapn_woodville"
+source = "output/SAPN/woodville.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 250.0, x_r = 8.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
+[[network]]
+id = "sapn_port_lincoln_marina"
+source = "output/SAPN/port-lincoln-marina.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 100.0, x_r = 5.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
+[[network]]
+id = "sapn_north_adelaide"
+source = "output/SAPN/north-adelaide.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 250.0, x_r = 8.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
+[[network]]
+id = "sapn_cheltenham_11kv"
+source = "output/SAPN/cheltenham-11kv.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 250.0, x_r = 8.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
+[[network]]
+id = "sapn_kilburn_south"
+source = "output/SAPN/kilburn-south.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 250.0, x_r = 8.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
+[[network]]
+id = "sapn_cavan"
+source = "output/SAPN/cavan.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 250.0, x_r = 8.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
+[[network]]
+id = "sapn_glanville"
+source = "output/SAPN/glanville.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 250.0, x_r = 8.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
+[[network]]
+id = "sapn_queenstown"
+source = "output/SAPN/queenstown.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 250.0, x_r = 8.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
+[[network]]
+id = "sapn_blackpool"
+source = "output/SAPN/blackpool.bmopf.json"
+load_mode = "spread_lv"
+license = "SAPN-mixed (see output/SAPN/LICENSING.md)"
+topology = {}                                   # topology.jl defaults
+mv_ug_uf_per_km = 0.3
+lv_spread = { m_per_customer = 18.0, ci_short_lv_m = 50.0, peak_util_range = [0.0, 100.0] }
+supply = { vm_pu = 1.0, fault_mva = 250.0, x_r = 8.0, multi_feeder = true }
+feeder_head_a = 400.0
+boundary = {}                                   # calibrate to zone_boundary_observation (zone.jl defaults)
+
 # ── Scenarios ───────────────────────────────────────────────────────────────
 # pv_export: midday, low demand, rooftop PV on a share of single-phase
 # customers. PV is cheaper than import, so the optimum exports until voltage
@@ -303,7 +420,8 @@ free_taps = [0.9, 1.1]
 id = "pv_meshed_p60"
 kind = "pv_export"
 seed_as = "pv_export_p60"
-networks = ["mvlvmeshed", "sapn_campbelltown"]
+networks = ["mvlvmeshed", "sapn_campbelltown",
+            "sapn_woodville", "sapn_port_lincoln_marina", "sapn_north_adelaide", "sapn_cheltenham_11kv", "sapn_kilburn_south", "sapn_cavan", "sapn_glanville", "sapn_queenstown", "sapn_blackpool"]
 load_factor = [0.2, 0.45]
 pv_share = 0.60
 pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
@@ -371,7 +489,8 @@ voltvar_region = "Aus_A"
 [[scenario]]
 id = "pv_legacy_mix"
 kind = "pv_export"
-networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown",
+            "sapn_woodville", "sapn_port_lincoln_marina", "sapn_north_adelaide", "sapn_cheltenham_11kv", "sapn_kilburn_south", "sapn_cavan", "sapn_glanville", "sapn_queenstown", "sapn_blackpool"]
 load_factor = [0.2, 0.45]
 legacy_pv = true
 pv_share = 0.30
@@ -386,7 +505,8 @@ voltvar_share = 0.5
 [[scenario]]
 id = "min_demand"
 kind = "pv_export"
-networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown",
+            "sapn_woodville", "sapn_port_lincoln_marina", "sapn_north_adelaide", "sapn_cheltenham_11kv", "sapn_kilburn_south", "sapn_cavan", "sapn_glanville", "sapn_queenstown", "sapn_blackpool"]
 load_factor = [0.10, 0.25]
 legacy_pv = true
 pv_share = 1.0
@@ -400,7 +520,8 @@ irradiance = 0.85
 [[scenario]]
 id = "doe_export"
 kind = "pv_export"
-networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
+networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown",
+            "sapn_woodville", "sapn_port_lincoln_marina", "sapn_north_adelaide", "sapn_cheltenham_11kv", "sapn_kilburn_south", "sapn_cavan", "sapn_glanville", "sapn_queenstown", "sapn_blackpool"]
 load_factor = [0.2, 0.45]
 pv_share = 1.0
 pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
@@ -413,6 +534,8 @@ objective = { terms = [ { kind = "export_fairness", prefix = "pv_", eps = 0.1, w
 [[scenario]]
 id = "loss_min"
 kind = "pv_export"
+# Not built for the whole-zone networks yet: flat objective, many local optima; their
+# first solves were infeasible or timed out (docs/SAPN_ZONE9_OPF_PLAN.md §6).
 networks = ["sapn_nangwarry", "sapn_morgan", "sapn_eudunda", "sapn_cadell", "sapn_edithburgh", "sapn_williamstown"]
 load_factor = [0.5, 0.7]
 pv_share = 0.60
@@ -421,3 +544,41 @@ pv_size_weights = [0.3, 0.4, 0.2, 0.1]
 irradiance = 0.6
 pv_p_fixed = true
 objective = { terms = [ { kind = "losses", weight = 1.0 } ] }
+
+# ── Whole-zone scenarios (docs/SAPN_ZONE9_OPF_PLAN.md §3.2, release 1) ──
+# The calibrated observed state: demand as fitted to the zone-boundary telemetry,
+# legacy PV at its clear-sky output for the interval, no flexible devices. A
+# reference case: its optimum is the power flow, and it may bind nothing.
+[[scenario]]
+id = "observed_state"
+kind = "observed"
+networks = ["sapn_woodville", "sapn_port_lincoln_marina", "sapn_north_adelaide", "sapn_cheltenham_11kv", "sapn_kilburn_south", "sapn_cavan", "sapn_glanville", "sapn_queenstown", "sapn_blackpool"]
+load_factor = [1.0, 1.0]
+legacy_pv = "observation"
+
+# Voltage-dependent loads: BMOPFTools LoadLawEdit ZIP presets (Bokhari et al. 2014),
+# residential for single-phase customers, industrial for three-phase (C&I) ones,
+# on the parents' draws.
+[[scenario]]
+id = "zip_evening_ev30"
+kind = "evening_peak"
+seed_as = "evening_peak_ev30"
+networks = ["sapn_woodville", "sapn_port_lincoln_marina", "sapn_north_adelaide", "sapn_cheltenham_11kv", "sapn_kilburn_south", "sapn_cavan", "sapn_glanville", "sapn_queenstown", "sapn_blackpool"]
+load_factor = [1.0, 1.0]
+ev_share = 0.30
+ev_max_w = 7200.0
+load_law_1ph = "bokhari2014_class_residential_c"
+load_law_3ph = "bokhari2014_class_industrial"
+
+[[scenario]]
+id = "zip_pv_p60"
+kind = "pv_export"
+seed_as = "pv_export_p60"
+networks = ["sapn_woodville", "sapn_port_lincoln_marina", "sapn_north_adelaide", "sapn_cheltenham_11kv", "sapn_kilburn_south", "sapn_cavan", "sapn_glanville", "sapn_queenstown", "sapn_blackpool"]
+load_factor = [0.2, 0.45]
+pv_share = 0.60
+pv_sizes_va = [5000.0, 6600.0, 8000.0, 10000.0]
+pv_size_weights = [0.3, 0.4, 0.2, 0.1]
+irradiance = 0.85
+load_law_1ph = "bokhari2014_class_residential_c"
+load_law_3ph = "bokhari2014_class_industrial"

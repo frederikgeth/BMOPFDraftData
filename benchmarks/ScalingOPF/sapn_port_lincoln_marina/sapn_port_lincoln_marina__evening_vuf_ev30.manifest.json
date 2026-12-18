@@ -1,0 +1,1168 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "evening_peak",
+        "ev_share": 0.3,
+        "id": "evening_vuf_ev30",
+        "ev_max_w": 7200,
+        "seed_as": "evening_peak_ev30",
+        "load_factor": [
+            1,
+            1
+        ],
+        "vuf_max": 0.02
+    },
+    "generated_at": "2026-12-18T09:59:08.640",
+    "counts": {
+        "line": 4384,
+        "ibr": 0,
+        "load": 3576,
+        "generator": 1042,
+        "bus": 4491
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_port_lincoln_marina__evening_vuf_ev30",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_port_lincoln_marina",
+    "log": {
+        "feeder_heads": {
+            "lines": 2,
+            "rule": "every feeder-head lead rated at a typical 11 kV feeder CB setting (heuristic)",
+            "linecode": "SOURCE_LEAD_123",
+            "i_max_A": 400
+        },
+        "lines": 4412,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 4.135556739867806e6,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 106,
+            "worst": [
+            ],
+            "total_p_w": 4.135556739867806e6,
+            "cap": 0.9
+        },
+        "boundary_rounds": 2,
+        "cable_capacitance": {
+            "uf_per_km": 0.3,
+            "rule": "per-phase shunt capacitance of typical 11 kV XLPE cable, half at each end (heuristic)",
+            "linecode": "MV_UG_123",
+            "charging_var_at_11kV": 204401.53468983466,
+            "mv_ug_km": 17.92369951595411
+        },
+        "buses": 4441,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.27948578680982006,
+            "vpn_max_V": 240.01765975392192,
+            "n_customer_phases": 3618,
+            "vpp_mv_min_pu": 0.9697902698064409,
+            "max_line_loading": 0.6133734342866382,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 218.64802704037734,
+            "violation": null,
+            "vpp_mv_max_pu": 0.9827458252648228,
+            "wall_s": 7.503948458
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "boundary_calibration": {
+            "power_flows": 1,
+            "observation": {
+                "p_w": 4261800,
+                "interval": "24/05/2025 00:30",
+                "q_var": 1018600,
+                "direction": "import"
+            },
+            "legacy_pv_expected_w": 0,
+            "target_q_var": 1018600,
+            "source_q_var": 1.0014301235108408e6,
+            "target_p_w": 4261800,
+            "customer_p_w": 4.135556739867806e6,
+            "p_error": -0.0033358525250026983,
+            "clear_sky_factor": 0,
+            "trace": [
+                {
+                    "source_p_w": 4.2475832637089435e6,
+                    "source_q_var": 1.0014301235108408e6,
+                    "status": "LOCALLY_SOLVED"
+                }
+            ],
+            "zone_capacitor_bus": "sapn:port-lincoln-marina:bus:aeae157c3813176d0e3d",
+            "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
+            "source_p_w": 4.2475832637089435e6,
+            "q_error_var": -17169.876489159185,
+            "frozen_loads": 103,
+            "zone_capacitor_var": 740297.7137862316
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "factor_min": 1,
+            "still_violating": 0,
+            "factor_median_of_cut": 1,
+            "total_p_w": 4.135556739867806e6,
+            "power_flows": 2,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -829472.4962121781,
+            "count": 1399,
+            "zones_limited": 48,
+            "rounds": 25,
+            "midday_demand_w": 1.344055940457037e6,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 2.173528436669215e6,
+            "total_s_va": 2.5570922784343706e6,
+            "share_of_customers": 0.39353023909985935,
+            "source_net_w": 4.225770772400004e6
+        },
+        "rating_allocation": {
+            "lv_zones": 106,
+            "zone_factor_max": 19.12674184240534,
+            "rule": "zone demand proportional to transformer rating (equal territory per kVA); customers keep their relative demand within the zone",
+            "zone_factor_min": 0.30123818521862483,
+            "zone_factor_median": 1.0145674982351776
+        },
+        "topology": {
+            "options": {
+                "dedup": true,
+                "inferred_link_max_m": 25,
+                "dup_len_ratio": 1.15,
+                "radialise": true,
+                "recode_inferred": true
+            },
+            "dedup": {
+                "dropped": 29,
+                "groups_by_reason": {
+                    "lengths differ": 3,
+                    "OH + UG, UG kept": 7,
+                    "same linecode": 22
+                },
+                "dropped_to_kept": {
+                    "sapn:port-lincoln-marina:lv-line:dd85f48b291881b7bdb6": "sapn:port-lincoln-marina:lv-line:4e288342736a54bba22a",
+                    "sapn:port-lincoln-marina:lv-line:8febe9c4b650cde8abfd": "sapn:port-lincoln-marina:lv-line:7b55e0b27aa60f110abf",
+                    "sapn:port-lincoln-marina:lv-line:029f0f149bc1708e5c62": "sapn:port-lincoln-marina:lv-line:691095517040b4270836",
+                    "sapn:port-lincoln-marina:hv-line:64c7f386ce192ecf3e5f": "sapn:port-lincoln-marina:hv-line:63b2fa330477fb74dbc4",
+                    "sapn:port-lincoln-marina:hv-line:917730084fb6ae4683be": "sapn:port-lincoln-marina:hv-line:680b3ee9cae3796c49f5",
+                    "sapn:port-lincoln-marina:lv-line:ba4d5c707f1a8ca95a66": "sapn:port-lincoln-marina:lv-line:044302172618655c17dd",
+                    "sapn:port-lincoln-marina:lv-line:86931d1af61675c34610": "sapn:port-lincoln-marina:lv-line:756de837bc58e92e47f7",
+                    "sapn:port-lincoln-marina:lv-line:efca23fe08a33ec9b039": "sapn:port-lincoln-marina:lv-line:86c4af95699432aca32a",
+                    "sapn:port-lincoln-marina:lv-line:f9791e8e4212e8972cae": "sapn:port-lincoln-marina:lv-line:a05ad8a6065e13e743c6",
+                    "sapn:port-lincoln-marina:lv-line:e97d1bfced8d7d9c0e58": "sapn:port-lincoln-marina:lv-line:0ab5d203076fe27beab5",
+                    "sapn:port-lincoln-marina:hv-line:7a83d1eeffbe4d63f41f": "sapn:port-lincoln-marina:hv-line:5bfbc6a3613b6474e227",
+                    "sapn:port-lincoln-marina:lv-line:974f78ab3449be3b2b5b": "sapn:port-lincoln-marina:lv-line:21bc71d21e4c3dcdbc3e",
+                    "sapn:port-lincoln-marina:lv-line:ac9fdfc4d17fd629ed90": "sapn:port-lincoln-marina:lv-line:950dd71e4c9f6df857d2",
+                    "sapn:port-lincoln-marina:lv-line:c846fb8e515ae37c6247": "sapn:port-lincoln-marina:lv-line:882824a07c7363e7394e",
+                    "sapn:port-lincoln-marina:lv-line:d91a3e78e5ccfa4f98ef": "sapn:port-lincoln-marina:lv-line:a02f042323636e6f12a7",
+                    "sapn:port-lincoln-marina:lv-line:ea44c9cf5cc24c9cad90": "sapn:port-lincoln-marina:lv-line:31436f1e54eece74df3e",
+                    "sapn:port-lincoln-marina:lv-line:afeab478fd6ed3a41841": "sapn:port-lincoln-marina:lv-line:91c5bc069f86a6ece7bc",
+                    "sapn:port-lincoln-marina:lv-line:d876f064805a175dd00b": "sapn:port-lincoln-marina:lv-line:af61992b178d1b30e84b",
+                    "sapn:port-lincoln-marina:lv-line:3c7990b1ed958ebd7c5a": "sapn:port-lincoln-marina:lv-line:1f275b088151e05f9ac4",
+                    "sapn:port-lincoln-marina:lv-line:669567c5f8c2b930ec9b": "sapn:port-lincoln-marina:lv-line:65c4a28af4ea021fdbb0",
+                    "sapn:port-lincoln-marina:lv-line:2af9b334515bc6210389": "sapn:port-lincoln-marina:lv-line:401c47bb75df87cc2800",
+                    "sapn:port-lincoln-marina:lv-line:7af4a6a396ee97009afa": "sapn:port-lincoln-marina:lv-line:6594260f922a19f0b0df",
+                    "sapn:port-lincoln-marina:lv-line:2aaaf5cd10dc738d6125": "sapn:port-lincoln-marina:lv-line:1a9cb51fc6174466af43",
+                    "sapn:port-lincoln-marina:lv-line:a42b74967136ee992033": "sapn:port-lincoln-marina:lv-line:7a5f6371c20acf388cae",
+                    "sapn:port-lincoln-marina:lv-line:2eaf9680f0d8bdad4ea9": "sapn:port-lincoln-marina:lv-line:050269a2521951230458",
+                    "sapn:port-lincoln-marina:lv-line:4cf742551d5913f924f7": "sapn:port-lincoln-marina:lv-line:1810148a32c4c5561f06",
+                    "sapn:port-lincoln-marina:lv-line:ee59e0430068bb696780": "sapn:port-lincoln-marina:lv-line:b13b611eebdd84257864",
+                    "sapn:port-lincoln-marina:lv-line:fa7d94e2cc1733bc9c7c": "sapn:port-lincoln-marina:lv-line:6dd586d3385fec2776c4",
+                    "sapn:port-lincoln-marina:lv-line:b1489f628a785d453208": "sapn:port-lincoln-marina:lv-line:9add9abc9a265087cd42"
+                },
+                "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
+                "kept_parallel_groups": [
+                    [
+                        "sapn:port-lincoln-marina:lv-line:0a2ee5b3da32b6a66508",
+                        "sapn:port-lincoln-marina:lv-line:3cc0e5a3806c50f1607b"
+                    ],
+                    [
+                        "sapn:port-lincoln-marina:lv-line:1bc305ff5cdef75820b1",
+                        "sapn:port-lincoln-marina:lv-line:c57c05e01a620fdbbb76"
+                    ],
+                    [
+                        "sapn:port-lincoln-marina:lv-line:0655b598b1af1b769d67",
+                        "sapn:port-lincoln-marina:lv-line:fe71fe7318501ec57937"
+                    ]
+                ]
+            },
+            "loops_after": {
+                "mv": 0,
+                "lv": 0
+            },
+            "radialise": {
+                "opened_mv": 5,
+                "opened_lv": 44,
+                "buses_unreached": 0,
+                "rule": "shortest-path tree by line length from the voltage sources (transformers and closed switches at 0 m); each line off the tree ends at a stub bus behind a new open switch, at its end farther from the source",
+                "opened": {
+                    "sapn:port-lincoln-marina:lv-line:fe71fe7318501ec57937": {
+                        "length_m": 0.7025629093036224,
+                        "end_bus": "sapn:port-lincoln-marina:bus:cfda70065b0698cb919f",
+                        "switch": "nop_fe71fe7318501ec57937",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:cfda70065b0698cb919f~nop~fe71fe7318501ec57937",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:62b605c69bf6492e4ddc": {
+                        "length_m": 18.927279677472555,
+                        "end_bus": "sapn:port-lincoln-marina:bus:2a544fb51fbf2e929eb1",
+                        "switch": "nop_62b605c69bf6492e4ddc",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:2a544fb51fbf2e929eb1~nop~62b605c69bf6492e4ddc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:a37a3e1b828dfabd8381": {
+                        "length_m": 156.42207424370827,
+                        "end_bus": "sapn:port-lincoln-marina:bus:38d468f1bc10e01e5577",
+                        "switch": "nop_a37a3e1b828dfabd8381",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:38d468f1bc10e01e5577~nop~a37a3e1b828dfabd8381",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:12869051004ec52561e0": {
+                        "length_m": 77.17810724713055,
+                        "end_bus": "sapn:port-lincoln-marina:bus:399c69f786dc2a72ecbc",
+                        "switch": "nop_12869051004ec52561e0",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:399c69f786dc2a72ecbc~nop~12869051004ec52561e0",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:4f3a6686ce3e0868c255": {
+                        "length_m": 73.5931441674286,
+                        "end_bus": "sapn:port-lincoln-marina:bus:3ed18d1e70902ebb8a18",
+                        "switch": "nop_4f3a6686ce3e0868c255",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:3ed18d1e70902ebb8a18~nop~4f3a6686ce3e0868c255",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:hv-line:1a6b2cbbb2d89b3f7dc3": {
+                        "length_m": 37.57938120528618,
+                        "end_bus": "sapn:port-lincoln-marina:bus:7d5c86caa604747ba7e4",
+                        "switch": "nop_1a6b2cbbb2d89b3f7dc3",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:7d5c86caa604747ba7e4~nop~1a6b2cbbb2d89b3f7dc3",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:8d30c9b570e44807e652": {
+                        "length_m": 1.2261480708062718,
+                        "end_bus": "sapn:port-lincoln-marina:bus:2f450041323c72f43911",
+                        "switch": "nop_8d30c9b570e44807e652",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:2f450041323c72f43911~nop~8d30c9b570e44807e652",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:859e17eeae7a7de04722": {
+                        "length_m": 31.738683110136577,
+                        "end_bus": "sapn:port-lincoln-marina:bus:e235299674c556ae1169",
+                        "switch": "nop_859e17eeae7a7de04722",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:e235299674c556ae1169~nop~859e17eeae7a7de04722",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:4a02a1087292b3b366e3": {
+                        "length_m": 42.92522089761172,
+                        "end_bus": "sapn:port-lincoln-marina:bus:9582cf5e143bb072329a",
+                        "switch": "nop_4a02a1087292b3b366e3",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:9582cf5e143bb072329a~nop~4a02a1087292b3b366e3",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:f6867a56fda5a5dbf96c": {
+                        "length_m": 41.04691312316403,
+                        "end_bus": "sapn:port-lincoln-marina:bus:2039fdbe9d157898babe",
+                        "switch": "nop_f6867a56fda5a5dbf96c",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:2039fdbe9d157898babe~nop~f6867a56fda5a5dbf96c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:204b6cf8a0462a8aba79": {
+                        "length_m": 28.056367435226086,
+                        "end_bus": "sapn:port-lincoln-marina:bus:a066d552cbe5f40d244c",
+                        "switch": "nop_204b6cf8a0462a8aba79",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:a066d552cbe5f40d244c~nop~204b6cf8a0462a8aba79",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:a1e5289b8ef1974c37af": {
+                        "length_m": 30.317439086660055,
+                        "end_bus": "sapn:port-lincoln-marina:bus:74d2c941bb9ddbe37d64",
+                        "switch": "nop_a1e5289b8ef1974c37af",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:74d2c941bb9ddbe37d64~nop~a1e5289b8ef1974c37af",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:4b5a8cfe0931eb7e793d__men_2": {
+                        "length_m": 15.577201876646697,
+                        "end_bus": "men_route_4caa41f68d0582663afd",
+                        "switch": "nop_4b5a8cfe0931eb7e793d__men_2",
+                        "stub_bus": "men_route_4caa41f68d0582663afd~nop~4b5a8cfe0931eb7e793d__men_2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:4a2f18c462416afb02bb": {
+                        "length_m": 123.25594947444364,
+                        "end_bus": "sapn:port-lincoln-marina:bus:42e724c9daef935995ec",
+                        "switch": "nop_4a2f18c462416afb02bb",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:42e724c9daef935995ec~nop~4a2f18c462416afb02bb",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:83d2546304a091fe7f4d": {
+                        "length_m": 22.737847686966774,
+                        "end_bus": "sapn:port-lincoln-marina:bus:f432f2372f38473dabb7",
+                        "switch": "nop_83d2546304a091fe7f4d",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:f432f2372f38473dabb7~nop~83d2546304a091fe7f4d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:71be3dac64f9ddd96b39": {
+                        "length_m": 65.37166462540841,
+                        "end_bus": "sapn:port-lincoln-marina:bus:964514e8de65f02ae242",
+                        "switch": "nop_71be3dac64f9ddd96b39",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:964514e8de65f02ae242~nop~71be3dac64f9ddd96b39",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:hv-line:821de59e7edad853b92c": {
+                        "length_m": 88.98562402175402,
+                        "end_bus": "sapn:port-lincoln-marina:bus:e100c3bf8bcc098a7fcf",
+                        "switch": "nop_821de59e7edad853b92c",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:e100c3bf8bcc098a7fcf~nop~821de59e7edad853b92c",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:1bc305ff5cdef75820b1": {
+                        "length_m": 3.5389931487441944,
+                        "end_bus": "sapn:port-lincoln-marina:bus:8789de89a1c2a6f22724",
+                        "switch": "nop_1bc305ff5cdef75820b1",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:8789de89a1c2a6f22724~nop~1bc305ff5cdef75820b1",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:b60f656e2290c08a7ce2": {
+                        "length_m": 42.48355076861338,
+                        "end_bus": "sapn:port-lincoln-marina:bus:64816512d4b19098aa93",
+                        "switch": "nop_b60f656e2290c08a7ce2",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:64816512d4b19098aa93~nop~b60f656e2290c08a7ce2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:hv-line:0851356c87cf306496e2": {
+                        "length_m": 4.654444206398463,
+                        "end_bus": "sapn:port-lincoln-marina:bus:4f17dd3e8d5673586d54",
+                        "switch": "nop_0851356c87cf306496e2",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:4f17dd3e8d5673586d54~nop~0851356c87cf306496e2",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:e6745f6fea066b265c05": {
+                        "length_m": 33.57469692081656,
+                        "end_bus": "sapn:port-lincoln-marina:bus:e4113dac3a99e75c9343",
+                        "switch": "nop_e6745f6fea066b265c05",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:e4113dac3a99e75c9343~nop~e6745f6fea066b265c05",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:1d4d69288eb52eb5ae7a": {
+                        "length_m": 37.36221870312394,
+                        "end_bus": "sapn:port-lincoln-marina:bus:775d3e1c8f95998558f5",
+                        "switch": "nop_1d4d69288eb52eb5ae7a",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:775d3e1c8f95998558f5~nop~1d4d69288eb52eb5ae7a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:ce9ca6a1498e87b6cccf": {
+                        "length_m": 8.218031509351398,
+                        "end_bus": "sapn:port-lincoln-marina:bus:0a985d81aa6ace022e06",
+                        "switch": "nop_ce9ca6a1498e87b6cccf",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:0a985d81aa6ace022e06~nop~ce9ca6a1498e87b6cccf",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:795bd25737114dcf2e62": {
+                        "length_m": 34.31085830853127,
+                        "end_bus": "sapn:port-lincoln-marina:bus:f3c5fa5eb2080cde7602",
+                        "switch": "nop_795bd25737114dcf2e62",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:f3c5fa5eb2080cde7602~nop~795bd25737114dcf2e62",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:2b5b2204dc824a025901__men_2": {
+                        "length_m": 21.90388996818416,
+                        "end_bus": "men_route_e745299515ee5245ebd2",
+                        "switch": "nop_2b5b2204dc824a025901__men_2",
+                        "stub_bus": "men_route_e745299515ee5245ebd2~nop~2b5b2204dc824a025901__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:1557757fabc9e1c6e4e7": {
+                        "length_m": 32.68058695866485,
+                        "end_bus": "sapn:port-lincoln-marina:bus:dfc099b87869f8d4d8a0",
+                        "switch": "nop_1557757fabc9e1c6e4e7",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:dfc099b87869f8d4d8a0~nop~1557757fabc9e1c6e4e7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:ea05127e106bcf602710": {
+                        "length_m": 49.081048647630574,
+                        "end_bus": "sapn:port-lincoln-marina:bus:26fca673a3b47a806400",
+                        "switch": "nop_ea05127e106bcf602710",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:26fca673a3b47a806400~nop~ea05127e106bcf602710",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:95b97d4c0b562380bef4": {
+                        "length_m": 40.970597467148735,
+                        "end_bus": "sapn:port-lincoln-marina:bus:86431d6d9c9acd11bbe6",
+                        "switch": "nop_95b97d4c0b562380bef4",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:86431d6d9c9acd11bbe6~nop~95b97d4c0b562380bef4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:hv-line:25f3a9051b8241cb6336": {
+                        "length_m": 218.42219125865503,
+                        "end_bus": "sapn:port-lincoln-marina:bus:28df5a753af20766709a",
+                        "switch": "nop_25f3a9051b8241cb6336",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:28df5a753af20766709a~nop~25f3a9051b8241cb6336",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:1770d2bbf01c095819b6__men_2": {
+                        "length_m": 17.50511776128083,
+                        "end_bus": "men_route_5bd7a4accc8380524807",
+                        "switch": "nop_1770d2bbf01c095819b6__men_2",
+                        "stub_bus": "men_route_5bd7a4accc8380524807~nop~1770d2bbf01c095819b6__men_2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:34a20dbf901a7a876708": {
+                        "length_m": 36.660525071649545,
+                        "end_bus": "sapn:port-lincoln-marina:bus:4d9e1c6553e0fec251a8",
+                        "switch": "nop_34a20dbf901a7a876708",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:4d9e1c6553e0fec251a8~nop~34a20dbf901a7a876708",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:451bf1e44ff5cf53be11": {
+                        "length_m": 30.06424087713948,
+                        "end_bus": "sapn:port-lincoln-marina:bus:d938740e7632f8009bd7",
+                        "switch": "nop_451bf1e44ff5cf53be11",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:d938740e7632f8009bd7~nop~451bf1e44ff5cf53be11",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:hv-line:d08f7397798e24ed96f5": {
+                        "length_m": 73.8165264225321,
+                        "end_bus": "sapn:port-lincoln-marina:bus:14a17ce2aaf8ed275354",
+                        "switch": "nop_d08f7397798e24ed96f5",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:14a17ce2aaf8ed275354~nop~d08f7397798e24ed96f5",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:80a345bfd8f2574a87b7": {
+                        "length_m": 15.500774571310737,
+                        "end_bus": "sapn:port-lincoln-marina:bus:0160a525aaaf12e26448",
+                        "switch": "nop_80a345bfd8f2574a87b7",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:0160a525aaaf12e26448~nop~80a345bfd8f2574a87b7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:2e20f8a55fcd6bf4501e": {
+                        "length_m": 145.73445708156493,
+                        "end_bus": "sapn:port-lincoln-marina:bus:53934c1962d5570d4cd9",
+                        "switch": "nop_2e20f8a55fcd6bf4501e",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:53934c1962d5570d4cd9~nop~2e20f8a55fcd6bf4501e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:a6668a09ee07b40cf05a": {
+                        "length_m": 12.6754069002206,
+                        "end_bus": "sapn:port-lincoln-marina:bus:964a8ea2118be8e47f2a",
+                        "switch": "nop_a6668a09ee07b40cf05a",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:964a8ea2118be8e47f2a~nop~a6668a09ee07b40cf05a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:a164d323402684bf6646": {
+                        "length_m": 39.283205586175306,
+                        "end_bus": "sapn:port-lincoln-marina:bus:fcebc1b68c28de06a025",
+                        "switch": "nop_a164d323402684bf6646",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:fcebc1b68c28de06a025~nop~a164d323402684bf6646",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:e1a55bac2f7164dd4812": {
+                        "length_m": 43.6953223885248,
+                        "end_bus": "sapn:port-lincoln-marina:bus:3f411099f4d3f26164ad",
+                        "switch": "nop_e1a55bac2f7164dd4812",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:3f411099f4d3f26164ad~nop~e1a55bac2f7164dd4812",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:900861bacc7505284879": {
+                        "length_m": 224.52904184355396,
+                        "end_bus": "sapn:port-lincoln-marina:bus:e66693354b2480cdb25b",
+                        "switch": "nop_900861bacc7505284879",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:e66693354b2480cdb25b~nop~900861bacc7505284879",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:e38268627171bd6658c5": {
+                        "length_m": 51.786989680186714,
+                        "end_bus": "sapn:port-lincoln-marina:bus:d07b4cf148ac034d1c77",
+                        "switch": "nop_e38268627171bd6658c5",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:d07b4cf148ac034d1c77~nop~e38268627171bd6658c5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:0cf1daca1ce06d41a6bd": {
+                        "length_m": 33.308307462788704,
+                        "end_bus": "sapn:port-lincoln-marina:bus:e97b7f88aa356ef35e91",
+                        "switch": "nop_0cf1daca1ce06d41a6bd",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:e97b7f88aa356ef35e91~nop~0cf1daca1ce06d41a6bd",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:e3a7a5f73787146b6ba3": {
+                        "length_m": 30.389754887999157,
+                        "end_bus": "sapn:port-lincoln-marina:bus:956012657137f8bd110c",
+                        "switch": "nop_e3a7a5f73787146b6ba3",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:956012657137f8bd110c~nop~e3a7a5f73787146b6ba3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:a5e47fed0f7b49df55a0": {
+                        "length_m": 55.341670541678766,
+                        "end_bus": "sapn:port-lincoln-marina:bus:534b30b0cbf55497f24d",
+                        "switch": "nop_a5e47fed0f7b49df55a0",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:534b30b0cbf55497f24d~nop~a5e47fed0f7b49df55a0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:1e07a9b792a3af53a329": {
+                        "length_m": 24.28974220947032,
+                        "end_bus": "sapn:port-lincoln-marina:bus:0259ec74dbbd6a1895e6",
+                        "switch": "nop_1e07a9b792a3af53a329",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:0259ec74dbbd6a1895e6~nop~1e07a9b792a3af53a329",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:885fc6dc4dbfdc81142b": {
+                        "length_m": 12.54402075972003,
+                        "end_bus": "sapn:port-lincoln-marina:bus:e6d6d00364ee89a70b79",
+                        "switch": "nop_885fc6dc4dbfdc81142b",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:e6d6d00364ee89a70b79~nop~885fc6dc4dbfdc81142b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:465bffd339d0d31a97c2": {
+                        "length_m": 37.89390895606861,
+                        "end_bus": "sapn:port-lincoln-marina:bus:5c4ac41c5726bbb627eb",
+                        "switch": "nop_465bffd339d0d31a97c2",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:5c4ac41c5726bbb627eb~nop~465bffd339d0d31a97c2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:3cc0e5a3806c50f1607b": {
+                        "length_m": 0.8796766361398018,
+                        "end_bus": "sapn:port-lincoln-marina:bus:3687a7ad7498a2c315c8",
+                        "switch": "nop_3cc0e5a3806c50f1607b",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:3687a7ad7498a2c315c8~nop~3cc0e5a3806c50f1607b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:bc630dd12b9854aa3bc1": {
+                        "length_m": 31.090787088009698,
+                        "end_bus": "sapn:port-lincoln-marina:bus:539546d68676776b63c9",
+                        "switch": "nop_bc630dd12b9854aa3bc1",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:539546d68676776b63c9~nop~bc630dd12b9854aa3bc1",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:b9ea0b6b7269c29a9d27": {
+                        "length_m": 227.90278391224993,
+                        "end_bus": "sapn:port-lincoln-marina:bus:42e724c9daef935995ec",
+                        "switch": "nop_b9ea0b6b7269c29a9d27",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:42e724c9daef935995ec~nop~b9ea0b6b7269c29a9d27",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    }
+                }
+            },
+            "inferred_links": {
+                "max_m": 25,
+                "recoded": 5,
+                "to": {
+                    "sapn:port-lincoln-marina:inferred-transformer-primary-lead:888801a17cd17d5a24bd": "MV_OH_123",
+                    "sapn:port-lincoln-marina:inferred-transformer-primary-lead:7405abf9135d5a346c22": "MV_UG_123",
+                    "sapn:port-lincoln-marina:inferred-transformer-primary-lead:5f8d663a05cfc4a6ec30": "MV_UG_123",
+                    "sapn:port-lincoln-marina:inferred-transformer-primary-lead:a3135dcf6c23dc89c9a6": "MV_UG_123",
+                    "sapn:port-lincoln-marina:inferred-transformer-primary-lead:b206816420827a1e1a88": "MV_UG_123"
+                },
+                "rule": "INFERRED_HV_LINK longer than max_m -> MV_UG_123 if a non-inferred MV line at either end is UG, else MV_OH_123",
+                "no_mv_neighbour": 0
+            }
+        },
+        "load_factor": {
+            "range": [
+                1,
+                1
+            ],
+            "total_p_w": 4.135556739867806e6
+        },
+        "loads_in": 106,
+        "customers": {
+            "lv_zones": 106,
+            "total_rating_va": 32315000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 21,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 9.735236331728341e6,
+            "customers_per_zone": {
+                "median": 17,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 3555,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 974514.9005309878,
+                "total_p_w": 4.225770772400004e6,
+                "per_transformer": {
+                    "sapn:port-lincoln-marina:inferred-transformer:def4703d8912b5a6b201": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:e9d5ef776b1b84149968": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:4a43c4877aa27a71c7b7": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:adea2fb4b52a1fea6702": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:b91b5d9533658d437c33": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:8bf10466879fa92aa146": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:edff4a2bcb823ebbe4fb": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:8ab1358944b15cf37582": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:3f00ca3dab6f3de464f1": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:da629635ce68629172c7": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:9f77b3f0c0a20f752848": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:9082ee5aa53de66c27b0": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:f8bf2c8d9142142db401": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:728a6bb18bfd81b09e79": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:67d2800c8b596388281e": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:9eaeaa3a4863667ef484": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:6d1c89a46b90201dfc61": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:06b7a7fd46d79b554548": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:206d196b4911956d1f9c": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:497c916455099f6ec404": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:c02d81a97ce47faf600d": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:b5aacc84a7ca628d88f1": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:5f8d663a05cfc4a6ec30": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:ce76f203197e40a29203": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:70118f3f52b5e23b956d": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:f1b14b77aaf847e276b6": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:e83c1a7086c26bfa95db": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:2b162589fbb1eb6c1c52": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:fac70268f0b174343c41": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:38489e83128d3ada789b": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:ace0d0d5a0fedd51258d": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:0279f1481edaeefad96b": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:40fde6384ad1314cf9e7": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:aec3f737f6481ebad653": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:6140b861b0bb158d79cf": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:2b577c2cc501b99d75bf": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:40cfd8d0d8c69c437904": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:d9c2dbc69a694e908c5f": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:73c5cbb50044acffa429": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:c9be623b60351ba787ff": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:d51cc5db32763d9d0ac9": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:aa5aba1d9f4de83bd036": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:83bc740a6a6f365f33e6": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:f7e65c4558b2f59e891a": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:79967dabd1d72bab1d38": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:cd4704164acf7a710bcb": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:dd31228ee42f38481da4": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:15390cb70652a9ba832b": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:8a68f968bb94bb99fa44": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:b206816420827a1e1a88": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:ad5636c022dae84ea117": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:b4018d53ae85417727fe": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:5ccb5b26784ed91efb93": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:9eefb32607c6b99394b9": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:2a58bbbde29fb0b058b5": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:d9f102c62d4b6e95bb24": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:2c420d5c36816b6f7767": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:c9df4bb9d2cfbc0055d5": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:cfb528072aa245e72ac5": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:1556a90d23516ece2a7b": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:541d5fca827edbd493b4": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:2bdf4581adaac7526ffb": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:564fa4a8ccc3e4e8445f": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:404836de71debb143103": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:4ece4bf93a5b3f7d48a0": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:56770fcf34509fec4737": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:54b3170ccc619fe8ddb5": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:7b512bc0e153ea2313e7": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:888801a17cd17d5a24bd": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:a3135dcf6c23dc89c9a6": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:a94a64bdced7427d0a44": {
+                        "p_w": 39865.762003764336,
+                        "q_var": 9193.536797462264
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:97824a476a7207eefcb5": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:e0c516d8be0e8c178bfd": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:430a8f7685a47a3331fc": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:e786d95c059fd8fb4bd8": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:7405abf9135d5a346c22": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:2efe49425ca25a1f87d7": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:9b9076489ef44c0895f5": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:8a4e648f7f0581de50f7": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:40c286cdedcfbc2c1ce2": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:3655765bc2229798ab31": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:54178737d1551673def1": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:bef4cd720b8efd4fd6f2": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:1450e2a53addd9399456": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:0478f063535cf255046e": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:b3afc91dcd8778ad0b48": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:38db0aade9250dc553a9": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:45dd59bdea794f0cfb56": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:cc37c6c89cb242fc46df": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:b2a6b252e3870d21fd5e": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:f7b3cd45bfc17bfb13da": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:c9fb178efd50358ec247": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:fa87c37700483e8db44f": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:47335df8de4480e86852": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:78f61b4837ce8f5977ac": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:4a41a1cf16edd29628ba": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:16847d3756e3856b82bb": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:0cca9fe3b8d9f7a2ed8e": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:799cceea8d0e364b3b82": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:e9fb494774692b870e56": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:a8aab2b6d82e1ddfa212": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:058d65c4a828f55121c8": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:3e2b7677e57cb651b9d4": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:ccd840fe747df9536a26": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:5d76a2fcaf883409d0d4": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    },
+                    "sapn:port-lincoln-marina:inferred-transformer:983d000a59c29869b44e": {
+                        "p_w": 39865.76200377362,
+                        "q_var": 9193.536797462148
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 1.21,
+            "x_r": 5,
+            "lead_line": "source_thevenin",
+            "vm_pu": 1,
+            "busbar": "sapn:port-lincoln-marina:bus:aeae157c3813176d0e3d",
+            "fault_mva": 100,
+            "lead_length_m": 1,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 1.1865026175860134,
+            "r_ohm": 0.23730052351720268
+        },
+        "boundary_final": {
+            "source_p_w": 4.2475832637089435e6,
+            "source_q_var": 1.0014301235108408e6,
+            "q_error_var": -17169.876489159185,
+            "frozen_loads": 103,
+            "p_error": -0.0033358525250026983
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T09:59:00.584",
+            "entries_by_rule": {
+                "bus.v_min [solver_regularisation, heuristic]": 4491,
+                "bus.vuf_max [instantaneous_voltage_unbalance_ratio, heuristic]": 4490,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 4490,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 3767,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 4490,
+                "bus.v_max [solver_regularisation, heuristic]": 4491,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 3767,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "ev": {
+            "count": 1042,
+            "share": 0.3,
+            "max_w": 7200,
+            "rule": "seeded Bernoulli(ev_share) per single-phase customer; flexible charger as a generator with P in [-ev_max_w, 0], unity power factor; cost = ev_value * U(1±spread) (positive cost on negative P = value of charging)"
+        }
+    }
+}

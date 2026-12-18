@@ -1,0 +1,2325 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "legacy_pv": true,
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.15,
+            0.1
+        ],
+        "networks": [
+            "sapn_nangwarry",
+            "sapn_morgan",
+            "sapn_eudunda",
+            "sapn_cadell",
+            "sapn_edithburgh",
+            "sapn_williamstown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
+        ],
+        "irradiance": 0.85,
+        "id": "min_demand",
+        "load_factor": [
+            0.1,
+            0.25
+        ],
+        "pv_share": 1,
+        "pv_sizes_va": [
+            6600,
+            8000,
+            10000,
+            13000,
+            15000
+        ]
+    },
+    "generated_at": "2026-12-18T10:04:06.173",
+    "counts": {
+        "line": 6053,
+        "ibr": 2749,
+        "load": 2801,
+        "generator": 0,
+        "bus": 6174
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_north_adelaide__min_demand",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_north_adelaide",
+    "log": {
+        "feeder_heads": {
+            "lines": 7,
+            "rule": "every feeder-head lead rated at a typical 11 kV feeder CB setting (heuristic)",
+            "linecode": "SOURCE_LEAD_123",
+            "i_max_A": 400
+        },
+        "lines": 6130,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 2.466369928844476e6,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 120,
+            "worst": [
+            ],
+            "total_p_w": 2.466369928844476e6,
+            "cap": 0.9
+        },
+        "boundary_rounds": 3,
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 15995800,
+            "count": 1662,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "cable_capacitance": {
+            "uf_per_km": 0.3,
+            "rule": "per-phase shunt capacitance of typical 11 kV XLPE cable, half at each end (heuristic)",
+            "linecode": "MV_UG_123",
+            "charging_var_at_11kV": 280208.2177716117,
+            "mv_ug_km": 24.57108702662384
+        },
+        "buses": 6026,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.26302796970655395,
+            "vpn_max_V": 251.74214484181618,
+            "n_customer_phases": 2905,
+            "vpp_mv_min_pu": 0.9978559923372496,
+            "max_line_loading": 0.3253229677474275,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 240.64395522761166,
+            "violation": null,
+            "vpp_mv_max_pu": 0.9995275289721743,
+            "wall_s": 9.363453041
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "boundary_calibration": {
+            "power_flows": 2,
+            "observation": {
+                "p_w": 11220000,
+                "interval": "05/12/2024 10:00",
+                "q_var": 2940000,
+                "direction": "import"
+            },
+            "legacy_pv_expected_w": 3.557278575859132e6,
+            "target_q_var": 2940000,
+            "source_q_var": 2.9610383197976938e6,
+            "target_p_w": 1.4777278575859133e7,
+            "customer_p_w": 1.4333091689725447e7,
+            "p_error": 0.0004553163471583329,
+            "clear_sky_factor": 0.6629233610767424,
+            "trace": [
+                {
+                    "source_p_w": 1.4641342694847735e7,
+                    "source_q_var": 3.0022303904083e6,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 1.4784006912361234e7,
+                    "source_q_var": 2.9610383197976938e6,
+                    "status": "LOCALLY_SOLVED"
+                }
+            ],
+            "zone_capacitor_bus": "sapn:north-adelaide:bus:43389c96bce4048cc012",
+            "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
+            "source_p_w": 1.4784006912361234e7,
+            "q_error_var": 21038.31979769375,
+            "frozen_loads": 1684,
+            "zone_capacitor_var": 0
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "factor_min": 1,
+            "still_violating": 0,
+            "factor_median_of_cut": 1,
+            "total_p_w": 1.4333091689725447e7,
+            "power_flows": 2,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": 2.7133188442310155e6,
+            "count": 1087,
+            "zones_limited": 23,
+            "rounds": 22,
+            "midday_demand_w": 4.65825479916077e6,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 1.9449359549297546e6,
+            "total_s_va": 2.288159946976182e6,
+            "share_of_customers": 0.3954165150963987,
+            "source_net_w": 1.1132089719127757e7
+        },
+        "rating_allocation": {
+            "lv_zones": 120,
+            "zone_factor_max": 20.40307011816126,
+            "rule": "zone demand proportional to transformer rating (equal territory per kVA); customers keep their relative demand within the zone",
+            "zone_factor_min": 0.27737880760448635,
+            "zone_factor_median": 0.9753237522034948
+        },
+        "topology": {
+            "options": {
+                "dedup": true,
+                "inferred_link_max_m": 25,
+                "dup_len_ratio": 1.15,
+                "radialise": true,
+                "recode_inferred": true
+            },
+            "dedup": {
+                "dropped": 78,
+                "groups_by_reason": {
+                    "lengths differ": 47,
+                    "OH + UG, UG kept": 8,
+                    "same linecode": 66
+                },
+                "dropped_to_kept": {
+                    "sapn:north-adelaide:lv-line:aace79573cad9c4bed5c": "sapn:north-adelaide:lv-line:27dc055129f03d4dbd3a",
+                    "sapn:north-adelaide:lv-line:bdb519d84342db4f7f68": "sapn:north-adelaide:lv-line:301fc1eb8609f5691cbb",
+                    "sapn:north-adelaide:lv-line:eb82f3bcea2e1db01d26": "sapn:north-adelaide:lv-line:815e101e11b03ec6c55b",
+                    "sapn:north-adelaide:lv-line:c8909290c83d12034feb": "sapn:north-adelaide:lv-line:49b38be14eaecd6f33b4",
+                    "sapn:north-adelaide:lv-line:911620842a0de1399921": "sapn:north-adelaide:lv-line:8f080011401566f08812",
+                    "sapn:north-adelaide:lv-line:997bf6193b0759bf5221": "sapn:north-adelaide:lv-line:4b99c3515349b4672eac",
+                    "sapn:north-adelaide:lv-line:1fef19508962c5d368f4": "sapn:north-adelaide:lv-line:184544e700880bd20031",
+                    "sapn:north-adelaide:lv-line:e482e1d55d9b673798fd": "sapn:north-adelaide:lv-line:c257877630d339e120f1",
+                    "sapn:north-adelaide:lv-line:670e6449eea89eb7a92e": "sapn:north-adelaide:lv-line:0f55ac30650cb3609333",
+                    "sapn:north-adelaide:lv-line:f67444b32fe06ad9b798": "sapn:north-adelaide:lv-line:636a5605c69a1ae411dd",
+                    "sapn:north-adelaide:lv-line:470223ebe615b81ba8f7": "sapn:north-adelaide:lv-line:37439bb7879130868611",
+                    "sapn:north-adelaide:lv-line:698dfeb9646df210e4ee": "sapn:north-adelaide:lv-line:8e7559b51070460cec54",
+                    "sapn:north-adelaide:lv-line:8d1f9ba5ea0902850cb5": "sapn:north-adelaide:lv-line:0b81a59c864fde4a5e51",
+                    "sapn:north-adelaide:lv-line:9ce9a8e5f5fa867d7656": "sapn:north-adelaide:lv-line:7f634bc0c8c0d8e22ff1",
+                    "sapn:north-adelaide:hv-line:da1a97e9a0daffd9c975": "sapn:north-adelaide:hv-line:a86f4d42f3abd43331d8",
+                    "sapn:north-adelaide:lv-line:89eb068bba2a8fd11d71": "sapn:north-adelaide:lv-line:3d350dc7f36f71144f09",
+                    "sapn:north-adelaide:lv-line:7942607521eda90f4058": "sapn:north-adelaide:lv-line:6b4e22506add02638648",
+                    "sapn:north-adelaide:lv-line:b6726b3ecc0cd2a93d03": "sapn:north-adelaide:lv-line:14e1fe7e2cbc2783aa4e",
+                    "sapn:north-adelaide:lv-line:e5490387359ce9a54ff1": "sapn:north-adelaide:lv-line:c3168d058fec81644491",
+                    "sapn:north-adelaide:lv-line:cff4bf0b8e005c3b7afb": "sapn:north-adelaide:lv-line:8269b0ce63414bf9df32",
+                    "sapn:north-adelaide:lv-line:407f396ca5bde1f50a7c": "sapn:north-adelaide:lv-line:1865ffc4ab9eb9169992",
+                    "sapn:north-adelaide:lv-line:ce3c5b0ba578d7bf3c34": "sapn:north-adelaide:lv-line:68765ffd962e1d713001",
+                    "sapn:north-adelaide:lv-line:a3467d8abdb2d5e3071e": "sapn:north-adelaide:lv-line:1b3f4e0a4b987ad46321",
+                    "sapn:north-adelaide:lv-line:e64b12633936e6b88194": "sapn:north-adelaide:lv-line:d42945226065913b31fa",
+                    "sapn:north-adelaide:lv-line:e878ab37d003ab32c46a": "sapn:north-adelaide:lv-line:95aeaa6b0fcc5949df18",
+                    "sapn:north-adelaide:lv-line:e967bb9f216d7804a133": "sapn:north-adelaide:lv-line:8c9508237fc8afc613a3",
+                    "sapn:north-adelaide:lv-line:3775597959e51771ee40": "sapn:north-adelaide:lv-line:15c21dbabd2fceab0ca4",
+                    "sapn:north-adelaide:lv-line:e02603cd9d3a1d5b1be4": "sapn:north-adelaide:lv-line:71c830b390f3a94ab1c0",
+                    "sapn:north-adelaide:lv-line:14f7f155b0579526e6b0": "sapn:north-adelaide:lv-line:f8fa81d90eef38eee162",
+                    "sapn:north-adelaide:lv-line:e3089a13c240b8f77d58": "sapn:north-adelaide:lv-line:4c5731bde2e164e1d595",
+                    "sapn:north-adelaide:hv-line:dc5236b9dd6d0932c15c": "sapn:north-adelaide:hv-line:5d299afa6686a2ec9976",
+                    "sapn:north-adelaide:lv-line:a24403aafa62fecc6210": "sapn:north-adelaide:lv-line:11810295a6e560ef2137",
+                    "sapn:north-adelaide:lv-line:ff428cae8df27b081991": "sapn:north-adelaide:lv-line:4c992a22018aa885e7c2",
+                    "sapn:north-adelaide:lv-line:6174005dbc176e136cd7": "sapn:north-adelaide:lv-line:5ddd4dae28b2ecca768e",
+                    "sapn:north-adelaide:lv-line:6b92be593ead0484196b": "sapn:north-adelaide:lv-line:40a2da9fce79b8661587",
+                    "sapn:north-adelaide:lv-line:9ae1fafadc2f9a6269aa": "sapn:north-adelaide:lv-line:63ba87510a2fedff0cf1",
+                    "sapn:north-adelaide:hv-line:8c8da72fac17526ea4f0": "sapn:north-adelaide:hv-line:4a5c55505f570bdd0fda",
+                    "sapn:north-adelaide:lv-line:03b1d0a8da04a2eff6d5": "sapn:north-adelaide:lv-line:dd6d45b2bb14d77a1e66",
+                    "sapn:north-adelaide:lv-line:d8d882fd35aab8fdc738": "sapn:north-adelaide:lv-line:cfa7bb061f8b59873656",
+                    "sapn:north-adelaide:lv-line:3cd5ebba19841688618d": "sapn:north-adelaide:lv-line:129b353ee199b41629cd",
+                    "sapn:north-adelaide:lv-line:b9beea8b37341bf64cab": "sapn:north-adelaide:lv-line:4bebb0ce8c39ba2fdf3f",
+                    "sapn:north-adelaide:lv-line:f31b5dd94bda6b99e38e": "sapn:north-adelaide:lv-line:ace0e681f6a4f6d17a64",
+                    "sapn:north-adelaide:lv-line:56c9ab19ba4507506df0": "sapn:north-adelaide:lv-line:055d36d4cf99c32bc67d",
+                    "sapn:north-adelaide:hv-line:d34d37e686abc866e245": "sapn:north-adelaide:hv-line:843b2168a26c7ea53ee7",
+                    "sapn:north-adelaide:lv-line:c8e5251acbd11b8c4cab": "sapn:north-adelaide:lv-line:13535a64232672402041",
+                    "sapn:north-adelaide:lv-line:e76aa8879038b6013b9d": "sapn:north-adelaide:lv-line:3a222032815d268bd3e6",
+                    "sapn:north-adelaide:lv-line:bb439f0e67d48bd720e7": "sapn:north-adelaide:lv-line:33ccbe0a6da7ed398d10",
+                    "sapn:north-adelaide:hv-line:e0300740afc69e643a75": "sapn:north-adelaide:hv-line:c200faafed05c25a3d6f",
+                    "sapn:north-adelaide:lv-line:ac349b3214f9b663b2da": "sapn:north-adelaide:lv-line:7e7b2fc749d7c2e746bc",
+                    "sapn:north-adelaide:lv-line:257b5f2e6105fe7ad5a5": "sapn:north-adelaide:lv-line:16661e032f3316136a80",
+                    "sapn:north-adelaide:hv-line:7da137a351a70cf35cca": "sapn:north-adelaide:hv-line:5ee8903ee43aa805e39f",
+                    "sapn:north-adelaide:hv-line:72abcb298a95c225e255": "sapn:north-adelaide:hv-line:00298ad6fc0b44432049",
+                    "sapn:north-adelaide:lv-line:cd36720196e930af1574": "sapn:north-adelaide:lv-line:50edfccdde3d7b3e88af",
+                    "sapn:north-adelaide:lv-line:7a5b831cebca4146dfeb": "sapn:north-adelaide:lv-line:4c30596c6c87a4ed558f",
+                    "sapn:north-adelaide:lv-line:69578311fc7f1583753d": "sapn:north-adelaide:lv-line:292b587a3a00a417c310",
+                    "sapn:north-adelaide:hv-line:ad335d063eb93cde18c3": "sapn:north-adelaide:hv-line:843b2168a26c7ea53ee7",
+                    "sapn:north-adelaide:lv-line:f49ffc847b8ecde9fcc6": "sapn:north-adelaide:lv-line:4c30596c6c87a4ed558f",
+                    "sapn:north-adelaide:lv-line:9ea774f2c29dd66f28b2": "sapn:north-adelaide:lv-line:8a3e4baebea720c3cf1e",
+                    "sapn:north-adelaide:lv-line:9bca26b5ddb74e440870": "sapn:north-adelaide:lv-line:0c117dd68c16d88854a0",
+                    "sapn:north-adelaide:lv-line:346cef731569dd001af2": "sapn:north-adelaide:lv-line:1f9637a7cd3a340e62b6",
+                    "sapn:north-adelaide:lv-line:e979321cc07deacfdedd": "sapn:north-adelaide:lv-line:13d0ac2ac083d8b847ea",
+                    "sapn:north-adelaide:lv-line:4d7bedcafc537f853766": "sapn:north-adelaide:lv-line:409a5d0dbeee478bc943",
+                    "sapn:north-adelaide:lv-line:b1e109863ac0f23dff3c": "sapn:north-adelaide:lv-line:042973a2be29b964b2c2",
+                    "sapn:north-adelaide:lv-line:ccc3a6593f98e85404f4": "sapn:north-adelaide:lv-line:7f634bc0c8c0d8e22ff1",
+                    "sapn:north-adelaide:lv-line:ee416bd09c1f04203b71": "sapn:north-adelaide:lv-line:bf678d43f700e6648577",
+                    "sapn:north-adelaide:lv-line:9e6d74e7c6f99965727e": "sapn:north-adelaide:lv-line:247d3493ecf4b2f8b30c",
+                    "sapn:north-adelaide:lv-line:1b6188b1baaec7490566": "sapn:north-adelaide:lv-line:04b1f7e4f91fb917ae74",
+                    "sapn:north-adelaide:lv-line:d9bc5b19d73aed4feabc": "sapn:north-adelaide:lv-line:04939bc4b23ba3dbb6eb",
+                    "sapn:north-adelaide:lv-line:d3b3e3a421e567ff85c2": "sapn:north-adelaide:lv-line:6921f9061d29cc9d4398",
+                    "sapn:north-adelaide:lv-line:0fb5fabe62aa258786f8": "sapn:north-adelaide:lv-line:07b15c7b22eeacdfc0ed",
+                    "sapn:north-adelaide:lv-line:ec9659361cf585e49783": "sapn:north-adelaide:lv-line:721443d8a1780129b42a",
+                    "sapn:north-adelaide:lv-line:433418c95248fe33c2f5": "sapn:north-adelaide:lv-line:0c117dd68c16d88854a0",
+                    "sapn:north-adelaide:hv-line:18fa529ef167dc2fb0b4": "sapn:north-adelaide:hv-line:109ac2b6c4f4e0e670de",
+                    "sapn:north-adelaide:lv-line:2e41dde79c26950c98f9": "sapn:north-adelaide:lv-line:0c4dfb9a8fc260afc8fd",
+                    "sapn:north-adelaide:lv-line:ae5b82524db96818ee42": "sapn:north-adelaide:lv-line:3a10d787c8dd3278756f",
+                    "sapn:north-adelaide:lv-line:b8873cc1d371ace2a20b": "sapn:north-adelaide:lv-line:85e3ad417a4e825f9fd7",
+                    "sapn:north-adelaide:lv-line:74c227bf9dd79608023b": "sapn:north-adelaide:lv-line:46dc42753d3df597d6fc",
+                    "sapn:north-adelaide:lv-line:d066dccba361c7112f27": "sapn:north-adelaide:lv-line:c4b2344cb9281426cc19"
+                },
+                "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
+                "kept_parallel_groups": [
+                    [
+                        "sapn:north-adelaide:lv-line:4e82584f4ba5076fdb2f",
+                        "sapn:north-adelaide:lv-line:f8422c3bf1bc2aa38a66"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:3d8e262eefe5b50aaf68",
+                        "sapn:north-adelaide:lv-line:d63c909cfddd12092bcf"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:c7bfd25dcdf277543d50",
+                        "sapn:north-adelaide:lv-line:ea83db94ce80bbd87ffd"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:7126da4d96ad35c429b4",
+                        "sapn:north-adelaide:lv-line:a7060681267cfbfed43a"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:21032aa4d916039ab618",
+                        "sapn:north-adelaide:lv-line:f5698de69693504ca9d6"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:a472d0f3e379bb8b9b77",
+                        "sapn:north-adelaide:lv-line:dfd52690307c47d1ebd7"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:91754ccdb950d5469b08",
+                        "sapn:north-adelaide:lv-line:ba211e197a508edf8871"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:42d20d3cb5a3cf01c03c",
+                        "sapn:north-adelaide:lv-line:6526b605652dae70fea2"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:05d5cc5609d8ada3dc54",
+                        "sapn:north-adelaide:lv-line:f79c7abbfba5d593e67f"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:ca199ebe965281475777",
+                        "sapn:north-adelaide:lv-line:e36852ad486c07ee78bf"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:2338f01987879dc1db7f",
+                        "sapn:north-adelaide:lv-line:5375515805a113aa9b53",
+                        "sapn:north-adelaide:lv-line:afe31d366a2362fb962e"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:342dc75798a52245cae4",
+                        "sapn:north-adelaide:lv-line:650f1e073236b7e596c4"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:278e735b0ac4030c7aab",
+                        "sapn:north-adelaide:lv-line:d36d83b7c63aefcfeebe"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:1594b3dc3c5b9e3588d8",
+                        "sapn:north-adelaide:lv-line:1a29231e2dc5628e3ac6"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:4fde501a1b7af67b99e3",
+                        "sapn:north-adelaide:lv-line:8c7ead712ee23fd00d74"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:219930556cfd90b52001",
+                        "sapn:north-adelaide:lv-line:efff3743b6090e87451e"
+                    ],
+                    [
+                        "sapn:north-adelaide:hv-line:2b35de5b5c0664f4e922",
+                        "sapn:north-adelaide:hv-line:e847edb48c90b435ca83"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:656a2942fa5bcef5aedc",
+                        "sapn:north-adelaide:lv-line:706a584fadd1a2c999e0"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:479d3550756b33aed568",
+                        "sapn:north-adelaide:lv-line:cb4a7e1fce96029ea622"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:90af4ef9b7061838687a",
+                        "sapn:north-adelaide:lv-line:d89f21aa7451f9fb0ab9"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:a402c092f0edda06cf0f",
+                        "sapn:north-adelaide:lv-line:b14b60a6bf410b1bec2d"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:5146022c43be180cb948",
+                        "sapn:north-adelaide:lv-line:d2135368fca6bf5dcafd"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:09f21a9235e1feda9b7d",
+                        "sapn:north-adelaide:lv-line:6f43cce8dbcf41c4ba87"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:970a3ba60f175261dd88",
+                        "sapn:north-adelaide:lv-line:b5444d31d3ed777077c4"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:60224bef3efeac6de3f4",
+                        "sapn:north-adelaide:lv-line:8b2c1d4af5b0b6a85fc1"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:567ab9d7daa7f3ddb274",
+                        "sapn:north-adelaide:lv-line:715d83a89aa8938ad639"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:190a2542afd5fb4332cc",
+                        "sapn:north-adelaide:lv-line:205c428df8bc7bbbfe6b"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:7d2c70f12378e8cada79",
+                        "sapn:north-adelaide:lv-line:92e3427c8a78b980785e"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:38c384ca4cfd190af6bb",
+                        "sapn:north-adelaide:lv-line:d813dc50584fd5263e5b"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:1aaf43ca52c28a9b9cf7",
+                        "sapn:north-adelaide:lv-line:9dad3e6f8728af0ceb23"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:05a5af6465d5637e413e",
+                        "sapn:north-adelaide:lv-line:7552fd55beb6a2460d23"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:67f0a4c927b4895dbdda",
+                        "sapn:north-adelaide:lv-line:b989dea34f32be9fa44c"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:264b62a1f8e62e01f960",
+                        "sapn:north-adelaide:lv-line:ad07ce7c5619dad58d4d"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:5497fd6e2b18606e312e",
+                        "sapn:north-adelaide:lv-line:ffd6488f37a5afbf1cc7"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:12c7f3e628ec5c52fdee",
+                        "sapn:north-adelaide:lv-line:310a01cf73d134b4ffbb"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:46fe3a622d6df7aa3112",
+                        "sapn:north-adelaide:lv-line:f838fbfad06906fc5160"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:a47b51e9d3fc63d9ecd7",
+                        "sapn:north-adelaide:lv-line:c45d8bbdccebfb67d6bc"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:8ad0d204913dc6d3360d",
+                        "sapn:north-adelaide:lv-line:995c0f01cec5224dcb25"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:a83a68b265949d02e26c",
+                        "sapn:north-adelaide:lv-line:d028a6701a4fba9a9ff9"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:a42e89f67735e1e1deec",
+                        "sapn:north-adelaide:lv-line:ce43f936998f67317316",
+                        "sapn:north-adelaide:lv-line:d59b7f768f84a19f43d7"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:671bff675763971b7257",
+                        "sapn:north-adelaide:lv-line:946d5130a7e8efe0860e"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:99d927f87048b9b7c0a9",
+                        "sapn:north-adelaide:lv-line:e327193c09d9484bedd9"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:bdb7072f27d6063609c8",
+                        "sapn:north-adelaide:lv-line:c7e6d8bef0682b4d0013"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:0bfa3c36e60881807ee6",
+                        "sapn:north-adelaide:lv-line:7eca8d0f38b77292ac90"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:46758bb3115994ff4028",
+                        "sapn:north-adelaide:lv-line:b69d794d48d1db1b822c"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:b3b7b2a070637116558d",
+                        "sapn:north-adelaide:lv-line:e168273d0d473b51b07a"
+                    ],
+                    [
+                        "sapn:north-adelaide:lv-line:1f15d551b0c5201e0770",
+                        "sapn:north-adelaide:lv-line:dbefa4dd49906bd91341",
+                        "sapn:north-adelaide:lv-line:e8f030ca3ebd962e30ec"
+                    ]
+                ]
+            },
+            "loops_after": {
+                "mv": 0,
+                "lv": 0
+            },
+            "radialise": {
+                "opened_mv": 10,
+                "opened_lv": 137,
+                "buses_unreached": 0,
+                "rule": "shortest-path tree by line length from the voltage sources (transformers and closed switches at 0 m); each line off the tree ends at a stub bus behind a new open switch, at its end farther from the source",
+                "opened": {
+                    "sapn:north-adelaide:lv-line:342dc75798a52245cae4": {
+                        "length_m": 0.7459242632220086,
+                        "end_bus": "sapn:north-adelaide:bus:7afb6ed610af2cddbe6b",
+                        "switch": "nop_342dc75798a52245cae4",
+                        "stub_bus": "sapn:north-adelaide:bus:7afb6ed610af2cddbe6b~nop~342dc75798a52245cae4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:7d253ca7f4410a2a9e12": {
+                        "length_m": 2.186881935944977,
+                        "end_bus": "sapn:north-adelaide:bus:70d15e5c5287147491f4",
+                        "switch": "nop_7d253ca7f4410a2a9e12",
+                        "stub_bus": "sapn:north-adelaide:bus:70d15e5c5287147491f4~nop~7d253ca7f4410a2a9e12",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:d028a6701a4fba9a9ff9": {
+                        "length_m": 0.9070178323380298,
+                        "end_bus": "sapn:north-adelaide:bus:e8a4b48a03119722cefa",
+                        "switch": "nop_d028a6701a4fba9a9ff9",
+                        "stub_bus": "sapn:north-adelaide:bus:e8a4b48a03119722cefa~nop~d028a6701a4fba9a9ff9",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:ad07ce7c5619dad58d4d": {
+                        "length_m": 16.417469450986538,
+                        "end_bus": "sapn:north-adelaide:bus:8867413217f2cf27196f",
+                        "switch": "nop_ad07ce7c5619dad58d4d",
+                        "stub_bus": "sapn:north-adelaide:bus:8867413217f2cf27196f~nop~ad07ce7c5619dad58d4d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:e537c37362435b02e60b": {
+                        "length_m": 2.053360269980673,
+                        "end_bus": "sapn:north-adelaide:bus:8fffc1d81bd325e1a9aa",
+                        "switch": "nop_e537c37362435b02e60b",
+                        "stub_bus": "sapn:north-adelaide:bus:8fffc1d81bd325e1a9aa~nop~e537c37362435b02e60b",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:5a5ccd2ac82333682c18": {
+                        "length_m": 18.2148290116637,
+                        "end_bus": "sapn:north-adelaide:bus:7cd80aadfdba809a1403",
+                        "switch": "nop_5a5ccd2ac82333682c18",
+                        "stub_bus": "sapn:north-adelaide:bus:7cd80aadfdba809a1403~nop~5a5ccd2ac82333682c18",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:97047175001086be30f8": {
+                        "length_m": 25.43322511660265,
+                        "end_bus": "sapn:north-adelaide:bus:5d33ea39ce19b2f352ea",
+                        "switch": "nop_97047175001086be30f8",
+                        "stub_bus": "sapn:north-adelaide:bus:5d33ea39ce19b2f352ea~nop~97047175001086be30f8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:f0679f5a7e466572374d": {
+                        "length_m": 26.329698946133973,
+                        "end_bus": "sapn:north-adelaide:bus:76f7c0ca84f6e0f4c717",
+                        "switch": "nop_f0679f5a7e466572374d",
+                        "stub_bus": "sapn:north-adelaide:bus:76f7c0ca84f6e0f4c717~nop~f0679f5a7e466572374d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:567ab9d7daa7f3ddb274": {
+                        "length_m": 0.6762263652687648,
+                        "end_bus": "sapn:north-adelaide:bus:d89d00dd3d52375cd519",
+                        "switch": "nop_567ab9d7daa7f3ddb274",
+                        "stub_bus": "sapn:north-adelaide:bus:d89d00dd3d52375cd519~nop~567ab9d7daa7f3ddb274",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:67cd0c250bf990774a78": {
+                        "length_m": 9.429613085589747,
+                        "end_bus": "sapn:north-adelaide:bus:f5f703c1b0c631db0699",
+                        "switch": "nop_67cd0c250bf990774a78",
+                        "stub_bus": "sapn:north-adelaide:bus:f5f703c1b0c631db0699~nop~67cd0c250bf990774a78",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:14e1fe7e2cbc2783aa4e": {
+                        "length_m": 12.793275191806316,
+                        "end_bus": "sapn:north-adelaide:bus:8973741b1ef79397dfb1",
+                        "switch": "nop_14e1fe7e2cbc2783aa4e",
+                        "stub_bus": "sapn:north-adelaide:bus:8973741b1ef79397dfb1~nop~14e1fe7e2cbc2783aa4e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:da8f202a7f78800781d4": {
+                        "length_m": 21.120354354868706,
+                        "end_bus": "sapn:north-adelaide:bus:4a868863da21a56826ca",
+                        "switch": "nop_da8f202a7f78800781d4",
+                        "stub_bus": "sapn:north-adelaide:bus:4a868863da21a56826ca~nop~da8f202a7f78800781d4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:a402c092f0edda06cf0f": {
+                        "length_m": 0.8436935501197208,
+                        "end_bus": "sapn:north-adelaide:bus:3b76b2b7193d70cd1dd6",
+                        "switch": "nop_a402c092f0edda06cf0f",
+                        "stub_bus": "sapn:north-adelaide:bus:3b76b2b7193d70cd1dd6~nop~a402c092f0edda06cf0f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:061c1a19766062b7b60c": {
+                        "length_m": 3.7047879563472446,
+                        "end_bus": "sapn:north-adelaide:bus:0acff991c01f1790c0f4",
+                        "switch": "nop_061c1a19766062b7b60c",
+                        "stub_bus": "sapn:north-adelaide:bus:0acff991c01f1790c0f4~nop~061c1a19766062b7b60c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:3b4d794bf28f01e2c633": {
+                        "length_m": 44.93539008711426,
+                        "end_bus": "sapn:north-adelaide:bus:8ccaaf3f7ce5884e25c1",
+                        "switch": "nop_3b4d794bf28f01e2c633",
+                        "stub_bus": "sapn:north-adelaide:bus:8ccaaf3f7ce5884e25c1~nop~3b4d794bf28f01e2c633",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:50c9445310cb04a9501e": {
+                        "length_m": 11.584208888150531,
+                        "end_bus": "sapn:north-adelaide:bus:18e8139cdce47e74dc47",
+                        "switch": "nop_50c9445310cb04a9501e",
+                        "stub_bus": "sapn:north-adelaide:bus:18e8139cdce47e74dc47~nop~50c9445310cb04a9501e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:f5774a3a35473100371a": {
+                        "length_m": 2.3354929691261557,
+                        "end_bus": "sapn:north-adelaide:bus:9e7a5ef205be959f76a5",
+                        "switch": "nop_f5774a3a35473100371a",
+                        "stub_bus": "sapn:north-adelaide:bus:9e7a5ef205be959f76a5~nop~f5774a3a35473100371a",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:67f0a4c927b4895dbdda": {
+                        "length_m": 0.6900218079192634,
+                        "end_bus": "sapn:north-adelaide:bus:9471257ba60abbade12b",
+                        "switch": "nop_67f0a4c927b4895dbdda",
+                        "stub_bus": "sapn:north-adelaide:bus:9471257ba60abbade12b~nop~67f0a4c927b4895dbdda",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:2b7d3376f51c7ed6b4dc": {
+                        "length_m": 10.638216592636955,
+                        "end_bus": "sapn:north-adelaide:bus:1a98111e052a1ef3521e",
+                        "switch": "nop_2b7d3376f51c7ed6b4dc",
+                        "stub_bus": "sapn:north-adelaide:bus:1a98111e052a1ef3521e~nop~2b7d3376f51c7ed6b4dc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:cb4a7e1fce96029ea622": {
+                        "length_m": 7.423522856975245,
+                        "end_bus": "sapn:north-adelaide:bus:c813b0ecac20c49b0965",
+                        "switch": "nop_cb4a7e1fce96029ea622",
+                        "stub_bus": "sapn:north-adelaide:bus:c813b0ecac20c49b0965~nop~cb4a7e1fce96029ea622",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:d5f5ce6c945677b9edbb": {
+                        "length_m": 42.197131877597585,
+                        "end_bus": "sapn:north-adelaide:bus:f5f703c1b0c631db0699",
+                        "switch": "nop_d5f5ce6c945677b9edbb",
+                        "stub_bus": "sapn:north-adelaide:bus:f5f703c1b0c631db0699~nop~d5f5ce6c945677b9edbb",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:f4328b9c5eedee7f717a": {
+                        "length_m": 0.7178758240491735,
+                        "end_bus": "sapn:north-adelaide:bus:bc42527e42aa87800229",
+                        "switch": "nop_f4328b9c5eedee7f717a",
+                        "stub_bus": "sapn:north-adelaide:bus:bc42527e42aa87800229~nop~f4328b9c5eedee7f717a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:520641b1725e12d7eb0e": {
+                        "length_m": 33.02376387208689,
+                        "end_bus": "sapn:north-adelaide:bus:2a2836be8b9de1a517ff",
+                        "switch": "nop_520641b1725e12d7eb0e",
+                        "stub_bus": "sapn:north-adelaide:bus:2a2836be8b9de1a517ff~nop~520641b1725e12d7eb0e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:4a66fdb77578977a1678": {
+                        "length_m": 2.8294441506784502,
+                        "end_bus": "sapn:north-adelaide:bus:21a53187967735649fcb",
+                        "switch": "nop_4a66fdb77578977a1678",
+                        "stub_bus": "sapn:north-adelaide:bus:21a53187967735649fcb~nop~4a66fdb77578977a1678",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:fb6231bf29bb5516c434": {
+                        "length_m": 26.694784591112544,
+                        "end_bus": "sapn:north-adelaide:bus:b1bde7a08efbef55c7e9",
+                        "switch": "nop_fb6231bf29bb5516c434",
+                        "stub_bus": "sapn:north-adelaide:bus:b1bde7a08efbef55c7e9~nop~fb6231bf29bb5516c434",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:ffd6488f37a5afbf1cc7": {
+                        "length_m": 0.859604726281393,
+                        "end_bus": "sapn:north-adelaide:bus:f4f71d4986be2f7be580",
+                        "switch": "nop_ffd6488f37a5afbf1cc7",
+                        "stub_bus": "sapn:north-adelaide:bus:f4f71d4986be2f7be580~nop~ffd6488f37a5afbf1cc7",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:7126da4d96ad35c429b4": {
+                        "length_m": 0.7504354289165713,
+                        "end_bus": "sapn:north-adelaide:bus:f2a2aa4c784f278eba29",
+                        "switch": "nop_7126da4d96ad35c429b4",
+                        "stub_bus": "sapn:north-adelaide:bus:f2a2aa4c784f278eba29~nop~7126da4d96ad35c429b4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:5375515805a113aa9b53": {
+                        "length_m": 0.8081665073454827,
+                        "end_bus": "sapn:north-adelaide:bus:20a851d8f65c34db6568",
+                        "switch": "nop_5375515805a113aa9b53",
+                        "stub_bus": "sapn:north-adelaide:bus:20a851d8f65c34db6568~nop~5375515805a113aa9b53",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:7fa12795845854ceafa5": {
+                        "length_m": 62.620249435314804,
+                        "end_bus": "sapn:north-adelaide:bus:2b42dbfc2d874a512072",
+                        "switch": "nop_7fa12795845854ceafa5",
+                        "stub_bus": "sapn:north-adelaide:bus:2b42dbfc2d874a512072~nop~7fa12795845854ceafa5",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:b5f003013df1b4b12857": {
+                        "length_m": 17.333590431008602,
+                        "end_bus": "sapn:north-adelaide:bus:12287a51684b014fe557",
+                        "switch": "nop_b5f003013df1b4b12857",
+                        "stub_bus": "sapn:north-adelaide:bus:12287a51684b014fe557~nop~b5f003013df1b4b12857",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:e0adba5ebbf857580575": {
+                        "length_m": 23.311829786944617,
+                        "end_bus": "sapn:north-adelaide:bus:21793db8f77eacd28191",
+                        "switch": "nop_e0adba5ebbf857580575",
+                        "stub_bus": "sapn:north-adelaide:bus:21793db8f77eacd28191~nop~e0adba5ebbf857580575",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:205c428df8bc7bbbfe6b": {
+                        "length_m": 0.8251836967044415,
+                        "end_bus": "sapn:north-adelaide:bus:e9f76254a33d7b64e646",
+                        "switch": "nop_205c428df8bc7bbbfe6b",
+                        "stub_bus": "sapn:north-adelaide:bus:e9f76254a33d7b64e646~nop~205c428df8bc7bbbfe6b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:7fd421e54e4fc618aa16": {
+                        "length_m": 25.38342015744357,
+                        "end_bus": "sapn:north-adelaide:bus:f47b733bb574cca10244",
+                        "switch": "nop_7fd421e54e4fc618aa16",
+                        "stub_bus": "sapn:north-adelaide:bus:f47b733bb574cca10244~nop~7fd421e54e4fc618aa16",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:09f21a9235e1feda9b7d": {
+                        "length_m": 0.8000275164121259,
+                        "end_bus": "sapn:north-adelaide:bus:4354bf8e5ee737559bcb",
+                        "switch": "nop_09f21a9235e1feda9b7d",
+                        "stub_bus": "sapn:north-adelaide:bus:4354bf8e5ee737559bcb~nop~09f21a9235e1feda9b7d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:8b2c1d4af5b0b6a85fc1": {
+                        "length_m": 43.98310749339963,
+                        "end_bus": "sapn:north-adelaide:bus:767cd6ebc6915c58c443",
+                        "switch": "nop_8b2c1d4af5b0b6a85fc1",
+                        "stub_bus": "sapn:north-adelaide:bus:767cd6ebc6915c58c443~nop~8b2c1d4af5b0b6a85fc1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:92e3427c8a78b980785e": {
+                        "length_m": 0.708678082741557,
+                        "end_bus": "sapn:north-adelaide:bus:eee7ba7ec36d03eecd2a",
+                        "switch": "nop_92e3427c8a78b980785e",
+                        "stub_bus": "sapn:north-adelaide:bus:eee7ba7ec36d03eecd2a~nop~92e3427c8a78b980785e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:efff3743b6090e87451e": {
+                        "length_m": 0.8647476221321185,
+                        "end_bus": "sapn:north-adelaide:bus:2a2beae82cea7d0991a9",
+                        "switch": "nop_efff3743b6090e87451e",
+                        "stub_bus": "sapn:north-adelaide:bus:2a2beae82cea7d0991a9~nop~efff3743b6090e87451e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:5146022c43be180cb948": {
+                        "length_m": 0.7399460660731639,
+                        "end_bus": "sapn:north-adelaide:bus:3e45ff88be4e0d8d0083",
+                        "switch": "nop_5146022c43be180cb948",
+                        "stub_bus": "sapn:north-adelaide:bus:3e45ff88be4e0d8d0083~nop~5146022c43be180cb948",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:077608a15d697bd701ec": {
+                        "length_m": 21.923316235027656,
+                        "end_bus": "sapn:north-adelaide:bus:2d2817cbe200679f6ffc",
+                        "switch": "nop_077608a15d697bd701ec",
+                        "stub_bus": "sapn:north-adelaide:bus:2d2817cbe200679f6ffc~nop~077608a15d697bd701ec",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:7eca8d0f38b77292ac90": {
+                        "length_m": 0.7955802389924614,
+                        "end_bus": "sapn:north-adelaide:bus:db63958a6170b1a0b233",
+                        "switch": "nop_7eca8d0f38b77292ac90",
+                        "stub_bus": "sapn:north-adelaide:bus:db63958a6170b1a0b233~nop~7eca8d0f38b77292ac90",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:90bef80fc1712877ec43": {
+                        "length_m": 0.8519780950583385,
+                        "end_bus": "sapn:north-adelaide:bus:7e7ec1991d5ec4dd7fd0",
+                        "switch": "nop_90bef80fc1712877ec43",
+                        "stub_bus": "sapn:north-adelaide:bus:7e7ec1991d5ec4dd7fd0~nop~90bef80fc1712877ec43",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:1b6a9fb8d3a5b2fa4a33": {
+                        "length_m": 25.407010091385516,
+                        "end_bus": "sapn:north-adelaide:bus:2877b00c5c0361dd12c5",
+                        "switch": "nop_1b6a9fb8d3a5b2fa4a33",
+                        "stub_bus": "sapn:north-adelaide:bus:2877b00c5c0361dd12c5~nop~1b6a9fb8d3a5b2fa4a33",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:90af4ef9b7061838687a": {
+                        "length_m": 4.697639337567571,
+                        "end_bus": "sapn:north-adelaide:bus:3a2a97797be1f2212f68",
+                        "switch": "nop_90af4ef9b7061838687a",
+                        "stub_bus": "sapn:north-adelaide:bus:3a2a97797be1f2212f68~nop~90af4ef9b7061838687a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:46994921916671648dca": {
+                        "length_m": 4.6889585565468925,
+                        "end_bus": "sapn:north-adelaide:bus:6133a321694a9c8d5523",
+                        "switch": "nop_46994921916671648dca",
+                        "stub_bus": "sapn:north-adelaide:bus:6133a321694a9c8d5523~nop~46994921916671648dca",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:d0e01ce1755d7adcf557": {
+                        "length_m": 1.288217443614949,
+                        "end_bus": "sapn:north-adelaide:bus:6c215781660b72bccf0d",
+                        "switch": "nop_d0e01ce1755d7adcf557",
+                        "stub_bus": "sapn:north-adelaide:bus:6c215781660b72bccf0d~nop~d0e01ce1755d7adcf557",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:310a01cf73d134b4ffbb": {
+                        "length_m": 0.8049622693321047,
+                        "end_bus": "sapn:north-adelaide:bus:8c54afb90e8fad4f7e6f",
+                        "switch": "nop_310a01cf73d134b4ffbb",
+                        "stub_bus": "sapn:north-adelaide:bus:8c54afb90e8fad4f7e6f~nop~310a01cf73d134b4ffbb",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:f5698de69693504ca9d6": {
+                        "length_m": 0.7412434980769934,
+                        "end_bus": "sapn:north-adelaide:bus:739d2a6dc029fb1db5cd",
+                        "switch": "nop_f5698de69693504ca9d6",
+                        "stub_bus": "sapn:north-adelaide:bus:739d2a6dc029fb1db5cd~nop~f5698de69693504ca9d6",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:a2642b2bc64391e5abfc": {
+                        "length_m": 2.084166544154969,
+                        "end_bus": "sapn:north-adelaide:bus:b34c08a278e991be47d6",
+                        "switch": "nop_a2642b2bc64391e5abfc",
+                        "stub_bus": "sapn:north-adelaide:bus:b34c08a278e991be47d6~nop~a2642b2bc64391e5abfc",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:887f8b7c0a2cbcb8b04c": {
+                        "length_m": 35.20885149439913,
+                        "end_bus": "sapn:north-adelaide:bus:7ba897a58ecc03647c06",
+                        "switch": "nop_887f8b7c0a2cbcb8b04c",
+                        "stub_bus": "sapn:north-adelaide:bus:7ba897a58ecc03647c06~nop~887f8b7c0a2cbcb8b04c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:42d20d3cb5a3cf01c03c": {
+                        "length_m": 1.0017078613267687,
+                        "end_bus": "sapn:north-adelaide:bus:19419dfb5f6583d3d6a2",
+                        "switch": "nop_42d20d3cb5a3cf01c03c",
+                        "stub_bus": "sapn:north-adelaide:bus:19419dfb5f6583d3d6a2~nop~42d20d3cb5a3cf01c03c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:bf095bf716e52fad4de5": {
+                        "length_m": 18.921032081298673,
+                        "end_bus": "sapn:north-adelaide:bus:ced8794ec3712d0f2eff",
+                        "switch": "nop_bf095bf716e52fad4de5",
+                        "stub_bus": "sapn:north-adelaide:bus:ced8794ec3712d0f2eff~nop~bf095bf716e52fad4de5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:819a16ffab1d8bb0bd57": {
+                        "length_m": 16.73146857578584,
+                        "end_bus": "sapn:north-adelaide:bus:37a1670523dd4f677945",
+                        "switch": "nop_819a16ffab1d8bb0bd57",
+                        "stub_bus": "sapn:north-adelaide:bus:37a1670523dd4f677945~nop~819a16ffab1d8bb0bd57",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:d36d83b7c63aefcfeebe": {
+                        "length_m": 41.413955769075,
+                        "end_bus": "sapn:north-adelaide:bus:233e00239535f9be6d2d",
+                        "switch": "nop_d36d83b7c63aefcfeebe",
+                        "stub_bus": "sapn:north-adelaide:bus:233e00239535f9be6d2d~nop~d36d83b7c63aefcfeebe",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:224ea06a2b68cb21dcea": {
+                        "length_m": 13.164233661179063,
+                        "end_bus": "sapn:north-adelaide:bus:4d5abd63d110ad1cda4b",
+                        "switch": "nop_224ea06a2b68cb21dcea",
+                        "stub_bus": "sapn:north-adelaide:bus:4d5abd63d110ad1cda4b~nop~224ea06a2b68cb21dcea",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:37043ed689c25c2d019a": {
+                        "length_m": 21.717351259407433,
+                        "end_bus": "sapn:north-adelaide:bus:2c4fe4aff22f663eea9e",
+                        "switch": "nop_37043ed689c25c2d019a",
+                        "stub_bus": "sapn:north-adelaide:bus:2c4fe4aff22f663eea9e~nop~37043ed689c25c2d019a",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:hv-line:fe1333f44a42d3b106a8": {
+                        "length_m": 89.0032746614589,
+                        "end_bus": "sapn:north-adelaide:bus:3bda7aee56f1b2093b30",
+                        "switch": "nop_fe1333f44a42d3b106a8",
+                        "stub_bus": "sapn:north-adelaide:bus:3bda7aee56f1b2093b30~nop~fe1333f44a42d3b106a8",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:d73d50d9ef3eeb697c85": {
+                        "length_m": 11.289264167920376,
+                        "end_bus": "sapn:north-adelaide:bus:5c1c070c51c9d997f0b5",
+                        "switch": "nop_d73d50d9ef3eeb697c85",
+                        "stub_bus": "sapn:north-adelaide:bus:5c1c070c51c9d997f0b5~nop~d73d50d9ef3eeb697c85",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:6e03feb4fd47f6feec6f": {
+                        "length_m": 18.65817694705586,
+                        "end_bus": "sapn:north-adelaide:bus:55393e7181f2f65eb13d",
+                        "switch": "nop_6e03feb4fd47f6feec6f",
+                        "stub_bus": "sapn:north-adelaide:bus:55393e7181f2f65eb13d~nop~6e03feb4fd47f6feec6f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:ad4864d7c6a8be18e133": {
+                        "length_m": 3.9633271103375924,
+                        "end_bus": "sapn:north-adelaide:bus:acb9e4e254c1e7b0adfb",
+                        "switch": "nop_ad4864d7c6a8be18e133",
+                        "stub_bus": "sapn:north-adelaide:bus:acb9e4e254c1e7b0adfb~nop~ad4864d7c6a8be18e133",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:9169844068cb4a15b1a9": {
+                        "length_m": 1.5025548085485845,
+                        "end_bus": "sapn:north-adelaide:bus:2451fbc5f9ce687061f3",
+                        "switch": "nop_9169844068cb4a15b1a9",
+                        "stub_bus": "sapn:north-adelaide:bus:2451fbc5f9ce687061f3~nop~9169844068cb4a15b1a9",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:2ff81b68c3bf75f44142": {
+                        "length_m": 2.1254524998177904,
+                        "end_bus": "sapn:north-adelaide:bus:210b5c34a61c1ab0719b",
+                        "switch": "nop_2ff81b68c3bf75f44142",
+                        "stub_bus": "sapn:north-adelaide:bus:210b5c34a61c1ab0719b~nop~2ff81b68c3bf75f44142",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:8904798465984921c48b__men_1": {
+                        "length_m": 33.86908680973289,
+                        "end_bus": "men_route_fa84145f38a5098e06f1",
+                        "switch": "nop_8904798465984921c48b__men_1",
+                        "stub_bus": "men_route_fa84145f38a5098e06f1~nop~8904798465984921c48b__men_1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:b480be796b891dc3984b": {
+                        "length_m": 16.092182820302902,
+                        "end_bus": "sapn:north-adelaide:bus:feacf45b239074b51667",
+                        "switch": "nop_b480be796b891dc3984b",
+                        "stub_bus": "sapn:north-adelaide:bus:feacf45b239074b51667~nop~b480be796b891dc3984b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:761fc4aaf0eec1bdf2c8": {
+                        "length_m": 3.108402095383147,
+                        "end_bus": "sapn:north-adelaide:bus:0f2e9086078867f6a61e",
+                        "switch": "nop_761fc4aaf0eec1bdf2c8",
+                        "stub_bus": "sapn:north-adelaide:bus:0f2e9086078867f6a61e~nop~761fc4aaf0eec1bdf2c8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:4fde501a1b7af67b99e3": {
+                        "length_m": 0.6161261619060169,
+                        "end_bus": "sapn:north-adelaide:bus:aa9476e2d5142f3b89d5",
+                        "switch": "nop_4fde501a1b7af67b99e3",
+                        "stub_bus": "sapn:north-adelaide:bus:aa9476e2d5142f3b89d5~nop~4fde501a1b7af67b99e3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:b34ae4f2fe1787f3f19d": {
+                        "length_m": 20.774569276255647,
+                        "end_bus": "sapn:north-adelaide:bus:23ac1be45ed98e613d91",
+                        "switch": "nop_b34ae4f2fe1787f3f19d",
+                        "stub_bus": "sapn:north-adelaide:bus:23ac1be45ed98e613d91~nop~b34ae4f2fe1787f3f19d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:91754ccdb950d5469b08": {
+                        "length_m": 1.3309244674033962,
+                        "end_bus": "sapn:north-adelaide:bus:21b70f3a357df897a3a2",
+                        "switch": "nop_91754ccdb950d5469b08",
+                        "stub_bus": "sapn:north-adelaide:bus:21b70f3a357df897a3a2~nop~91754ccdb950d5469b08",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:138a6b3c2a76cef69671": {
+                        "length_m": 16.49742379014728,
+                        "end_bus": "sapn:north-adelaide:bus:56492d6a0b3b58cc080b",
+                        "switch": "nop_138a6b3c2a76cef69671",
+                        "stub_bus": "sapn:north-adelaide:bus:56492d6a0b3b58cc080b~nop~138a6b3c2a76cef69671",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:8df1d217827d0fb0fb29": {
+                        "length_m": 39.21417926284583,
+                        "end_bus": "sapn:north-adelaide:bus:17147997ddf9dd43c5b9",
+                        "switch": "nop_8df1d217827d0fb0fb29",
+                        "stub_bus": "sapn:north-adelaide:bus:17147997ddf9dd43c5b9~nop~8df1d217827d0fb0fb29",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:b69d794d48d1db1b822c": {
+                        "length_m": 3.1745040373582327,
+                        "end_bus": "sapn:north-adelaide:bus:f1322f8f9852b2da7c01",
+                        "switch": "nop_b69d794d48d1db1b822c",
+                        "stub_bus": "sapn:north-adelaide:bus:f1322f8f9852b2da7c01~nop~b69d794d48d1db1b822c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:c7aac82b9e018820ec92": {
+                        "length_m": 57.00276649378589,
+                        "end_bus": "sapn:north-adelaide:bus:f6f65003c85f604d0d2d",
+                        "switch": "nop_c7aac82b9e018820ec92",
+                        "stub_bus": "sapn:north-adelaide:bus:f6f65003c85f604d0d2d~nop~c7aac82b9e018820ec92",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:5398a8ca90af424226c3": {
+                        "length_m": 1.0236158849789665,
+                        "end_bus": "sapn:north-adelaide:bus:37b5a3e1c772ece2c9f9",
+                        "switch": "nop_5398a8ca90af424226c3",
+                        "stub_bus": "sapn:north-adelaide:bus:37b5a3e1c772ece2c9f9~nop~5398a8ca90af424226c3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:2391b166ec9371b4b8f1": {
+                        "length_m": 2.2472129486082784,
+                        "end_bus": "sapn:north-adelaide:bus:e0cc17da4911f649146c",
+                        "switch": "nop_2391b166ec9371b4b8f1",
+                        "stub_bus": "sapn:north-adelaide:bus:e0cc17da4911f649146c~nop~2391b166ec9371b4b8f1",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:3deb1ad27cecc30b7a66": {
+                        "length_m": 81.71942217428624,
+                        "end_bus": "sapn:north-adelaide:bus:b6f4e6bcbdf3d90f563e",
+                        "switch": "nop_3deb1ad27cecc30b7a66",
+                        "stub_bus": "sapn:north-adelaide:bus:b6f4e6bcbdf3d90f563e~nop~3deb1ad27cecc30b7a66",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:706a584fadd1a2c999e0": {
+                        "length_m": 0.8755413912803278,
+                        "end_bus": "sapn:north-adelaide:bus:c5383dc0c810d7c44916",
+                        "switch": "nop_706a584fadd1a2c999e0",
+                        "stub_bus": "sapn:north-adelaide:bus:c5383dc0c810d7c44916~nop~706a584fadd1a2c999e0",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:bfae05e4e107c1afe07e": {
+                        "length_m": 21.067885001699228,
+                        "end_bus": "sapn:north-adelaide:bus:8574415648a9234c31d6",
+                        "switch": "nop_bfae05e4e107c1afe07e",
+                        "stub_bus": "sapn:north-adelaide:bus:8574415648a9234c31d6~nop~bfae05e4e107c1afe07e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:a472d0f3e379bb8b9b77": {
+                        "length_m": 0.7745894164678933,
+                        "end_bus": "sapn:north-adelaide:bus:1495a2fc6aa1a4ae1be5",
+                        "switch": "nop_a472d0f3e379bb8b9b77",
+                        "stub_bus": "sapn:north-adelaide:bus:1495a2fc6aa1a4ae1be5~nop~a472d0f3e379bb8b9b77",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:4e82584f4ba5076fdb2f": {
+                        "length_m": 0.8484143798816242,
+                        "end_bus": "sapn:north-adelaide:bus:ad5db02edbf0badbb69b",
+                        "switch": "nop_4e82584f4ba5076fdb2f",
+                        "stub_bus": "sapn:north-adelaide:bus:ad5db02edbf0badbb69b~nop~4e82584f4ba5076fdb2f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:7552fd55beb6a2460d23": {
+                        "length_m": 42.214102936074354,
+                        "end_bus": "sapn:north-adelaide:bus:785f935a81c13d352129",
+                        "switch": "nop_7552fd55beb6a2460d23",
+                        "stub_bus": "sapn:north-adelaide:bus:785f935a81c13d352129~nop~7552fd55beb6a2460d23",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:cd205488ad67f49f1590": {
+                        "length_m": 1.5288178381588873,
+                        "end_bus": "sapn:north-adelaide:bus:1ae99aba725a44819240",
+                        "switch": "nop_cd205488ad67f49f1590",
+                        "stub_bus": "sapn:north-adelaide:bus:1ae99aba725a44819240~nop~cd205488ad67f49f1590",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:35ca2ec7e17a99596615": {
+                        "length_m": 15.253369739068734,
+                        "end_bus": "sapn:north-adelaide:bus:40e2cb0fdd2367764d50",
+                        "switch": "nop_35ca2ec7e17a99596615",
+                        "stub_bus": "sapn:north-adelaide:bus:40e2cb0fdd2367764d50~nop~35ca2ec7e17a99596615",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:66ae7ebd2d5e0e927496": {
+                        "length_m": 4.709397732239322,
+                        "end_bus": "sapn:north-adelaide:bus:31993e8736f7577ff299",
+                        "switch": "nop_66ae7ebd2d5e0e927496",
+                        "stub_bus": "sapn:north-adelaide:bus:31993e8736f7577ff299~nop~66ae7ebd2d5e0e927496",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:1af872ed87854d8e4b31": {
+                        "length_m": 0.7520520334193103,
+                        "end_bus": "sapn:north-adelaide:bus:615b56a9be24a47376a9",
+                        "switch": "nop_1af872ed87854d8e4b31",
+                        "stub_bus": "sapn:north-adelaide:bus:615b56a9be24a47376a9~nop~1af872ed87854d8e4b31",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:a91bd1d390030a18cb17": {
+                        "length_m": 1.6813569745817474,
+                        "end_bus": "sapn:north-adelaide:bus:ab51e024b9d643fa41f0",
+                        "switch": "nop_a91bd1d390030a18cb17",
+                        "stub_bus": "sapn:north-adelaide:bus:ab51e024b9d643fa41f0~nop~a91bd1d390030a18cb17",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:ce43f936998f67317316": {
+                        "length_m": 0.7828387334613014,
+                        "end_bus": "sapn:north-adelaide:bus:bf10eb5df551a392ddfb",
+                        "switch": "nop_ce43f936998f67317316",
+                        "stub_bus": "sapn:north-adelaide:bus:bf10eb5df551a392ddfb~nop~ce43f936998f67317316",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:ea83db94ce80bbd87ffd": {
+                        "length_m": 0.6506222565535654,
+                        "end_bus": "sapn:north-adelaide:bus:0f4288cd2a1aa4640da5",
+                        "switch": "nop_ea83db94ce80bbd87ffd",
+                        "stub_bus": "sapn:north-adelaide:bus:0f4288cd2a1aa4640da5~nop~ea83db94ce80bbd87ffd",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:c7bfd25dcdf277543d50": {
+                        "length_m": 0.5242953831138045,
+                        "end_bus": "sapn:north-adelaide:bus:0f4288cd2a1aa4640da5",
+                        "switch": "nop_c7bfd25dcdf277543d50",
+                        "stub_bus": "sapn:north-adelaide:bus:0f4288cd2a1aa4640da5~nop~c7bfd25dcdf277543d50",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:77111de35dd80724d76b": {
+                        "length_m": 26.519642686367114,
+                        "end_bus": "sapn:north-adelaide:bus:ef34575023d7b77166e2",
+                        "switch": "nop_77111de35dd80724d76b",
+                        "stub_bus": "sapn:north-adelaide:bus:ef34575023d7b77166e2~nop~77111de35dd80724d76b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:2b97ba3636db26f2255c": {
+                        "length_m": 27.49212214760841,
+                        "end_bus": "sapn:north-adelaide:bus:8fd7c8dde162a0f58b2f",
+                        "switch": "nop_2b97ba3636db26f2255c",
+                        "stub_bus": "sapn:north-adelaide:bus:8fd7c8dde162a0f58b2f~nop~2b97ba3636db26f2255c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:9ab38e82929114d6380a": {
+                        "length_m": 8.053975015155578,
+                        "end_bus": "sapn:north-adelaide:bus:93463440ff32e403b440",
+                        "switch": "nop_9ab38e82929114d6380a",
+                        "stub_bus": "sapn:north-adelaide:bus:93463440ff32e403b440~nop~9ab38e82929114d6380a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:946d5130a7e8efe0860e": {
+                        "length_m": 0.7291305017525931,
+                        "end_bus": "sapn:north-adelaide:bus:b49db6268e3aa70944b6",
+                        "switch": "nop_946d5130a7e8efe0860e",
+                        "stub_bus": "sapn:north-adelaide:bus:b49db6268e3aa70944b6~nop~946d5130a7e8efe0860e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:dbdff105a7bc92eff1f4": {
+                        "length_m": 8.407884212814691,
+                        "end_bus": "sapn:north-adelaide:bus:3fdab931b60e52e9056c",
+                        "switch": "nop_dbdff105a7bc92eff1f4",
+                        "stub_bus": "sapn:north-adelaide:bus:3fdab931b60e52e9056c~nop~dbdff105a7bc92eff1f4",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:398f78d2f3c9010d41d0": {
+                        "length_m": 29.959494628190075,
+                        "end_bus": "sapn:north-adelaide:bus:c194027f76c91222c269",
+                        "switch": "nop_398f78d2f3c9010d41d0",
+                        "stub_bus": "sapn:north-adelaide:bus:c194027f76c91222c269~nop~398f78d2f3c9010d41d0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:4402dc55190cace6ab3e": {
+                        "length_m": 27.016436500246975,
+                        "end_bus": "sapn:north-adelaide:bus:ee3ea7f1045a737e4c1f",
+                        "switch": "nop_4402dc55190cace6ab3e",
+                        "stub_bus": "sapn:north-adelaide:bus:ee3ea7f1045a737e4c1f~nop~4402dc55190cace6ab3e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:5ce2f0a95f5c4c74c5e4": {
+                        "length_m": 5.8166181597456585,
+                        "end_bus": "sapn:north-adelaide:bus:b29b43f8bffe4e9e3a94",
+                        "switch": "nop_5ce2f0a95f5c4c74c5e4",
+                        "stub_bus": "sapn:north-adelaide:bus:b29b43f8bffe4e9e3a94~nop~5ce2f0a95f5c4c74c5e4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:5f5f778249b3ead6e63c": {
+                        "length_m": 16.44992289731162,
+                        "end_bus": "sapn:north-adelaide:bus:8e1c4bbbd991b5bfb460",
+                        "switch": "nop_5f5f778249b3ead6e63c",
+                        "stub_bus": "sapn:north-adelaide:bus:8e1c4bbbd991b5bfb460~nop~5f5f778249b3ead6e63c",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:f7bd4c1d0cba24b1d3eb": {
+                        "length_m": 19.33537700210974,
+                        "end_bus": "sapn:north-adelaide:bus:5a8bb3d7743eee337eec",
+                        "switch": "nop_f7bd4c1d0cba24b1d3eb",
+                        "stub_bus": "sapn:north-adelaide:bus:5a8bb3d7743eee337eec~nop~f7bd4c1d0cba24b1d3eb",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:2f51756b7fdb7c86b545": {
+                        "length_m": 9.332128196920435,
+                        "end_bus": "sapn:north-adelaide:bus:9eae3e49e45cc31da75a",
+                        "switch": "nop_2f51756b7fdb7c86b545",
+                        "stub_bus": "sapn:north-adelaide:bus:9eae3e49e45cc31da75a~nop~2f51756b7fdb7c86b545",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:99d927f87048b9b7c0a9": {
+                        "length_m": 0.964032449504739,
+                        "end_bus": "sapn:north-adelaide:bus:b5e8b733b19f04fdd66f",
+                        "switch": "nop_99d927f87048b9b7c0a9",
+                        "stub_bus": "sapn:north-adelaide:bus:b5e8b733b19f04fdd66f~nop~99d927f87048b9b7c0a9",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:a42e89f67735e1e1deec": {
+                        "length_m": 0.6152494390624526,
+                        "end_bus": "sapn:north-adelaide:bus:bf10eb5df551a392ddfb",
+                        "switch": "nop_a42e89f67735e1e1deec",
+                        "stub_bus": "sapn:north-adelaide:bus:bf10eb5df551a392ddfb~nop~a42e89f67735e1e1deec",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:904d2487fd12380c87ff": {
+                        "length_m": 30.02024685621677,
+                        "end_bus": "sapn:north-adelaide:bus:e07d1d4f52addedbdcbe",
+                        "switch": "nop_904d2487fd12380c87ff",
+                        "stub_bus": "sapn:north-adelaide:bus:e07d1d4f52addedbdcbe~nop~904d2487fd12380c87ff",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:dbefa4dd49906bd91341": {
+                        "length_m": 0.6822841024962738,
+                        "end_bus": "sapn:north-adelaide:bus:feacf45b239074b51667",
+                        "switch": "nop_dbefa4dd49906bd91341",
+                        "stub_bus": "sapn:north-adelaide:bus:feacf45b239074b51667~nop~dbefa4dd49906bd91341",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:bab3c6e3448da8c698af": {
+                        "length_m": 27.050412981904323,
+                        "end_bus": "sapn:north-adelaide:bus:639b39ac612522d3d81d",
+                        "switch": "nop_bab3c6e3448da8c698af",
+                        "stub_bus": "sapn:north-adelaide:bus:639b39ac612522d3d81d~nop~bab3c6e3448da8c698af",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:1c1b5656c9fdef44f5c2__men_2": {
+                        "length_m": 24.261586840772228,
+                        "end_bus": "men_route_920314c2fdb4a60578b3",
+                        "switch": "nop_1c1b5656c9fdef44f5c2__men_2",
+                        "stub_bus": "men_route_920314c2fdb4a60578b3~nop~1c1b5656c9fdef44f5c2__men_2",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:3d8e262eefe5b50aaf68": {
+                        "length_m": 0.7795491713597273,
+                        "end_bus": "sapn:north-adelaide:bus:0c9772363cf76d929a34",
+                        "switch": "nop_3d8e262eefe5b50aaf68",
+                        "stub_bus": "sapn:north-adelaide:bus:0c9772363cf76d929a34~nop~3d8e262eefe5b50aaf68",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:e8f030ca3ebd962e30ec": {
+                        "length_m": 0.7916250760419754,
+                        "end_bus": "sapn:north-adelaide:bus:feacf45b239074b51667",
+                        "switch": "nop_e8f030ca3ebd962e30ec",
+                        "stub_bus": "sapn:north-adelaide:bus:feacf45b239074b51667~nop~e8f030ca3ebd962e30ec",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:f915328bbffd28eb9ad3": {
+                        "length_m": 32.11617375172653,
+                        "end_bus": "sapn:north-adelaide:bus:229eb576a5378d2a0680",
+                        "switch": "nop_f915328bbffd28eb9ad3",
+                        "stub_bus": "sapn:north-adelaide:bus:229eb576a5378d2a0680~nop~f915328bbffd28eb9ad3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:c7e6d8bef0682b4d0013": {
+                        "length_m": 0.8001425414808641,
+                        "end_bus": "sapn:north-adelaide:bus:c05cbe1490a76fca9342",
+                        "switch": "nop_c7e6d8bef0682b4d0013",
+                        "stub_bus": "sapn:north-adelaide:bus:c05cbe1490a76fca9342~nop~c7e6d8bef0682b4d0013",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:d813dc50584fd5263e5b": {
+                        "length_m": 0.9001431804600959,
+                        "end_bus": "sapn:north-adelaide:bus:6f137471330377c6a407",
+                        "switch": "nop_d813dc50584fd5263e5b",
+                        "stub_bus": "sapn:north-adelaide:bus:6f137471330377c6a407~nop~d813dc50584fd5263e5b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:3ef4b48ede54338d1160": {
+                        "length_m": 34.666715205502676,
+                        "end_bus": "sapn:north-adelaide:bus:5a61bd6daef2912ad841",
+                        "switch": "nop_3ef4b48ede54338d1160",
+                        "stub_bus": "sapn:north-adelaide:bus:5a61bd6daef2912ad841~nop~3ef4b48ede54338d1160",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:17ab83589ad3aadad750": {
+                        "length_m": 49.227247274479815,
+                        "end_bus": "sapn:north-adelaide:bus:ec961a833f7b3db9f358",
+                        "switch": "nop_17ab83589ad3aadad750",
+                        "stub_bus": "sapn:north-adelaide:bus:ec961a833f7b3db9f358~nop~17ab83589ad3aadad750",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:36a9553e2c46c7ca2a8b": {
+                        "length_m": 20.839590677286438,
+                        "end_bus": "sapn:north-adelaide:bus:ee75f175eca40ff4fbe9",
+                        "switch": "nop_36a9553e2c46c7ca2a8b",
+                        "stub_bus": "sapn:north-adelaide:bus:ee75f175eca40ff4fbe9~nop~36a9553e2c46c7ca2a8b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:7ebd0e48960e1a61f0b8": {
+                        "length_m": 45.33318161535538,
+                        "end_bus": "sapn:north-adelaide:bus:73c9a713b5f57ad3caf1",
+                        "switch": "nop_7ebd0e48960e1a61f0b8",
+                        "stub_bus": "sapn:north-adelaide:bus:73c9a713b5f57ad3caf1~nop~7ebd0e48960e1a61f0b8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:ec0348ae2bf2c067c3fe": {
+                        "length_m": 4.050225926347942,
+                        "end_bus": "sapn:north-adelaide:bus:65c51fdb1ac0d070d41e",
+                        "switch": "nop_ec0348ae2bf2c067c3fe",
+                        "stub_bus": "sapn:north-adelaide:bus:65c51fdb1ac0d070d41e~nop~ec0348ae2bf2c067c3fe",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:f79c7abbfba5d593e67f": {
+                        "length_m": 0.7587791682159656,
+                        "end_bus": "sapn:north-adelaide:bus:1d9ce255272f1b4043f0",
+                        "switch": "nop_f79c7abbfba5d593e67f",
+                        "stub_bus": "sapn:north-adelaide:bus:1d9ce255272f1b4043f0~nop~f79c7abbfba5d593e67f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:8ad0d204913dc6d3360d": {
+                        "length_m": 0.7523445672365648,
+                        "end_bus": "sapn:north-adelaide:bus:9a13cccbdd16f3566f12",
+                        "switch": "nop_8ad0d204913dc6d3360d",
+                        "stub_bus": "sapn:north-adelaide:bus:9a13cccbdd16f3566f12~nop~8ad0d204913dc6d3360d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:b2b4e77252389752d3e3": {
+                        "length_m": 26.774130373646777,
+                        "end_bus": "sapn:north-adelaide:bus:bb1595277ac120517144",
+                        "switch": "nop_b2b4e77252389752d3e3",
+                        "stub_bus": "sapn:north-adelaide:bus:bb1595277ac120517144~nop~b2b4e77252389752d3e3",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:74a761cd11811a823c7a": {
+                        "length_m": 0.5544038274075203,
+                        "end_bus": "sapn:north-adelaide:bus:7763c4604938a648ff32",
+                        "switch": "nop_74a761cd11811a823c7a",
+                        "stub_bus": "sapn:north-adelaide:bus:7763c4604938a648ff32~nop~74a761cd11811a823c7a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:a8392ffcfcac4835e30e": {
+                        "length_m": 17.39070644712442,
+                        "end_bus": "sapn:north-adelaide:bus:81869eeb42f3de01bb6c",
+                        "switch": "nop_a8392ffcfcac4835e30e",
+                        "stub_bus": "sapn:north-adelaide:bus:81869eeb42f3de01bb6c~nop~a8392ffcfcac4835e30e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:e847edb48c90b435ca83": {
+                        "length_m": 6.3873710178558,
+                        "end_bus": "sapn:north-adelaide:bus:2be54239518c53bcc50f",
+                        "switch": "nop_e847edb48c90b435ca83",
+                        "stub_bus": "sapn:north-adelaide:bus:2be54239518c53bcc50f~nop~e847edb48c90b435ca83",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:9dad3e6f8728af0ceb23": {
+                        "length_m": 4.780067558102491,
+                        "end_bus": "sapn:north-adelaide:bus:bd8056f621afa7c96a4a",
+                        "switch": "nop_9dad3e6f8728af0ceb23",
+                        "stub_bus": "sapn:north-adelaide:bus:bd8056f621afa7c96a4a~nop~9dad3e6f8728af0ceb23",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:e36852ad486c07ee78bf": {
+                        "length_m": 0.7460050149796434,
+                        "end_bus": "sapn:north-adelaide:bus:1dd9e201e7034372fbbc",
+                        "switch": "nop_e36852ad486c07ee78bf",
+                        "stub_bus": "sapn:north-adelaide:bus:1dd9e201e7034372fbbc~nop~e36852ad486c07ee78bf",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:6e55821c92156e9698df": {
+                        "length_m": 4.075610052426305,
+                        "end_bus": "sapn:north-adelaide:bus:c04b41ff55b853a2c8fd",
+                        "switch": "nop_6e55821c92156e9698df",
+                        "stub_bus": "sapn:north-adelaide:bus:c04b41ff55b853a2c8fd~nop~6e55821c92156e9698df",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:970a3ba60f175261dd88": {
+                        "length_m": 0.9451972139462874,
+                        "end_bus": "sapn:north-adelaide:bus:7b8c87489a3264ff6d30",
+                        "switch": "nop_970a3ba60f175261dd88",
+                        "stub_bus": "sapn:north-adelaide:bus:7b8c87489a3264ff6d30~nop~970a3ba60f175261dd88",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:6b7e8aabfda947b31473": {
+                        "length_m": 28.16522882754036,
+                        "end_bus": "sapn:north-adelaide:bus:a2331dacd9e458ff4702",
+                        "switch": "nop_6b7e8aabfda947b31473",
+                        "stub_bus": "sapn:north-adelaide:bus:a2331dacd9e458ff4702~nop~6b7e8aabfda947b31473",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:e168273d0d473b51b07a": {
+                        "length_m": 0.7128791309565592,
+                        "end_bus": "sapn:north-adelaide:bus:e4cb49743ca2acd477cf",
+                        "switch": "nop_e168273d0d473b51b07a",
+                        "stub_bus": "sapn:north-adelaide:bus:e4cb49743ca2acd477cf~nop~e168273d0d473b51b07a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:37f69f0c152139c652ec": {
+                        "length_m": 17.266394776146548,
+                        "end_bus": "sapn:north-adelaide:bus:f5f703c1b0c631db0699",
+                        "switch": "nop_37f69f0c152139c652ec",
+                        "stub_bus": "sapn:north-adelaide:bus:f5f703c1b0c631db0699~nop~37f69f0c152139c652ec",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:4f84e80b33782cbe7385": {
+                        "length_m": 10.247176194458662,
+                        "end_bus": "sapn:north-adelaide:bus:b36310e64988fa18ba08",
+                        "switch": "nop_4f84e80b33782cbe7385",
+                        "stub_bus": "sapn:north-adelaide:bus:b36310e64988fa18ba08~nop~4f84e80b33782cbe7385",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:hv-line:064f3d0cf57929edba3b": {
+                        "length_m": 5.615256460905427,
+                        "end_bus": "sapn:north-adelaide:bus:8a50083b2dddf7602561",
+                        "switch": "nop_064f3d0cf57929edba3b",
+                        "stub_bus": "sapn:north-adelaide:bus:8a50083b2dddf7602561~nop~064f3d0cf57929edba3b",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:north-adelaide:lv-line:7962a9bbedd4deff3ac2": {
+                        "length_m": 17.756396362476117,
+                        "end_bus": "sapn:north-adelaide:bus:00edf5f862f4af3d1651",
+                        "switch": "nop_7962a9bbedd4deff3ac2",
+                        "stub_bus": "sapn:north-adelaide:bus:00edf5f862f4af3d1651~nop~7962a9bbedd4deff3ac2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:d223f69e882cf7d237e8": {
+                        "length_m": 109.34030545551894,
+                        "end_bus": "sapn:north-adelaide:bus:493b73be87c1c7ab44d5",
+                        "switch": "nop_d223f69e882cf7d237e8",
+                        "stub_bus": "sapn:north-adelaide:bus:493b73be87c1c7ab44d5~nop~d223f69e882cf7d237e8",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:8b4411030c9031eeaa2d": {
+                        "length_m": 1.6897428688496356,
+                        "end_bus": "sapn:north-adelaide:bus:c9952f82ff435ce3925d",
+                        "switch": "nop_8b4411030c9031eeaa2d",
+                        "stub_bus": "sapn:north-adelaide:bus:c9952f82ff435ce3925d~nop~8b4411030c9031eeaa2d",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:6341fb214e580cc6cc8a": {
+                        "length_m": 30.770745112081045,
+                        "end_bus": "sapn:north-adelaide:bus:a786dd1f14df93f9813d",
+                        "switch": "nop_6341fb214e580cc6cc8a",
+                        "stub_bus": "sapn:north-adelaide:bus:a786dd1f14df93f9813d~nop~6341fb214e580cc6cc8a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:f838fbfad06906fc5160": {
+                        "length_m": 4.95257965908157,
+                        "end_bus": "sapn:north-adelaide:bus:973f4ef31c62d91ba7f3",
+                        "switch": "nop_f838fbfad06906fc5160",
+                        "stub_bus": "sapn:north-adelaide:bus:973f4ef31c62d91ba7f3~nop~f838fbfad06906fc5160",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:584b52ab3e5da02ece44": {
+                        "length_m": 14.672338370899748,
+                        "end_bus": "sapn:north-adelaide:bus:0dbf99e938711cb527f6",
+                        "switch": "nop_584b52ab3e5da02ece44",
+                        "stub_bus": "sapn:north-adelaide:bus:0dbf99e938711cb527f6~nop~584b52ab3e5da02ece44",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:fe4b707c270991157912": {
+                        "length_m": 3.433425962959088,
+                        "end_bus": "sapn:north-adelaide:bus:669394e8e564fec3b3bf",
+                        "switch": "nop_fe4b707c270991157912",
+                        "stub_bus": "sapn:north-adelaide:bus:669394e8e564fec3b3bf~nop~fe4b707c270991157912",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:a4c4bd36241b55e61bc5": {
+                        "length_m": 0.5570514304183726,
+                        "end_bus": "sapn:north-adelaide:bus:b6f4e6bcbdf3d90f563e",
+                        "switch": "nop_a4c4bd36241b55e61bc5",
+                        "stub_bus": "sapn:north-adelaide:bus:b6f4e6bcbdf3d90f563e~nop~a4c4bd36241b55e61bc5",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:f427bda7c4f908d8f7ca": {
+                        "length_m": 7.251273420933017,
+                        "end_bus": "sapn:north-adelaide:bus:9e9caeba247b89b166b9",
+                        "switch": "nop_f427bda7c4f908d8f7ca",
+                        "stub_bus": "sapn:north-adelaide:bus:9e9caeba247b89b166b9~nop~f427bda7c4f908d8f7ca",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:104aa4b39ba5005c13b9": {
+                        "length_m": 11.152390153019569,
+                        "end_bus": "sapn:north-adelaide:bus:76f93b13e5e6f0ac7374",
+                        "switch": "nop_104aa4b39ba5005c13b9",
+                        "stub_bus": "sapn:north-adelaide:bus:76f93b13e5e6f0ac7374~nop~104aa4b39ba5005c13b9",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:a47b51e9d3fc63d9ecd7": {
+                        "length_m": 0.7678048736614159,
+                        "end_bus": "sapn:north-adelaide:bus:e25af5119ae69019c6be",
+                        "switch": "nop_a47b51e9d3fc63d9ecd7",
+                        "stub_bus": "sapn:north-adelaide:bus:e25af5119ae69019c6be~nop~a47b51e9d3fc63d9ecd7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:04939bc4b23ba3dbb6eb": {
+                        "length_m": 49.54728323872547,
+                        "end_bus": "sapn:north-adelaide:bus:2a2836be8b9de1a517ff",
+                        "switch": "nop_04939bc4b23ba3dbb6eb",
+                        "stub_bus": "sapn:north-adelaide:bus:2a2836be8b9de1a517ff~nop~04939bc4b23ba3dbb6eb",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:2338f01987879dc1db7f": {
+                        "length_m": 0.6959692319955474,
+                        "end_bus": "sapn:north-adelaide:bus:20a851d8f65c34db6568",
+                        "switch": "nop_2338f01987879dc1db7f",
+                        "stub_bus": "sapn:north-adelaide:bus:20a851d8f65c34db6568~nop~2338f01987879dc1db7f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:7ec539f035df257d739a": {
+                        "length_m": 11.648240626119794,
+                        "end_bus": "sapn:north-adelaide:bus:0f7f6793eeee62d18e2c",
+                        "switch": "nop_7ec539f035df257d739a",
+                        "stub_bus": "sapn:north-adelaide:bus:0f7f6793eeee62d18e2c~nop~7ec539f035df257d739a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:ab20bcc86b4812273c11": {
+                        "length_m": 13.975347624021557,
+                        "end_bus": "sapn:north-adelaide:bus:81df6308de22c865c1db",
+                        "switch": "nop_ab20bcc86b4812273c11",
+                        "stub_bus": "sapn:north-adelaide:bus:81df6308de22c865c1db~nop~ab20bcc86b4812273c11",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:27932238f4bb0a34ec77": {
+                        "length_m": 8.832196136434556,
+                        "end_bus": "sapn:north-adelaide:bus:8f8de7ed180baeb12ad6",
+                        "switch": "nop_27932238f4bb0a34ec77",
+                        "stub_bus": "sapn:north-adelaide:bus:8f8de7ed180baeb12ad6~nop~27932238f4bb0a34ec77",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:ccecaf9a00c367293d65": {
+                        "length_m": 20.017288161259312,
+                        "end_bus": "sapn:north-adelaide:bus:c6533289f72f1bf91b41",
+                        "switch": "nop_ccecaf9a00c367293d65",
+                        "stub_bus": "sapn:north-adelaide:bus:c6533289f72f1bf91b41~nop~ccecaf9a00c367293d65",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:1594b3dc3c5b9e3588d8": {
+                        "length_m": 0.7886212471984254,
+                        "end_bus": "sapn:north-adelaide:bus:cb847c98e01ceeb13a27",
+                        "switch": "nop_1594b3dc3c5b9e3588d8",
+                        "stub_bus": "sapn:north-adelaide:bus:cb847c98e01ceeb13a27~nop~1594b3dc3c5b9e3588d8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    }
+                }
+            },
+            "inferred_links": {
+                "max_m": 25,
+                "recoded": 32,
+                "to": {
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:903bd1d38ec2217d9f97": "MV_OH_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:ace31194ca1d6b4372ab": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:752ef210270a7525567f": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:d769b7bd81d0e6e22d76": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:e1425a89a8e0db27a83d": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:e5c0ef73bd01655f31cb": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:0fb70c1254aa3e90b2af": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:06bc293137db26a5d24f": "MV_OH_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:a33cb7f10d0a34a0303c": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:0cfc13cbae678c28a23f": "MV_OH_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:20dc94d7c4dca269f1ff": "MV_OH_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:9f4b30c0b72ffa908e00": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:0c1d5dbfdef0c2910c7d": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:b71384d0363067056db9": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:df4e33d2ecb5f86b6eff": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:1ecc798e81a00c06e918": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:6bd1012d64945a431af8": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:950615f779b081aa1d94": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:030866ecb9b963627594": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:7942d1d51554220d7cd5": "MV_OH_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:60e7c68199bbd6fe6509": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:272a750ea728bce5ba48": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:bbeea07027cd093a3c93": "MV_OH_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:ac66911c3052a2b49a72": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:8de64d2806a50aff7935": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:b516c2196edba1b7437d": "MV_OH_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:839f1c034b13b72d4ffc": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:cf9caac99d0b5391c484": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:c9d55efd4050516a59be": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:ad56a5f89320858b9fb3": "MV_OH_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:c8007fcf5cd7ede543a4": "MV_UG_123",
+                    "sapn:north-adelaide:inferred-transformer-primary-lead:ead0f14668cabd9d64e2": "MV_UG_123"
+                },
+                "rule": "INFERRED_HV_LINK longer than max_m -> MV_UG_123 if a non-inferred MV line at either end is UG, else MV_OH_123",
+                "no_mv_neighbour": 0
+            }
+        },
+        "legacy_pv_devices": {
+            "irradiance_scale": 1,
+            "count": 1087,
+            "output_w": 1.9449359549297404e6
+        },
+        "load_factor": {
+            "range": [
+                0.1,
+                0.25
+            ],
+            "total_p_w": 2.466369928844476e6
+        },
+        "loads_in": 120,
+        "customers": {
+            "lv_zones": 120,
+            "total_rating_va": 37800000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 52,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 1.1060171349987635e7,
+            "customers_per_zone": {
+                "median": 4,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 2749,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 2.7872377083574953e6,
+                "total_p_w": 1.1132089719127757e7,
+                "per_transformer": {
+                    "sapn:north-adelaide:inferred-transformer:c9d55efd4050516a59be": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:9f8c29d8e9e401fe6370": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:b199149779c661fa2372": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:450a594f13aa3bec3422": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:1cccefe38606bd245f6e": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:adefd7fe3ead19ddc3e9": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:c8007fcf5cd7ede543a4": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:28a894273a6ae981f839": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:604149f6e331f1fcd7c9": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:4b48ac274d6ebe68ddaf": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e5c0ef73bd01655f31cb": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:ead0f14668cabd9d64e2": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:dfacbe6abda70a2d1726": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:438e74414839902f2592": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:724046da63be5e1d95df": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:7f9cd1e36625465b2b0b": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:8de64d2806a50aff7935": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:287eb1efd7788d15b59f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:0c1d5dbfdef0c2910c7d": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:5234b44a8eb270e33dc5": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:27aa0dfeec4ccda22bbb": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:d769b7bd81d0e6e22d76": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:0cfc13cbae678c28a23f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:5409c45da5fee4ac8fbe": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e2e56ca3d04e34ae0a3f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:6f4ba17a5f70c4b30116": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:a33cb7f10d0a34a0303c": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e331fbfd0938ce672696": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:b71384d0363067056db9": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:77f48a0ec9e91308cdde": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:16f8bc1994b2640750e6": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:bbeea07027cd093a3c93": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:ad56a5f89320858b9fb3": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e2873cbf265f09409d7a": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:bfc5e7d080f30ebfa069": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:20eb61a55672e32cbedc": {
+                        "p_w": 92767.41432608746,
+                        "q_var": 23226.980902977073
+                    },
+                    "sapn:north-adelaide:inferred-transformer:d02bf29b299b1731afa8": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:abcabc4b82cb95438cae": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:030866ecb9b963627594": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:038295948460badc3213": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:b516c2196edba1b7437d": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:bf6a18e2b247ad9e7a2b": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:903bd1d38ec2217d9f97": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:26d0c55429e7c113fbb0": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:00aa75c10cfd4e8f1f42": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:a02a17040e9a25ef8d93": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:1ecc798e81a00c06e918": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:d23acaebcd5814ee9a68": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:43942a2b134a534a30fc": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:dcbb961333504f01b50a": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:54aa7e787a44a1de1b8e": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:752ef210270a7525567f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:f50f67cd2ecbb6ae5a26": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:6bd1012d64945a431af8": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:9f4b30c0b72ffa908e00": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:cf9caac99d0b5391c484": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:c63c8988e3cca6dfe63e": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:07b83aca7a5dce00f85b": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:38b2bf8a981eca75ad1e": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:595eb0e455fa5b38836b": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:6931e339ffb082d2632d": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:b457277752e403771dcb": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:00c7254624d5224fbf4a": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:28ef6f4c7438873ecd85": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:153d73e6dfc9b34fc34a": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:79e19c02220b2b43c9fe": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:fc5b874b9940e588b87e": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:7c5587fd01853235e6d2": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:08a24a466432aba3f7cf": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:d1cd4c08abdcefa1c19d": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:60e7c68199bbd6fe6509": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:9f399868dd8573393819": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:bf06dab29c1e01f8c505": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:d4a5102a755977b7e7f3": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e6956b294fba6649bfc4": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e79592460ea0e484ac99": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:839f1c034b13b72d4ffc": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:81e69cd7a6dc22e27689": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:950615f779b081aa1d94": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:272a750ea728bce5ba48": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:0641d565570b9964213f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e0ab91cbbf480308c097": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:7942d1d51554220d7cd5": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:8e8932c87b4f005470c4": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:38695e66dc4609bb000f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:06bc293137db26a5d24f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:7205b67bc5c9292771b1": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:877b6d0ebf29477fbcdd": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:a80ee61a71273880f8bc": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:c5e60b95282617388a1d": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:ee942f199225b8a4896b": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:cd129540b6aed80db186": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:ac75a59d6d773a497f6a": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:af23a228a344ef409f97": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e87cd605a73d2bc104fd": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:ace31194ca1d6b4372ab": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:78fb829e56b6ab8046d4": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:37511bcc4c28c3c2cdbb": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:2325ff10f24ea9457a8a": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:ac66911c3052a2b49a72": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:abf9e5da1af695b555ff": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:86a445f9a0492cb3949d": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:ba3c37337e59da5f5fdd": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:6bc3218a0b1261e37983": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:b71b120d0f7742f6cf77": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:93796b651829a3d6cd93": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:e1425a89a8e0db27a83d": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:df4e33d2ecb5f86b6eff": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:91330e00a8795062ff8f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:ad28cb8d4f4097e9a44f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:79835aee92ab4ebaee8f": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:20dc94d7c4dca269f1ff": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:8cde356f65699586d068": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:d35fae0bc5253777edc6": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:72faaaa22b463b920402": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:d7244a3d416c72156035": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:0826ddc2923adf5f8cf8": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:d8b74f482d5ac0ff2f6c": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:a0e0939791b57c45c75e": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    },
+                    "sapn:north-adelaide:inferred-transformer:0fb70c1254aa3e90b2af": {
+                        "p_w": 92767.41432606464,
+                        "q_var": 23226.980902979132
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 0.484,
+            "x_r": 8,
+            "lead_line": "source_thevenin",
+            "vm_pu": 1,
+            "busbar": "sapn:north-adelaide:bus:43389c96bce4048cc012",
+            "fault_mva": 250,
+            "lead_length_m": 1,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 0.48026249232941515,
+            "r_ohm": 0.06003281154117689
+        },
+        "boundary_final": {
+            "source_p_w": 1.4784006912361234e7,
+            "source_q_var": 2.9610383197976938e6,
+            "q_error_var": 21038.31979769375,
+            "frozen_loads": 1684,
+            "p_error": 0.0004553163471583329
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T10:03:19.643",
+            "entries_by_rule": {
+                "ibr.p_max [ibr_p_bound, standard]": 1662,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 1662,
+                "bus.v_min [solver_regularisation, heuristic]": 6174,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 5231,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 1662,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 1662,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 5231,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 6173,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 6173,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "bus.v_max [solver_regularisation, heuristic]": 6174
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "legacy_pv_calibration": {
+            "steps": [
+                {
+                    "violation": "Vpn max 255.3 V",
+                    "factor": 1
+                },
+                {
+                    "violation": "Vpn max 254.0 V",
+                    "factor": 0.9
+                },
+                {
+                    "violation": "Vpn max 252.8 V",
+                    "factor": 0.81
+                }
+            ],
+            "factor": 0.7290000000000001,
+            "output_w": 1.4178583111437778e6
+        }
+    }
+}

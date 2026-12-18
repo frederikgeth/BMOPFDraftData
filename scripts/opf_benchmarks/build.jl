@@ -30,15 +30,23 @@ function prepare_network(recipe, nw)
     for b in values(net["bus"]), k in ("vpn_min", "vpn_max", "vpp_min", "vpp_max", "v_min", "v_max")
         delete!(b, k)
     end
+    haskey(nw, "topology") && clean_topology!(net, nw["topology"], log)        # zones: de-duplicate, radialise
+    haskey(nw, "mv_ug_uf_per_km") && add_cable_capacitance!(net, nw["mv_ug_uf_per_km"], log)
     mode = nw["load_mode"]
+    rec = haskey(nw, "lv_spread") ? merge(recipe, Dict("lv_spread" => merge(recipe["lv_spread"], nw["lv_spread"]))) : recipe
     mode == "disaggregate_balanced" ? disaggregate_balanced!(net, recipe, nid, log) :
     mode == "resample_single_phase" ? resample_single_phase!(net, recipe, nid, log) :
-    mode == "spread_lv" ? spread_lv!(net, recipe, nw, nid, log) :
+    mode == "spread_lv" ? spread_lv!(net, rec, nw, nid, log) :
         error("unknown load_mode $mode")
     haskey(nw, "supply") && set_source!(net, nw["supply"], log)
+    haskey(nw, "feeder_head_a") && set_feeder_heads!(net, nw["feeder_head_a"], log)
     if mode == "spread_lv"                       # thermal ratings first: the zone repairs check LV lines
         add_linecode_ratings!(net, recipe, log)
-        repair_zone_demand!(net, recipe, log)
+        if haskey(nw, "boundary")                # zones: calibrate to the zone-boundary telemetry (with the LV repair)
+            calibrate_zone!(net, recipe, nw, log)
+        else
+            repair_zone_demand!(net, recipe, log)
+        end
         log["_legacy_pv_plan"] = plan_legacy_pv(net, recipe, nid, log)
     end
     haskey(nw, "bond_lv_neutral_g") && bond_lv_neutrals!(net, nw["bond_lv_neutral_g"], log)
@@ -75,7 +83,7 @@ function base_check(net)
     s
 end
 
-function base_violation(s, recipe)
+function base_violation(s, recipe; check_mv=false)
     c = recipe["calibration"]; v = recipe["voltage"]
     lo = v["declared_lv"] * v["vpn_lv_pu"][1] + c["voltage_margin_v"]
     hi = v["declared_lv"] * v["vpn_lv_pu"][2] - c["voltage_margin_v"]
@@ -84,23 +92,28 @@ function base_violation(s, recipe)
     s["max_transformer_loading"] > c["thermal_margin"] && return "transformer loading $(round(s["max_transformer_loading"], digits=3))"
     s["vpn_min_V"] < lo && return "Vpn min $(round(s["vpn_min_V"], digits=1)) V"
     s["vpn_max_V"] > hi && return "Vpn max $(round(s["vpn_max_V"], digits=1)) V"
+    if check_mv                                                          # zones: the 11 kV band too
+        m = recipe["calibration"]["mv_margin_pu"]
+        s["vpp_mv_min_pu"] < v["vpp_mv_pu"][1] + m && return "Vpp MV min $(round(s["vpp_mv_min_pu"], digits=4)) pu"
+        s["vpp_mv_max_pu"] > v["vpp_mv_pu"][2] - m && return "Vpp MV max $(round(s["vpp_mv_max_pu"], digits=4)) pu"
+    end
     nothing
 end
 
 """Scale customer demand down until the base case (flexible devices off) is feasible with margin."""
-function calibrate!(net, recipe, log)
+function calibrate!(net, recipe, log; check_mv=false)
     c = recipe["calibration"]
     factor = 1.0; steps = Any[]
     s = base_check(net)
     for _ in 1:c["max_steps"]
-        why = base_violation(s, recipe)
+        why = base_violation(s, recipe; check_mv=check_mv)
         why === nothing && break
         push!(steps, Dict("factor" => factor, "violation" => why))
         factor *= c["step"]
         scale_loads!(net, nothing, c["step"], c["step"])
         s = base_check(net)
     end
-    s["violation"] = base_violation(s, recipe)
+    s["violation"] = base_violation(s, recipe; check_mv=check_mv)
     log["calibration"] = Dict("demand_factor" => factor, "steps" => steps, "feasible" => s["violation"] === nothing,
                               "total_p_w" => total_load(net))
     s
@@ -115,12 +128,20 @@ function build_scenario(recipe, nw, sc, prepared, prep_log)
     scale_loads!(net, rng, sc["load_factor"]...)
     log["load_factor"] = Dict("range" => sc["load_factor"], "total_p_w" => total_load(net))
     cap_zone_demand!(net, recipe["calibration"]["zone_demand_cap"], log)
-    if get(sc, "legacy_pv", false)
+    lpv = get(sc, "legacy_pv", false)
+    if lpv == "observation"              # legacy PV at the telemetry interval (clear sky): the observed state
+        obs = zone_observation(nw["source"])
+        f = clear_sky_pv_factor(obs["interval"], recipe["legacy_pv"]["irradiance"])
+        log["legacy_pv_observation"] = Dict("interval" => obs["interval"], "clear_sky_factor" => f)
+        f > 0 && add_legacy_pv!(net, recipe, plan, log; irradiance_scale=f / recipe["legacy_pv"]["irradiance"])
+    elseif lpv == true
         plan === nothing && error("scenario $sid needs legacy PV, which only spread_lv networks plan")
         add_legacy_pv!(net, recipe, plan, log; irradiance_scale=get(sc, "legacy_pv_scale", 1.0))
     end
+    haskey(sc, "load_law_1ph") && (net = apply_load_laws!(net, sc, log))
     sc["kind"] == "pv_export"    ? add_pv!(net, recipe, sc, nid, log) :
     sc["kind"] == "evening_peak" ? add_ev!(net, recipe, sc, nid, log) :
+    sc["kind"] == "observed"     ? (log["devices"] = "none: the calibrated observed state, slack import only") :
         error("unknown scenario kind $(sc["kind"])")
     if get(sc, "close_ties", false)
         _, res, _ = base_pf(net)
@@ -143,8 +164,8 @@ function build_scenario(recipe, nw, sc, prepared, prep_log)
     net, m = BMOPFTools.augment_case(net; recipe=augmentation_recipe(recipe, sc),
                                      config=augmentation_config(sc))
     log["augmentation"] = summarise_manifest(m)
-    get(sc, "legacy_pv", false) && calibrate_legacy_pv!(net, recipe, log)
-    log["base_pf_devices_off"] = calibrate!(net, recipe, log)
+    get(sc, "legacy_pv", false) == true && calibrate_legacy_pv!(net, recipe, log)
+    log["base_pf_devices_off"] = calibrate!(net, recipe, log; check_mv=haskey(nw, "boundary"))
     net, log
 end
 
