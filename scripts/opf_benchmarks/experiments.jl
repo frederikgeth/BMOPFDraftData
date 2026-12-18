@@ -65,6 +65,7 @@ function pinned_pf(full, solved, res)
             delete!(d, "control_profile"); delete!(d, "dc_link_coupled")
         end
     end
+    pin_taps!(pinned, res)
     pf = BMOPFTools.solve_pf(pinned; optimizer=ipopt())
     pinned, pf
 end

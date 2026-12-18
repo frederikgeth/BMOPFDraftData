@@ -120,6 +120,20 @@ function profile_subset(res)
         "barrier_iterations", "solve_time_s", "objective_scale", "objective_scale_mode"))
 end
 
+"""
+Fix every transformer tap at its OPF value (as BMOPFTools `project_solution` does):
+a `tap_min`/`tap_max` interval left in the case lets `solve_pf` pick another ratio.
+"""
+function pin_taps!(net, res)
+    for (_, group) in get(net, "transformer", Dict()), (tid, t) in group
+        haskey(t, "tap_min") || haskey(t, "tap_max") || continue
+        r = get(get(res, "transformer", Dict()), tid, nothing)
+        r !== nothing && haskey(r, "tap") && (t["tap"] = r["tap"])
+        delete!(t, "tap_min"); delete!(t, "tap_max")
+    end
+    net
+end
+
 """Pin the OPF dispatch into a power flow: an independent feasibility check of the optimum."""
 function verify_dispatch(net, res)
     pinned = deepcopy(net)
@@ -135,6 +149,7 @@ function verify_dispatch(net, res)
             delete!(d, "control_profile")          # pinned P/Q replaces the volt-var/volt-watt curves
         end
     end
+    pin_taps!(pinned, res)
     t = @elapsed pf = BMOPFTools.solve_pf(pinned; optimizer=ipopt())
     s = operating_summary(pinned, pf)
     s["status"] = string(pf["termination_status"]); s["wall_s"] = t
