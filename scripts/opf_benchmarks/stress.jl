@@ -20,8 +20,10 @@ the bisection trace and the parent.
 include(joinpath(@__DIR__, "build.jl"))
 
 const LEVELS = [0.5, 0.8, 0.95, 0.99, 1.05]
-const PROBE_ITER = 500     # a probe that does not solve within these caps counts as infeasible,
-const PROBE_WALL = 120.0   # so λ* is conservative (a lower estimate of the feasibility boundary)
+const PROBE_ITER = 500     # a probe first runs with these caps; one that hits a cap is re-solved
+const PROBE_WALL = 120.0   # with the full budget below, and only a solved/infeasible answer counts
+const FULL_ITER = 3000     # (the same caps as solve.jl). Still unsolved after that = infeasible,
+const FULL_WALL = 1800.0   # so λ* stays a lower estimate of the feasibility boundary
 const SOLVED = ("LOCALLY_SOLVED", "OPTIMAL", "ALMOST_LOCALLY_SOLVED")
 
 function apply_lambda!(net, ladder, λ)
@@ -41,6 +43,11 @@ function feasible(net, ladder, λ)
     n = apply_lambda!(deepcopy(net), ladder, λ)
     res = BMOPFTools.solve_opf(n; optimizer=ipopt(max_iter=PROBE_ITER, wall=PROBE_WALL), scaling_policy=BMOPFTools.OpfScaling(:classic))
     st = string(res["termination_status"])
+    if st in ("ITERATION_LIMIT", "TIME_LIMIT")
+        res = BMOPFTools.solve_opf(n; optimizer=ipopt(max_iter=FULL_ITER, wall=FULL_WALL), scaling_policy=BMOPFTools.OpfScaling(:classic))
+        st = st * " -> " * string(res["termination_status"])
+        return string(res["termination_status"]) in SOLVED, st
+    end
     st in SOLVED, st
 end
 
@@ -103,7 +110,7 @@ function main(args)
                         "rule" => ladder == "evening" ? "every customer load x lambda" :
                                   "every legacy PV system's capacity and fixed output x lambda"),
                     "bisection" => Dict("rel_tol" => 0.005, "trace" => trace,
-                        "solver" => "Ipopt (MUMPS), classic per-unit, max_iter $(PROBE_ITER), wall $(PROBE_WALL) s; unsolved = infeasible"),
+                        "solver" => "Ipopt (MUMPS), classic per-unit, max_iter $(PROBE_ITER), wall $(PROBE_WALL) s; on a cap re-solved with max_iter $(FULL_ITER), wall $(FULL_WALL) s; unsolved = infeasible"),
                     "recipe_version" => recipe["recipe_version"], "seed_salt" => recipe["seed_salt"],
                     "generated_at" => string(now()), "bmopftools_version" => string(pkgversion(BMOPFTools)),
                     "counts" => Dict("bus" => length(case["bus"]), "line" => length(case["line"]),
