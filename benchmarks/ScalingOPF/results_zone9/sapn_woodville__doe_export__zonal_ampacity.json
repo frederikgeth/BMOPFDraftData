@@ -1,0 +1,75 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T14:21:45.868",
+    "at_optimum": {
+        "max_transformer_loading": 0.740015912679453,
+        "vpn_max_V": 253.0000011347167,
+        "n_customer_phases": 1944,
+        "vpp_mv_min_pu": 0.9984305234283354,
+        "max_line_loading": 1.0000000045398514,
+        "vpn_min_V": 225.65055070649728,
+        "vpp_mv_max_pu": 0.9999038185941724
+    },
+    "case": "sapn_woodville__doe_export",
+    "solver_time_s": 100.34436893463135,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 2279,
+        "n_ineq_constraints": 104726,
+        "degrees_of_freedom": 3852,
+        "solve_time_s": 100.34436893463135,
+        "barrier_iterations": 162,
+        "n_weakly_active": 15,
+        "n_eq_constraints": 61920,
+        "objective_scale": 1,
+        "n_variables": 65772,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 2.2557830810546875,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 4.4792491034202585e6,
+            "n": 1926
+        },
+        "source": {
+            "total_p_w": -2.4423629539312976e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    },
+    "barrier": "default",
+    "objective_term_values": {
+        "export_fairness": -1499.526480210775
+    },
+    "objective": -1499.526480210775,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": null,
+    "buses": 3448,
+    "wall_s": 106.433827083,
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 5.0e-6,
+    "objective_terms": [
+        {
+            "eps": 0.1,
+            "kind": "export_fairness",
+            "weight": 1,
+            "prefix": "pv_"
+        }
+    ],
+    "mu_strategy": "default",
+    "allocated_GB": 3.078351467847824,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 2.801352127
+}

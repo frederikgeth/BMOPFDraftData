@@ -68,15 +68,15 @@ Over all built scenarios of a network. "Scaled" counts cases whose demand `calib
 
 | Network | Cases | Scaled | Lowest factor | V<sub>pn</sub> min–max (V) | MV V<sub>pp</sub> min–max (pu) | Max transformer | Max line | Infeasible |
 |---|--:|--:|--:|---|---|--:|--:|--:|
-| `sapn_woodville` | 20 | 1 | 0.900 | 218.0–251.8 | 0.9890–1.0013 | 83 % | 95 % | 0 |
-| `sapn_port_lincoln_marina` | 20 | 0 | 1.000 | 218.6–251.4 | 0.9678–1.0096 | 33 % | 63 % | 0 |
-| `sapn_north_adelaide` | 20 | 0 | 1.000 | 217.2–251.9 | 0.9704–0.9995 | 59 % | 95 % | 0 |
-| `sapn_cheltenham_11kv` | 20 | 0 | 1.000 | 227.8–251.5 | 0.9917–1.0103 | 26 % | 44 % | 0 |
-| `sapn_kilburn_south` | 20 | 0 | 1.000 | 217.9–251.4 | 0.9783–1.0034 | 45 % | 79 % | 0 |
-| `sapn_cavan` | 20 | 6 | 0.729 | 224.5–251.6 | 0.9480–1.0045 | 31 % | 89 % | 0 |
-| `sapn_glanville` | 20 | 0 | 1.000 | 217.0–251.9 | 0.9617–1.0109 | 49 % | 86 % | 0 |
-| `sapn_queenstown` | 20 | 0 | 1.000 | 231.9–251.6 | 0.9738–1.0117 | 25 % | 43 % | 0 |
-| `sapn_blackpool` | 20 | 0 | 1.000 | 226.0–251.4 | 0.9781–1.0109 | 28 % | 81 % | 0 |
+| `sapn_woodville` | 19 | 1 | 0.900 | 218.0–251.8 | 0.9890–1.0013 | 83 % | 95 % | 0 |
+| `sapn_port_lincoln_marina` | 19 | 0 | 1.000 | 218.6–251.4 | 0.9678–1.0096 | 33 % | 63 % | 0 |
+| `sapn_north_adelaide` | 19 | 0 | 1.000 | 217.2–251.9 | 0.9704–0.9995 | 59 % | 95 % | 0 |
+| `sapn_cheltenham_11kv` | 19 | 0 | 1.000 | 227.8–251.5 | 0.9917–1.0103 | 26 % | 44 % | 0 |
+| `sapn_kilburn_south` | 19 | 0 | 1.000 | 217.9–251.4 | 0.9783–1.0034 | 45 % | 79 % | 0 |
+| `sapn_cavan` | 19 | 6 | 0.729 | 224.5–251.6 | 0.9480–1.0045 | 31 % | 89 % | 0 |
+| `sapn_glanville` | 19 | 0 | 1.000 | 217.0–251.9 | 0.9617–1.0109 | 49 % | 86 % | 0 |
+| `sapn_queenstown` | 19 | 0 | 1.000 | 231.9–251.6 | 0.9738–1.0117 | 25 % | 43 % | 0 |
+| `sapn_blackpool` | 19 | 0 | 1.000 | 226.0–251.4 | 0.9781–1.0109 | 28 % | 81 % | 0 |
 
 ## Radial vs meshed (`pv_meshed_p60` against `pv_export_p60`)
 

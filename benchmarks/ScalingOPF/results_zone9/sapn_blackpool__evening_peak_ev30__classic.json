@@ -1,0 +1,367 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T11:35:34.371",
+    "at_optimum": {
+        "max_transformer_loading": 0.813426143545341,
+        "vpn_max_V": 246.28753831195652,
+        "n_customer_phases": 7275,
+        "vpp_mv_min_pu": 0.9631374145149998,
+        "max_line_loading": 1.00000000496393,
+        "vpn_min_V": 215.99999071506704,
+        "vpp_mv_max_pu": 0.986066182295755
+    },
+    "case": "sapn_blackpool__evening_peak_ev30",
+    "solver_time_s": 249.150563955307,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 2111,
+        "n_ineq_constraints": 328183,
+        "degrees_of_freedom": 2103,
+        "solve_time_s": 249.150563955307,
+        "barrier_iterations": 57,
+        "n_weakly_active": 15,
+        "n_eq_constraints": 175003,
+        "objective_scale": 1,
+        "n_variables": 177106,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 4.21380615234375,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 0,
+            "n": 0
+        },
+        "source": {
+            "total_p_w": 1.7601838201506943e7,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": -8.02084752250362e6,
+            "n": 2103
+        }
+    },
+    "barrier": "default",
+    "objective": 1102.104527197737,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": null,
+    "buses": 9947,
+    "wall_s": 388.730701708,
+    "solution_report": {
+        "finding_codes": {
+            "I.SOL.INIT_NEUTRAL_NONZERO": 1,
+            "I.SOL.THERMAL_ACTIVE": 368,
+            "I.SOL.NEUTRAL_SHIFT": 1,
+            "I.SOL.GEN_ACTIVE": 3816,
+            "I.SOL.BINDING_SUMMARY": 1,
+            "I.SOL.VOLT_ACTIVE": 1939
+        },
+        "errors": [
+        ],
+        "status": "completed",
+        "verdict": {
+            "summary": "Primal feasibility: all assessed checks pass; objective: passed; optimality evidence: local screens; case binding: matched. 38649 of 38649 terminal balances assessed; 467 of 467 open switch conductors assessed; 75412 of 75412 line end currents assessed; 9381 of 9381 device coil powers assessed.",
+            "checks": [
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "declared_bounds_and_ratings",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "source_and_ground_references",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "result_consistency",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "load_setpoints_and_models",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "aggregate_power_balance",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "not_assessed",
+                    "id": "dc_network",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": "the case has nothing for this check",
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "not_applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "terminal_kcl",
+                    "rows_assessed": 38649,
+                    "worst": {
+                        "location": "bus 'sapn:blackpool:bus:6c6c3e4d9a3dbe54f2ec' terminal '2'",
+                        "tolerance_ratio": 2.282327642568568e-8,
+                        "unit": "A",
+                        "residual": 6.216477997927038e-10,
+                        "tolerance": 0.02723744777910552
+                    },
+                    "reason": null,
+                    "rows_expected": 38649,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "not_assessed",
+                    "id": "ideal_connections",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": "the case has no ideal connections",
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "not_applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "open_switches",
+                    "rows_assessed": 467,
+                    "worst": {
+                        "location": "open switch 'nop_caf9ec70b7cb027c900a' conductor '1'",
+                        "tolerance_ratio": 0,
+                        "unit": "A",
+                        "residual": 0,
+                        "tolerance": 1.0e-6
+                    },
+                    "reason": null,
+                    "rows_expected": 467,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "line_end_currents",
+                    "rows_assessed": 75412,
+                    "worst": {
+                        "location": "line 'sapn:blackpool:lv-line:a29a3d947dcfe88172dc' conductor '3' (fr end)",
+                        "tolerance_ratio": 4.985467097309588e-10,
+                        "unit": "A",
+                        "residual": 2.412033654948679e-11,
+                        "tolerance": 0.048381297235926705
+                    },
+                    "reason": null,
+                    "rows_expected": 75412,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "device_power",
+                    "rows_assessed": 9381,
+                    "worst": {
+                        "location": "voltage_source 'blackpool_11kv' coil '2'",
+                        "tolerance_ratio": 1.3806327580225763e-10,
+                        "unit": "VA",
+                        "residual": 9.599853366654507e-10,
+                        "tolerance": 6.953227287178079
+                    },
+                    "reason": null,
+                    "rows_expected": 9381,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "objective_value",
+                    "rows_assessed": null,
+                    "worst": {
+                        "location": "objective",
+                        "tolerance_ratio": 5.611378406082025e-10,
+                        "unit": "objective units",
+                        "residual": 4.320099833421409e-12,
+                        "tolerance": 0.007698821075297589
+                    },
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "objective",
+                    "applicability": "applicable"
+                }
+            ],
+            "objective": {
+                "reported": 1102.104527197737,
+                "difference": 4.320099833421409e-12,
+                "status": "passed",
+                "objective": "generation_cost",
+                "recomputed": 1102.1045271977414,
+                "tolerance": 0.007698821075297589
+            },
+            "tolerances": {
+                "init_ratio_max": 10,
+                "loss_fraction_max": 0.2,
+                "device_power_rtol": 1.0e-6,
+                "objective_rtol": 1.0e-6,
+                "kcl_rtol": 1.0e-6,
+                "connection_voltage_abs": 1.0e-6,
+                "kcl_abs": 1.0e-6,
+                "active_fraction": 0.01,
+                "apparent_power_rtol": 1.0e-6,
+                "current_residual_max_A": 0,
+                "connection_voltage_rtol": 1.0e-6,
+                "branch_current_abs": 1.0e-6,
+                "global_gap_rtol": 0.0001,
+                "power_balance_abs": 1,
+                "apparent_power_abs": 1.0e-6,
+                "branch_current_rtol": 1.0e-6,
+                "objective_abs": 1.0e-9,
+                "init_rel_error_max": 0.2,
+                "bound_violation_rtol": 0.002,
+                "bound_violation_abs": 1.0e-6,
+                "pf_residual_rtol": 0.001,
+                "power_bound_abs": 1,
+                "power_balance_rtol": 0.01,
+                "complementarity_rtol": 0.0001,
+                "load_residual_abs": 1
+            },
+            "headline": [
+            ],
+            "status": "checks_passed",
+            "feasibility": {
+                "n_failing_findings": 0,
+                "status": "checks_passed",
+                "failing_codes": [
+                ]
+            },
+            "solver_claim": {
+                "termination_status": "LOCALLY_SOLVED",
+                "primal_status": "FEASIBLE_POINT",
+                "claimed_feasible": true
+            },
+            "coverage": {
+                "partial": [
+                ],
+                "not_applicable": [
+                    "dc_network",
+                    "ideal_connections"
+                ],
+                "assessed": [
+                    "declared_bounds_and_ratings",
+                    "source_and_ground_references",
+                    "result_consistency",
+                    "load_setpoints_and_models",
+                    "aggregate_power_balance",
+                    "terminal_kcl",
+                    "open_switches",
+                    "line_end_currents",
+                    "device_power",
+                    "objective_value"
+                ],
+                "disabled": [
+                ],
+                "unassessed": [
+                    "reported_transformer_winding_currents",
+                    "independent_loss_reconstruction",
+                    "complete_limit_coverage",
+                    "stationarity",
+                    "global_optimality"
+                ]
+            },
+            "optimality": {
+                "tier": "local_screens",
+                "global_bound": null,
+                "multipliers": {
+                    "complementarity_gap": 0.003511422903134756,
+                    "complementarity_rtol": 0.0001,
+                    "complementarity_normalization": "sum over the screened rows of |multiplier * slack|, the slack taken on the side the multiplier's sign selects, divided by the magnitude of the objective",
+                    "has_duals": true,
+                    "stationarity": "not_assessed",
+                    "complementarity_gap_relative": 4.538503205662171e-7,
+                    "n_dual_sign_violations": 0,
+                    "n_rows_screened": 328183,
+                    "strict_complementarity": false
+                }
+            },
+            "case_binding": {
+                "recorded_case_sha256": "c20ff23765ba90bb64bc50897e5a73248683dfc42e330d1a276a417de53e8d6e",
+                "status": "matched",
+                "hash_method": "BMOPFTools.case_sha256/2",
+                "case_sha256": "c20ff23765ba90bb64bc50897e5a73248683dfc42e330d1a276a417de53e8d6e"
+            }
+        },
+        "wall_s": 11.154939875
+    },
+    "scaling": "classic",
+    "policy_setup_s": 3.0667e-5,
+    "mu_strategy": "default",
+    "allocated_GB": 7.816331222653389,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 0.8134261418828702,
+        "vpn_max_V": 246.28753831368945,
+        "n_customer_phases": 7275,
+        "vpp_mv_min_pu": 0.963137414537451,
+        "max_line_loading": 1.0000000049501114,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 215.9999907153161,
+        "vpp_mv_max_pu": 0.9860661823077685,
+        "wall_s": 46.82685775
+    },
+    "extra_options": {
+    },
+    "gc_s": 116.442325668
+}

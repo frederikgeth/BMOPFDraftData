@@ -1,0 +1,75 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T16:02:47.508",
+    "at_optimum": {
+        "max_transformer_loading": 1.0000000046156685,
+        "vpn_max_V": 253.0000011440558,
+        "n_customer_phases": 4861,
+        "vpp_mv_min_pu": 0.994915982390381,
+        "max_line_loading": 1.0000000045549955,
+        "vpn_min_V": 234.18916188640304,
+        "vpp_mv_max_pu": 1.0055912477285298
+    },
+    "case": "sapn_cheltenham_11kv__doe_export",
+    "solver_time_s": 235.4670650959015,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 5521,
+        "n_ineq_constraints": 213367,
+        "degrees_of_freedom": 9464,
+        "solve_time_s": 235.4670650959015,
+        "barrier_iterations": 277,
+        "n_weakly_active": 227,
+        "n_eq_constraints": 118530,
+        "objective_scale": 1,
+        "n_variables": 127994,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 3.3397979736328125,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 1.3893546264641438e7,
+            "n": 4732
+        },
+        "source": {
+            "total_p_w": -1.1181854432385854e7,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    },
+    "barrier": "default",
+    "objective_term_values": {
+        "export_fairness": -4503.974378350186
+    },
+    "objective": -4503.974378350186,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": null,
+    "buses": 6226,
+    "wall_s": 242.786154708,
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 3.709e-6,
+    "objective_terms": [
+        {
+            "eps": 0.1,
+            "kind": "export_fairness",
+            "weight": 1,
+            "prefix": "pv_"
+        }
+    ],
+    "mu_strategy": "default",
+    "allocated_GB": 5.580498620867729,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 3.20219404
+}

@@ -465,6 +465,101 @@ it for networks that carry a `topology` table.
 - PF times are single runs that include compilation for the first zone; they
   are not benchmarks.
 
+## 5c. Release 1: preparation, cases and solves (2026-12-18, BMOPFTools `f92bae3f6`)
+
+Scope as decided in §6. Code: [`zone.jl`](../scripts/opf_benchmarks/zone.jl)
+(boundary calibration, rating allocation, cable capacitance, feeder heads,
+load laws), hooks in `common.jl` and `build.jl` that only act on networks with
+the new recipe keys (`topology`, `mv_ug_uf_per_km`, `lv_spread`,
+`feeder_head_a`, `boundary`, `supply.multi_feeder`), and the nine
+`[[network]]` entries in `recipe.toml`. Rebuilding Tier 1 `sapn_eudunda` gives
+byte-identical cases (Z8).
+
+**Cases.** 29 per zone, 261 in all: the 13 ScalingOPF scenarios, three of the
+four Tier 1 scenarios (`pv_legacy_mix`, `min_demand`, `doe_export`), the new
+`observed_state`, `zip_evening_ev30` and `zip_pv_p60`, and two stress ladders
+of five rungs each. Checks: [`ZONE9_PREPARATION.md`](../benchmarks/ScalingOPF/ZONE9_PREPARATION.md)
+(Z2–Z4); solves and gates: [`RESULTS_ZONE9.md`](../benchmarks/ScalingOPF/RESULTS_ZONE9.md) (Z5, Z6).
+
+What the preparation does, in order:
+
+1. **Topology** (§5b): de-duplicate, re-code inferred links, radialise.
+2. **MV cable capacitance**: 0.3 µF/km on `MV_UG_123`, half at each end.
+3. **Customers**: one per 18 m of LV route; a transformer with less than 50 m
+   of LV feeds one three-phase C&I customer (DZ2).
+4. **Rating allocation**: zone demand in proportion to transformer rating, the
+   source's own assumption, before the per-zone repair. Without it the LV-length
+   spread overloaded LV lines and the repair cut almost every load (Woodville
+   missed the boundary P by 7 %).
+5. **Source**: one Thevenin source behind a shared busbar for all feeders
+   (250 MVA, X/R 8; Port Lincoln 100 MVA, X/R 5), and 400 A feeder heads.
+6. **Boundary calibration** (Z4): repeated PFs scale P on the loads the repair
+   did not cut, and Q on all loads (aggregate pf in [0.80, 0.995]), until the
+   source matches the zone's observed P and Q. Daytime readings are net of
+   legacy PV, so P is matched to observed P + expected legacy PV at clear sky
+   for that interval (DZ3). A remaining capacitive Q gap above 0.3 Mvar becomes
+   a fixed `zone_capacitor` at the busbar (0.3–2.6 Mvar). All nine pass:
+   P within 0.4 %, Q within 50 kvar.
+
+**`observed_state`** is the calibrated state at the telemetry interval with
+legacy PV at the clear-sky factor and no flexible devices: a reference case for
+PF and state-estimation comparison, so it is exempt from the "a limit binds"
+gate. **`zip_*`** apply BMOPFTools `LoadLawEdit` presets per customer class
+(Bokhari 2014: residential class C for single-phase, industrial for three-phase)
+to the `evening_peak_ev30` and `pv_export_p60` operating points.
+
+**Findings.**
+
+- **Cavan carries more demand than one feeder can.** After rating allocation
+  one Cavan feeder serves about 7.6 MVA (≈ 400 A) through 350 A cable; 46 MV
+  cable sections exceed their rating at the calibrated state (none of them lost
+  a duplicate in the clean-up). `calibrate!` scales Cavan's base demand to 0.81×
+  (`observed_state`) and 0.73× (evening scenarios), so those cases do not
+  reproduce the boundary reading. Either the feeder coverage of the source is
+  incomplete (#14 says coverage is unverified) or Cavan's demand is not spread
+  per kVA. Upstream question; no local fix.
+- **ZIP loads raise demand at these voltages.** LV sits at 240–246 V, above the
+  230 V reference of the presets, so constant-impedance load draws more:
+  Woodville's `zip_evening_ev30` base case needed 0.9× demand where
+  `evening_peak_ev30` needed none.
+- **`loss_min` is not built for the zones.** First attempts were locally
+  infeasible on Woodville, Cavan and Port Lincoln and hit the 1800 s cap on
+  Blackpool, Glanville, Queenstown and Kilburn South. Loss minimisation has flat
+  gradients and many local optima; deferred (decision 2026-12-18).
+- **Pinned-dispatch check needs pinned taps.** Without them the PF picks its
+  own taps on `pv_taps_p60`, `pv_stack_p100` and `evening_stack_ev70` and LV
+  overshoots to about 262 V. The merged Tier 1 `solve.jl` (`pin_taps!`) fixes
+  this; those cases were re-solved with it.
+- **The stress ladders' λ\* are timeout limits, not feasibility limits.** The
+  ladders ran with probe caps of 1500 iterations and 600 s, while three to seven
+  solve processes shared the machine; a capped probe counted as infeasible. In
+  16 of 18 ladders the upper end of the λ\* bracket comes from a probe that hit
+  the time cap (only Queenstown and Cavan evening ended on a solver verdict). So
+  λ\* is a lower estimate, and a `stress_*_l105` rung may be feasible:
+  Blackpool's legacy `l105` (λ = 3.13) solves under both scalings in 150–570 s.
+  The merged Tier 1 `stress.jl` re-solves a capped probe with the full budget
+  (3000 iterations, 1800 s); re-running the zone ladders with it, one network at
+  a time, is the follow-up.
+- **One pinned-dispatch check diverges.** For Cavan `doe_export` the classic
+  optimum of the `solve.jl` run, pinned into a PF, converges to a degenerate
+  low-voltage solution (4–334 V); the run reproduces. A separate solve of the
+  same case, pinned with BMOPFTools `project_solution` + `solve_pf`, stays inside
+  every limit (236–253 V) under three Ipopt settings, and the BMOPFTools solution
+  verification of the `solve.jl` optimum passes. A PF starting-point
+  sensitivity, not an infeasible case; the gate is left failing.
+- **Radial vs meshed.** All open points close again in `pv_meshed_p60` (base
+  voltage across them below 5 % on every conductor), and the base voltage range
+  barely moves (≤ 0.9 V).
+- **Solve time** grows with size: median classic Ipopt solve from about 40 s
+  (Woodville, 63k variables) to 130–230 s (Glanville, Queenstown, Blackpool,
+  170–190k variables); `zonal_ampacity` is faster on the large zones.
+
+**Not done in release 1** (from §3 and §6): the zone transformer and OLTC
+(`zone_oltc`, `n1_firm`), ABS Mesh Block customer counts, the annual-max state,
+`hot_water_soak` and the other new scenarios, the Kron/OptiKron and
+duplicates-kept variants, MadNLP and global-bound runs (MadNLP is not in this
+environment's project), and `loss_min` (above).
+
 ## 6. Decisions
 
 **Decided 2026-12-18:** radial topology by default (DZ1); for the rest, take
@@ -485,6 +580,9 @@ the easiest option first and revisit later. That resolves them as:
 - **DZ6, release-1 scope.** The replicated scenarios, the four Tier 1 phase 3
   scenarios once that code lands, and the new scenarios that need no new
   device type: `observed_state` and `zip_loads`. The rest are "later".
+- **Loss minimisation (2026-12-18).** `loss_min` is not built for the zones
+  for now: flat gradients and many local optima make it a poor first case
+  study (§5c).
 
 ### Original options (for reference)
 
