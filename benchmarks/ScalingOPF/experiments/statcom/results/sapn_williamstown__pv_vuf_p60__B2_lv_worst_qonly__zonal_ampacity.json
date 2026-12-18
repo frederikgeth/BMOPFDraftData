@@ -1,0 +1,64 @@
+{
+    "vpn_min_V": 231.23014377734836,
+    "parent": "pv_vuf_p60",
+    "pv": {
+        "total_p_w": 2.9263597166257575e6,
+        "n": 570
+    },
+    "objective_without_effort": -429.1969025883461,
+    "full_check": {
+        "max_transformer_loading": 0.6353365040773346,
+        "max_undervoltage_V": 0,
+        "safe": true,
+        "buses_violating": 0,
+        "max_overvoltage_V": 1.128194469401933e-6,
+        "max_line_loading": 1.0000000041814836,
+        "buses_vuf_violating": 0,
+        "pf_status": "LOCALLY_SOLVED",
+        "vuf_max": 0.020000249113541296,
+        "lines_overloaded": 0
+    },
+    "vpn_max_V": 253.00000112587523,
+    "placement": "worst",
+    "case": "sapn_williamstown__pv_vuf_p60__B2_lv_worst_qonly",
+    "coupled": false,
+    "s_each_va": 25000,
+    "solver_time_s": 14.59407114982605,
+    "parent_objective": -424.9968763070162,
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 1003,
+        "n_ineq_constraints": 71089,
+        "degrees_of_freedom": 1160,
+        "solve_time_s": 14.59407114982605,
+        "barrier_iterations": 56,
+        "n_weakly_active": 13,
+        "n_eq_constraints": 34796,
+        "objective_scale": 1,
+        "n_variables": 35956,
+        "strict_complementarity": false
+    },
+    "control_effort_A2": 7181.081991782648,
+    "statcom": {
+        "q_abs_var": 113484.01100298984,
+        "q_net_var": -61184.19839585013,
+        "p_circulated_abs_w": 2.469489853174575e-11,
+        "n": 5
+    },
+    "customer_vuf_max": 0.020000249113512225,
+    "objective_term_values": {
+        "control_effort": 7181.081991782648,
+        "generation_cost": -429.1969025883459
+    },
+    "objective": -429.1250917684283,
+    "status": "LOCALLY_SOLVED",
+    "buses": 2015,
+    "wall_s": 18.126234583,
+    "series": "B2",
+    "devices": 5,
+    "scaling": "zonal_ampacity",
+    "ev": {
+        "total_p_w": 0,
+        "n": 0
+    }
+}

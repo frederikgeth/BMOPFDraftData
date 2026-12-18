@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "barrier": "default",
+    "objective": -565.1565705975015,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 2005,
+    "solver": "Ipopt (MUMPS)",
+    "wall_s": 18.50137825,
+    "started_at": "2026-12-18T15:55:16.406",
+    "scaling": "classic",
+    "policy_setup_s": 3.75e-7,
+    "at_optimum": {
+        "max_transformer_loading": 1.0000000049988604,
+        "vpn_max_V": 253.0000011898875,
+        "n_customer_phases": 951,
+        "max_line_loading": 1.0000000049995508,
+        "vpn_min_V": 215.99999060658294
+    },
+    "case": "sapn_edithburgh__stress_legacy_l099",
+    "solver_time_s": 16.398362159729004,
+    "mu_strategy": "default",
+    "allocated_GB": 1.5694413483142853,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 1035,
+        "n_ineq_constraints": 64057,
+        "degrees_of_freedom": 1028,
+        "solve_time_s": 16.398362159729004,
+        "barrier_iterations": 83,
+        "n_weakly_active": 52,
+        "n_eq_constraints": 36232,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 37260
+    },
+    "Sys.maxrss_GB": 2.1725311279296875,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 1.0000000049988529,
+        "vpn_max_V": 253.0000011899327,
+        "n_customer_phases": 951,
+        "max_line_loading": 1.00000000500235,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 215.9999906067879,
+        "wall_s": 1.640793042
+    },
+    "extra_options": {
+    },
+    "gc_s": 0.977838833,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 571613.4256997264,
+            "n": 514
+        },
+        "source": {
+            "total_p_w": -2.3066639410103005e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    }
+}

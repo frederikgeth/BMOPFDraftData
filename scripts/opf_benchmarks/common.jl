@@ -37,7 +37,12 @@ function write_case(net, path::AbstractString; meta=nothing)
     end
 end
 
-write_json(path, x) = (mkpath(dirname(path)); open(io -> JSON3.pretty(io, x), path, "w"))
+# JSON has no NaN/Inf (a failed MadNLP solve reports a NaN objective): write them as strings.
+json_safe(x::AbstractFloat) = isfinite(x) ? x : string(x)
+json_safe(x::AbstractDict) = Dict(string(k) => json_safe(v) for (k, v) in x)
+json_safe(x::AbstractVector) = [json_safe(v) for v in x]
+json_safe(x) = x
+write_json(path, x) = (mkpath(dirname(path)); s = JSON3.write(json_safe(x)); open(io -> JSON3.pretty(io, s), path, "w"))
 
 # ── Network helpers ─────────────────────────────────────────────────────────
 load_phases(l) = string.(l["terminal_map"][1:end-1])

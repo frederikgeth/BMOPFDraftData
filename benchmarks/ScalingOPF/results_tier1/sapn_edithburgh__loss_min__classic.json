@@ -1,0 +1,80 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T09:59:21.973",
+    "at_optimum": {
+        "max_transformer_loading": 0.30512241865075385,
+        "vpn_max_V": 252.34383972216523,
+        "n_customer_phases": 951,
+        "max_line_loading": 0.2372674816504256,
+        "vpn_min_V": 240.08346828110732
+    },
+    "case": "sapn_edithburgh__loss_min",
+    "solver_time_s": 9.391960144042969,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 30,
+        "n_ineq_constraints": 62724,
+        "degrees_of_freedom": 558,
+        "solve_time_s": 9.391960144042969,
+        "barrier_iterations": 20,
+        "n_weakly_active": 30,
+        "n_eq_constraints": 35130,
+        "objective_scale": 1,
+        "n_variables": 35688,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 2.263336181640625,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 1.2537337314320423e6,
+            "n": 558
+        },
+        "source": {
+            "total_p_w": -291701.94414344855,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    },
+    "barrier": "default",
+    "objective_term_values": {
+        "losses": 5934.6355022213975
+    },
+    "objective": 5934.635502221397,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 2005,
+    "wall_s": 13.164347792,
+    "scaling": "classic",
+    "policy_setup_s": 3.34e-7,
+    "objective_terms": [
+        {
+            "kind": "losses",
+            "weight": 1
+        }
+    ],
+    "mu_strategy": "default",
+    "allocated_GB": 3.8759097158908844,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 0.30512241865054285,
+        "vpn_max_V": 252.34383972216602,
+        "n_customer_phases": 951,
+        "max_line_loading": 0.23726748165042907,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 240.08346828110734,
+        "wall_s": 2.072041291
+    },
+    "extra_options": {
+    },
+    "gc_s": 1.536245753
+}

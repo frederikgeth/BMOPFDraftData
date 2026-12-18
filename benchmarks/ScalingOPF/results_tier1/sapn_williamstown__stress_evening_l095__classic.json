@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "barrier": "default",
+    "objective": 571.183022307145,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 2015,
+    "solver": "Ipopt (MUMPS)",
+    "wall_s": 7.026375625,
+    "started_at": "2026-12-18T16:06:12.930",
+    "scaling": "classic",
+    "policy_setup_s": 2.08e-7,
+    "at_optimum": {
+        "max_transformer_loading": 0.6746501159079271,
+        "vpn_max_V": 236.47216853569427,
+        "n_customer_phases": 972,
+        "max_line_loading": 0.9655687073039095,
+        "vpn_min_V": 215.99999060629216
+    },
+    "case": "sapn_williamstown__stress_evening_l095",
+    "solver_time_s": 5.086869955062866,
+    "mu_strategy": "default",
+    "allocated_GB": 1.440093770623207,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 253,
+        "n_ineq_constraints": 66749,
+        "degrees_of_freedom": 292,
+        "solve_time_s": 5.086869955062866,
+        "barrier_iterations": 34,
+        "n_weakly_active": 0,
+        "n_eq_constraints": 33888,
+        "objective_scale": 1,
+        "strict_complementarity": true,
+        "n_variables": 34180
+    },
+    "Sys.maxrss_GB": 2.1725311279296875,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 0.6746501159012706,
+        "vpn_max_V": 236.47216853621387,
+        "n_customer_phases": 972,
+        "max_line_loading": 0.9655687072842155,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 215.99999060680452,
+        "wall_s": 1.241347417
+    },
+    "extra_options": {
+    },
+    "gc_s": 0.919836832,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 0,
+            "n": 0
+        },
+        "source": {
+            "total_p_w": 3.191668054607489e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": -542960.6032802395,
+            "n": 292
+        }
+    }
+}

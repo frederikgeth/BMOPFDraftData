@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T10:33:35.796",
+    "at_optimum": {
+        "max_transformer_loading": 1.000000004980819,
+        "vpn_max_V": 253.00000118888653,
+        "n_customer_phases": 951,
+        "max_line_loading": 1.0000000049896522,
+        "vpn_min_V": 221.89768441343648
+    },
+    "case": "sapn_edithburgh__evening_stack_ev70",
+    "solver_time_s": 8.649058103561401,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 706,
+        "n_ineq_constraints": 64612,
+        "degrees_of_freedom": 729,
+        "solve_time_s": 8.649058103561401,
+        "barrier_iterations": 49,
+        "n_weakly_active": 5,
+        "n_eq_constraints": 34185,
+        "objective_scale": 1,
+        "n_variables": 34914,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 1.841827392578125,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 0,
+            "n": 0
+        },
+        "source": {
+            "total_p_w": 3.4326759242322487e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": -1.6029447796439459e6,
+            "n": 679
+        }
+    },
+    "barrier": "default",
+    "objective": 199.29741911751222,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 2005,
+    "wall_s": 11.086168375,
+    "scaling": "classic",
+    "policy_setup_s": 3.75e-7,
+    "mu_strategy": "default",
+    "allocated_GB": 1.6751672327518463,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 1.000000004980819,
+        "vpn_max_V": 253.00000118888647,
+        "n_customer_phases": 951,
+        "max_line_loading": 1.0000000049896527,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 221.89768441343634,
+        "wall_s": 1.47534175
+    },
+    "extra_options": {
+    },
+    "gc_s": 1.156889292
+}
