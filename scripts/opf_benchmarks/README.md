@@ -13,6 +13,11 @@ then solves them with plain Ipopt. The design and its reasoning are in
 | [`solve.jl`](solve.jl) | Ipopt (or Ipopt with AMD ordering, `--solver=ipopt_amd`; POUNCE, `--solver=pounce`; MadNLP, `--solver=madnlp`) solves in classic, zone-local (`zonal`), `zonalmax`, `zonalamp`, `zonalamplv` or BMOPFTools' `zonal_ampacity` per-unit → `results/<case>__<scaling>.json`. |
 | [`global_bound.jl`](global_bound.jl) | Tight Ipopt re-solve + BMOPFTools' experimental `bound_opf_global_optimum` → `results/<case>__<scaling>__gbound.json`. |
 | [`summarize.jl`](summarize.jl) | `results/` → `RESULTS.md` and `results.csv`; `--results-dir=results_new --out=RESULTS_recheck` for the recheck. |
+| [`check_source_pf.jl`](check_source_pf.jl) | SAPN Tier 1, gate V1: power flow of the unchanged `output/SAPN` sources against their OpenDSS native check. |
+| [`tier1_sanity.jl`](tier1_sanity.jl) | SAPN Tier 1, gates V2–V3: static analysis before/after preparation, customers, full-demand and legacy-PV power flows → `TIER1_PREPARATION.md`. |
+| [`stress.jl`](stress.jl) | Stress ladders: bisect λ\* (largest demand or legacy-PV multiplier with a solvable OPF) and write cases at 0.5–1.05 λ\*. |
+| [`experiments.jl`](experiments.jl) | Experiment series A (`sparse`: ratings and voltage limits on part of the network, lazy loop) and B (`statcom`), each solve checked against the full limit set → `experiments/<series>/results/`. |
+| [`tier1_report.jl`](tier1_report.jl) | `results_tier1/` and `experiments/*/results/` → `RESULTS_TIER1.md`, `results_tier1.csv`, `experiments/*/RESULTS.md` (acceptance gates V5–V6). |
 
 ## Setup
 
@@ -62,6 +67,12 @@ are not distorted by other work. Its options (`--scaling=`, `--solver=`, `--wall
    - MVLVmeshed (`resample_single_phase`): all 1,255 loads are 1 kW
      placeholders. Each is redrawn as lognormal evening-peak demand.
    - Q from a seeded lagging power factor in both.
+   - SAPN Tier 1 (`spread_lv`): the per-transformer aggregates are replaced
+     by customers spread over each LV network (count from an address-proxy
+     CSV or LV length), lognormal ADMD, with a per-zone repair at full demand,
+     and a legacy-PV plan (`[lv_spread]`, `[legacy_pv]`; see the ScalingOPF
+     README). A network `supply` table sets the source voltage and Thevenin
+     impedance.
 3. **Ratings** per linecode from the recipe's `[thermal]` tables: explicit
    values for SAPN's six generic linecodes, conductor size and material parsed
    from the linecode name for MVLVmeshed. The linecode resistances in these
@@ -92,7 +103,10 @@ parameters:
 | `vuf_max` | Voltage unbalance factor limit on every three-phase bus (BMOPFTools `vneg_max_pu`). |
 | `free_taps = [lo, hi]` | Every rated transformer's tap becomes a continuous decision in `[lo, hi]`. |
 | `close_ties`, `close_ties_max_dv_pu` | Close normally-open switches whose two ends differ by less than `close_ties_max_dv_pu` × nominal voltage in the base power flow (devices off), skipping any switch whose ends are already joined by closed switches (a zero-impedance loop). The closed/kept counts are in the manifest. |
-| `voltvar_region` | Every PV inverter gets the AS/NZS 4777.2 volt-var and volt-watt curves of this region (BMOPFTools `smart_ibr`). |
+| `voltvar_region` | Every PV inverter gets the AS/NZS 4777.2 volt-var and volt-watt curves of this region (BMOPFTools `smart_ibr`). `voltvar_share` limits it to a seeded share. |
+| `legacy_pv`, `legacy_pv_scale` | Add the network's fixed legacy PV (scaled); calibrated down if it alone violates a limit. |
+| `pv_p_fixed` | Pin each PV's P at `irradiance × s_max` (Q stays a decision); P is cut per LV zone until the Q = 0 power flow is within limits. |
+| `objective` | `{ terms = [{ kind, weight, … }] }` stored in `meta.opf_objective` and applied by `solve.jl`. |
 
 A network can carry `bond_lv_neutral_g`: at each distribution transformer
 whose LV star point is an ideal ground not connected to the LV neutral (the

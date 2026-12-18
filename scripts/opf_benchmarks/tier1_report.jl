@@ -129,7 +129,7 @@ function cases_report()
     # stress
     println(io, "\n## Stress ladders\n")
     println(io, "λ\\* = largest load (evening) or legacy-PV (midday) multiplier at which the OPF solves (bisection to 0.5 %; a probe ",
-                "unsolved within 500 iterations or 120 s counts as infeasible, so λ\\* is conservative).\n")
+                "that hits 500 iterations or 120 s is re-solved with 3000 iterations and 1800 s, and only then counts as infeasible).\n")
     println(io, "| Network | Ladder | λ\\* | 0.5 | 0.8 | 0.95 | 0.99 | 1.05 |")
     println(io, "|---|---|--:|---|---|---|---|---|")
     for net in TIER1, ladder in ("evening", "legacy")

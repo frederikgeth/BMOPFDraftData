@@ -23,6 +23,34 @@ cases by hand; change the recipe and rebuild. Plan and literature:
 | `sapn_norwood` | `output/SAPN/norwood` | 25,456 | |
 | `sapn_golden_grove` | `output/SAPN/golden-grove` | 25,658 | |
 | `sapn_campbelltown` | `output/SAPN/campbelltown` | 28,116 | |
+| `sapn_nangwarry` | `output/SAPN/nangwarry-mg23` | 545 | SAPN Tier 1 rural feeder, 254 customers; demand spread onto the LV (below) |
+| `sapn_morgan` | `output/SAPN/morgan-wk61` | 1,074 | Tier 1, 540 customers |
+| `sapn_eudunda` | `output/SAPN/eudunda-r02` | 1,105 | Tier 1, 464 customers |
+| `sapn_cadell` | `output/SAPN/cadell-wk11` | 1,119 | Tier 1, 606 customers; net-export feeder |
+| `sapn_edithburgh` | `output/SAPN/edithburgh-yk03` | 2,005 | Tier 1, 951 customers; net-export feeder |
+| `sapn_williamstown` | `output/SAPN/williamstown-south-ga08` | 2,015 | Tier 1, 972 customers; net-export feeder |
+
+### SAPN Tier 1 feeders
+
+The six Tier 1 sources put one balanced aggregate load at each distribution
+transformer, so no LV conductor carries current. The recipe prepares them
+(`load_mode = "spread_lv"`; plan: [`docs/SAPN_TIER1_OPF_PLAN.md`](../../docs/SAPN_TIER1_OPF_PLAN.md)):
+
+- **Customers.** One customer per 40 m of LV conductor (an address-proxy CSV
+  replaces this when upstream provides one), single-phase on the least-loaded
+  phase, lognormal ADMD; single-bus zones get one three-phase load. Per-zone
+  repair: zones that violate a limit at full demand are cut until they do not.
+- **Legacy PV.** Fixed, uncurtailable rooftop PV (3/5/6.6 kVA). On the three
+  net-export feeders it is sized so midday net demand approaches the telemetry
+  export; elsewhere 40 % of customers. Zones beyond their hosting capacity are
+  cut. Used by `pv_legacy_mix` and `min_demand`.
+- **Source.** Set point 1.0 pu behind a Thevenin impedance (50 MVA, X/R 3).
+- **Ratings.** As for the other networks; the neutral is rated.
+
+[`TIER1_PREPARATION.md`](TIER1_PREPARATION.md) has the sanity checks (gates V2
+and V3). The Tier 1 networks get every replicated scenario except
+`pv_meshed_p60` (they have no switches), four new scenarios and two stress
+ladders.
 
 ## Scenarios
 
@@ -53,6 +81,28 @@ so only the named change differs.
 | `pv_stack_p100` | `pv_export_p100`, same draws | VUF ≤ 2 % + free taps | all |
 | `evening_stack_ev70` | `evening_peak_ev70`, same draws | VUF ≤ 2 % + free taps | all |
 | `pv_voltvar_p100` | `pv_export_p100`, same draws | volt-var / volt-watt curves | all |
+
+New scenarios (SAPN Tier 1 networks only):
+
+| Scenario id | Operating point | Decisions | Objective |
+|---|---|---|---|
+| `pv_legacy_mix` | midday; legacy PV on | new PV on 30 % of the remaining customers, half of it on AS/NZS 4777.2 region A volt-var | generation cost |
+| `min_demand` | demand 10–25 % of base; legacy PV on | PV on every other single-phase customer (6.6–15 kVA) | generation cost |
+| `doe_export` | midday, full irradiance | PV on every single-phase customer | proportional fairness of export envelopes, −Σ log(P<sub>i</sub>/kW + 0.1) |
+| `loss_min` | demand 50–70 %, irradiance 0.6 | PV on 60 % of customers with **P pinned**; Q is the only decision | network losses (W). Pinned P is cut per LV zone until the Q = 0 power flow is inside every limit, so the case is feasible by construction |
+
+The objective of a case is stored in `meta.opf_objective` (terms
+`generation_cost`, `losses`, `control_effort`, `export_fairness`).
+`solve.jl` applies it through a `model_hook!` and records each term's value.
+
+**Stress ladders** (`stress_evening_*`, `stress_legacy_*`). `stress.jl`
+bisects λ\*, the largest multiplier on demand (`evening_peak_ev30`) or on
+legacy-PV output (`min_demand`) at which the OPF still solves. It then writes
+cases at λ = 0.5, 0.8, 0.95, 0.99 and 1.05 × λ\*. The 1.05 case is expected
+to be infeasible (`scenario.expected` in its manifest), which makes it a test
+of infeasibility detection. A probe that hits 500 iterations or 120 s is
+re-solved with the full budget (3000 iterations, 1800 s), the caps of
+`solve.jl`; only a probe still unsolved after that counts as infeasible.
 
 The MVLVmeshed cases are built from `output/MVLVmeshed` with the two source
 repairs of #5 (`meta.provenance.conversion_repairs`):
@@ -102,6 +152,17 @@ Dyn1. Rebuilding from the repaired source changed objectives by at most
     and Ipopt AMD under classic.
 
   Findings: plan doc, section 11.
+- `results_tier1/` — the SAPN Tier 1 cases with BMOPFTools `521b686cb`: Ipopt
+  `classic` and `zonal_ampacity`, MadNLP (`__madnlp`) and the global bound
+  (`__zonal__gbound`). Summarised, with the acceptance gates, in
+  [`RESULTS_TIER1.md`](RESULTS_TIER1.md) and `results_tier1.csv`
+  (`scripts/opf_benchmarks/tier1_report.jl`).
+- `experiments/sparse_limits/`, `experiments/statcom/` — experiment series A
+  (ratings and voltage limits on only part of the network, lazy constraint
+  generation) and B (STATCOMs) on the Tier 1 networks. One JSON per solve in
+  `results/` and a summary `RESULTS.md` in each. The variant cases are
+  derived from the built parents by `experiments.jl` and are not stored.
+  Findings: [`docs/SAPN_TIER1_OPF_PLAN.md`](../../docs/SAPN_TIER1_OPF_PLAN.md) §7b.
 
 ## Solving
 
