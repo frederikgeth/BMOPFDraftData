@@ -433,6 +433,137 @@ first one).
 - **MV voltage rise.** The net-export feeders (Cadell, Edithburgh,
   Williamstown) show 11 kV rise of up to 0.54 % even against the ideal source.
 
+## 7b. Phases 1–6 results (2026-12-18)
+
+Cases were built with BMOPFTools `f92bae3f6` and solved with `521b686cb`
+(origin/main, including #788). Per-case tables are in
+[`RESULTS_TIER1.md`](../benchmarks/ScalingOPF/RESULTS_TIER1.md), and the
+series write-ups are in `benchmarks/ScalingOPF/experiments/*/RESULTS.md`.
+CPU timings are noisy: other sessions ran `stress.jl` on the same machine
+throughout.
+
+**Cases.** Six feeders give 156 cases: 72 replicated scenarios, 24 new ones
+(`pv_legacy_mix`, `min_demand`, `doe_export`, `loss_min`) and 60 stress-ladder
+cases. The licence stamp is `SAPN-mixed (see output/SAPN/LICENSING.md)` on
+every case.
+
+**Two bugs found and fixed on the way.**
+
+- **`loss_min` was infeasible by construction** on Morgan, Eudunda and
+  Edithburgh: the pinned PV export alone broke 253 V. A uniform cut down to
+  0.9¹² was not enough. `repair_fixed_pv!` now cuts PV per LV zone (4–11
+  zones cut, 56–78 % of output kept) before the base check.
+- **The pinned-dispatch check left the tap interval free.** The PF then
+  re-optimised taps and reported false violations of up to 276 V on the 18
+  free-tap cases. `pin_taps!` in `solve.jl` fixes the taps at the OPF values.
+  No published ScalingOPF classic tap result carries a verify, so nothing
+  already published changes.
+
+**V5 and V6 on the 96 non-stress cases.**
+
+| Gate | Result |
+|---|---|
+| V5.1 base PF feasible | 96/96 |
+| V5.2 Ipopt `classic` and `zonal_ampacity` locally solved | 192/192 |
+| V5.3 at least one binding limit | 92/96 |
+| V5.5 pinned-dispatch PF feasible | 96/96 (after `pin_taps!`) |
+| V5.6 `classic` = `zonal_ampacity` | 96/96 within 1e-4 (max 1.87e-5) |
+| V6 MadNLP agrees | 96/96 |
+
+**V6, global bound.** All 66 eligible cases (the default objective, no
+volt-var) finished, and every tight re-solve was locally solved. The
+`:estimate` bound certifies only three cases, all Nangwarry evening cases
+(relative gap below 1e-3, minimum 1.7e-8). Every other case has a relative
+gap above 0.1: the median is 8.1 and the maximum 118. The hoped-for first
+certified SAPN cases therefore cover only the smallest feeder at evening
+load. Daytime PV cases and the larger feeders need a tighter relaxation.
+
+**V7, no regressions.** Rebuilding the 25 MVLVmeshed and Harrow cases at
+this branch's HEAD gives identical case files. The manifests differ only by
+the new log fields `log/pv/p_fixed` and `log/voltvar/share`.
+
+**Stress ladders.** The first bisection counted a probe that hit its
+iteration or time cap as infeasible, which under-estimated λ\* under CPU
+contention. Capped probes are now re-solved with the full budget, and all
+six ladders were rebuilt:
+
+| Feeder | Evening λ\* | Legacy-PV λ\* |
+|---|--:|--:|
+| Nangwarry | 1.195 | 3.109 |
+| Morgan | 1.102 | 3.156 |
+| Eudunda | 1.0625 | 2.914 |
+| Cadell | 1.113 | 2.188 |
+| Edithburgh | 1.0625 | 2.836 |
+| Williamstown | 1.066 | 2.391 (was 2.266) |
+
+Solving the 60 ladder cases confirms the design.
+
+- **Ipopt:** in both scalings, every case at 0.50, 0.80, 0.95 and 0.99 λ\*
+  is locally solved (96 solves) and passes the pinned-dispatch check. All 12
+  cases at 1.05 λ\* are locally infeasible in both scalings, including
+  Williamstown legacy, which solved under the old λ\*.
+- **MadNLP:** it agrees with Ipopt on all 48 solvable cases. At 1.05 λ\* it
+  reports 10 cases locally infeasible and stops at the iteration limit on
+  Morgan and Williamstown legacy.
+
+Across all 156 cases, the gate counts (stress 1.05 λ\* excluded from the
+solved counts) are:
+
+- V5.2: 144/144 solved.
+- V5.5: 144/144 pass the pinned-dispatch check.
+- V5.6: 144/144 agree between scalings.
+- V6: MadNLP agrees on 144/144.
+
+**Series A, sparse limits** (324 solves on Eudunda, Edithburgh and
+Williamstown, all locally solved).
+
+- **LV line ratings decide safety.** Dropping them (I0/I1) is unsafe on all
+  12 parents: lines reach 1.79× their rating and the objective drops by up
+  to 21 %.
+- **I3, rating phase conductors only** with the neutral unrated, is safe on
+  12/12 with no change to the objective.
+- **Voltage limits on customer buses only (I4_V1)** are safe on 11/12, the
+  worst missing a limit by 0.1 V.
+  - Leaf buses only (V2): 3/12 safe.
+  - Random subsets (V3): unsafe even at 50 %, with overvoltage up to 22 V.
+  - No LV limits (V0): overvoltage up to 24.8 V, and up to 68.5 V with the
+    0.85–1.15 pu envelope also removed (D5).
+- **The lazy loop from I1×V1** reaches a safe dispatch on 12/12 in 2–3
+  rounds with ΔObj ≈ 0. It never adds voltage limits beyond the customer
+  buses. Its total wall time was 0.3–7× the full-limit solve.
+
+**Series B, STATCOMs** (150 solves on the same three feeders).
+
+- **Solves:** 149/150 locally solved. The exception is Edithburgh
+  `min_demand` with a 0.5 MVA far-end device under `classic` scaling,
+  reported locally infeasible after 296 iterations. Adding a device only
+  enlarges the feasible set, and `zonal_ampacity` solves the same case in 65
+  iterations, so this is a scaling failure. It is kept as a regression case.
+- **Safety:** every pinned dispatch is safe except B5 (sparse I1V1 limits
+  with LV devices), which is unsafe on all three feeders. A STATCOM does not
+  make sparse limits safe.
+- **MV device (B1):** on evening peak, 0.5–1 Mvar cuts the objective by
+  14–45 %. In daytime cases it absorbs vars, and the gain is 0.2–3 %.
+- **LV devices (B2, B3):**
+  - Coupled devices, which circulate active power between phases, beat
+    Q-only ones. On Eudunda `pv_vuf_p60` the reductions are 3.2 % and 2.0 %.
+  - On placement, worst-zone devices beat far-leaf devices on all six
+    parents. Far leaves beat random placement on five of six; the
+    exception is Edithburgh `evening_vuf_ev30`, where the two differ by
+    0.1 percentage points.
+- **`loss_min` (B4)** falls by 2–8 %.
+- **Per-zone rollout (B6):** the gain is sub-linear in the number of
+  devices. On Eudunda it is 0.63 % at 25 % of zones and 0.86 % at 100 %.
+
+**Not done.**
+
+- **V4, external realism:** no comparison with published SAPN LV
+  monitoring yet. V3 internal sanity is in `TIER1_PREPARATION.md`.
+- **Phase 6, rural geometry-linecode variant:** not built.
+- **V9, tags:** `tag_cases.jl` indexes only ENWL, and ScalingOPF cases are
+  not tagged, so the Tier 1 cases follow that scope. The README networks
+  table, the RESULTS files and the licence stamps are updated.
+
 ## 8. Decisions needed
 
 - ~~D1, net-export feeders.~~ **Decided 2026-12-18:** reconstruct gross demand
@@ -440,10 +571,10 @@ first one).
 - ~~D2, customer counts.~~ **Decided 2026-12-18:** G-NAF address proxies from
   upstream, requested in frederikgeth/energex-network-model#6. The LV-length
   count (§2.1 b) stays as the fallback.
-- **D3, where fixes live.** Recipe-side passes now, upstream re-export later
-  (recommended), or block on upstream?
-- **D4, synthetic SWER variant.** Yes (labelled `rural_swer`) or no?
-- **D5, solver envelope.** Keep `v_min/v_max` 0.85–1.15 pu on every bus in the
-  sparse-limit experiments, or drop it so that "unbounded" means unbounded?
-- **D6, STATCOM sizes and costs.** The defaults proposed above (MV 0.5/1 Mvar,
-  LV 25–50 kVA, small seeded control-effort cost), or utility-specific values?
+- **D3, where fixes live.** Default taken: recipe-side passes now, upstream
+  re-export later.
+- **D4, synthetic SWER variant.** Default taken: no.
+- **D5, solver envelope.** Default taken: test it as a switch (`*_noenv`
+  variants, §7b).
+- **D6, STATCOM sizes and costs.** Default taken: the sizes proposed above
+  (MV 0.5/1 Mvar, LV 25 kVA, control-effort weight 1e-5).

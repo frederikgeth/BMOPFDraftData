@@ -1,0 +1,73 @@
+{
+    "ipopt_options": {
+        "tol": 1.0e-10,
+        "bound_relax_factor": 0,
+        "max_wall_time": 1800,
+        "constr_viol_tol": 1.0e-10,
+        "acceptable_iter": 0
+    },
+    "method": "estimate",
+    "min_reduced_eigenvalue": -2.4301076507039596e6,
+    "max_candidate_violation": {
+        "normalized": 1.721674775455739e-14,
+        "row": "ibr_power_link_q(\"pv_cust_63b449cb105c6cd465e0_8\", 1)"
+    },
+    "bound_s": 107.379807416,
+    "status": "bounded",
+    "buses": 1119,
+    "lower_bound": -2110.7084966391044,
+    "tight_solve": {
+        "iterations": 52,
+        "status": "LOCALLY_SOLVED",
+        "objective": -301.25374246770724,
+        "wall_s": 24.780722792
+    },
+    "started_at": "2026-12-18T10:22:26.512",
+    "scaling": "zonal",
+    "case": "sapn_cadell__pv_taps_p60",
+    "candidate_gap": 1809.4547541713969,
+    "rigor": "estimate",
+    "findings": [
+        "I.GLOBAL.NEGATIVE_CURVATURE"
+    ],
+    "finding_messages": [
+        "I.GLOBAL.NEGATIVE_CURVATURE: The Lagrangian of the solver's multipliers has negative curvature on the affine feasible directions (λ_min = -2.4301076507039596e6). The method still applies but the result loses tightness; this is expected where the problem is genuinely nonconvex."
+    ],
+    "bmopftools_version": "0.1.0",
+    "Sys.maxrss_GB": 7.1346588134765625,
+    "diagnostics": {
+        "dualized_rows": 32805,
+        "projected_multipliers": 0,
+        "equality_rows": 15970,
+        "omitted_equality_rows": 0,
+        "elimination_error_estimate": 6.292648466489082e-9,
+        "workspace_bytes": 1358021120,
+        "solve_error_ratio": 3.483335155910907e-14,
+        "curvature_blocks": 1147,
+        "basis_pivot_tolerance": 1.0e-6,
+        "radius": 60.12168475718707,
+        "elimination": "sparse",
+        "eliminated_slacks": 0,
+        "affine_error_radius": 2.3856525009837186e-6,
+        "rank": 15970,
+        "error_test": "norm_estimate",
+        "nullity": 4048,
+        "nonfinite_duals": 0,
+        "inverse_residual": 5.15399303397461e20,
+        "bound_source": "objective_box",
+        "reduced_gradient_norm": 3.4216789693352064e-5,
+        "n_variables": 20018
+    },
+    "terms": {
+        "anchor_rounding": 1.8223387282994748e-8,
+        "reduced_gradient_and_curvature": 4.3138064789323845e9,
+        "complementarity": 6.265759701194292e-7,
+        "anchor_projection": 0,
+        "lagrangian_bound": -4.313806780187072e9,
+        "lagrangian_at_anchor": -301.25374309427104,
+        "objective_box_bound": -2110.7084966391044,
+        "affine_elimination": 0.0009356244095699264
+    },
+    "candidate_objective": -301.25374246770764,
+    "relative_gap": 6.006414192067202
+}

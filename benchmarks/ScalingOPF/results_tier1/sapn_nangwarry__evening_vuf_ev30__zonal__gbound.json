@@ -1,0 +1,60 @@
+{
+    "ipopt_options": {
+        "tol": 1.0e-10,
+        "bound_relax_factor": 0,
+        "max_wall_time": 1800,
+        "constr_viol_tol": 1.0e-10,
+        "acceptable_iter": 0
+    },
+    "method": "estimate",
+    "min_reduced_eigenvalue": -1.1641532182693481e-10,
+    "max_candidate_violation": {
+        "normalized": 9.622303583721149e-17,
+        "row": "transformer_voltage_imag(\"sapn:nangwarry-mg23:inferred-transformer:b554fa8ef4a2369a11c8\", \"to\", 3)"
+    },
+    "bound_s": 2.377180625,
+    "status": "bounded",
+    "buses": 545,
+    "lower_bound": 93.35168601317405,
+    "tight_solve": {
+        "iterations": 31,
+        "status": "LOCALLY_SOLVED",
+        "objective": 93.35168759845509,
+        "wall_s": 10.810298167
+    },
+    "started_at": "2026-12-18T13:17:08.172",
+    "scaling": "zonal",
+    "case": "sapn_nangwarry__evening_vuf_ev30",
+    "candidate_gap": 1.5852810406613571e-6,
+    "rigor": "estimate",
+    "findings": [
+    ],
+    "finding_messages": [
+    ],
+    "bmopftools_version": "0.1.0",
+    "Sys.maxrss_GB": 12.34210205078125,
+    "diagnostics": {
+        "dualized_rows": 23756,
+        "projected_multipliers": 0,
+        "curvature_blocks": 215,
+        "equality_rows": 8532,
+        "radius": 9.60767496089159,
+        "elimination": "full_space",
+        "nonfinite_duals": 0,
+        "reduced_gradient_norm": 4.404025450670503e-9,
+        "bound_source": "lagrangian",
+        "n_variables": 9254
+    },
+    "terms": {
+        "anchor_rounding": 8.380257800591714e-9,
+        "reduced_gradient_and_curvature": 1.2461431340407895e-6,
+        "complementarity": 3.235664771079601e-7,
+        "anchor_projection": 0,
+        "lagrangian_bound": 93.35168601317405,
+        "lagrangian_at_anchor": 93.35168727486756,
+        "objective_box_bound": -3502.01081758092,
+        "affine_elimination": 7.169939454096744e-9
+    },
+    "candidate_objective": 93.35168759845509,
+    "relative_gap": 1.698181448502911e-8
+}

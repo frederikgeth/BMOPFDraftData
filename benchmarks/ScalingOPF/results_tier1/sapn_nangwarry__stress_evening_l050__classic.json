@@ -1,0 +1,71 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "barrier": "default",
+    "objective": 16.829024206820428,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "521b686cb",
+    "buses": 545,
+    "solver": "Ipopt (MUMPS)",
+    "wall_s": 1.64831775,
+    "started_at": "2026-12-18T16:04:26.673",
+    "scaling": "classic",
+    "policy_setup_s": 5.0e-7,
+    "at_optimum": {
+        "max_transformer_loading": 0.5748899257890319,
+        "vpn_max_V": 245.50274680313566,
+        "n_customer_phases": 254,
+        "max_line_loading": 1.0000000049637134,
+        "vpn_min_V": 215.9999906098286
+    },
+    "case": "sapn_nangwarry__stress_evening_l050",
+    "solver_time_s": 1.0867321491241455,
+    "mu_strategy": "default",
+    "allocated_GB": 0.4458083063364029,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 98,
+        "n_ineq_constraints": 14914,
+        "degrees_of_freedom": 83,
+        "solve_time_s": 1.0867321491241455,
+        "barrier_iterations": 23,
+        "n_weakly_active": 0,
+        "n_eq_constraints": 9171,
+        "objective_scale": 1,
+        "strict_complementarity": true,
+        "n_variables": 9254
+    },
+    "Sys.maxrss_GB": 2.1725311279296875,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 0.5748899257952222,
+        "vpn_max_V": 245.50274680036875,
+        "n_customer_phases": 254,
+        "max_line_loading": 1.000000004960439,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 215.99999062194993,
+        "wall_s": 0.4890505
+    },
+    "extra_options": {
+    },
+    "gc_s": 0.290424958,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 0,
+            "n": 0
+        },
+        "source": {
+            "total_p_w": 838422.7265678551,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": -477793.6476541978,
+            "n": 83
+        }
+    }
+}
