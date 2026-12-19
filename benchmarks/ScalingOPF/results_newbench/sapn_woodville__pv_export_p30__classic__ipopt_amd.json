@@ -1,0 +1,75 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 3600
+    },
+    "barrier": "default",
+    "objective": -208.20353195894364,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "e67ac50403",
+    "buses": 3448,
+    "solver": "Ipopt (MUMPS, AMD ordering)",
+    "wall_s": 11.920409,
+    "started_at": "2026-12-19T21:18:44.319",
+    "scaling": "classic",
+    "policy_setup_s": 3.33e-7,
+    "at_optimum": {
+        "max_transformer_loading": 0.5853919065682334,
+        "vpn_max_V": 253.0000011897405,
+        "n_customer_phases": 1944,
+        "vpp_mv_min_pu": 0.9957606061560829,
+        "max_line_loading": 1.0000000049986737,
+        "vpn_min_V": 237.04704856902677,
+        "vpp_mv_max_pu": 0.9986232573269361
+    },
+    "case": "sapn_woodville__pv_export_p30",
+    "solver_time_s": 9.500448942184448,
+    "mu_strategy": "default",
+    "allocated_GB": 2.8559908121824265,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 1130,
+        "n_ineq_constraints": 97931,
+        "degrees_of_freedom": 1134,
+        "solve_time_s": 9.500448942184448,
+        "barrier_iterations": 56,
+        "n_weakly_active": 24,
+        "n_eq_constraints": 59202,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 60336
+    },
+    "Sys.maxrss_GB": 2.7352142333984375,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 0.5853919065685171,
+        "vpn_max_V": 253.00000140228812,
+        "n_customer_phases": 1944,
+        "vpp_mv_min_pu": 0.9957606061575536,
+        "max_line_loading": 1.0000000053634894,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 237.0470485685789,
+        "vpp_mv_max_pu": 0.9986232573268292,
+        "wall_s": 3.396464792
+    },
+    "extra_options": {
+    },
+    "gc_s": 0.957175416,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 2.8030030418535452e6,
+            "n": 567
+        },
+        "source": {
+            "total_p_w": -1.056462317931499e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    }
+}

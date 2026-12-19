@@ -1,0 +1,86 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 3600
+    },
+    "barrier": "default",
+    "objective_term_values": {
+        "export_fairness": -7791.622249365335
+    },
+    "objective": -7791.622249365335,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "e67ac50403",
+    "buses": 7390,
+    "solver": "Ipopt (MUMPS, AMD ordering)",
+    "wall_s": 91.308604667,
+    "started_at": "2026-12-19T22:17:21.114",
+    "scaling": "classic",
+    "policy_setup_s": 4.916e-6,
+    "at_optimum": {
+        "max_transformer_loading": 1.0000000049719755,
+        "vpn_max_V": 253.00000118699205,
+        "n_customer_phases": 6584,
+        "vpp_mv_min_pu": 0.9735290054885495,
+        "max_line_loading": 1.0000000049590712,
+        "vpn_min_V": 216.01878562240898,
+        "vpp_mv_max_pu": 0.9887306489490019
+    },
+    "case": "sapn_cavan__doe_export",
+    "solver_time_s": 82.76814699172974,
+    "objective_terms": [
+        {
+            "eps": 0.1,
+            "kind": "export_fairness",
+            "weight": 1,
+            "prefix": "pv_"
+        }
+    ],
+    "mu_strategy": "default",
+    "allocated_GB": 6.24253436923027,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 7257,
+        "n_ineq_constraints": 307444,
+        "degrees_of_freedom": 12520,
+        "solve_time_s": 82.76814699172974,
+        "barrier_iterations": 162,
+        "n_weakly_active": 672,
+        "n_eq_constraints": 142258,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 154778
+    },
+    "Sys.maxrss_GB": 3.5356597900390625,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 1.000310570565477,
+        "vpn_max_V": 293.526145092823,
+        "n_customer_phases": 6584,
+        "vpp_mv_min_pu": 0.9736030790374647,
+        "max_line_loading": 1.403347229377134,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 175.03559223619112,
+        "vpp_mv_max_pu": 0.9887829798164655,
+        "wall_s": 9.977644542
+    },
+    "extra_options": {
+    },
+    "gc_s": 2.150804291,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 2.426502958792872e7,
+            "n": 6260
+        },
+        "source": {
+            "total_p_w": -1.5296752695987962e7,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    }
+}

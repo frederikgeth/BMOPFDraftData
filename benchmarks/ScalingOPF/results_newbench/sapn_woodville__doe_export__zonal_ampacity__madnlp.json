@@ -1,0 +1,75 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 3600
+    },
+    "barrier": "default",
+    "objective_term_values": {
+        "export_fairness": -1499.602901256358
+    },
+    "objective": -1499.602901256358,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "e67ac50403",
+    "buses": 3448,
+    "solver": "MadNLP 0.10.3 (MUMPS)",
+    "wall_s": 44.094018416,
+    "started_at": "2026-12-20T00:06:25.380",
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 4.209e-6,
+    "at_optimum": {
+        "max_transformer_loading": 0.7400394782523709,
+        "vpn_max_V": 253.00000120991416,
+        "n_customer_phases": 1944,
+        "vpp_mv_min_pu": 0.9984338211808148,
+        "max_line_loading": 1.0000000045395623,
+        "vpn_min_V": 225.65022157877857,
+        "vpp_mv_max_pu": 0.9998833996538884
+    },
+    "case": "sapn_woodville__doe_export",
+    "solver_time_s": 38.573163986206055,
+    "objective_terms": [
+        {
+            "eps": 0.1,
+            "kind": "export_fairness",
+            "weight": 1,
+            "prefix": "pv_"
+        }
+    ],
+    "mu_strategy": "default",
+    "allocated_GB": 7.608527451753616,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 2191,
+        "n_ineq_constraints": 104726,
+        "degrees_of_freedom": 3852,
+        "solve_time_s": 38.573163986206055,
+        "barrier_iterations": 148,
+        "n_weakly_active": 0,
+        "n_eq_constraints": 61920,
+        "objective_scale": 1,
+        "strict_complementarity": true,
+        "n_variables": 65772
+    },
+    "Sys.maxrss_GB": 2.5812530517578125,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 1.60801604,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 4.479400377218357e6,
+            "n": 1926
+        },
+        "source": {
+            "total_p_w": -2.4423656506348904e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    }
+}

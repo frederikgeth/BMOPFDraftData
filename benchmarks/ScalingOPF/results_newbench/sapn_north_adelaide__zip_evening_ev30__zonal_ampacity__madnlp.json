@@ -1,0 +1,64 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 3600
+    },
+    "barrier": "default",
+    "objective": 3464.400222993808,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "e67ac50403",
+    "buses": 6174,
+    "solver": "MadNLP 0.10.3 (MUMPS)",
+    "wall_s": 23.11050675,
+    "started_at": "2026-12-20T00:32:07.314",
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 1.66e-7,
+    "at_optimum": {
+        "max_transformer_loading": 1.0000000047875943,
+        "vpn_max_V": 241.4792163907702,
+        "n_customer_phases": 2905,
+        "vpp_mv_min_pu": 0.9671835958890055,
+        "max_line_loading": 1.000000004668984,
+        "vpn_min_V": 215.99999061241363,
+        "vpp_mv_max_pu": 0.9805114865844107
+    },
+    "case": "sapn_north_adelaide__zip_evening_ev30",
+    "solver_time_s": 18.270929098129272,
+    "mu_strategy": "default",
+    "allocated_GB": 7.495466038584709,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 1002,
+        "n_ineq_constraints": 214466,
+        "degrees_of_freedom": 826,
+        "solve_time_s": 18.270929098129272,
+        "barrier_iterations": 73,
+        "n_weakly_active": 6,
+        "n_eq_constraints": 110054,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 110880
+    },
+    "Sys.maxrss_GB": 4.861236572265625,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 1.665480332,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 0,
+            "n": 0
+        },
+        "source": {
+            "total_p_w": 1.7274896245265845e7,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": -2.0950738320128873e6,
+            "n": 826
+        }
+    }
+}
