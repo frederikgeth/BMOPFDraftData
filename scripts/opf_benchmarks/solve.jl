@@ -1,5 +1,5 @@
 """
-    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv,zonal_ampacity] [--solver=ipopt|ipopt_amd|pounce|madnlp] [--mu=monotone|adaptive] [--barrier=quality|loqo|monotone] [--opt=name=value ...] [--tag=name] [--wall=3600] [--max-iter=3000] [--no-verify] <case.json.gz | network_id> ...
+    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv,zonal_ampacity] [--solver=ipopt|ipopt_amd|pounce|madnlp] [--mu=monotone|adaptive] [--barrier=quality|loqo|monotone] [--opt=name=value ...] [--tag=name] [--wall=3600] [--max-iter=3000] [--no-verify] [--solution-report] <case.json.gz | network_id> ...
 
 Solve ScalingOPF cases with plain Ipopt (MUMPS, default options apart from the
 wall-time and iteration caps) in two coordinate systems:
@@ -80,6 +80,7 @@ function parse_args(args)
             push!(get!(opts, "opt", Pair{String,Any}[]), String(k) => something(tryparse(Int, v), tryparse(Float64, v), String(v)))
         elseif startswith(a, "--tag="); opts["tag"] = a[7:end]
         elseif a == "--no-verify"; opts["verify"] = false
+        elseif a == "--solution-report"; opts["solution-report"] = true
         elseif startswith(a, "--results-dir="); opts["results-dir"] = a[15:end]
         elseif isfile(a); push!(cases, abspath(a))
         elseif isdir(joinpath(outdir, a))
@@ -154,6 +155,28 @@ function verify_dispatch(net, res)
     s = operating_summary(pinned, pf)
     s["status"] = string(pf["termination_status"]); s["wall_s"] = t
     s
+end
+
+"""
+BMOPFTools' independent solution verification (`execute_solution_verification`, the
+`verify_solution` recipe): its verdict and the Finding codes by severity. Opt-in with
+`--solution-report` (gate Z5 of docs/SAPN_ZONE9_OPF_PLAN.md).
+"""
+function solution_report(net, res)
+    t = @elapsed r = BMOPFTools.execute_solution_verification(net, res; max_list_items=0)
+    get_(x, k) = x isa AbstractDict ? get(x, k, nothing) : (hasproperty(x, Symbol(k)) ? getproperty(x, Symbol(k)) : nothing)
+    out = Dict{String,Any}("wall_s" => t, "status" => string(something(get_(r, "status"), "?")))
+    results = get_(get_(r, "result"), "results")
+    v = get_(results, "verdict")
+    v === nothing || (out["verdict"] = JSON3.read(JSON3.write(v)))
+    fs = something(get_(get_(r, "result"), "findings"), get_(results, "findings"), [])
+    codes = Dict{String,Int}()
+    for f in fs
+        c = string(something(get_(f, "code"), "?")); codes[c] = get(codes, c, 0) + 1
+    end
+    out["finding_codes"] = codes
+    out["errors"] = sort!([c for c in keys(codes) if startswith(c, "E.")])
+    out
 end
 
 """
@@ -300,6 +323,9 @@ function solve_case(path, scaling, opts, outdir)
                                    "source" => dispatch_total(res, "voltage_source", ""))
             if opts["verify"] && scaling == "classic"
                 rec["verify_pinned_pf"] = verify_dispatch(net, res)
+            end
+            if get(opts, "solution-report", false) && scaling == "classic"
+                rec["solution_report"] = solution_report(net, res)
             end
         end
     catch err

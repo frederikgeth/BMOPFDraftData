@@ -29,6 +29,15 @@ cases by hand; change the recipe and rebuild. Plan and literature:
 | `sapn_cadell` | `output/SAPN/cadell-wk11` | 1,119 | Tier 1, 606 customers; net-export feeder |
 | `sapn_edithburgh` | `output/SAPN/edithburgh-yk03` | 2,005 | Tier 1, 951 customers; net-export feeder |
 | `sapn_williamstown` | `output/SAPN/williamstown-south-ga08` | 2,015 | Tier 1, 972 customers; net-export feeder |
+| `sapn_woodville` | `output/SAPN/woodville` | 3,448 | SAPN whole zone (#14), 1,932 customers |
+| `sapn_port_lincoln_marina` | `output/SAPN/port-lincoln-marina` | 4,491 | whole zone, 3,576 customers |
+| `sapn_north_adelaide` | `output/SAPN/north-adelaide` | 6,174 | whole zone, 2,801 customers |
+| `sapn_cheltenham_11kv` | `output/SAPN/cheltenham-11kv` | 6,226 | whole zone, 4,775 customers |
+| `sapn_kilburn_south` | `output/SAPN/kilburn-south` | 7,181 | whole zone, 3,617 customers |
+| `sapn_cavan` | `output/SAPN/cavan` | 7,390 | whole zone, 6,368 customers; demand scaled to 0.73–0.81× (one feeder over its cable rating) |
+| `sapn_glanville` | `output/SAPN/glanville` | 8,910 | whole zone, 6,044 customers |
+| `sapn_queenstown` | `output/SAPN/queenstown` | 9,058 | whole zone, 5,589 customers |
+| `sapn_blackpool` | `output/SAPN/blackpool` | 9,947 | whole zone, 7,189 customers |
 
 ### SAPN Tier 1 feeders
 
@@ -51,6 +60,36 @@ transformer, so no LV conductor carries current. The recipe prepares them
 and V3). The Tier 1 networks get every replicated scenario except
 `pv_meshed_p60` (they have no switches), four new scenarios and two stress
 ladders.
+
+### SAPN whole zones
+
+The nine zone models of #14 are multi-feeder 11 kV zones with their LV. Their
+sources carry an aggregate load per transformer and a zone-boundary reading
+(P, Q at one telemetry interval). The recipe prepares them as the Tier 1
+feeders, plus (plan: [`docs/SAPN_ZONE9_OPF_PLAN.md`](../../docs/SAPN_ZONE9_OPF_PLAN.md) §5c):
+
+- **Topology.** Duplicate lines dropped, inferred links re-coded, then
+  radialised with a shortest-path tree; each opened line ends at a stub bus
+  behind an open switch (`nop_*`), so `pv_meshed_p60` can close it again.
+- **Customers.** One per 18 m of LV route; a transformer with under 50 m of LV
+  feeds one three-phase C&I customer. Demand in proportion to transformer rating.
+- **Boundary calibration.** P and Q scaled until the source matches the
+  zone-boundary reading; daytime readings are grossed up by legacy PV at the
+  clear-sky output for that interval; a capacitive remainder becomes a fixed
+  `zone_capacitor`.
+- **Network data.** MV cable capacitance 0.3 µF/km; one Thevenin source for all
+  feeders (250 MVA, X/R 8; Port Lincoln 100 MVA, X/R 5); 400 A feeder heads.
+
+[`ZONE9_PREPARATION.md`](ZONE9_PREPARATION.md) has the preparation checks;
+[`RESULTS_ZONE9.md`](RESULTS_ZONE9.md) the solves. Each zone gets the replicated
+scenarios, `pv_legacy_mix`, `min_demand`, `doe_export`, the three below, and
+two stress ladders (29 cases; `loss_min` is not built for the zones).
+
+| Scenario id | Operating point | Decisions | Objective |
+|---|---|---|---|
+| `observed_state` | the zone-boundary interval: calibrated demand, legacy PV at the clear-sky factor | none (reference case) | generation cost |
+| `zip_evening_ev30` | as `evening_peak_ev30`, loads as ZIP (Bokhari 2014 presets: residential class C, industrial for three-phase) | as `evening_peak_ev30` | as `evening_peak_ev30` |
+| `zip_pv_p60` | as `pv_export_p60`, ZIP loads | as `pv_export_p60` | as `pv_export_p60` |
 
 ## Scenarios
 
@@ -163,6 +202,13 @@ Dyn1. Rebuilding from the repaired source changed objectives by at most
   `results/` and a summary `RESULTS.md` in each. The variant cases are
   derived from the built parents by `experiments.jl` and are not stored.
   Findings: [`docs/SAPN_TIER1_OPF_PLAN.md`](../../docs/SAPN_TIER1_OPF_PLAN.md) §7b.
+- `results_zone9/` — the nine SAPN whole zones with BMOPFTools `f92bae3f6`:
+  Ipopt `classic` and `zonal_ampacity`, each classic run with the pinned-dispatch
+  PF and BMOPFTools' solution verification (`solve.jl --solution-report`).
+  Summarised, with gates Z5 and Z6, in [`RESULTS_ZONE9.md`](RESULTS_ZONE9.md) and
+  `results_zone9.csv` (`scripts/opf_benchmarks/zone_acceptance.jl`); the
+  preparation checks (Z2–Z4) in [`ZONE9_PREPARATION.md`](ZONE9_PREPARATION.md)
+  (`zone_report.jl`). Findings: [`docs/SAPN_ZONE9_OPF_PLAN.md`](../../docs/SAPN_ZONE9_OPF_PLAN.md) §5c.
 
 ## Solving
 

@@ -6,7 +6,8 @@ power flow on unchanged `output/SAPN` models and print LV phase-neutral voltages
 MV phase-phase voltages, transformer loading (both S/S_rated and I/I_rated) and the
 largest neutral voltage, next to the OpenDSS check recorded in output/SAPN/manifest.json.
 
-    julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/check_source_pf.jl
+    julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/check_source_pf.jl            # Tier 1
+    julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/check_source_pf.jl --zones9   # the nine zones of #14 (gate Z1)
 """
 
 include(joinpath(@__DIR__, "common.jl"))
@@ -15,7 +16,10 @@ native = Dict(String(m["file"]) => String(m["native_check"]) for m in man["model
 cx(b, t) = complex(b[t]["vr"], b[t]["vi"])
 rows = Any[]
 const TIER1 = ["nangwarry-mg23", "morgan-wk61", "eudunda-r02", "cadell-wk11", "edithburgh-yk03", "williamstown-south-ga08"]
-for n in (isempty(ARGS) ? TIER1 : ARGS)
+const ZONES9 = ["woodville", "port-lincoln-marina", "north-adelaide", "cheltenham-11kv", "kilburn-south", "cavan",
+                "glanville", "queenstown", "blackpool"]   # docs/SAPN_ZONE9_OPF_PLAN.md, gate Z1
+names = isempty(ARGS) ? TIER1 : ARGS == ["--zones9"] ? ZONES9 : ARGS
+for n in names
     net = read_case(joinpath(REPO, "output/SAPN/$n.bmopf.json"))
     t = @elapsed res = BMOPFTools.solve_pf(net; optimizer=ipopt())
     vpn = Float64[]; vmv = Float64[]

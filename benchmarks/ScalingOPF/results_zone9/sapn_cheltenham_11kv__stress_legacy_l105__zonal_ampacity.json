@@ -1,0 +1,41 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "solver": "Ipopt (MUMPS)",
+    "started_at": "2026-12-18T18:03:30.130",
+    "case": "sapn_cheltenham_11kv__stress_legacy_l105",
+    "solver_time_s": 66.04986691474915,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 26,
+        "n_ineq_constraints": 205771,
+        "degrees_of_freedom": 5666,
+        "solve_time_s": 66.04986691474915,
+        "barrier_iterations": 134,
+        "n_weakly_active": 4,
+        "n_eq_constraints": 122328,
+        "objective_scale": 1,
+        "n_variables": 127994,
+        "strict_complementarity": false
+    },
+    "Sys.maxrss_GB": 4.49517822265625,
+    "barrier": "default",
+    "objective": -2063.042349595456,
+    "threads": 1,
+    "status": "LOCALLY_INFEASIBLE",
+    "bmopftools_commit": null,
+    "buses": 6226,
+    "wall_s": 71.775646166,
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 2.5e-7,
+    "mu_strategy": "default",
+    "allocated_GB": 5.4107227474451065,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 2.307130916
+}

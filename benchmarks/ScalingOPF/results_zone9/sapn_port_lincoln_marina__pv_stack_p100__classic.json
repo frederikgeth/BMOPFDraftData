@@ -1,0 +1,369 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 1800
+    },
+    "barrier": "default",
+    "objective": -1847.8956500531747,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": null,
+    "buses": 4491,
+    "solver": "Ipopt (MUMPS)",
+    "wall_s": 31.295989292,
+    "solution_report": {
+        "finding_codes": {
+            "I.SOL.IBR_Q_ACTIVE": 623,
+            "I.SOL.INIT_NEUTRAL_NONZERO": 1,
+            "I.SOL.THERMAL_ACTIVE": 239,
+            "I.SOL.NEUTRAL_SHIFT": 1,
+            "I.SOL.IBR_ACTIVE": 2558,
+            "I.SOL.LOSS_FRACTION": 1,
+            "I.SOL.BINDING_SUMMARY": 1,
+            "I.SOL.VOLT_ACTIVE": 15068
+        },
+        "errors": [
+        ],
+        "status": "completed",
+        "verdict": {
+            "checks": [
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "declared_bounds_and_ratings",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "source_and_ground_references",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "result_consistency",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "load_setpoints_and_models",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "aggregate_power_balance",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "not_assessed",
+                    "id": "dc_network",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": "the case has nothing for this check",
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "not_applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "terminal_kcl",
+                    "rows_assessed": 16498,
+                    "worst": {
+                        "location": "bus 'sapn:port-lincoln-marina:bus:7e766aa0838bbc99f675' terminal '1'",
+                        "tolerance_ratio": 5.8129228127818925e-9,
+                        "unit": "A",
+                        "residual": 7.938072494266946e-9,
+                        "tolerance": 1.365590555720457
+                    },
+                    "reason": "742 not assessed: transformer tap is a decision",
+                    "rows_expected": 17240,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "not_assessed",
+                    "id": "ideal_connections",
+                    "rows_assessed": null,
+                    "worst": null,
+                    "reason": "the case has no ideal connections",
+                    "rows_expected": null,
+                    "category": "feasibility",
+                    "applicability": "not_applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "open_switches",
+                    "rows_assessed": 191,
+                    "worst": {
+                        "location": "open switch 'nop_859e17eeae7a7de04722' conductor '1'",
+                        "tolerance_ratio": 0,
+                        "unit": "A",
+                        "residual": 0,
+                        "tolerance": 1.0e-6
+                    },
+                    "reason": null,
+                    "rows_expected": 191,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "line_end_currents",
+                    "rows_assessed": 33626,
+                    "worst": {
+                        "location": "line 'sapn:port-lincoln-marina:lv-line:b709893552219da7709c' conductor '3' (fr end)",
+                        "tolerance_ratio": 2.279754277611452e-9,
+                        "unit": "A",
+                        "residual": 1.3743443425482578e-9,
+                        "tolerance": 0.6028475770591329
+                    },
+                    "reason": null,
+                    "rows_expected": 33626,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "device_power",
+                    "rows_assessed": 7176,
+                    "worst": {
+                        "location": "voltage_source 'port-lincoln-marina_11kv' coil '1'",
+                        "tolerance_ratio": 1.2540988680206256e-10,
+                        "unit": "VA",
+                        "residual": 4.665698955615924e-10,
+                        "tolerance": 3.7203597535973447
+                    },
+                    "reason": null,
+                    "rows_expected": 7176,
+                    "category": "feasibility",
+                    "applicability": "applicable"
+                },
+                {
+                    "finding_codes": [
+                    ],
+                    "outcome": "passed",
+                    "id": "objective_value",
+                    "rows_assessed": null,
+                    "worst": {
+                        "location": "objective",
+                        "tolerance_ratio": 6.4252490729097916e-9,
+                        "unit": "objective units",
+                        "residual": 1.432454155292362e-11,
+                        "tolerance": 0.0022294142048623323
+                    },
+                    "reason": null,
+                    "rows_expected": null,
+                    "category": "objective",
+                    "applicability": "applicable"
+                }
+            ],
+            "objective": {
+                "reported": -1847.8956500531747,
+                "tolerance": 0.0022294142048623323,
+                "status": "passed",
+                "objective": "generation_cost",
+                "recomputed": -1847.8956500531604,
+                "difference": 1.432454155292362e-11
+            },
+            "headline": [
+            ],
+            "status": "checks_passed",
+            "solver_claim": {
+                "termination_status": "LOCALLY_SOLVED",
+                "primal_status": "FEASIBLE_POINT",
+                "claimed_feasible": true
+            },
+            "coverage": {
+                "partial": [
+                    "terminal_kcl"
+                ],
+                "not_applicable": [
+                    "dc_network",
+                    "ideal_connections"
+                ],
+                "assessed": [
+                    "declared_bounds_and_ratings",
+                    "source_and_ground_references",
+                    "result_consistency",
+                    "load_setpoints_and_models",
+                    "aggregate_power_balance",
+                    "open_switches",
+                    "line_end_currents",
+                    "device_power",
+                    "objective_value"
+                ],
+                "disabled": [
+                ],
+                "unassessed": [
+                    "reported_transformer_winding_currents",
+                    "independent_loss_reconstruction",
+                    "complete_limit_coverage",
+                    "stationarity",
+                    "global_optimality"
+                ]
+            },
+            "optimality": {
+                "tier": "local_screens",
+                "global_bound": null,
+                "multipliers": {
+                    "complementarity_gap": 0.0009149993430493259,
+                    "complementarity_rtol": 0.0001,
+                    "complementarity_normalization": "sum over the screened rows of |multiplier * slack|, the slack taken on the side the multiplier's sign selects, divided by the magnitude of the objective",
+                    "has_duals": true,
+                    "stationarity": "not_assessed",
+                    "complementarity_gap_relative": 4.036099097288805e-7,
+                    "n_dual_sign_violations": 0,
+                    "n_rows_screened": 165319,
+                    "strict_complementarity": false
+                }
+            },
+            "case_binding": {
+                "recorded_case_sha256": "3599de424a62a35f338318f3e05a5dc5ea04df8e8b8657104c0f0969612be216",
+                "status": "matched",
+                "hash_method": "BMOPFTools.case_sha256/2",
+                "case_sha256": "3599de424a62a35f338318f3e05a5dc5ea04df8e8b8657104c0f0969612be216"
+            },
+            "summary": "Primal feasibility: all assessed checks pass; objective: passed; optimality evidence: local screens; case binding: matched. 16498 of 17240 terminal balances assessed; 191 of 191 open switch conductors assessed; 33626 of 33626 line end currents assessed; 7176 of 7176 device coil powers assessed.",
+            "tolerances": {
+                "init_ratio_max": 10,
+                "loss_fraction_max": 0.2,
+                "device_power_rtol": 1.0e-6,
+                "objective_rtol": 1.0e-6,
+                "kcl_rtol": 1.0e-6,
+                "connection_voltage_abs": 1.0e-6,
+                "kcl_abs": 1.0e-6,
+                "active_fraction": 0.01,
+                "apparent_power_rtol": 1.0e-6,
+                "current_residual_max_A": 0,
+                "connection_voltage_rtol": 1.0e-6,
+                "branch_current_abs": 1.0e-6,
+                "global_gap_rtol": 0.0001,
+                "power_balance_abs": 1,
+                "apparent_power_abs": 1.0e-6,
+                "branch_current_rtol": 1.0e-6,
+                "objective_abs": 1.0e-9,
+                "init_rel_error_max": 0.2,
+                "bound_violation_rtol": 0.002,
+                "bound_violation_abs": 1.0e-6,
+                "pf_residual_rtol": 0.001,
+                "power_bound_abs": 1,
+                "power_balance_rtol": 0.01,
+                "complementarity_rtol": 0.0001,
+                "load_residual_abs": 1
+            },
+            "feasibility": {
+                "n_failing_findings": 0,
+                "status": "checks_passed",
+                "failing_codes": [
+                ]
+            }
+        },
+        "wall_s": 1.932377375
+    },
+    "started_at": "2026-12-18T19:05:20.934",
+    "scaling": "classic",
+    "policy_setup_s": 2.5e-7,
+    "at_optimum": {
+        "max_transformer_loading": 1.000000004140291,
+        "vpn_max_V": 253.000000973538,
+        "n_customer_phases": 3618,
+        "vpp_mv_min_pu": 1.0241297704818701,
+        "max_line_loading": 1.0000000049138649,
+        "vpn_min_V": 236.06710109585998,
+        "vpp_mv_max_pu": 1.0421222424439351
+    },
+    "case": "sapn_port_lincoln_marina__pv_stack_p100",
+    "solver_time_s": 26.526448011398315,
+    "mu_strategy": "default",
+    "allocated_GB": 4.049554422497749,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 4530,
+        "n_ineq_constraints": 165319,
+        "degrees_of_freedom": 7216,
+        "solve_time_s": 26.526448011398315,
+        "barrier_iterations": 78,
+        "n_weakly_active": 2370,
+        "n_eq_constraints": 85066,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 92282
+    },
+    "Sys.maxrss_GB": 3.1924896240234375,
+    "tag": null,
+    "verify_pinned_pf": {
+        "max_transformer_loading": 1.0000000045237334,
+        "vpn_max_V": 253.00000099024692,
+        "n_customer_phases": 3618,
+        "vpp_mv_min_pu": 1.0241297705091836,
+        "max_line_loading": 1.0000000051212417,
+        "status": "LOCALLY_SOLVED",
+        "vpn_min_V": 236.06710110457786,
+        "vpp_mv_max_pu": 1.0421222424779764,
+        "wall_s": 5.87886675
+    },
+    "extra_options": {
+    },
+    "gc_s": 1.679870041,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 9.945268403721895e6,
+            "n": 3555
+        },
+        "source": {
+            "total_p_w": -8.154616978021035e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    }
+}

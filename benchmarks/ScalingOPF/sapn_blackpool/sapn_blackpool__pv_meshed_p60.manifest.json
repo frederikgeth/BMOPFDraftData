@@ -1,0 +1,2400 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "irradiance": 0.85,
+        "seed_as": "pv_export_p60",
+        "pv_share": 0.6,
+        "networks": [
+            "mvlvmeshed",
+            "sapn_campbelltown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
+        ],
+        "id": "pv_meshed_p60",
+        "pv_sizes_va": [
+            5000,
+            6600,
+            8000,
+            10000
+        ],
+        "load_factor": [
+            0.2,
+            0.45
+        ],
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.3,
+            0.4,
+            0.2,
+            0.1
+        ],
+        "close_ties": true,
+        "close_ties_max_dv_pu": 0.05
+    },
+    "generated_at": "2026-12-18T10:21:53.408",
+    "counts": {
+        "line": 9711,
+        "ibr": 4270,
+        "load": 7189,
+        "generator": 0,
+        "bus": 9947
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_blackpool__pv_meshed_p60",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_blackpool",
+    "log": {
+        "feeder_heads": {
+            "lines": 4,
+            "rule": "every feeder-head lead rated at a typical 11 kV feeder CB setting (heuristic)",
+            "linecode": "SOURCE_LEAD_123",
+            "i_max_A": 400
+        },
+        "lines": 9747,
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 2.866985862290435e6,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 235,
+            "worst": [
+            ],
+            "total_p_w": 2.866985862290435e6,
+            "cap": 0.9
+        },
+        "boundary_rounds": 1,
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 28855000,
+            "count": 4270,
+            "share": 0.6,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "cable_capacitance": {
+            "uf_per_km": 0.3,
+            "rule": "per-phase shunt capacitance of typical 11 kV XLPE cable, half at each end (heuristic)",
+            "linecode": "MV_UG_123",
+            "charging_var_at_11kV": 390353.36062939034,
+            "mv_ug_km": 34.22956853812712
+        },
+        "buses": 9827,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.10264980968816972,
+            "vpn_max_V": 246.796693845827,
+            "n_customer_phases": 7275,
+            "vpp_mv_min_pu": 1.0011181608329214,
+            "max_line_loading": 0.24255294702414149,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 241.1990802752976,
+            "violation": null,
+            "vpp_mv_max_pu": 1.0052832024284208,
+            "wall_s": 12.022701292
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "boundary_calibration": {
+            "power_flows": 4,
+            "observation": {
+                "p_w": 7229600,
+                "interval": "03/01/2025 19:00",
+                "q_var": 687300,
+                "direction": "import"
+            },
+            "legacy_pv_expected_w": 1.7343596474804608e6,
+            "target_q_var": 687300,
+            "source_q_var": 678635.391998703,
+            "target_p_w": 8.963959647480462e6,
+            "customer_p_w": 8.793729908639649e6,
+            "p_error": -0.00032212758142902424,
+            "clear_sky_factor": 0.12433584071741247,
+            "trace": [
+                {
+                    "source_p_w": 2.0878301391241223e7,
+                    "source_q_var": 6.961980649699343e6,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 8.138897791813925e6,
+                    "source_q_var": -1.4539600578995307e6,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 9.005530605866976e6,
+                    "source_q_var": 815369.909175208,
+                    "status": "LOCALLY_SOLVED"
+                },
+                {
+                    "source_p_w": 8.961072108839191e6,
+                    "source_q_var": 678635.391998703,
+                    "status": "LOCALLY_SOLVED"
+                }
+            ],
+            "zone_capacitor_bus": "sapn:blackpool:bus:d86c238adfe347ef304f",
+            "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
+            "source_p_w": 8.961072108839191e6,
+            "q_error_var": -8664.60800129699,
+            "frozen_loads": 0,
+            "zone_capacitor_var": 2.2002442347619347e6
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "factor_min": 1,
+            "still_violating": 0,
+            "factor_median_of_cut": 1,
+            "total_p_w": 8.793729908639649e6,
+            "power_flows": 2,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -1.3572847289134352e6,
+            "count": 2854,
+            "zones_limited": 90,
+            "rounds": 23,
+            "midday_demand_w": 2.857962220307886e6,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 4.215246949221321e6,
+            "total_s_va": 4.959114057907437e6,
+            "share_of_customers": 0.39938427092079487,
+            "source_net_w": 7.189861772013679e6
+        },
+        "rating_allocation": {
+            "lv_zones": 235,
+            "zone_factor_max": 22.181476072746324,
+            "rule": "zone demand proportional to transformer rating (equal territory per kVA); customers keep their relative demand within the zone",
+            "zone_factor_min": 0.25269803288683157,
+            "zone_factor_median": 1.3468115037961732
+        },
+        "topology": {
+            "options": {
+                "dedup": true,
+                "inferred_link_max_m": 25,
+                "dup_len_ratio": 1.15,
+                "radialise": true,
+                "recode_inferred": true
+            },
+            "dedup": {
+                "dropped": 37,
+                "groups_by_reason": {
+                    "lengths differ": 6,
+                    "OH + UG, UG kept": 3,
+                    "same linecode": 34
+                },
+                "dropped_to_kept": {
+                    "sapn:blackpool:lv-line:562a3ca6b8d4eeb3d230": "sapn:blackpool:lv-line:18f77027095c950cc34e",
+                    "sapn:blackpool:lv-line:32971be54ccedc8f3b3d": "sapn:blackpool:lv-line:1fc1f84d78af3abac696",
+                    "sapn:blackpool:lv-line:d63cb7a981bcc7fc418d": "sapn:blackpool:lv-line:82e305e1108326a07793",
+                    "sapn:blackpool:lv-line:bab7dc2a33c26b42261f": "sapn:blackpool:lv-line:651cd42424a71d0fcbed",
+                    "sapn:blackpool:lv-line:aa20486150c484027a84": "sapn:blackpool:lv-line:0cf0351866e85877d006",
+                    "sapn:blackpool:lv-line:c5f9a22ce9852e7719ac": "sapn:blackpool:lv-line:17a8ee0f8e6a665d1d31",
+                    "sapn:blackpool:lv-line:2b2273b0365f206aecef": "sapn:blackpool:lv-line:127a781b6e5ae30d0f5f",
+                    "sapn:blackpool:lv-line:67af1d5d03204dc36af9": "sapn:blackpool:lv-line:0c905906850de8a666d9",
+                    "sapn:blackpool:lv-line:dcdbff8ec71cca28045c": "sapn:blackpool:lv-line:22b013949413ad64b4f7",
+                    "sapn:blackpool:lv-line:a36b3cee94c23efa00ad": "sapn:blackpool:lv-line:49e9a09b5588e99ee934",
+                    "sapn:blackpool:lv-line:ad2ac7ebb1f57a64dfb2": "sapn:blackpool:lv-line:025ecab6a5461acf8f0a",
+                    "sapn:blackpool:lv-line:4bc64c9987b9b19b05ba": "sapn:blackpool:lv-line:8896eac5cc42d0777104",
+                    "sapn:blackpool:lv-line:68f62e4c1386f5e9dee5": "sapn:blackpool:lv-line:03da1c6a18eaa3a08ca7",
+                    "sapn:blackpool:lv-line:e58245005bd673c4458f": "sapn:blackpool:lv-line:697eaf5cb45f97b6fec9",
+                    "sapn:blackpool:lv-line:7c2f73c7ff5eb28508f5": "sapn:blackpool:lv-line:009386ba434da141d029",
+                    "sapn:blackpool:lv-line:6d4ec0b787228d50233c": "sapn:blackpool:lv-line:15f54be003439b7a5b1e",
+                    "sapn:blackpool:lv-line:ecdf9e71ce688aee9e71": "sapn:blackpool:lv-line:b76a992b36cb8cdebef5",
+                    "sapn:blackpool:lv-line:ccbf06aa0e6944ebf318": "sapn:blackpool:lv-line:3f07c79268467e3e5822",
+                    "sapn:blackpool:lv-line:fbf3c40fc2eafd4de37d": "sapn:blackpool:lv-line:43f96e5e9a4cc0259562",
+                    "sapn:blackpool:lv-line:cec1dad8581327f42cb0": "sapn:blackpool:lv-line:82e66d3f450f423afa06",
+                    "sapn:blackpool:lv-line:ac68abc99093e861b288": "sapn:blackpool:lv-line:8700cb84c1885879f04e",
+                    "sapn:blackpool:lv-line:9d19275d8653f93dd301": "sapn:blackpool:lv-line:99942938b05a29ec6267",
+                    "sapn:blackpool:lv-line:be4d2a57f596b2cb1174": "sapn:blackpool:lv-line:61924f59cc10895363bc",
+                    "sapn:blackpool:lv-line:841e347dd9c8befc5132": "sapn:blackpool:lv-line:07d52db9e0a9ac57673f",
+                    "sapn:blackpool:lv-line:66c1291bb17907380f73": "sapn:blackpool:lv-line:159fb25889f7b92235b5",
+                    "sapn:blackpool:lv-line:1cfa7a4f1ddba74b5db6": "sapn:blackpool:lv-line:0d6de82282516d37f72c",
+                    "sapn:blackpool:lv-line:afb57a8eb55715b2059a": "sapn:blackpool:lv-line:264486f7431043248b6f",
+                    "sapn:blackpool:lv-line:33140366a67e5cfee4d9": "sapn:blackpool:lv-line:06ae436c9f09d1446bd7",
+                    "sapn:blackpool:lv-line:c195c2c04a8dc8a8fcf8": "sapn:blackpool:lv-line:618c012431c84493354c",
+                    "sapn:blackpool:lv-line:c7afbf4a28411219de8f": "sapn:blackpool:lv-line:2806f52af5e04aa0d2c9",
+                    "sapn:blackpool:lv-line:ef968e07f7960fcb4448": "sapn:blackpool:lv-line:204cce1ad8e9739d3ac5",
+                    "sapn:blackpool:lv-line:e7be8c97a337dd428613": "sapn:blackpool:lv-line:5444093c14473748fab1",
+                    "sapn:blackpool:lv-line:bddd89f6f58a7a81b937": "sapn:blackpool:lv-line:2ec78b9678d6639c40d3",
+                    "sapn:blackpool:lv-line:ed1c2ed0c65c82d7ecfe": "sapn:blackpool:lv-line:8fa449555265c98a4066",
+                    "sapn:blackpool:lv-line:a99880a5563f94f47780": "sapn:blackpool:lv-line:fa4248af44a667c5cf60",
+                    "sapn:blackpool:lv-line:fe2ffbae53633dd5d28d": "sapn:blackpool:lv-line:2520ebfc16d97123c56b",
+                    "sapn:blackpool:lv-line:efed8c9250e4993c09bc": "sapn:blackpool:lv-line:8900ca0ced867c54d5c6"
+                },
+                "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
+                "kept_parallel_groups": [
+                    [
+                        "sapn:blackpool:lv-line:044df24c87466c92edfc",
+                        "sapn:blackpool:lv-line:1cd22ff79d57180ab143"
+                    ],
+                    [
+                        "sapn:blackpool:lv-line:2743e1932ca7d6d370c4",
+                        "sapn:blackpool:lv-line:3762b5fde2c017d62d19"
+                    ],
+                    [
+                        "sapn:blackpool:lv-line:b57b9285959af6c5be79",
+                        "sapn:blackpool:lv-line:e3c7d3d392d9b5235b7e"
+                    ],
+                    [
+                        "sapn:blackpool:lv-line:4fd55ee748ca26120639",
+                        "sapn:blackpool:lv-line:86cbc7b1fd9ab0b2790f"
+                    ],
+                    [
+                        "sapn:blackpool:lv-line:10d5c5bdc65f71ccea9a",
+                        "sapn:blackpool:lv-line:fa4bb7635c6c25b49f54"
+                    ],
+                    [
+                        "sapn:blackpool:lv-line:398b12ab99aa6786087d",
+                        "sapn:blackpool:lv-line:5578cfae1dff90d5563e"
+                    ]
+                ]
+            },
+            "loops_after": {
+                "mv": 0,
+                "lv": 0
+            },
+            "radialise": {
+                "opened_mv": 9,
+                "opened_lv": 110,
+                "buses_unreached": 0,
+                "rule": "shortest-path tree by line length from the voltage sources (transformers and closed switches at 0 m); each line off the tree ends at a stub bus behind a new open switch, at its end farther from the source",
+                "opened": {
+                    "sapn:blackpool:lv-line:25fc2985e2493f1a85b0": {
+                        "length_m": 1.0526070787425428,
+                        "end_bus": "sapn:blackpool:bus:34d250bc19ab2f35706c",
+                        "switch": "nop_25fc2985e2493f1a85b0",
+                        "stub_bus": "sapn:blackpool:bus:34d250bc19ab2f35706c~nop~25fc2985e2493f1a85b0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:0625cd91664f650ae8d5": {
+                        "length_m": 42.87733677246348,
+                        "end_bus": "sapn:blackpool:bus:22b23ed15ad3e08cffd9",
+                        "switch": "nop_0625cd91664f650ae8d5",
+                        "stub_bus": "sapn:blackpool:bus:22b23ed15ad3e08cffd9~nop~0625cd91664f650ae8d5",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:98a7ad0d755cf88ab48a": {
+                        "length_m": 12.022003349150651,
+                        "end_bus": "sapn:blackpool:bus:836c8aeb5e0c77373fe6",
+                        "switch": "nop_98a7ad0d755cf88ab48a",
+                        "stub_bus": "sapn:blackpool:bus:836c8aeb5e0c77373fe6~nop~98a7ad0d755cf88ab48a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:82b15e4b26d4c4a3b58f": {
+                        "length_m": 5.443368471027588,
+                        "end_bus": "sapn:blackpool:bus:80d0fe2a9f398c281280",
+                        "switch": "nop_82b15e4b26d4c4a3b58f",
+                        "stub_bus": "sapn:blackpool:bus:80d0fe2a9f398c281280~nop~82b15e4b26d4c4a3b58f",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:832060370ece6dda5ba8": {
+                        "length_m": 13.00110042362257,
+                        "end_bus": "sapn:blackpool:bus:ca15a3f849eb7c401b06",
+                        "switch": "nop_832060370ece6dda5ba8",
+                        "stub_bus": "sapn:blackpool:bus:ca15a3f849eb7c401b06~nop~832060370ece6dda5ba8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:8430a9235db805c47a29": {
+                        "length_m": 14.763378625539614,
+                        "end_bus": "sapn:blackpool:bus:5e7633671a697bfd27b3",
+                        "switch": "nop_8430a9235db805c47a29",
+                        "stub_bus": "sapn:blackpool:bus:5e7633671a697bfd27b3~nop~8430a9235db805c47a29",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:95d94ce315fc42d7cf1b": {
+                        "length_m": 8.945772855615541,
+                        "end_bus": "sapn:blackpool:bus:f65d7505f5c315247025",
+                        "switch": "nop_95d94ce315fc42d7cf1b",
+                        "stub_bus": "sapn:blackpool:bus:f65d7505f5c315247025~nop~95d94ce315fc42d7cf1b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:f14040426f6e42f967ff": {
+                        "length_m": 20.48239352770827,
+                        "end_bus": "sapn:blackpool:bus:159e9af503c70ee5bf5d",
+                        "switch": "nop_f14040426f6e42f967ff",
+                        "stub_bus": "sapn:blackpool:bus:159e9af503c70ee5bf5d~nop~f14040426f6e42f967ff",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:3762b5fde2c017d62d19": {
+                        "length_m": 0.6433604379512257,
+                        "end_bus": "sapn:blackpool:bus:9996a83311799dff2305",
+                        "switch": "nop_3762b5fde2c017d62d19",
+                        "stub_bus": "sapn:blackpool:bus:9996a83311799dff2305~nop~3762b5fde2c017d62d19",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:caf9ec70b7cb027c900a": {
+                        "length_m": 37.6753810223432,
+                        "end_bus": "sapn:blackpool:bus:4fcf56558dd4db7f7c4d",
+                        "switch": "nop_caf9ec70b7cb027c900a",
+                        "stub_bus": "sapn:blackpool:bus:4fcf56558dd4db7f7c4d~nop~caf9ec70b7cb027c900a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:cb4bc0c5708fdaa4fa31": {
+                        "length_m": 18.94062804078691,
+                        "end_bus": "sapn:blackpool:bus:7e8ac67b3c2ad74c34cb",
+                        "switch": "nop_cb4bc0c5708fdaa4fa31",
+                        "stub_bus": "sapn:blackpool:bus:7e8ac67b3c2ad74c34cb~nop~cb4bc0c5708fdaa4fa31",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:b7560bafcb8950ddef64": {
+                        "length_m": 27.2232738427143,
+                        "end_bus": "sapn:blackpool:bus:c67f3c4f168f56b0c546",
+                        "switch": "nop_b7560bafcb8950ddef64",
+                        "stub_bus": "sapn:blackpool:bus:c67f3c4f168f56b0c546~nop~b7560bafcb8950ddef64",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:09966e663e2a325690fa": {
+                        "length_m": 15.169823286789011,
+                        "end_bus": "sapn:blackpool:bus:c3c8b4709fd80ca50514",
+                        "switch": "nop_09966e663e2a325690fa",
+                        "stub_bus": "sapn:blackpool:bus:c3c8b4709fd80ca50514~nop~09966e663e2a325690fa",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:bcee72f5eae8b6447fbd": {
+                        "length_m": 2.7902737937022097,
+                        "end_bus": "sapn:blackpool:bus:b2aef52aa63cd8124267",
+                        "switch": "nop_bcee72f5eae8b6447fbd",
+                        "stub_bus": "sapn:blackpool:bus:b2aef52aa63cd8124267~nop~bcee72f5eae8b6447fbd",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:7def2e137fcddfdf62fd": {
+                        "length_m": 28.818313658166005,
+                        "end_bus": "sapn:blackpool:bus:7138e48cfd07356b75e4",
+                        "switch": "nop_7def2e137fcddfdf62fd",
+                        "stub_bus": "sapn:blackpool:bus:7138e48cfd07356b75e4~nop~7def2e137fcddfdf62fd",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:d3d7aff9de8a52ddb4b5": {
+                        "length_m": 5.989573605536081,
+                        "end_bus": "sapn:blackpool:bus:aa569cf073527e5263c1",
+                        "switch": "nop_d3d7aff9de8a52ddb4b5",
+                        "stub_bus": "sapn:blackpool:bus:aa569cf073527e5263c1~nop~d3d7aff9de8a52ddb4b5",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:6692cadf1370d9bf4a07": {
+                        "length_m": 39.408372855996745,
+                        "end_bus": "sapn:blackpool:bus:b33569b0719e1e45b4ee",
+                        "switch": "nop_6692cadf1370d9bf4a07",
+                        "stub_bus": "sapn:blackpool:bus:b33569b0719e1e45b4ee~nop~6692cadf1370d9bf4a07",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:ef6831427cd4a19a1d39": {
+                        "length_m": 18.414973571761283,
+                        "end_bus": "sapn:blackpool:bus:4805e49511f196b6c60e",
+                        "switch": "nop_ef6831427cd4a19a1d39",
+                        "stub_bus": "sapn:blackpool:bus:4805e49511f196b6c60e~nop~ef6831427cd4a19a1d39",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:7d785a6e09fe40cfe66a": {
+                        "length_m": 2.5174683346943243,
+                        "end_bus": "sapn:blackpool:bus:768675fc8a0578841b89",
+                        "switch": "nop_7d785a6e09fe40cfe66a",
+                        "stub_bus": "sapn:blackpool:bus:768675fc8a0578841b89~nop~7d785a6e09fe40cfe66a",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:9171d8e03f6a7b1b7910": {
+                        "length_m": 19.02132926830904,
+                        "end_bus": "sapn:blackpool:bus:8d367221bcb37cdaab1c",
+                        "switch": "nop_9171d8e03f6a7b1b7910",
+                        "stub_bus": "sapn:blackpool:bus:8d367221bcb37cdaab1c~nop~9171d8e03f6a7b1b7910",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:51f33f5a54c1bfcc4da4": {
+                        "length_m": 13.038395961482307,
+                        "end_bus": "sapn:blackpool:bus:e049a87fbb48c4df3788",
+                        "switch": "nop_51f33f5a54c1bfcc4da4",
+                        "stub_bus": "sapn:blackpool:bus:e049a87fbb48c4df3788~nop~51f33f5a54c1bfcc4da4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:4673ec78e57ec290e402": {
+                        "length_m": 42.09203855347896,
+                        "end_bus": "sapn:blackpool:bus:ef6f482d0e58e360dabe",
+                        "switch": "nop_4673ec78e57ec290e402",
+                        "stub_bus": "sapn:blackpool:bus:ef6f482d0e58e360dabe~nop~4673ec78e57ec290e402",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:6c33ef8d21991c9b53a1": {
+                        "length_m": 47.26478969728385,
+                        "end_bus": "sapn:blackpool:bus:6939487eeb83b447bd25",
+                        "switch": "nop_6c33ef8d21991c9b53a1",
+                        "stub_bus": "sapn:blackpool:bus:6939487eeb83b447bd25~nop~6c33ef8d21991c9b53a1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:53769293624fe36b7173": {
+                        "length_m": 17.900318349172455,
+                        "end_bus": "sapn:blackpool:bus:4b5f5854b7724d270408",
+                        "switch": "nop_53769293624fe36b7173",
+                        "stub_bus": "sapn:blackpool:bus:4b5f5854b7724d270408~nop~53769293624fe36b7173",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:a33e3fe706b0a04b9d0b": {
+                        "length_m": 23.33796309276233,
+                        "end_bus": "sapn:blackpool:bus:9fe2857492520275a38b",
+                        "switch": "nop_a33e3fe706b0a04b9d0b",
+                        "stub_bus": "sapn:blackpool:bus:9fe2857492520275a38b~nop~a33e3fe706b0a04b9d0b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:066a23cb36bd718d66e8": {
+                        "length_m": 25.368401403843926,
+                        "end_bus": "sapn:blackpool:bus:32bd12880f6b27437420",
+                        "switch": "nop_066a23cb36bd718d66e8",
+                        "stub_bus": "sapn:blackpool:bus:32bd12880f6b27437420~nop~066a23cb36bd718d66e8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:a2d38ea9d325e40c71cf": {
+                        "length_m": 38.72967654228354,
+                        "end_bus": "sapn:blackpool:bus:a14934cb760261d9e2b8",
+                        "switch": "nop_a2d38ea9d325e40c71cf",
+                        "stub_bus": "sapn:blackpool:bus:a14934cb760261d9e2b8~nop~a2d38ea9d325e40c71cf",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:7a3804d10ef64cc4ef47": {
+                        "length_m": 52.71661224878537,
+                        "end_bus": "sapn:blackpool:bus:f25e293b2d04d967cdd0",
+                        "switch": "nop_7a3804d10ef64cc4ef47",
+                        "stub_bus": "sapn:blackpool:bus:f25e293b2d04d967cdd0~nop~7a3804d10ef64cc4ef47",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:8e880ee4e65a4d44c2c7": {
+                        "length_m": 44.18261218547485,
+                        "end_bus": "sapn:blackpool:bus:e5757d284fb4a4e5ed21",
+                        "switch": "nop_8e880ee4e65a4d44c2c7",
+                        "stub_bus": "sapn:blackpool:bus:e5757d284fb4a4e5ed21~nop~8e880ee4e65a4d44c2c7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:fe8631c4323dc14bb01b": {
+                        "length_m": 38.65905500690031,
+                        "end_bus": "sapn:blackpool:bus:705a2dc9e245a59991cc",
+                        "switch": "nop_fe8631c4323dc14bb01b",
+                        "stub_bus": "sapn:blackpool:bus:705a2dc9e245a59991cc~nop~fe8631c4323dc14bb01b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:d374a86f52d427863a43": {
+                        "length_m": 34.06038816080355,
+                        "end_bus": "sapn:blackpool:bus:9ca567dfe6457c966f14",
+                        "switch": "nop_d374a86f52d427863a43",
+                        "stub_bus": "sapn:blackpool:bus:9ca567dfe6457c966f14~nop~d374a86f52d427863a43",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:a2cb890e8ad2ad4f3775": {
+                        "length_m": 43.330728871571864,
+                        "end_bus": "sapn:blackpool:bus:3f545357760bde2ee9f5",
+                        "switch": "nop_a2cb890e8ad2ad4f3775",
+                        "stub_bus": "sapn:blackpool:bus:3f545357760bde2ee9f5~nop~a2cb890e8ad2ad4f3775",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:e3c7d3d392d9b5235b7e": {
+                        "length_m": 9.90793834733893,
+                        "end_bus": "sapn:blackpool:bus:4d8b29edbc0d4291b5d5",
+                        "switch": "nop_e3c7d3d392d9b5235b7e",
+                        "stub_bus": "sapn:blackpool:bus:4d8b29edbc0d4291b5d5~nop~e3c7d3d392d9b5235b7e",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:e216b3c24039934f9d3b": {
+                        "length_m": 234.24722912721677,
+                        "end_bus": "sapn:blackpool:bus:7d161a349ad3adf7e511",
+                        "switch": "nop_e216b3c24039934f9d3b",
+                        "stub_bus": "sapn:blackpool:bus:7d161a349ad3adf7e511~nop~e216b3c24039934f9d3b",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:3082e63925cada235b7b": {
+                        "length_m": 32.478216713657496,
+                        "end_bus": "sapn:blackpool:bus:15c345da1fa073fb5471",
+                        "switch": "nop_3082e63925cada235b7b",
+                        "stub_bus": "sapn:blackpool:bus:15c345da1fa073fb5471~nop~3082e63925cada235b7b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:984f512e6ae823f476e2": {
+                        "length_m": 67.44374382292352,
+                        "end_bus": "sapn:blackpool:bus:e9aa15e3ea0d8bfd132a",
+                        "switch": "nop_984f512e6ae823f476e2",
+                        "stub_bus": "sapn:blackpool:bus:e9aa15e3ea0d8bfd132a~nop~984f512e6ae823f476e2",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:4be9054815a7952c4f5b": {
+                        "length_m": 18.80023881897501,
+                        "end_bus": "sapn:blackpool:bus:ae18f3506a8af0e9ef24",
+                        "switch": "nop_4be9054815a7952c4f5b",
+                        "stub_bus": "sapn:blackpool:bus:ae18f3506a8af0e9ef24~nop~4be9054815a7952c4f5b",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:69ff6d2645b10e0b9f73": {
+                        "length_m": 15.199012658050911,
+                        "end_bus": "sapn:blackpool:bus:1fa60aeccf8b3b39605a",
+                        "switch": "nop_69ff6d2645b10e0b9f73",
+                        "stub_bus": "sapn:blackpool:bus:1fa60aeccf8b3b39605a~nop~69ff6d2645b10e0b9f73",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:b5a53494e2f5a2b9e81c__men_1": {
+                        "length_m": 19.64647709694242,
+                        "end_bus": "sapn:blackpool:bus:54e9999a201d5a40897c",
+                        "switch": "nop_b5a53494e2f5a2b9e81c__men_1",
+                        "stub_bus": "sapn:blackpool:bus:54e9999a201d5a40897c~nop~b5a53494e2f5a2b9e81c__men_1",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:d30accf905aa26af08fc": {
+                        "length_m": 17.204630101456324,
+                        "end_bus": "sapn:blackpool:bus:cdb3da9ce5f1797e6a38",
+                        "switch": "nop_d30accf905aa26af08fc",
+                        "stub_bus": "sapn:blackpool:bus:cdb3da9ce5f1797e6a38~nop~d30accf905aa26af08fc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:ee50e97fa51da0441581": {
+                        "length_m": 7.158646114485196,
+                        "end_bus": "sapn:blackpool:bus:a2f72d2902a08c00d6f3",
+                        "switch": "nop_ee50e97fa51da0441581",
+                        "stub_bus": "sapn:blackpool:bus:a2f72d2902a08c00d6f3~nop~ee50e97fa51da0441581",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:71effcbfb94f9ef6a2c7": {
+                        "length_m": 49.22018991048801,
+                        "end_bus": "sapn:blackpool:bus:31371ef230ad89e271b1",
+                        "switch": "nop_71effcbfb94f9ef6a2c7",
+                        "stub_bus": "sapn:blackpool:bus:31371ef230ad89e271b1~nop~71effcbfb94f9ef6a2c7",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:4fd55ee748ca26120639": {
+                        "length_m": 4.586858038717403,
+                        "end_bus": "sapn:blackpool:bus:b2545d69e42a0cfe1cb0",
+                        "switch": "nop_4fd55ee748ca26120639",
+                        "stub_bus": "sapn:blackpool:bus:b2545d69e42a0cfe1cb0~nop~4fd55ee748ca26120639",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:2fd938e9f189b1f102f8": {
+                        "length_m": 34.06634237837912,
+                        "end_bus": "sapn:blackpool:bus:a5bd1efad9f9e1a4d8eb",
+                        "switch": "nop_2fd938e9f189b1f102f8",
+                        "stub_bus": "sapn:blackpool:bus:a5bd1efad9f9e1a4d8eb~nop~2fd938e9f189b1f102f8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:30086a27df12c737ff93": {
+                        "length_m": 16.058754554422578,
+                        "end_bus": "sapn:blackpool:bus:e2c1309c4664b725cd44",
+                        "switch": "nop_30086a27df12c737ff93",
+                        "stub_bus": "sapn:blackpool:bus:e2c1309c4664b725cd44~nop~30086a27df12c737ff93",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:f3ed79d3a2eeb5665232": {
+                        "length_m": 17.1526500506045,
+                        "end_bus": "sapn:blackpool:bus:e25775e14a777c8118ae",
+                        "switch": "nop_f3ed79d3a2eeb5665232",
+                        "stub_bus": "sapn:blackpool:bus:e25775e14a777c8118ae~nop~f3ed79d3a2eeb5665232",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:0984ee4bb49a3678baf0": {
+                        "length_m": 18.989274670443073,
+                        "end_bus": "sapn:blackpool:bus:9d0fa766e0c370d669a1",
+                        "switch": "nop_0984ee4bb49a3678baf0",
+                        "stub_bus": "sapn:blackpool:bus:9d0fa766e0c370d669a1~nop~0984ee4bb49a3678baf0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:7dccaf1a8a4135ca782c": {
+                        "length_m": 20.096196078361096,
+                        "end_bus": "sapn:blackpool:bus:83cde2816375dcd82446",
+                        "switch": "nop_7dccaf1a8a4135ca782c",
+                        "stub_bus": "sapn:blackpool:bus:83cde2816375dcd82446~nop~7dccaf1a8a4135ca782c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:ee7694e72c1dda9584bd": {
+                        "length_m": 18.579773596839107,
+                        "end_bus": "sapn:blackpool:bus:2cb3a70af223b50875fb",
+                        "switch": "nop_ee7694e72c1dda9584bd",
+                        "stub_bus": "sapn:blackpool:bus:2cb3a70af223b50875fb~nop~ee7694e72c1dda9584bd",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:fe6ffe500c2fc6534921": {
+                        "length_m": 16.413717154980528,
+                        "end_bus": "sapn:blackpool:bus:823257f58f49366fac79",
+                        "switch": "nop_fe6ffe500c2fc6534921",
+                        "stub_bus": "sapn:blackpool:bus:823257f58f49366fac79~nop~fe6ffe500c2fc6534921",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:903a6829bc2dd71a5fbc": {
+                        "length_m": 38.042574686889054,
+                        "end_bus": "sapn:blackpool:bus:7f77351cf111fca9817b",
+                        "switch": "nop_903a6829bc2dd71a5fbc",
+                        "stub_bus": "sapn:blackpool:bus:7f77351cf111fca9817b~nop~903a6829bc2dd71a5fbc",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:78f83a2d12468d9223d2": {
+                        "length_m": 34.78443596873121,
+                        "end_bus": "sapn:blackpool:bus:33d2dbf62ecc7da67d81",
+                        "switch": "nop_78f83a2d12468d9223d2",
+                        "stub_bus": "sapn:blackpool:bus:33d2dbf62ecc7da67d81~nop~78f83a2d12468d9223d2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:4033f6c2a2f502fd6656": {
+                        "length_m": 0.6774749917115838,
+                        "end_bus": "sapn:blackpool:bus:5578a92d72ad3c00858c",
+                        "switch": "nop_4033f6c2a2f502fd6656",
+                        "stub_bus": "sapn:blackpool:bus:5578a92d72ad3c00858c~nop~4033f6c2a2f502fd6656",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:5578cfae1dff90d5563e": {
+                        "length_m": 0.8370454665473123,
+                        "end_bus": "sapn:blackpool:bus:e5757d284fb4a4e5ed21",
+                        "switch": "nop_5578cfae1dff90d5563e",
+                        "stub_bus": "sapn:blackpool:bus:e5757d284fb4a4e5ed21~nop~5578cfae1dff90d5563e",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:ab3c1d6914d7ac983c6d": {
+                        "length_m": 13.487904770897773,
+                        "end_bus": "sapn:blackpool:bus:244ba45753a87d9c4fce",
+                        "switch": "nop_ab3c1d6914d7ac983c6d",
+                        "stub_bus": "sapn:blackpool:bus:244ba45753a87d9c4fce~nop~ab3c1d6914d7ac983c6d",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:6582216faf46a2c0dfb4": {
+                        "length_m": 23.52280002157633,
+                        "end_bus": "sapn:blackpool:bus:14f9a333fe3671d16e9f",
+                        "switch": "nop_6582216faf46a2c0dfb4",
+                        "stub_bus": "sapn:blackpool:bus:14f9a333fe3671d16e9f~nop~6582216faf46a2c0dfb4",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:727b19fe768b4311a4f9": {
+                        "length_m": 15.988942937661578,
+                        "end_bus": "sapn:blackpool:bus:7ec9ba0640705a29d441",
+                        "switch": "nop_727b19fe768b4311a4f9",
+                        "stub_bus": "sapn:blackpool:bus:7ec9ba0640705a29d441~nop~727b19fe768b4311a4f9",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:d36fa59183a00124684c": {
+                        "length_m": 19.113145176407745,
+                        "end_bus": "sapn:blackpool:bus:53bcffe4372fcf50a934",
+                        "switch": "nop_d36fa59183a00124684c",
+                        "stub_bus": "sapn:blackpool:bus:53bcffe4372fcf50a934~nop~d36fa59183a00124684c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:e7d0c98b798be259adac": {
+                        "length_m": 17.80146468347027,
+                        "end_bus": "sapn:blackpool:bus:5202962dadaab79e8a16",
+                        "switch": "nop_e7d0c98b798be259adac",
+                        "stub_bus": "sapn:blackpool:bus:5202962dadaab79e8a16~nop~e7d0c98b798be259adac",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:76cc56a28fa4dc4ff941": {
+                        "length_m": 20.156348382711734,
+                        "end_bus": "sapn:blackpool:bus:32e52f1cfdb154123f1a",
+                        "switch": "nop_76cc56a28fa4dc4ff941",
+                        "stub_bus": "sapn:blackpool:bus:32e52f1cfdb154123f1a~nop~76cc56a28fa4dc4ff941",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:c7cbf8e12f440932f928": {
+                        "length_m": 18.316723133056417,
+                        "end_bus": "sapn:blackpool:bus:44b7d664e26e8e3b6a05",
+                        "switch": "nop_c7cbf8e12f440932f928",
+                        "stub_bus": "sapn:blackpool:bus:44b7d664e26e8e3b6a05~nop~c7cbf8e12f440932f928",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:f1310e6caf44987d08a3": {
+                        "length_m": 35.32886381656525,
+                        "end_bus": "sapn:blackpool:bus:5418563941912d69990f",
+                        "switch": "nop_f1310e6caf44987d08a3",
+                        "stub_bus": "sapn:blackpool:bus:5418563941912d69990f~nop~f1310e6caf44987d08a3",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:93c9bc2ecf87c437930a": {
+                        "length_m": 49.60528787634335,
+                        "end_bus": "sapn:blackpool:bus:60f09de484c6b3e2050c",
+                        "switch": "nop_93c9bc2ecf87c437930a",
+                        "stub_bus": "sapn:blackpool:bus:60f09de484c6b3e2050c~nop~93c9bc2ecf87c437930a",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:a45d0cc87d8d44930040": {
+                        "length_m": 49.08641981536252,
+                        "end_bus": "sapn:blackpool:bus:0c55148338a0932138e8",
+                        "switch": "nop_a45d0cc87d8d44930040",
+                        "stub_bus": "sapn:blackpool:bus:0c55148338a0932138e8~nop~a45d0cc87d8d44930040",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:df9bde981337e0fe3389": {
+                        "length_m": 21.396042841666432,
+                        "end_bus": "sapn:blackpool:bus:9b90f31b6fe9fee3d247",
+                        "switch": "nop_df9bde981337e0fe3389",
+                        "stub_bus": "sapn:blackpool:bus:9b90f31b6fe9fee3d247~nop~df9bde981337e0fe3389",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:87920b69135d0d8edfbb": {
+                        "length_m": 1.5222994575071997,
+                        "end_bus": "sapn:blackpool:bus:73195bed5fd3f0da97c2",
+                        "switch": "nop_87920b69135d0d8edfbb",
+                        "stub_bus": "sapn:blackpool:bus:73195bed5fd3f0da97c2~nop~87920b69135d0d8edfbb",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:a72405aecb5f49416a68": {
+                        "length_m": 29.77522961983498,
+                        "end_bus": "sapn:blackpool:bus:0f2d3558490b98eaf5a5",
+                        "switch": "nop_a72405aecb5f49416a68",
+                        "stub_bus": "sapn:blackpool:bus:0f2d3558490b98eaf5a5~nop~a72405aecb5f49416a68",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:d5a5e41df98c68e8bb79": {
+                        "length_m": 21.414139984092802,
+                        "end_bus": "sapn:blackpool:bus:e077ac260c8c8bb097c9",
+                        "switch": "nop_d5a5e41df98c68e8bb79",
+                        "stub_bus": "sapn:blackpool:bus:e077ac260c8c8bb097c9~nop~d5a5e41df98c68e8bb79",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:166ec1eff4170e7c0e34": {
+                        "length_m": 17.694479423876736,
+                        "end_bus": "sapn:blackpool:bus:0e6ab308e4045b8b2fa2",
+                        "switch": "nop_166ec1eff4170e7c0e34",
+                        "stub_bus": "sapn:blackpool:bus:0e6ab308e4045b8b2fa2~nop~166ec1eff4170e7c0e34",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:aa0e6af5552569987aee": {
+                        "length_m": 55.2137111250514,
+                        "end_bus": "sapn:blackpool:bus:b8b6e77d7acc4edf1510",
+                        "switch": "nop_aa0e6af5552569987aee",
+                        "stub_bus": "sapn:blackpool:bus:b8b6e77d7acc4edf1510~nop~aa0e6af5552569987aee",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:bb414ad890a0b0835c62__men_2": {
+                        "length_m": 16.15833061285014,
+                        "end_bus": "sapn:blackpool:bus:2af796f4a598737bc066",
+                        "switch": "nop_bb414ad890a0b0835c62__men_2",
+                        "stub_bus": "sapn:blackpool:bus:2af796f4a598737bc066~nop~bb414ad890a0b0835c62__men_2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:6f564bd8d7b21f319a45": {
+                        "length_m": 17.66198119374351,
+                        "end_bus": "sapn:blackpool:bus:2832f8e0b9409b089bcf",
+                        "switch": "nop_6f564bd8d7b21f319a45",
+                        "stub_bus": "sapn:blackpool:bus:2832f8e0b9409b089bcf~nop~6f564bd8d7b21f319a45",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:574195af9d3c0ec4f053": {
+                        "length_m": 13.185329376687246,
+                        "end_bus": "sapn:blackpool:bus:aac18b8f8007da5b01dd",
+                        "switch": "nop_574195af9d3c0ec4f053",
+                        "stub_bus": "sapn:blackpool:bus:aac18b8f8007da5b01dd~nop~574195af9d3c0ec4f053",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:06ae436c9f09d1446bd7": {
+                        "length_m": 40.913358731592716,
+                        "end_bus": "sapn:blackpool:bus:ab5f269334c57abb41f0",
+                        "switch": "nop_06ae436c9f09d1446bd7",
+                        "stub_bus": "sapn:blackpool:bus:ab5f269334c57abb41f0~nop~06ae436c9f09d1446bd7",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:9665fe9618e4a47be329": {
+                        "length_m": 42.34917644458681,
+                        "end_bus": "sapn:blackpool:bus:0c4da69c6b25a77f5332",
+                        "switch": "nop_9665fe9618e4a47be329",
+                        "stub_bus": "sapn:blackpool:bus:0c4da69c6b25a77f5332~nop~9665fe9618e4a47be329",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:31844850a1b99f56b8f9": {
+                        "length_m": 12.299428057811795,
+                        "end_bus": "sapn:blackpool:bus:dd9a03bdbf244cac8ed2",
+                        "switch": "nop_31844850a1b99f56b8f9",
+                        "stub_bus": "sapn:blackpool:bus:dd9a03bdbf244cac8ed2~nop~31844850a1b99f56b8f9",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:210fca3dd1c2e637b9bd": {
+                        "length_m": 62.25691445647107,
+                        "end_bus": "sapn:blackpool:bus:6421ffc9a45210f39e62",
+                        "switch": "nop_210fca3dd1c2e637b9bd",
+                        "stub_bus": "sapn:blackpool:bus:6421ffc9a45210f39e62~nop~210fca3dd1c2e637b9bd",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:a63a5285463d865d704c": {
+                        "length_m": 29.467230738958325,
+                        "end_bus": "sapn:blackpool:bus:930c78c808b82ff1321d",
+                        "switch": "nop_a63a5285463d865d704c",
+                        "stub_bus": "sapn:blackpool:bus:930c78c808b82ff1321d~nop~a63a5285463d865d704c",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:ad56230c169ef9886663": {
+                        "length_m": 21.14133263598904,
+                        "end_bus": "sapn:blackpool:bus:3e4e1ebbd634be525575",
+                        "switch": "nop_ad56230c169ef9886663",
+                        "stub_bus": "sapn:blackpool:bus:3e4e1ebbd634be525575~nop~ad56230c169ef9886663",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:b4a867b379030e4096da": {
+                        "length_m": 17.098255756960757,
+                        "end_bus": "sapn:blackpool:bus:daabbd732ee5b738f264",
+                        "switch": "nop_b4a867b379030e4096da",
+                        "stub_bus": "sapn:blackpool:bus:daabbd732ee5b738f264~nop~b4a867b379030e4096da",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:4762a3c28a1a488e2f42": {
+                        "length_m": 20.141795639842773,
+                        "end_bus": "sapn:blackpool:bus:636254d51d700ba0e2c8",
+                        "switch": "nop_4762a3c28a1a488e2f42",
+                        "stub_bus": "sapn:blackpool:bus:636254d51d700ba0e2c8~nop~4762a3c28a1a488e2f42",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:931332489b9e05ab80ab": {
+                        "length_m": 25.019243038736803,
+                        "end_bus": "sapn:blackpool:bus:35c2f3c76242ccc58957",
+                        "switch": "nop_931332489b9e05ab80ab",
+                        "stub_bus": "sapn:blackpool:bus:35c2f3c76242ccc58957~nop~931332489b9e05ab80ab",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:b5044abce8ea2ae78912": {
+                        "length_m": 19.213768717445944,
+                        "end_bus": "sapn:blackpool:bus:1b148180fbb9b66e7588",
+                        "switch": "nop_b5044abce8ea2ae78912",
+                        "stub_bus": "sapn:blackpool:bus:1b148180fbb9b66e7588~nop~b5044abce8ea2ae78912",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:e9f6f0125767b50d055b": {
+                        "length_m": 17.7723818635563,
+                        "end_bus": "sapn:blackpool:bus:0264b428f6cc76514603",
+                        "switch": "nop_e9f6f0125767b50d055b",
+                        "stub_bus": "sapn:blackpool:bus:0264b428f6cc76514603~nop~e9f6f0125767b50d055b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:d888e678b0250f0d5aa4": {
+                        "length_m": 18.385328366966743,
+                        "end_bus": "sapn:blackpool:bus:7decaab386529fe65048",
+                        "switch": "nop_d888e678b0250f0d5aa4",
+                        "stub_bus": "sapn:blackpool:bus:7decaab386529fe65048~nop~d888e678b0250f0d5aa4",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:9e1b3e6327ce77d108a8": {
+                        "length_m": 15.158437213143289,
+                        "end_bus": "sapn:blackpool:bus:6fd4ea3ea992daf6d690",
+                        "switch": "nop_9e1b3e6327ce77d108a8",
+                        "stub_bus": "sapn:blackpool:bus:6fd4ea3ea992daf6d690~nop~9e1b3e6327ce77d108a8",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:b3d19edaa9eddf6a09bd": {
+                        "length_m": 34.059866651925304,
+                        "end_bus": "sapn:blackpool:bus:0f79860c79daec361d6b",
+                        "switch": "nop_b3d19edaa9eddf6a09bd",
+                        "stub_bus": "sapn:blackpool:bus:0f79860c79daec361d6b~nop~b3d19edaa9eddf6a09bd",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:0cf924d2b5646f9de644": {
+                        "length_m": 24.26380062584827,
+                        "end_bus": "sapn:blackpool:bus:c78465834693ab2d8cbd",
+                        "switch": "nop_0cf924d2b5646f9de644",
+                        "stub_bus": "sapn:blackpool:bus:c78465834693ab2d8cbd~nop~0cf924d2b5646f9de644",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:a2dedb574817647338a0": {
+                        "length_m": 69.82021875296093,
+                        "end_bus": "sapn:blackpool:bus:9641a717e4fe14683d8d",
+                        "switch": "nop_a2dedb574817647338a0",
+                        "stub_bus": "sapn:blackpool:bus:9641a717e4fe14683d8d~nop~a2dedb574817647338a0",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:aaed4f26b587535a0607": {
+                        "length_m": 19.576618158392545,
+                        "end_bus": "sapn:blackpool:bus:6499eec24de56c76c5d0",
+                        "switch": "nop_aaed4f26b587535a0607",
+                        "stub_bus": "sapn:blackpool:bus:6499eec24de56c76c5d0~nop~aaed4f26b587535a0607",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:d67c140a4307462f71a2": {
+                        "length_m": 17.203757109216326,
+                        "end_bus": "sapn:blackpool:bus:9f58073fd0dbda7fe23b",
+                        "switch": "nop_d67c140a4307462f71a2",
+                        "stub_bus": "sapn:blackpool:bus:9f58073fd0dbda7fe23b~nop~d67c140a4307462f71a2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:de1fe83dbbcdbd3d2f9f": {
+                        "length_m": 17.46119084826908,
+                        "end_bus": "sapn:blackpool:bus:1c8e7a08377344c3d6db",
+                        "switch": "nop_de1fe83dbbcdbd3d2f9f",
+                        "stub_bus": "sapn:blackpool:bus:1c8e7a08377344c3d6db~nop~de1fe83dbbcdbd3d2f9f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:2465601c2878aeb36eed": {
+                        "length_m": 58.171563638795874,
+                        "end_bus": "sapn:blackpool:bus:934e22a8eaee7c01e7ca",
+                        "switch": "nop_2465601c2878aeb36eed",
+                        "stub_bus": "sapn:blackpool:bus:934e22a8eaee7c01e7ca~nop~2465601c2878aeb36eed",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:86fecbc37151e1142c98": {
+                        "length_m": 16.445484959545865,
+                        "end_bus": "sapn:blackpool:bus:6d81b9bc80a4f30294df",
+                        "switch": "nop_86fecbc37151e1142c98",
+                        "stub_bus": "sapn:blackpool:bus:6d81b9bc80a4f30294df~nop~86fecbc37151e1142c98",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:47c90c5a5c5657f4d1e4": {
+                        "length_m": 23.71178413734221,
+                        "end_bus": "sapn:blackpool:bus:2a981a776c0b80f08ec6",
+                        "switch": "nop_47c90c5a5c5657f4d1e4",
+                        "stub_bus": "sapn:blackpool:bus:2a981a776c0b80f08ec6~nop~47c90c5a5c5657f4d1e4",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:64591020d0edc0a92c3b": {
+                        "length_m": 20.231541247975183,
+                        "end_bus": "sapn:blackpool:bus:e25f801b358457115f0a",
+                        "switch": "nop_64591020d0edc0a92c3b",
+                        "stub_bus": "sapn:blackpool:bus:e25f801b358457115f0a~nop~64591020d0edc0a92c3b",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:00a323203857382560ab": {
+                        "length_m": 49.50735819535175,
+                        "end_bus": "sapn:blackpool:bus:222012e4970454994481",
+                        "switch": "nop_00a323203857382560ab",
+                        "stub_bus": "sapn:blackpool:bus:222012e4970454994481~nop~00a323203857382560ab",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:6c5f45e2305788dde70f": {
+                        "length_m": 11.860078435428647,
+                        "end_bus": "sapn:blackpool:bus:94d78f389e022191eb72",
+                        "switch": "nop_6c5f45e2305788dde70f",
+                        "stub_bus": "sapn:blackpool:bus:94d78f389e022191eb72~nop~6c5f45e2305788dde70f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:b4cd76ffcb5ef26a1249": {
+                        "length_m": 2.785303428780834,
+                        "end_bus": "sapn:blackpool:bus:87d3a8c6dbd63212ebd9",
+                        "switch": "nop_b4cd76ffcb5ef26a1249",
+                        "stub_bus": "sapn:blackpool:bus:87d3a8c6dbd63212ebd9~nop~b4cd76ffcb5ef26a1249",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:1c702e0baff643277d59": {
+                        "length_m": 24.012726324274702,
+                        "end_bus": "sapn:blackpool:bus:120b11c398fbd1937a10",
+                        "switch": "nop_1c702e0baff643277d59",
+                        "stub_bus": "sapn:blackpool:bus:120b11c398fbd1937a10~nop~1c702e0baff643277d59",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:cda8b7f54c2e87fb3f61": {
+                        "length_m": 39.13890780058683,
+                        "end_bus": "sapn:blackpool:bus:8ea55c36d7d0f249ee5f",
+                        "switch": "nop_cda8b7f54c2e87fb3f61",
+                        "stub_bus": "sapn:blackpool:bus:8ea55c36d7d0f249ee5f~nop~cda8b7f54c2e87fb3f61",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:1b0c479da20a9fc8e527": {
+                        "length_m": 18.20519700548568,
+                        "end_bus": "sapn:blackpool:bus:e15c60130eaa26ac755a",
+                        "switch": "nop_1b0c479da20a9fc8e527",
+                        "stub_bus": "sapn:blackpool:bus:e15c60130eaa26ac755a~nop~1b0c479da20a9fc8e527",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:ea65d56164aee339c8fe": {
+                        "length_m": 56.882636931455934,
+                        "end_bus": "sapn:blackpool:bus:c8f95bb30d0cfcc5502d",
+                        "switch": "nop_ea65d56164aee339c8fe",
+                        "stub_bus": "sapn:blackpool:bus:c8f95bb30d0cfcc5502d~nop~ea65d56164aee339c8fe",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:hv-line:7d4a8a6a74410ce17b74": {
+                        "length_m": 3.2735735904305305,
+                        "end_bus": "sapn:blackpool:bus:fefc620759960ea235a3",
+                        "switch": "nop_7d4a8a6a74410ce17b74",
+                        "stub_bus": "sapn:blackpool:bus:fefc620759960ea235a3~nop~7d4a8a6a74410ce17b74",
+                        "linecode": "MV_OH_123",
+                        "level": "MV"
+                    },
+                    "sapn:blackpool:lv-line:e8f64ab7ec3a1ea76003": {
+                        "length_m": 33.60575547686961,
+                        "end_bus": "sapn:blackpool:bus:4e4b0702657cca68c2c9",
+                        "switch": "nop_e8f64ab7ec3a1ea76003",
+                        "stub_bus": "sapn:blackpool:bus:4e4b0702657cca68c2c9~nop~e8f64ab7ec3a1ea76003",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:1e38ea26a16baa62e3f0": {
+                        "length_m": 18.437683655434796,
+                        "end_bus": "sapn:blackpool:bus:a07b9ea55c46d1f22152",
+                        "switch": "nop_1e38ea26a16baa62e3f0",
+                        "stub_bus": "sapn:blackpool:bus:a07b9ea55c46d1f22152~nop~1e38ea26a16baa62e3f0",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:e9f9ee597abd38e92888": {
+                        "length_m": 20.800107612576774,
+                        "end_bus": "sapn:blackpool:bus:3e52e2d392def5258235",
+                        "switch": "nop_e9f9ee597abd38e92888",
+                        "stub_bus": "sapn:blackpool:bus:3e52e2d392def5258235~nop~e9f9ee597abd38e92888",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:a7e95daa1ab92bd1a572": {
+                        "length_m": 23.97025265054618,
+                        "end_bus": "sapn:blackpool:bus:ffa8a7c66033774874d5",
+                        "switch": "nop_a7e95daa1ab92bd1a572",
+                        "stub_bus": "sapn:blackpool:bus:ffa8a7c66033774874d5~nop~a7e95daa1ab92bd1a572",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:f5dd614386b250fa7154": {
+                        "length_m": 19.409588769726717,
+                        "end_bus": "sapn:blackpool:bus:d3dbb19c25dcb6a105c5",
+                        "switch": "nop_f5dd614386b250fa7154",
+                        "stub_bus": "sapn:blackpool:bus:d3dbb19c25dcb6a105c5~nop~f5dd614386b250fa7154",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:7ef16e305271f3fb4e52__men_2": {
+                        "length_m": 23.53644040833199,
+                        "end_bus": "sapn:blackpool:bus:7321f9e24f2348e1e91a",
+                        "switch": "nop_7ef16e305271f3fb4e52__men_2",
+                        "stub_bus": "sapn:blackpool:bus:7321f9e24f2348e1e91a~nop~7ef16e305271f3fb4e52__men_2",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:32739531b5b592e48460": {
+                        "length_m": 26.12932285767687,
+                        "end_bus": "sapn:blackpool:bus:4c61c07e395d3a41a109",
+                        "switch": "nop_32739531b5b592e48460",
+                        "stub_bus": "sapn:blackpool:bus:4c61c07e395d3a41a109~nop~32739531b5b592e48460",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:28ebcde5cd6e98138f1f": {
+                        "length_m": 14.685118375789516,
+                        "end_bus": "sapn:blackpool:bus:00b2ccecf5d18707455d",
+                        "switch": "nop_28ebcde5cd6e98138f1f",
+                        "stub_bus": "sapn:blackpool:bus:00b2ccecf5d18707455d~nop~28ebcde5cd6e98138f1f",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:27c2cfec1ec2ca1a4227": {
+                        "length_m": 18.88877387825947,
+                        "end_bus": "sapn:blackpool:bus:2f764e827ae9877e5d23",
+                        "switch": "nop_27c2cfec1ec2ca1a4227",
+                        "stub_bus": "sapn:blackpool:bus:2f764e827ae9877e5d23~nop~27c2cfec1ec2ca1a4227",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:1cd22ff79d57180ab143": {
+                        "length_m": 39.55329215025091,
+                        "end_bus": "sapn:blackpool:bus:c096693810a450928c84",
+                        "switch": "nop_1cd22ff79d57180ab143",
+                        "stub_bus": "sapn:blackpool:bus:c096693810a450928c84~nop~1cd22ff79d57180ab143",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:36fa6efb8886596c4fac": {
+                        "length_m": 15.786700482983333,
+                        "end_bus": "sapn:blackpool:bus:f6c8233968b23b76fecb",
+                        "switch": "nop_36fa6efb8886596c4fac",
+                        "stub_bus": "sapn:blackpool:bus:f6c8233968b23b76fecb~nop~36fa6efb8886596c4fac",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:3196a3c876364e5e8754": {
+                        "length_m": 38.11456211019161,
+                        "end_bus": "sapn:blackpool:bus:929f46636a8864eff674",
+                        "switch": "nop_3196a3c876364e5e8754",
+                        "stub_bus": "sapn:blackpool:bus:929f46636a8864eff674~nop~3196a3c876364e5e8754",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:ee34f55bd0b768e43fda": {
+                        "length_m": 32.479274324452696,
+                        "end_bus": "sapn:blackpool:bus:de02a496aa8da874bbd4",
+                        "switch": "nop_ee34f55bd0b768e43fda",
+                        "stub_bus": "sapn:blackpool:bus:de02a496aa8da874bbd4~nop~ee34f55bd0b768e43fda",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:fa4bb7635c6c25b49f54": {
+                        "length_m": 0.9426683540039289,
+                        "end_bus": "sapn:blackpool:bus:ff23acbaee901e5c73cc",
+                        "switch": "nop_fa4bb7635c6c25b49f54",
+                        "stub_bus": "sapn:blackpool:bus:ff23acbaee901e5c73cc~nop~fa4bb7635c6c25b49f54",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:blackpool:lv-line:2d9943ff12de243a0461": {
+                        "length_m": 1.0309255116352904,
+                        "end_bus": "sapn:blackpool:bus:cf2a57943e7e4e554227",
+                        "switch": "nop_2d9943ff12de243a0461",
+                        "stub_bus": "sapn:blackpool:bus:cf2a57943e7e4e554227~nop~2d9943ff12de243a0461",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    }
+                }
+            },
+            "inferred_links": {
+                "max_m": 25,
+                "recoded": 87,
+                "to": {
+                    "sapn:blackpool:inferred-transformer-primary-lead:f542925e14c59cb12322": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:ff7e3f2bb681e1937d3e": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:812736c1fc21f3b2978a": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:ecf4923f2cd1d71f58f6": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:128259a70aee45e2da60": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:032babf69834a8afd0d7": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:9f8b7a065eda6dd516bb": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:d439959dca6f7898144b": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:671d3d442d3c9933b60c": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:ad2c86c5e1f1b866813e": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:5480e391b0327198d0c2": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:a0d9d722bf63c97e7f3a": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:e4eefb90aaed81092886": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:68835f7a602324e44e6d": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:199da7b6241f14cccd08": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:7aed80583341bfed122c": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:0ebc815e8a2abd7eece2": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2abb3363957be624ffc9": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:da040c9d6899e86c24c1": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:f132f9302850e10c0983": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:78b4828bb2118429dfab": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:bfa957b924ba9bcbab54": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:8f79070af22f9df40bce": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:8fafdefc6bfecea0bbf1": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:049d4aa18ac42c9c2db2": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2180980b6be0aae2e1aa": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:a2f6c301b93657124e1c": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:e90c81632f15b633a678": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:28b38e7a4cb6855b15e3": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2c0f40684a9f612c1c57": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:36b176c67cedd3d1c6f7": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:c3091dfea1a1b20ec15f": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:5e1475eb36dcfd7fcbfa": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:7a0f705e72ce6a134742": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:922babdf30fd69b38df3": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:b6955c2e9a4f165f5e99": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2bbfbb0eeb1348df973b": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:96bf4e685cf0b5897d89": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:89c1b9d8c5298a8fee6b": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:0fe29dc713410ce0daab": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:0488010cf400dfae034c": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2f0863dab54626682d04": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:e5a666488190b9951a0b": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:5eaee1f5d5de555c745d": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:df4bf53b4ad9b8770ea5": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:91344b44f147621d6595": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:43c798039638e7def2b9": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:e4f867349c054425e790": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:340a005b420c72d30124": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:d5451f28560d594a0143": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:e2f4692a0e3f4ad344cc": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:3f7deb0aac0a8c311882": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:3c0df5b1a2a9d7f1f89e": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2cd261b03548606d50a6": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:784dc38e571ed70368d8": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:959c02d6e3b38d221433": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:e835e8ba94699119904c": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:31f5f4fa058f31093425": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:ef4f53b6bf10f0a539cc": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:9c5ea1185ad1d7c02245": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:b6bd9dd7e0e84b6c5f52": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:71ffb7dc7246118fbf4b": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2ac8644b8804aec0c35e": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:73b3e7e44d6d1057bb9a": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:b53f003ac9f5ffb91a3a": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:1e16a7a7e70e9d0089b6": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:eb01a63279b75f33d0c3": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:166ad84f929669aebd13": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:a704aba6f47d66ef5856": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:208bbef5500ebc2f0e40": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:bb64cb26d53a32ca4874": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:cca95a000c9735100cc3": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2ff24d5d51489a7c9cc9": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:187f9e6935907efaab3a": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:24dc57451b417e8eb2f8": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:1aa927f24cb9f56cebd2": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:2552ce06cf9b2738f512": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:c7de5db16dbaacab22e2": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:de21a29fe8b937e64254": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:aea169831881b517b6f5": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:214202d389c5ec70be70": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:93cbcc3f7157a3c042f1": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:beece64ab4fab366c29b": "MV_OH_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:ccca2865f07d91069dad": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:0eaa86295e688712efcd": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:8cfa71290e877b065de9": "MV_UG_123",
+                    "sapn:blackpool:inferred-transformer-primary-lead:d06280c6becff14679b0": "MV_UG_123"
+                },
+                "rule": "INFERRED_HV_LINK longer than max_m -> MV_UG_123 if a non-inferred MV line at either end is UG, else MV_OH_123",
+                "no_mv_neighbour": 0
+            }
+        },
+        "load_factor": {
+            "range": [
+                0.2,
+                0.45
+            ],
+            "total_p_w": 2.866985862290435e6
+        },
+        "loads_in": 235,
+        "customers": {
+            "lv_zones": 235,
+            "total_rating_va": 72950000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 43,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 1.9924580755120475e7,
+            "customers_per_zone": {
+                "median": 11,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 7146,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 644683.7154577955,
+                "total_p_w": 7.189861772013679e6,
+                "per_transformer": {
+                    "sapn:blackpool:inferred-transformer:2c0f40684a9f612c1c57": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:0b2934e560fe1412d8c6": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:6070ee007d5686a2ac6b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2ea498b8fed11483812d": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5eaee1f5d5de555c745d": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:f261ec9df37ae5519794": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:4e04116ce2030ffccaf7": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:cf8fc6248e8fb451ef91": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:cb811d00d4040f83e939": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:7bd59baadd120d9dd6b2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:784dc38e571ed70368d8": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:68835f7a602324e44e6d": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2ac8644b8804aec0c35e": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:6af2dfea8f9c8e08305b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:704d89425d8a351c1044": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:bf6744bdf657e6d27f04": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b6bd9dd7e0e84b6c5f52": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:c9d7efe617d8b2d92cdc": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:8cfa71290e877b065de9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:17bb6c74cbf0e14669f7": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:0c71a1e5836f3ffe84e5": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:fdf712ed42b368082f62": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:12d7cd64ea8f1f76e437": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:9e972a13c424d0426c57": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d2758ba2982b700f7564": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:f2f78e74290743f7dae9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:735fd5f621857ec53958": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:27a2d8381c25267df467": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:45874b28ec231ee073a4": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:beece64ab4fab366c29b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:07a6a80da1d645f2ba37": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:05a61cf1b7a6022b88e2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:6200c167d106ce2f6767": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e3fd04199ee8a70abc37": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d4ca1ed61c728c2b5f7f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:128259a70aee45e2da60": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5950f543b09aa91a9431": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:a2f6c301b93657124e1c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ff32abf52b954cc58354": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2591e341753f56ddef6f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:976c45e51e4537706630": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:54076bc1de146a31657f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:48589febeb34f11bbcd6": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5a4243c146d5d71d40d5": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d83e47cab65a1c559c99": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e835e8ba94699119904c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:7a069541fa5c08830338": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:208bbef5500ebc2f0e40": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:66f8a60e8f711267d50a": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ad2c86c5e1f1b866813e": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:eb01a63279b75f33d0c3": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:17f7b32cfc95361545c4": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:959c02d6e3b38d221433": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:64610a1878c773dd7410": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:1da43240f084f7f7a3bd": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:0ebc815e8a2abd7eece2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:9006a858e2b825175484": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:665a4459ccdea886788c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:322f35a31361b0dfb666": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2da1faeeebbc0b0b96f6": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:dbcbdfeca4abe02cbe12": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:df688cd6be9aba66bcd5": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:8993b02478401c4d1055": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2ff24d5d51489a7c9cc9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:199da7b6241f14cccd08": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:70d74bd448e9001d6c13": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:812736c1fc21f3b2978a": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2bbfbb0eeb1348df973b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:572c5865b09c5b9580c3": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:6d5844387fcabed57de7": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:7a0f705e72ce6a134742": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:43c798039638e7def2b9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:404113a95c74d4c47aac": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:9aa4f188addee51d9e9d": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:7aed80583341bfed122c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ee00c22257152ac94a32": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:7c78e598fd844ccbca08": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:957d99171588cdb60f89": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:65ed57eab0d12018634e": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:de21a29fe8b937e64254": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:9f8b7a065eda6dd516bb": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:6b944c0113b3ef767a7d": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e90c81632f15b633a678": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:9c5ea1185ad1d7c02245": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b3ccbad673722e5c6f87": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:da040c9d6899e86c24c1": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:3d7b4fe14ef19e8a131e": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:01e7098b3066f2767a9f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:3c0df5b1a2a9d7f1f89e": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d5451f28560d594a0143": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:6b7b41027667da7053e3": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:24dc57451b417e8eb2f8": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:78b4828bb2118429dfab": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:0eaa86295e688712efcd": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:8a1b73aa70ea008834f8": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:acec5c75b4604cb9485a": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b6955c2e9a4f165f5e99": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:922babdf30fd69b38df3": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:9df352eea055939d8cd2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e2985eb98c05e816946c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:281935bafaa1d1428fac": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2331f664d7231ec15f6f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:3dfc9c1708c5ca097d95": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:71ffb7dc7246118fbf4b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b484bcd28135dea7a331": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5242c8bb5d30893fa303": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:bf7ac9256ebbf26bc2d9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e2f64ac8f4c0a6b596d2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:13c271602c45ae3f445f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e4f867349c054425e790": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2abb3363957be624ffc9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:522218fbc5e2c61ef77a": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5e1475eb36dcfd7fcbfa": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:49ed5dde3c464a19d021": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b6aa350a5244767fec7f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:a4b920cde9057b54aa37": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:df4bf53b4ad9b8770ea5": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:8fafdefc6bfecea0bbf1": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b50e4fe40f7d1855efa3": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ef4f53b6bf10f0a539cc": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:1623ecf60a1c4e90c98f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:399a4fe9ad82dbc1b2d4": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:166ad84f929669aebd13": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d3db4c6de9625ce77eaf": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:351d0b2ab132084390a0": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b8ea9423626e8508dd06": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b435d3d1c40100b1a485": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:4bcf4a66fcd9f707402d": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e4eefb90aaed81092886": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d552b73dd4d9b9914b35": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:cca95a000c9735100cc3": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:f65b96432fb8fb43892c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:c3091dfea1a1b20ec15f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:bfa957b924ba9bcbab54": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:c3ded2bc8bce479c37ef": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2180980b6be0aae2e1aa": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:bb59ef02e0241d284a63": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:a704aba6f47d66ef5856": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:cc0b48ef11958d2ad0d2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:93cbcc3f7157a3c042f1": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ad02b706b60563009f76": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:f132f9302850e10c0983": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ee717b65658c2507648d": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:4f0929bebf92246367d1": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:07f42c130f4f09a5c1b4": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:1e16a7a7e70e9d0089b6": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ff7e3f2bb681e1937d3e": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5c73eed1783fcdc6b2bf": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:73ea68988b84adb97064": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:91344b44f147621d6595": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:17213e7d6a998d65c592": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:28b38e7a4cb6855b15e3": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:741004877b9c899226cd": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:cf6ccbd5f7b4d2e7d0f8": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:3fc698986bf8dbc60b7c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:9815a5d725ba6b5eed4c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:a0d9d722bf63c97e7f3a": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:0488010cf400dfae034c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:96bf4e685cf0b5897d89": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:1f1988c1335dc260c75f": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b3c11d271612ec4932b4": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5480e391b0327198d0c2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:642655ac9b3176c72b40": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:323457f2bd72b22b6b4c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ccdf109cf02b61303330": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:3dc330d41b69f0aa0b59": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2552ce06cf9b2738f512": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:89c1b9d8c5298a8fee6b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ba86cfe74515b61fa611": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:aea169831881b517b6f5": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5a8693b55e4fabe42fee": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2fbf16594e4f911d03f2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:8d63983f50d67a451c53": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ccca2865f07d91069dad": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:de458ddcc0c47e59e3e9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:0fe29dc713410ce0daab": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:811c25a8e49c9f727e47": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:36b176c67cedd3d1c6f7": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:253a389170351b3d9062": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:147f80828a5e667258c4": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:20a14ef2bf6968cb5de1": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:1aa927f24cb9f56cebd2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d2cddb5eb22298e663db": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:152c648f81af1b21f157": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d910491b8567cafac143": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2f0863dab54626682d04": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:31f5f4fa058f31093425": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:20b9aef7179441d76fc9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:23502d2226f1cd27c7d1": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:340a005b420c72d30124": {
+                        "p_w": 30595.156476629545,
+                        "q_var": 2743.3349593937583
+                    },
+                    "sapn:blackpool:inferred-transformer:e5a666488190b9951a0b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:1b7e14d1d242f60f3acf": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:214202d389c5ec70be70": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:23c69af0bbf0b06fb63e": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:fc6e810bb04b03ca0580": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:21061ff068d5a1920e4b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:18c785392e85ad981f45": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:4c02ab4dad3af401b97c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:9e99630036121fd36243": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:ecf4923f2cd1d71f58f6": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:4d8e600ffb94d65ccdaa": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d7b95c8f45ae87ddf60e": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:3f7deb0aac0a8c311882": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2adc7ba399c04f9420e0": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e2f4692a0e3f4ad344cc": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:1266216998135635e992": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:980a77545181257e4130": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:f1cc2b1073dc94c8d22d": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:6a5fc6d5f40d9f95603b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:73b3e7e44d6d1057bb9a": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:cfb4437bd946f04e0ac8": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:513972eb31a23567206b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d06280c6becff14679b0": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:8f79070af22f9df40bce": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:f542925e14c59cb12322": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2b68e3b471de7815dab7": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:032babf69834a8afd0d7": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d439959dca6f7898144b": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:7fe47da701ecf77a98b2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e3ad86b54685f22e2965": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:c7de5db16dbaacab22e2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:2cd261b03548606d50a6": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:f59589a4b7aeab4158a9": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:d68bd378524708368746": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:8d7b08c51eb479424ee7": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:7070773907f968df7c49": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:187f9e6935907efaab3a": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:671d3d442d3c9933b60c": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:bb64cb26d53a32ca4874": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:0d7226f8f4e4d47d7249": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:b53f003ac9f5ffb91a3a": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:75b6b397a846d5f9c1db": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:5a01aefe2f086ace59ba": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:049d4aa18ac42c9c2db2": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    },
+                    "sapn:blackpool:inferred-transformer:e4eb27a066c02c9d7f82": {
+                        "p_w": 30595.156476653956,
+                        "q_var": 2743.334959394875
+                    }
+                }
+            }
+        },
+        "source": {
+            "z_ohm": 0.484,
+            "x_r": 8,
+            "lead_line": "source_thevenin",
+            "vm_pu": 1,
+            "busbar": "sapn:blackpool:bus:d86c238adfe347ef304f",
+            "fault_mva": 250,
+            "lead_length_m": 1,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "x_ohm": 0.48026249232941515,
+            "r_ohm": 0.06003281154117689
+        },
+        "boundary_final": {
+            "source_p_w": 8.961072108839191e6,
+            "source_q_var": 678635.391998703,
+            "q_error_var": -8664.60800129699,
+            "frozen_loads": 0,
+            "p_error": -0.00032212758142902424
+        },
+        "close_ties": {
+            "kept_open": {
+            },
+            "closed": 119,
+            "kept_open_ideal_loop": [
+            ],
+            "rule": "close a normally-open tie when the base-case voltage difference across it is below max_dv_V on every conductor",
+            "max_dv_V": 11.5
+        },
+        "augmentation": {
+            "created_at": "2026-12-18T10:21:39.973",
+            "entries_by_rule": {
+                "ibr.p_max [ibr_p_bound, standard]": 4270,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 4270,
+                "bus.v_min [solver_regularisation, heuristic]": 9947,
+                "bus.vpn_min [EN50160:2010§3.5, standard]": 8808,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 4270,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 4270,
+                "bus.vpn_max [EN50160:2010§3.5, standard]": 8808,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 9946,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 9946,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "bus.v_max [solver_regularisation, heuristic]": 9947
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        }
+    }
+}

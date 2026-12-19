@@ -18,6 +18,11 @@ then solves them with plain Ipopt. The design and its reasoning are in
 | [`stress.jl`](stress.jl) | Stress ladders: bisect λ\* (largest demand or legacy-PV multiplier with a solvable OPF) and write cases at 0.5–1.05 λ\*. |
 | [`experiments.jl`](experiments.jl) | Experiment series A (`sparse`: ratings and voltage limits on part of the network, lazy loop) and B (`statcom`), each solve checked against the full limit set → `experiments/<series>/results/`. |
 | [`tier1_report.jl`](tier1_report.jl) | `results_tier1/` and `experiments/*/results/` → `RESULTS_TIER1.md`, `results_tier1.csv`, `experiments/*/RESULTS.md` (acceptance gates V5–V6). |
+| [`topology.jl`](topology.jl) | SAPN whole zones: `clean_topology!` (drop duplicate lines, re-code inferred links, radialise behind open switches). Included by `common.jl`. |
+| [`zone.jl`](zone.jl) | SAPN whole zones: boundary calibration, rating allocation, MV cable capacitance, feeder heads, ZIP load laws. Included by `common.jl`. |
+| [`profile_topology.jl`](profile_topology.jl), [`check_topology.jl`](check_topology.jl) | Zones, gate Z3: loops, duplicates and inferred links per source; the clean-up checked by PF and `analyze` → `zone9_topology_check.json`. `check_source_pf.jl --zones9` is gate Z1. |
+| [`zone_report.jl`](zone_report.jl) | Zones, gates Z2–Z4: topology, customers, boundary calibration, legacy PV, base PFs, radial vs meshed, `analyze` codes → `ZONE9_PREPARATION.md`. |
+| [`zone_acceptance.jl`](zone_acceptance.jl) | Zones, gates Z5–Z6: `results_zone9/` → `RESULTS_ZONE9.md`, `results_zone9.csv`. |
 
 ## Setup
 
@@ -107,6 +112,9 @@ parameters:
 | `legacy_pv`, `legacy_pv_scale` | Add the network's fixed legacy PV (scaled); calibrated down if it alone violates a limit. |
 | `pv_p_fixed` | Pin each PV's P at `irradiance × s_max` (Q stays a decision); P is cut per LV zone until the Q = 0 power flow is within limits. |
 | `objective` | `{ terms = [{ kind, weight, … }] }` stored in `meta.opf_objective` and applied by `solve.jl`. |
+| `legacy_pv = "observation"` | Legacy PV at the clear-sky output of the network's telemetry interval (`observed_state`). |
+| `load_law_1ph`, `load_law_3ph` | BMOPFTools `load_law_presets` name applied to single- and three-phase customer loads (`LoadLawEdit`; `zip_*`). |
+| `kind = "observed"` | No flexible devices: the calibrated state as a reference case. |
 
 A network can carry `bond_lv_neutral_g`: at each distribution transformer
 whose LV star point is an ideal ground not connected to the LV neutral (the

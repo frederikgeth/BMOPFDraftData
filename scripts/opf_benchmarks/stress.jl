@@ -20,8 +20,8 @@ the bisection trace and the parent.
 include(joinpath(@__DIR__, "build.jl"))
 
 const LEVELS = [0.5, 0.8, 0.95, 0.99, 1.05]
-const PROBE_ITER = 500     # a probe first runs with these caps; one that hits a cap is re-solved
-const PROBE_WALL = 120.0   # with the full budget below, and only a solved/infeasible answer counts
+const PROBE_ITER = parse(Int, get(ENV, "STRESS_PROBE_ITER", "500"))       # a probe first runs with these caps; one that hits a cap is re-solved
+const PROBE_WALL = parse(Float64, get(ENV, "STRESS_PROBE_WALL", "120.0"))  # with the full budget below, and only a solved/infeasible answer counts
 const FULL_ITER = 3000     # (the same caps as solve.jl). Still unsolved after that = infeasible,
 const FULL_WALL = 1800.0   # so λ* stays a lower estimate of the feasibility boundary
 const SOLVED = ("LOCALLY_SOLVED", "OPTIMAL", "ALMOST_LOCALLY_SOLVED")

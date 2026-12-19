@@ -219,7 +219,7 @@ function spread_lv!(net, recipe, nw, nid, log)
         neutral = tmpl === nothing ? "4" : load_neutral(tmpl)
         phases = tmpl === nothing ? ["1", "2", "3"] : load_phases(tmpl)
         short = split(z.tid, ":")[end]
-        if length(z.buses) <= 1 || z.lv_m == 0.0
+        if length(z.buses) <= 1 || z.lv_m == 0.0 || z.lv_m < get(sp, "ci_short_lv_m", 0.0)   # short LV: one C&I customer
             p = sp["single_bus_zone_util"] * z.rating
             w = [1 + c["three_phase_share_spread"] * (2rand(rng) - 1) for _ in phases]
             pp = p .* w ./ sum(w); tphi = draw_tan()
@@ -228,7 +228,7 @@ function spread_lv!(net, recipe, nw, nid, log)
                 "p_nom" => pp, "q_nom" => pp .* tphi, "v_nom" => fill(Float64(recipe["voltage"]["declared_lv"]), length(phases)))
             n3 += 1; push!(counts, 1); continue
         end
-        cand = filter(b -> b != z.secondary, z.buses)
+        cand = filter(b -> b != z.secondary && !occursin("~nop~", b), z.buses)   # not on a stub behind an open point
         isempty(cand) && (cand = [z.secondary])
         slots = if addr !== nothing && haskey(addr, z.tid)
             nzone_addr += 1
@@ -421,7 +421,19 @@ function set_source!(net, src, log)
     vs = first(values(net["voltage_source"]))
     vs["v_magnitude"] = Float64.(vs["v_magnitude"]) .* src["vm_pu"]
     lead = [(id, l) for (id, l) in net["line"] if l["bus_from"] == vs["bus"] || l["bus_to"] == vs["bus"]]
-    length(lead) == 1 || error("expected one source lead line, found $(length(lead))")
+    busbar = String(vs["bus"])
+    if length(lead) > 1 && get(src, "multi_feeder", false)
+        # A zone with several feeder leads: the Thevenin impedance goes between a new upstream bus
+        # (the zone substation's source) and the 11 kV busbar, so all feeders share it.
+        up = busbar * "~upstream"
+        net["bus"][up] = deepcopy(net["bus"][busbar])
+        vs["bus"] = up
+        net["line"]["source_thevenin"] = Dict{String,Any}("bus_from" => up, "bus_to" => busbar, "length" => 1.0,
+            "linecode" => "SOURCE_LEAD_123", "terminal_map_from" => copy(vs["terminal_map"]),
+            "terminal_map_to" => copy(vs["terminal_map"]))
+        lead = [("source_thevenin", net["line"]["source_thevenin"])]
+    end
+    length(lead) == 1 || error("expected one source lead line, found $(length(lead)) (set supply.multi_feeder for a zone)")
     id, l = lead[1]
     vll = Float64(vs["v_magnitude"][1]) * sqrt(3) / src["vm_pu"]
     z = vll^2 / (src["fault_mva"] * 1e6)
@@ -434,7 +446,7 @@ function set_source!(net, src, log)
     net["linecode"]["SOURCE_THEVENIN_123"] = lc
     l["linecode"] = "SOURCE_THEVENIN_123"
     log["source"] = Dict("vm_pu" => src["vm_pu"], "fault_mva" => src["fault_mva"], "x_r" => src["x_r"],
-        "z_ohm" => z, "r_ohm" => r, "x_ohm" => x, "lead_line" => id, "lead_length_m" => L,
+        "z_ohm" => z, "r_ohm" => r, "x_ohm" => x, "lead_line" => id, "lead_length_m" => L, "busbar" => busbar,
         "rule" => "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line")
 end
 
@@ -716,7 +728,16 @@ function operating_summary(net, res)
             lload = max(lload, max(r[t]["cm_fr"], r[t]["cm_to"]) / imax[k])
         end
     end
+    vmv = Float64[]
+    for (id, b) in res["bus"]
+        (haskey(b, "4") || occursin("~", id)) && continue                 # LV, stub and upstream buses excluded
+        all(haskey(b, p) for p in ("1", "2", "3")) || continue
+        for (p, q) in (("1", "2"), ("2", "3"), ("3", "1"))
+            push!(vmv, abs(complex(b[p]["vr"], b[p]["vi"]) - complex(b[q]["vr"], b[q]["vi"])) / 11000.0)
+        end
+    end
     Dict{String,Any}("vpn_min_V" => isempty(vpn) ? NaN : minimum(vpn), "vpn_max_V" => isempty(vpn) ? NaN : maximum(vpn),
+         "vpp_mv_min_pu" => isempty(vmv) ? NaN : minimum(vmv), "vpp_mv_max_pu" => isempty(vmv) ? NaN : maximum(vmv),
          "n_customer_phases" => length(vpn),
          "max_transformer_loading" => xload, "max_line_loading" => lload)
 end
@@ -759,3 +780,7 @@ function zonal_scaling(net; rule::Symbol=:sum)
     pb = Dict(b => (s = get(zbase, zone[b], 0.0); s > 0 ? s : 1e6) for b in keys(vb))
     BMOPFTools.OpfScaling(name=:transformer_zone, voltage_bases=vb, power_bases=pb)
 end
+
+# Whole-zone passes (docs/SAPN_ZONE9_OPF_PLAN.md): opt-in per network in recipe.toml.
+include(joinpath(@__DIR__, "topology.jl"))
+include(joinpath(@__DIR__, "zone.jl"))
