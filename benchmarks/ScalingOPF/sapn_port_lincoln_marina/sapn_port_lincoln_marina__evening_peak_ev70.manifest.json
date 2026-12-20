@@ -10,7 +10,7 @@
             1
         ]
     },
-    "generated_at": "2026-12-18T09:58:47.402",
+    "generated_at": "2026-12-20T09:47:11.219",
     "counts": {
         "line": 4384,
         "ibr": 0,
@@ -64,11 +64,21 @@
             "i_max_A": 400
         },
         "lines": 4412,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 106
+            },
+            "replaced": 106,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
             ],
-            "total_p_w": 4.135556739867806e6,
+            "total_p_w": 4.135557526578831e6,
             "feasible": true
         },
         "zone_demand_cap": {
@@ -76,7 +86,7 @@
             "lv_zones": 106,
             "worst": [
             ],
-            "total_p_w": 4.135556739867806e6,
+            "total_p_w": 4.135557526578831e6,
             "cap": 0.9
         },
         "boundary_rounds": 2,
@@ -89,16 +99,16 @@
         },
         "buses": 4441,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.27948578680982006,
-            "vpn_max_V": 240.01765975392192,
+            "max_transformer_loading": 0.2795012754409372,
+            "vpn_max_V": 240.0173421612298,
             "n_customer_phases": 3618,
-            "vpp_mv_min_pu": 0.9697902698064409,
-            "max_line_loading": 0.6133734342866382,
+            "vpp_mv_min_pu": 0.9697897064886543,
+            "max_line_loading": 0.6134016107572452,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 218.64802704037734,
+            "vpn_min_V": 218.7538057743378,
             "violation": null,
-            "vpp_mv_max_pu": 0.9827458252648228,
-            "wall_s": 10.44347275
+            "vpp_mv_max_pu": 0.982745469315721,
+            "wall_s": 2.576691708
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -135,31 +145,31 @@
             },
             "legacy_pv_expected_w": 0,
             "target_q_var": 1018600,
-            "source_q_var": 1.0014301235108408e6,
+            "source_q_var": 1.0014052980608322e6,
             "target_p_w": 4261800,
-            "customer_p_w": 4.135556739867806e6,
-            "p_error": -0.0033358525250026983,
+            "customer_p_w": 4.135557526578831e6,
+            "p_error": -0.00333765260552197,
             "clear_sky_factor": 0,
             "trace": [
                 {
-                    "source_p_w": 4.2475832637089435e6,
-                    "source_q_var": 1.0014301235108408e6,
+                    "source_p_w": 4.2475755921257865e6,
+                    "source_q_var": 1.0014052980608322e6,
                     "status": "LOCALLY_SOLVED"
                 }
             ],
             "zone_capacitor_bus": "sapn:port-lincoln-marina:bus:aeae157c3813176d0e3d",
             "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
-            "source_p_w": 4.2475832637089435e6,
-            "q_error_var": -17169.876489159185,
+            "source_p_w": 4.2475755921257865e6,
+            "q_error_var": -17194.701939167804,
             "frozen_loads": 103,
-            "zone_capacitor_var": 740297.7137862316
+            "zone_capacitor_var": 740918.521043485
         },
         "zone_demand_repair": {
             "zones_cut": 0,
             "factor_min": 1,
             "still_violating": 0,
             "factor_median_of_cut": 1,
-            "total_p_w": 4.135556739867806e6,
+            "total_p_w": 4.135557526578831e6,
             "power_flows": 2,
             "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
             "reasons": {
@@ -168,11 +178,11 @@
         "legacy_pv": {
             "still_violating": 0,
             "mode": "share",
-            "midday_net_w": -829472.4962121781,
+            "midday_net_w": -829472.2405310951,
             "count": 1399,
             "zones_limited": 48,
             "rounds": 25,
-            "midday_demand_w": 1.344055940457037e6,
+            "midday_demand_w": 1.34405619613812e6,
             "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
             "midday_output_w": 2.173528436669215e6,
             "total_s_va": 2.5570922784343706e6,
@@ -202,8 +212,8 @@
                     "same linecode": 22
                 },
                 "dropped_to_kept": {
-                    "sapn:port-lincoln-marina:lv-line:dd85f48b291881b7bdb6": "sapn:port-lincoln-marina:lv-line:4e288342736a54bba22a",
                     "sapn:port-lincoln-marina:lv-line:8febe9c4b650cde8abfd": "sapn:port-lincoln-marina:lv-line:7b55e0b27aa60f110abf",
+                    "sapn:port-lincoln-marina:lv-line:b1489f628a785d453208": "sapn:port-lincoln-marina:lv-line:9add9abc9a265087cd42",
                     "sapn:port-lincoln-marina:lv-line:029f0f149bc1708e5c62": "sapn:port-lincoln-marina:lv-line:691095517040b4270836",
                     "sapn:port-lincoln-marina:hv-line:64c7f386ce192ecf3e5f": "sapn:port-lincoln-marina:hv-line:63b2fa330477fb74dbc4",
                     "sapn:port-lincoln-marina:hv-line:917730084fb6ae4683be": "sapn:port-lincoln-marina:hv-line:680b3ee9cae3796c49f5",
@@ -230,7 +240,7 @@
                     "sapn:port-lincoln-marina:lv-line:4cf742551d5913f924f7": "sapn:port-lincoln-marina:lv-line:1810148a32c4c5561f06",
                     "sapn:port-lincoln-marina:lv-line:ee59e0430068bb696780": "sapn:port-lincoln-marina:lv-line:b13b611eebdd84257864",
                     "sapn:port-lincoln-marina:lv-line:fa7d94e2cc1733bc9c7c": "sapn:port-lincoln-marina:lv-line:6dd586d3385fec2776c4",
-                    "sapn:port-lincoln-marina:lv-line:b1489f628a785d453208": "sapn:port-lincoln-marina:lv-line:9add9abc9a265087cd42"
+                    "sapn:port-lincoln-marina:lv-line:dd85f48b291881b7bdb6": "sapn:port-lincoln-marina:lv-line:4e288342736a54bba22a"
                 },
                 "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
                 "kept_parallel_groups": [
@@ -330,19 +340,19 @@
                         "linecode": "primitive_OH_1234",
                         "level": "LV"
                     },
-                    "sapn:port-lincoln-marina:lv-line:f6867a56fda5a5dbf96c": {
-                        "length_m": 41.04691312316403,
-                        "end_bus": "sapn:port-lincoln-marina:bus:2039fdbe9d157898babe",
-                        "switch": "nop_f6867a56fda5a5dbf96c",
-                        "stub_bus": "sapn:port-lincoln-marina:bus:2039fdbe9d157898babe~nop~f6867a56fda5a5dbf96c",
-                        "linecode": "primitive_OH_1234",
-                        "level": "LV"
-                    },
                     "sapn:port-lincoln-marina:lv-line:204b6cf8a0462a8aba79": {
                         "length_m": 28.056367435226086,
                         "end_bus": "sapn:port-lincoln-marina:bus:a066d552cbe5f40d244c",
                         "switch": "nop_204b6cf8a0462a8aba79",
                         "stub_bus": "sapn:port-lincoln-marina:bus:a066d552cbe5f40d244c~nop~204b6cf8a0462a8aba79",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
+                    "sapn:port-lincoln-marina:lv-line:f6867a56fda5a5dbf96c": {
+                        "length_m": 41.04691312316403,
+                        "end_bus": "sapn:port-lincoln-marina:bus:2039fdbe9d157898babe",
+                        "switch": "nop_f6867a56fda5a5dbf96c",
+                        "stub_bus": "sapn:port-lincoln-marina:bus:2039fdbe9d157898babe~nop~f6867a56fda5a5dbf96c",
                         "linecode": "primitive_OH_1234",
                         "level": "LV"
                     },
@@ -671,7 +681,7 @@
                 1,
                 1
             ],
-            "total_p_w": 4.135556739867806e6
+            "total_p_w": 4.135557526578831e6
         },
         "loads_in": 106,
         "customers": {
@@ -1122,7 +1132,7 @@
             }
         },
         "source": {
-            "z_ohm": 1.21,
+            "r_ohm": 0.23730052351720268,
             "x_r": 5,
             "lead_line": "source_thevenin",
             "vm_pu": 1,
@@ -1130,18 +1140,18 @@
             "fault_mva": 100,
             "lead_length_m": 1,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 1.1865026175860134,
-            "r_ohm": 0.23730052351720268
+            "z_ohm": 1.21,
+            "x_ohm": 1.1865026175860134
         },
         "boundary_final": {
-            "source_p_w": 4.2475832637089435e6,
-            "source_q_var": 1.0014301235108408e6,
-            "q_error_var": -17169.876489159185,
+            "source_p_w": 4.2475755921257865e6,
+            "source_q_var": 1.0014052980608322e6,
+            "q_error_var": -17194.701939167804,
             "frozen_loads": 103,
-            "p_error": -0.0033358525250026983
+            "p_error": -0.00333765260552197
         },
         "augmentation": {
-            "created_at": "2026-12-18T09:58:36.471",
+            "created_at": "2026-12-20T09:47:08.381",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 4491,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 3767,

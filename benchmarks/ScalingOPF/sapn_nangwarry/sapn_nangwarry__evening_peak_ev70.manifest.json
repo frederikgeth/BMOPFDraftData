@@ -10,7 +10,7 @@
             1
         ]
     },
-    "generated_at": "2026-12-18T08:31:16.207",
+    "generated_at": "2026-12-20T09:34:22.423",
     "counts": {
         "line": 552,
         "ibr": 0,
@@ -58,6 +58,16 @@
     "network": "sapn_nangwarry",
     "log": {
         "lines": 552,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 8
+            },
+            "replaced": 8,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
@@ -75,14 +85,16 @@
         },
         "buses": 545,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.47260561349111374,
-            "vpn_max_V": 243.5815684144653,
+            "max_transformer_loading": 0.472569238242693,
+            "vpn_max_V": 243.5816089468512,
             "n_customer_phases": 254,
-            "max_line_loading": 0.8223892846271073,
+            "vpp_mv_min_pu": 0.9918741779884755,
+            "max_line_loading": 0.8223235503403463,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 219.28028716401658,
+            "vpn_min_V": 219.35878038085025,
             "violation": null,
-            "wall_s": 0.382772125
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 0.234460417
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -199,18 +211,19 @@
             }
         },
         "source": {
-            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477,
             "x_r": 3,
             "lead_line": "sapn:nangwarry-mg23:source-lead:e5ca4151c3c6c31a513d",
             "vm_pu": 1,
+            "busbar": "sapn:nangwarry-mg23:bus:71e9d96e0d6b10557cd7",
             "fault_mva": 50,
             "lead_length_m": 2.796616213298573,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 2.295813581282243,
-            "r_ohm": 0.7652711937607477
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
         },
         "augmentation": {
-            "created_at": "2026-12-18T08:31:15.800",
+            "created_at": "2026-12-20T09:34:22.160",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 545,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 456,

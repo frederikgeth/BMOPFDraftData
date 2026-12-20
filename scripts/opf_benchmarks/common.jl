@@ -658,6 +658,42 @@ function bond_lv_neutrals!(net, g, log)
         "rule" => "star terminal moved from the perfectly grounded n_ref to the LV neutral n; n earthed at the transformer")
 end
 
+"""
+Earth every transformer's LV star point through `ohm`: on each secondary bus whose
+neutral terminal is a transformer terminal (and is not perfectly grounded), the
+neutral earth shunt is set to conductance 1/`ohm` (an extra one on the same
+terminal is removed), or added as `star_point_earth_<transformer>` if there is none.
+Customer MEN earths elsewhere are left as they are.
+"""
+function set_star_point_earths!(net, ohm, log)
+    g = 1 / ohm
+    by_bus = Dict{String,Vector{String}}()
+    for (id, s) in get(net, "shunt", Dict()); push!(get!(by_bus, s["bus"], String[]), id); end
+    done = Set{String}(); replaced = 0; added = 0; removed = 0; before = Dict{String,Int}()
+    for (_, group) in get(net, "transformer", Dict()), (tid, t) in group
+        b = t["bus_to"]; b in done && continue
+        bus = net["bus"][b]; n = get(bus, "neutral_terminal", nothing)
+        (n === nothing || !(n in string.(t["terminal_map_to"]))) && continue
+        n in string.(get(bus, "perfectly_grounded_terminals", Any[])) && continue
+        push!(done, b)
+        earths = sort([id for id in get(by_bus, b, String[]) if string.(net["shunt"][id]["terminal_map"]) == [n]])
+        if isempty(earths)
+            net["shunt"]["star_point_earth_" * tid] = Dict{String,Any}("bus" => b, "terminal_map" => [n], "G_1_1" => g, "B_1_1" => 0)
+            added += 1
+            continue
+        end
+        for id in earths
+            k = string(round(1 / net["shunt"][id]["G_1_1"], sigdigits=3)) * " ohm"
+            before[k] = get(before, k, 0) + 1
+        end
+        s = net["shunt"][earths[1]]; s["G_1_1"] = g; s["B_1_1"] = 0; replaced += 1
+        for id in earths[2:end]; delete!(net["shunt"], id); removed += 1; end
+    end
+    log["star_point_earth"] = Dict("ohm" => ohm, "replaced" => replaced, "added" => added,
+        "extra_removed" => removed, "source_earths" => before,
+        "rule" => "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)")
+end
+
 """Make every two-winding transformer tap a continuous decision in [lo, hi] (off-load taps as a planning decision)."""
 function free_taps!(net, lo, hi, log)
     n = 0

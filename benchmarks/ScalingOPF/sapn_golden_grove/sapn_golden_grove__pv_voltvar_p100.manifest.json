@@ -26,7 +26,7 @@
             15000
         ]
     },
-    "generated_at": "2026-12-13T01:50:31.284",
+    "generated_at": "2026-12-20T09:13:40.037",
     "counts": {
         "line": 25634,
         "ibr": 13149,
@@ -75,8 +75,19 @@
     "log": {
         "lines": 25634,
         "voltvar": {
+            "share": 1,
             "region": "Aus_A",
             "ibrs": 13149
+        },
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "4.29 ohm": 621
+            },
+            "replaced": 621,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
         },
         "calibration": {
             "demand_factor": 1,
@@ -94,6 +105,7 @@
             "cap": 0.9
         },
         "pv": {
+            "p_fixed": false,
             "total_s_va": 126334600,
             "count": 13149,
             "share": 1,
@@ -101,14 +113,16 @@
         },
         "buses": 25658,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.4484597982631846,
-            "vpn_max_V": 246.10980159982813,
+            "max_transformer_loading": 0.4484597982615049,
+            "vpn_max_V": 246.0917842076007,
             "n_customer_phases": 13164,
-            "max_line_loading": 0.3027896004461857,
+            "vpp_mv_min_pu": 0.9812851626785448,
+            "max_line_loading": 0.30276359694638444,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 234.0866266700223,
+            "vpn_min_V": 234.10641947988094,
             "violation": null,
-            "wall_s": 60.041593333
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 36.00805775
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -151,29 +165,29 @@
         },
         "source": "output/SAPN/golden-grove.bmopf.json",
         "augmentation": {
-            "created_at": "2026-12-13T01:49:29.331",
+            "created_at": "2026-12-20T09:13:00.526",
             "entries_by_rule": {
                 "control_profile.volt_var.q_unit [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
                 "ibr.p_max [ibr_p_bound, standard]": 13149,
                 "control_profile.volt_watt.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 25657,
+                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 25657,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 13149,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "control_profile.volt_watt.p_ref [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 25658,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 23016,
                 "control_profile.volt_var.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 13149,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 13149,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 23016,
+                "bus.v_max [solver_regularisation, heuristic]": 25658,
                 "control_profile.volt_var.q_limits [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
                 "control_profile.volt_var.q_ref [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
-                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 25657,
-                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 25657,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
-                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "bus.v_max [solver_regularisation, heuristic]": 25658
+                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1
             },
             "findings_after": [
                 "I.BENCH.AUGMENTATION"

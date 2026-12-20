@@ -16,7 +16,16 @@
             "sapn_eudunda",
             "sapn_cadell",
             "sapn_edithburgh",
-            "sapn_williamstown"
+            "sapn_williamstown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
         ],
         "irradiance": 0.85,
         "id": "min_demand",
@@ -33,7 +42,7 @@
             15000
         ]
     },
-    "generated_at": "2026-12-18T09:09:27.231",
+    "generated_at": "2026-12-20T09:38:57.186",
     "counts": {
         "line": 1976,
         "ibr": 951,
@@ -81,6 +90,16 @@
     "network": "sapn_edithburgh",
     "log": {
         "lines": 1976,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 50
+            },
+            "replaced": 50,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
@@ -105,14 +124,16 @@
         },
         "buses": 2005,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.2855888237321348,
-            "vpn_max_V": 251.9331926000956,
+            "max_transformer_loading": 0.28558765744376724,
+            "vpn_max_V": 251.8294919294225,
             "n_customer_phases": 951,
-            "max_line_loading": 0.3127142267577328,
+            "vpp_mv_min_pu": 1,
+            "max_line_loading": 0.312710142256727,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 243.0190078454311,
+            "vpn_min_V": 243.12509596857916,
             "violation": null,
-            "wall_s": 1.124162583
+            "vpp_mv_max_pu": 1.007166944803041,
+            "wall_s": 1.034197291
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -154,21 +175,21 @@
         "legacy_pv": {
             "still_violating": 0,
             "mode": "matched to net-export telemetry",
-            "midday_net_w": -605030.5383545425,
+            "midday_net_w": -607528.5948711332,
             "count": 437,
             "zones_limited": 19,
-            "rounds": 18,
+            "rounds": 17,
             "midday_demand_w": 517765.4657851941,
             "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
-            "midday_output_w": 1.1227960041397365e6,
-            "total_s_va": 1.3209364754585135e6,
+            "midday_output_w": 1.1252940606563273e6,
+            "total_s_va": 1.323875365478032e6,
             "share_of_customers": 0.45951629863301785,
             "source_net_w": -867727.6523867951
         },
         "legacy_pv_devices": {
             "irradiance_scale": 1,
             "count": 437,
-            "output_w": 1.1227960041397344e6
+            "output_w": 1.1252940606563257e6
         },
         "load_factor": {
             "range": [
@@ -402,29 +423,30 @@
             }
         },
         "source": {
-            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477,
             "x_r": 3,
             "lead_line": "sapn:edithburgh-yk03:source-lead:88338d2ddf07395d884c",
             "vm_pu": 1,
+            "busbar": "sapn:edithburgh-yk03:bus:7a7d6cc4297020d61435",
             "fault_mva": 50,
             "lead_length_m": 2.5919974260413983,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 2.295813581282243,
-            "r_ohm": 0.7652711937607477
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
         },
         "augmentation": {
-            "created_at": "2026-12-18T09:09:20.698",
+            "created_at": "2026-12-20T09:38:52.040",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 514,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 2004,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 2004,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 514,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 2005,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 1680,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 514,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 514,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 1680,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 2004,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 2004,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_max [solver_regularisation, heuristic]": 2005
             },
             "findings_after": [
@@ -434,20 +456,20 @@
         "legacy_pv_calibration": {
             "steps": [
                 {
-                    "violation": "Vpn max 255.6 V",
+                    "violation": "Vpn max 255.5 V",
                     "factor": 1
                 },
                 {
-                    "violation": "Vpn max 254.3 V",
+                    "violation": "Vpn max 254.1 V",
                     "factor": 0.9
                 },
                 {
-                    "violation": "Vpn max 253.0 V",
+                    "violation": "Vpn max 252.9 V",
                     "factor": 0.81
                 }
             ],
             "factor": 0.7290000000000001,
-            "output_w": 818518.2870178656
+            "output_w": 820339.3702184604
         }
     }
 }

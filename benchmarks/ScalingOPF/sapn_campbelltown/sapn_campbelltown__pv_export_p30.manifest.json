@@ -22,7 +22,7 @@
             10000
         ]
     },
-    "generated_at": "2026-12-12T20:32:29.765",
+    "generated_at": "2026-12-20T09:15:02.250",
     "counts": {
         "line": 27888,
         "ibr": 6961,
@@ -70,6 +70,17 @@
     "network": "sapn_campbelltown",
     "log": {
         "lines": 27888,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "10.0 ohm": 271,
+                "4.29 ohm": 555
+            },
+            "replaced": 826,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
@@ -86,6 +97,7 @@
             "cap": 0.9
         },
         "pv": {
+            "p_fixed": false,
             "total_s_va": 46915800,
             "count": 6961,
             "share": 0.3,
@@ -93,14 +105,16 @@
         },
         "buses": 28116,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.2426656837740077,
-            "vpn_max_V": 245.3618759736923,
+            "max_transformer_loading": 0.24266568374165115,
+            "vpn_max_V": 245.36187595056685,
             "n_customer_phases": 23914,
-            "max_line_loading": 0.21143664923857772,
+            "vpp_mv_min_pu": 0.9820016639181444,
+            "max_line_loading": 0.21143653201433582,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 239.06318554193635,
+            "vpn_min_V": 239.06720447886195,
             "violation": null,
-            "wall_s": 48.416536125
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 58.561364667
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -143,18 +157,18 @@
         },
         "source": "output/SAPN/campbelltown.bmopf.json",
         "augmentation": {
-            "created_at": "2026-12-12T20:31:39.121",
+            "created_at": "2026-12-20T09:13:59.686",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 6961,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 28115,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 28115,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 6961,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 28116,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 24321,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 6961,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 6961,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 24321,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 28115,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 28115,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_max [solver_regularisation, heuristic]": 28116
             },
             "findings_after": [

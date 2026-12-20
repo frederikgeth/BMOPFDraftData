@@ -6,7 +6,16 @@
         "pv_share": 0.6,
         "networks": [
             "mvlvmeshed",
-            "sapn_campbelltown"
+            "sapn_campbelltown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
         ],
         "id": "pv_meshed_p60",
         "pv_sizes_va": [
@@ -29,7 +38,7 @@
         "close_ties": true,
         "close_ties_max_dv_pu": 0.05
     },
-    "generated_at": "2026-12-12T23:31:10.706",
+    "generated_at": "2026-12-20T09:27:15.720",
     "counts": {
         "line": 27888,
         "ibr": 14037,
@@ -77,6 +86,17 @@
     "network": "sapn_campbelltown",
     "log": {
         "lines": 27888,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "10.0 ohm": 271,
+                "4.29 ohm": 555
+            },
+            "replaced": 826,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
@@ -93,6 +113,7 @@
             "cap": 0.9
         },
         "pv": {
+            "p_fixed": false,
             "total_s_va": 94786600,
             "count": 14037,
             "share": 0.6,
@@ -100,14 +121,16 @@
         },
         "buses": 28116,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.24401632191464478,
-            "vpn_max_V": 245.35532455630968,
+            "max_transformer_loading": 0.24401627306677764,
+            "vpn_max_V": 245.3553278585938,
             "n_customer_phases": 23914,
-            "max_line_loading": 0.21355071428528333,
+            "vpp_mv_min_pu": 0.9816934644326081,
+            "max_line_loading": 0.21355056341007814,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 239.4479588570574,
+            "vpn_min_V": 239.4488089700777,
             "violation": null,
-            "wall_s": 54.0461005
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 42.278328666
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -160,18 +183,18 @@
             "max_dv_V": 11.5
         },
         "augmentation": {
-            "created_at": "2026-12-12T23:30:14.414",
+            "created_at": "2026-12-20T09:26:30.804",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 14037,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 28115,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 28115,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 14037,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 28116,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 24321,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 14037,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 14037,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 24321,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 28115,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 28115,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_max [solver_regularisation, heuristic]": 28116
             },
             "findings_after": [

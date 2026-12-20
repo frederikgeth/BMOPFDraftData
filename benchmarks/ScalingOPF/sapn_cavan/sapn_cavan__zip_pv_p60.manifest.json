@@ -36,7 +36,7 @@
             0.1
         ]
     },
-    "generated_at": "2026-12-18T10:41:12.235",
+    "generated_at": "2026-12-20T10:10:58.816",
     "counts": {
         "line": 7077,
         "ibr": 3814,
@@ -90,11 +90,21 @@
             "i_max_A": 400
         },
         "lines": 7211,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 312
+            },
+            "replaced": 312,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
             ],
-            "total_p_w": 7.048221395395582e6,
+            "total_p_w": 7.04824708667239e6,
             "feasible": true
         },
         "zone_demand_cap": {
@@ -102,7 +112,7 @@
             "lv_zones": 312,
             "worst": [
             ],
-            "total_p_w": 7.048221395395582e6,
+            "total_p_w": 7.04824708667239e6,
             "cap": 0.9
         },
         "boundary_rounds": 2,
@@ -122,16 +132,16 @@
         },
         "buses": 7261,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.16357892357712575,
-            "vpn_max_V": 245.58080224496072,
+            "max_transformer_loading": 0.1635794589816561,
+            "vpn_max_V": 245.57726900306048,
             "n_customer_phases": 6584,
-            "vpp_mv_min_pu": 0.9813062090252986,
-            "max_line_loading": 0.3935482350805612,
+            "vpp_mv_min_pu": 0.9813062987361029,
+            "max_line_loading": 0.39354906799094236,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 236.80182142185853,
+            "vpn_min_V": 236.80529555405352,
             "violation": null,
-            "vpp_mv_max_pu": 0.9970191641120002,
-            "wall_s": 5.67200775
+            "vpp_mv_max_pu": 0.997019338464523,
+            "wall_s": 4.623633667
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -168,36 +178,36 @@
             },
             "legacy_pv_expected_w": 3.3624801989229997e6,
             "target_q_var": 4330000,
-            "source_q_var": 4.379248233216195e6,
+            "source_q_var": 4.379210848900447e6,
             "target_p_w": 2.2562480198923e7,
-            "customer_p_w": 2.1480133858769678e7,
-            "p_error": 0.0009006139067674156,
+            "customer_p_w": 2.1480212195651118e7,
+            "p_error": 0.0008998962985407307,
             "clear_sky_factor": 0.27517285449207496,
             "trace": [
                 {
-                    "source_p_w": 2.234721985879015e7,
-                    "source_q_var": 4.429385450152835e6,
+                    "source_p_w": 2.2347328953720223e7,
+                    "source_q_var": 4.429505123079501e6,
                     "status": "LOCALLY_SOLVED"
                 },
                 {
-                    "source_p_w": 2.2582800282361314e7,
-                    "source_q_var": 4.379248233216195e6,
+                    "source_p_w": 2.258278409133991e7,
+                    "source_q_var": 4.379210848900447e6,
                     "status": "LOCALLY_SOLVED"
                 }
             ],
             "zone_capacitor_bus": "sapn:cavan:bus:477a31d426a515dad1e1",
             "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
-            "source_p_w": 2.2582800282361314e7,
-            "q_error_var": 49248.23321619537,
+            "source_p_w": 2.258278409133991e7,
+            "q_error_var": 49210.84890044667,
             "frozen_loads": 1186,
-            "zone_capacitor_var": 666933.7336034244
+            "zone_capacitor_var": 667001.9799117586
         },
         "zone_demand_repair": {
             "zones_cut": 0,
             "factor_min": 1,
             "still_violating": 0,
             "factor_median_of_cut": 1,
-            "total_p_w": 2.1480133858769678e7,
+            "total_p_w": 2.1480212195651118e7,
             "power_flows": 2,
             "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
             "reasons": {
@@ -220,14 +230,14 @@
         "legacy_pv": {
             "still_violating": 0,
             "mode": "share",
-            "midday_net_w": 1.6184606913497262e6,
+            "midday_net_w": 1.6068582133113984e6,
             "count": 2546,
             "zones_limited": 67,
             "rounds": 26,
-            "midday_demand_w": 6.981043504100146e6,
+            "midday_demand_w": 6.981068963586614e6,
             "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
-            "midday_output_w": 5.36258281275042e6,
-            "total_s_va": 6.308920956176965e6,
+            "midday_output_w": 5.374210750275215e6,
+            "total_s_va": 6.322600882676723e6,
             "share_of_customers": 0.40670926517571887,
             "source_net_w": 1.876027907041497e7
         },
@@ -254,7 +264,7 @@
                     "same linecode": 126
                 },
                 "dropped_to_kept": {
-                    "sapn:cavan:lv-line:afb05aa4a063ee4dacc8": "sapn:cavan:lv-line:8b499b13343b6a831220",
+                    "sapn:cavan:lv-line:c70cc3faae8706df3de5": "sapn:cavan:lv-line:b9072849e0330fbd425e",
                     "sapn:cavan:lv-line:52d531e75a36132dddd5": "sapn:cavan:lv-line:11cd7d2c843db50b3033",
                     "sapn:cavan:lv-line:e8e4a111c75b632e933f": "sapn:cavan:lv-line:4e54fd59b4a2c6f8069c",
                     "sapn:cavan:lv-line:697859869df221c66b04": "sapn:cavan:lv-line:3cf021c598d3a48079c7",
@@ -388,7 +398,7 @@
                     "sapn:cavan:lv-line:f6a9c9da6b9a8dddf5d8": "sapn:cavan:lv-line:98a075f22b6fdcf04bba",
                     "sapn:cavan:hv-line:973a4672253261439407": "sapn:cavan:hv-line:20248722afbb27bf8689",
                     "sapn:cavan:lv-line:f576fa50d4061d185cad": "sapn:cavan:lv-line:df59742723ec849d32e0",
-                    "sapn:cavan:lv-line:c70cc3faae8706df3de5": "sapn:cavan:lv-line:b9072849e0330fbd425e"
+                    "sapn:cavan:lv-line:afb05aa4a063ee4dacc8": "sapn:cavan:lv-line:8b499b13343b6a831220"
                 },
                 "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
                 "kept_parallel_groups": [
@@ -709,19 +719,19 @@
                         "linecode": "primitive_UG_1234",
                         "level": "LV"
                     },
-                    "sapn:cavan:hv-line:4bf0ec4d28377971fa66": {
-                        "length_m": 2.2807687061783026,
-                        "end_bus": "sapn:cavan:bus:b9984bc46d1409c3304f",
-                        "switch": "nop_4bf0ec4d28377971fa66",
-                        "stub_bus": "sapn:cavan:bus:b9984bc46d1409c3304f~nop~4bf0ec4d28377971fa66",
-                        "linecode": "MV_UG_123",
-                        "level": "MV"
-                    },
                     "sapn:cavan:hv-line:8b6af08c4aa0e83c6aa1": {
                         "length_m": 2.4523936890314557,
                         "end_bus": "sapn:cavan:bus:d6fbc498e685172202b7",
                         "switch": "nop_8b6af08c4aa0e83c6aa1",
                         "stub_bus": "sapn:cavan:bus:d6fbc498e685172202b7~nop~8b6af08c4aa0e83c6aa1",
+                        "linecode": "MV_UG_123",
+                        "level": "MV"
+                    },
+                    "sapn:cavan:hv-line:4bf0ec4d28377971fa66": {
+                        "length_m": 2.2807687061783026,
+                        "end_bus": "sapn:cavan:bus:b9984bc46d1409c3304f",
+                        "switch": "nop_4bf0ec4d28377971fa66",
+                        "stub_bus": "sapn:cavan:bus:b9984bc46d1409c3304f~nop~4bf0ec4d28377971fa66",
                         "linecode": "MV_UG_123",
                         "level": "MV"
                     },
@@ -1467,63 +1477,63 @@
                 "max_m": 25,
                 "recoded": 58,
                 "to": {
+                    "sapn:cavan:inferred-transformer-primary-lead:31fb3c8cf5d5dec68818": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:d7ca348d1f077e7b8950": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:04c474056d4d32d2aa51": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:96f07f54d0f647804c08": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:cc0c33200d76f17c00ff": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:dbf05c884ad1acd8d5ac": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:726d768781a67bcc0090": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:ef07c6d163524c2bd63f": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:5e14fb1a983f6ed4f2af": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:cc769d637ba515368336": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:1650b05e288dfbbaa079": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:555b4e501302fd99ee27": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:431be26341a58ae63a90": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:becea8b1ea83e19cb9ab": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:5b85f8153043e323f3e0": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7a9d0389b79bcf2b61fa": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:b7a6c977852c62dbc8c4": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:fd45a0b3c96507667733": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:83c8ab3edd252c1d7b51": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:d9968d9496e94006d842": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7a3b47f567a13cb237de": "MV_UG_123",
                     "sapn:cavan:inferred-hv-link:f5d24348013a97adb39b": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:f96738350beef9126003": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:244dba0f4f5cb99f6ec2": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:bb0afbcdc85de12474f9": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:ba221695f8f968225c39": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:1080caff25c268ac2628": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:02db8890b31aede75079": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:37cc52ab31ad7a1f7ee2": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:162f63a97f8edeb6bd40": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:4820b14cdf4f31884e9c": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:414c5b49fda2b04d0dd7": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:119e2560fec2a854ce64": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7588548212fece88c013": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:b26d1e59f13911fde7f1": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:130022276e49a660beac": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:8476156aeb8aa60e8e8a": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:7f46c7cb1082fabf2862": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:cbf9114bd10a2b4f3eb4": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:567c142e6e65abae1960": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:ff8bff0443821765b4a8": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:ad8a17ec6e7fe88de621": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:6713cc9d29c1c10583c5": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:05fc1fb178398c62c3e9": "MV_UG_123",
-                    "sapn:cavan:inferred-hv-link:3362602b5c57de541ec0": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:051b0126cb8ad2bef8cd": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:718e52a5b53d709fd287": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:7a03e019e6c12cfbc66f": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:8eeda2646ff8eb6fa5fd": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:31fb3c8cf5d5dec68818": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:cc0c33200d76f17c00ff": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:5e14fb1a983f6ed4f2af": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:cc769d637ba515368336": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:1650b05e288dfbbaa079": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:7a9d0389b79bcf2b61fa": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:fd45a0b3c96507667733": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:7a3b47f567a13cb237de": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:ba221695f8f968225c39": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:162f63a97f8edeb6bd40": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:7588548212fece88c013": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:b26d1e59f13911fde7f1": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:8476156aeb8aa60e8e8a": "MV_UG_123",
-                    "sapn:cavan:inferred-transformer-primary-lead:ad8a17ec6e7fe88de621": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:7a43d6c191fc657a4576": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:c979536e6d10daf977ea": "MV_UG_123",
+                    "sapn:cavan:inferred-hv-link:3362602b5c57de541ec0": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:568434364aab0a83784a": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:051b0126cb8ad2bef8cd": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:718e52a5b53d709fd287": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:4640a4cbbec8f0ef48c7": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:dc52b62e79356b0d6dcf": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:65452031462282b69f8f": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:7a03e019e6c12cfbc66f": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:bb22d3242dbb164d5230": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:e9186b1a09d7977999c9": "MV_UG_123",
+                    "sapn:cavan:inferred-transformer-primary-lead:8eeda2646ff8eb6fa5fd": "MV_UG_123",
                     "sapn:cavan:inferred-transformer-primary-lead:68ffedad164a37670a3b": "MV_UG_123"
                 },
                 "rule": "INFERRED_HV_LINK longer than max_m -> MV_UG_123 if a non-inferred MV line at either end is UG, else MV_OH_123",
@@ -1535,7 +1545,7 @@
                 0.2,
                 0.45
             ],
-            "total_p_w": 7.048221395395582e6
+            "total_p_w": 7.04824708667239e6
         },
         "loads_in": 312,
         "customers": {
@@ -2134,6 +2144,10 @@
                         "p_w": 60129.09958466337,
                         "q_var": 12866.979790581581
                     },
+                    "sapn:cavan:inferred-transformer:04e4de8e208df7c5e0a4": {
+                        "p_w": 60129.09958466337,
+                        "q_var": 12866.979790581581
+                    },
                     "sapn:cavan:inferred-transformer:4a9f20fd7742db2e5bc4": {
                         "p_w": 60129.09958466337,
                         "q_var": 12866.979790581581
@@ -2143,10 +2157,6 @@
                         "q_var": 12866.979790581581
                     },
                     "sapn:cavan:inferred-transformer:72c30ab9004650b4e5ca": {
-                        "p_w": 60129.09958466337,
-                        "q_var": 12866.979790581581
-                    },
-                    "sapn:cavan:inferred-transformer:04e4de8e208df7c5e0a4": {
                         "p_w": 60129.09958466337,
                         "q_var": 12866.979790581581
                     },
@@ -2810,7 +2820,7 @@
             }
         },
         "source": {
-            "z_ohm": 0.484,
+            "r_ohm": 0.06003281154117689,
             "x_r": 8,
             "lead_line": "source_thevenin",
             "vm_pu": 1,
@@ -2818,29 +2828,29 @@
             "fault_mva": 250,
             "lead_length_m": 1,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 0.48026249232941515,
-            "r_ohm": 0.06003281154117689
+            "z_ohm": 0.484,
+            "x_ohm": 0.48026249232941515
         },
         "boundary_final": {
-            "source_p_w": 2.2582800282361314e7,
-            "source_q_var": 4.379248233216195e6,
-            "q_error_var": 49248.23321619537,
+            "source_p_w": 2.258278409133991e7,
+            "source_q_var": 4.379210848900447e6,
+            "q_error_var": 49210.84890044667,
             "frozen_loads": 1186,
-            "p_error": 0.0009006139067674156
+            "p_error": 0.0008998962985407307
         },
         "augmentation": {
-            "created_at": "2026-12-18T10:41:06.011",
+            "created_at": "2026-12-20T10:10:53.591",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 3814,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 7389,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 7389,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 3814,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 7390,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 5793,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 3814,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 3814,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 5793,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 7389,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 7389,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_max [solver_regularisation, heuristic]": 7390
             },
             "findings_after": [

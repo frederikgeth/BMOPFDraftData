@@ -10,7 +10,7 @@
             1
         ]
     },
-    "generated_at": "2026-12-18T08:32:42.823",
+    "generated_at": "2026-12-20T09:37:10.586",
     "counts": {
         "line": 1056,
         "ibr": 0,
@@ -58,11 +58,21 @@
     "network": "sapn_cadell",
     "log": {
         "lines": 1056,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 68
+            },
+            "replaced": 68,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
             ],
-            "total_p_w": 1.3979752056663313e6,
+            "total_p_w": 1.4032241170285582e6,
             "feasible": true
         },
         "zone_demand_cap": {
@@ -70,19 +80,21 @@
             "lv_zones": 68,
             "worst": [
             ],
-            "total_p_w": 1.3979752056663313e6,
+            "total_p_w": 1.4032241170285582e6,
             "cap": 0.9
         },
         "buses": 1119,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.7328425146951361,
-            "vpn_max_V": 241.83859234792826,
+            "max_transformer_loading": 0.7328906445596763,
+            "vpn_max_V": 241.77882544578452,
             "n_customer_phases": 606,
-            "max_line_loading": 0.5312592019635033,
+            "vpp_mv_min_pu": 0.9736408969914376,
+            "max_line_loading": 0.5312618263368285,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 217.65888439647205,
+            "vpn_min_V": 217.66644941173885,
             "violation": null,
-            "wall_s": 0.565412625
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 0.6710975
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -114,7 +126,7 @@
             "factor_min": 0.28242953648100017,
             "still_violating": 0,
             "factor_median_of_cut": 0.6302205000000001,
-            "total_p_w": 1.3979752056663313e6,
+            "total_p_w": 1.4032241170285582e6,
             "power_flows": 14,
             "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
             "reasons": {
@@ -124,15 +136,15 @@
         "legacy_pv": {
             "still_violating": 0,
             "mode": "matched to net-export telemetry",
-            "midday_net_w": -698355.8992971461,
-            "count": 397,
+            "midday_net_w": -707783.5335581227,
+            "count": 398,
             "zones_limited": 19,
             "rounds": 13,
-            "midday_demand_w": 454341.9418415577,
+            "midday_demand_w": 456047.8380342814,
             "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
-            "midday_output_w": 1.1526978411387037e6,
-            "total_s_va": 1.3561151072220043e6,
-            "share_of_customers": 0.6551155115511551,
+            "midday_output_w": 1.163831371592404e6,
+            "total_s_va": 1.3692133783440047e6,
+            "share_of_customers": 0.6567656765676567,
             "source_net_w": -840094.0340466417
         },
         "load_factor": {
@@ -140,7 +152,7 @@
                 1,
                 1
             ],
-            "total_p_w": 1.3979752056663313e6
+            "total_p_w": 1.4032241170285582e6
         },
         "loads_in": 68,
         "customers": {
@@ -187,11 +199,11 @@
                         "p_w": -12354.324030097672,
                         "q_var": 2329.0466273958095
                     },
-                    "sapn:cadell-wk11:inferred-transformer:8238fcff879e836a15dd": {
+                    "sapn:cadell-wk11:inferred-transformer:764f2a598781ec5ff6b3": {
                         "p_w": -12354.324030097672,
                         "q_var": 2329.0466273958095
                     },
-                    "sapn:cadell-wk11:inferred-transformer:764f2a598781ec5ff6b3": {
+                    "sapn:cadell-wk11:inferred-transformer:8238fcff879e836a15dd": {
                         "p_w": -12354.324030097672,
                         "q_var": 2329.0466273958095
                     },
@@ -439,18 +451,19 @@
             }
         },
         "source": {
-            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477,
             "x_r": 3,
             "lead_line": "sapn:cadell-wk11:source-lead:064a20400f97a29f9757",
             "vm_pu": 1,
+            "busbar": "sapn:cadell-wk11:bus:ce30b6960e8e2a8e7db5",
             "fault_mva": 50,
             "lead_length_m": 5.384851960002627,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 2.295813581282243,
-            "r_ohm": 0.7652711937607477
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
         },
         "augmentation": {
-            "created_at": "2026-12-18T08:32:42.209",
+            "created_at": "2026-12-20T09:37:09.861",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 1119,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 728,

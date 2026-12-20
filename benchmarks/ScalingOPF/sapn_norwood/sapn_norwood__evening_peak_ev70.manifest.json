@@ -10,7 +10,7 @@
             1
         ]
     },
-    "generated_at": "2026-12-12T22:50:56.841",
+    "generated_at": "2026-12-20T08:45:08.740",
     "counts": {
         "line": 25679,
         "ibr": 0,
@@ -58,15 +58,25 @@
     "network": "sapn_norwood",
     "log": {
         "lines": 25679,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 288
+            },
+            "replaced": 288,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 0.47829690000000014,
             "steps": [
                 {
-                    "violation": "power flow LOCALLY_INFEASIBLE",
+                    "violation": "line loading 1.953",
                     "factor": 1
                 },
                 {
-                    "violation": "line loading 1.739",
+                    "violation": "line loading 1.738",
                     "factor": 0.9
                 },
                 {
@@ -74,7 +84,7 @@
                     "factor": 0.81
                 },
                 {
-                    "violation": "line loading 1.383",
+                    "violation": "line loading 1.382",
                     "factor": 0.7290000000000001
                 },
                 {
@@ -163,14 +173,16 @@
         },
         "buses": 25456,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.5290465207445232,
-            "vpn_max_V": 245.67936880435437,
+            "max_transformer_loading": 0.5290465207445114,
+            "vpn_max_V": 245.66060530822628,
             "n_customer_phases": 11507,
-            "max_line_loading": 0.8848317455775059,
+            "vpp_mv_min_pu": 0.9896474254279544,
+            "max_line_loading": 0.8847264209783674,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 229.27312437137826,
+            "vpn_min_V": 229.29983314840766,
             "violation": null,
-            "wall_s": 17.181385792
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 28.85785825
         },
         "thermal": {
             "unrated_by_pattern": 2,
@@ -213,7 +225,7 @@
         },
         "source": "output/SAPN/norwood.bmopf.json",
         "augmentation": {
-            "created_at": "2026-12-12T22:48:05.973",
+            "created_at": "2026-12-20T08:41:21.980",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 25456,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 22940,

@@ -10,6 +10,17 @@ recipe_version = "1"
 output_dir = "benchmarks/ScalingOPF"
 seed_salt = "ScalingOPF-v1"   # changing it re-draws every random choice
 
+[earthing]
+# Every distribution transformer's LV star point is earthed through star_point_ohm.
+# The SAPN source cases earth it through a single MEN-class shunt of 4.3-10 ohm,
+# the same element as a customer's MEN electrode. That leaves the neutral free to
+# float under unbalanced export, and a power flow near a feeder's export limit can
+# then converge to a neutral-shifted second solution (Cavan doe_export:
+# benchmarks/ScalingOPF/RESULTS_NEWBENCH.md). A substation earth is designed much
+# lower; 1 ohm is the value used here.
+star_point_ohm = 1.0
+networks_prefix = "sapn_"     # applied to these networks only
+
 [prices]
 slack_import = 0.25           # energy price at the zone-substation source
 pv_cost = 0.02                # marginal cost of PV energy (cheap: PV is dispatched unless a limit binds)
