@@ -1,0 +1,64 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 3600
+    },
+    "barrier": "default",
+    "objective": -1828.1376676665416,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "e67ac50403",
+    "buses": 4491,
+    "solver": "Ipopt (MUMPS, AMD ordering)",
+    "wall_s": 22.649679417,
+    "started_at": "2026-12-19T16:02:17.152",
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 3.34e-7,
+    "at_optimum": {
+        "max_transformer_loading": 1.000000004996544,
+        "vpn_max_V": 253.00000118967853,
+        "n_customer_phases": 3618,
+        "vpp_mv_min_pu": 1.0046596535525634,
+        "max_line_loading": 1.000000004999612,
+        "vpn_min_V": 243.91231788491547,
+        "vpp_mv_max_pu": 1.0200229217515995
+    },
+    "case": "sapn_port_lincoln_marina__min_demand",
+    "solver_time_s": 18.961003065109253,
+    "mu_strategy": "default",
+    "allocated_GB": 3.849525347352028,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 3950,
+        "n_ineq_constraints": 154809,
+        "degrees_of_freedom": 4312,
+        "solve_time_s": 18.961003065109253,
+        "barrier_iterations": 72,
+        "n_weakly_active": 1074,
+        "n_eq_constraints": 87758,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 92070
+    },
+    "Sys.maxrss_GB": 2.7064666748046875,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 1.32537354,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 7.649795138458878e6,
+            "n": 2156
+        },
+        "source": {
+            "total_p_w": -7.916737836604414e6,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    }
+}

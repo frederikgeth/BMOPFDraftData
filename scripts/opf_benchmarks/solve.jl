@@ -1,5 +1,5 @@
 """
-    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv,zonal_ampacity] [--solver=ipopt|ipopt_amd|pounce|madnlp] [--mu=monotone|adaptive] [--barrier=quality|loqo|monotone] [--opt=name=value ...] [--tag=name] [--wall=3600] [--max-iter=3000] [--no-verify] [--solution-report] <case.json.gz | network_id> ...
+    solve.jl [--scaling=classic,zonal,zonalmax,zonalamp,zonalamplv,zonal_ampacity] [--solver=ipopt|ipopt_amd|pounce|madnlp] [--mu=monotone|adaptive] [--barrier=quality|loqo|monotone] [--opt=name=value ...] [--tag=name] [--wall=3600] [--max-iter=3000] [--no-verify] [--verify-all] [--solution-report] <case.json.gz | network_id> ...
 
 Solve ScalingOPF cases with plain Ipopt (MUMPS, default options apart from the
 wall-time and iteration caps) in two coordinate systems:
@@ -80,6 +80,7 @@ function parse_args(args)
             push!(get!(opts, "opt", Pair{String,Any}[]), String(k) => something(tryparse(Int, v), tryparse(Float64, v), String(v)))
         elseif startswith(a, "--tag="); opts["tag"] = a[7:end]
         elseif a == "--no-verify"; opts["verify"] = false
+        elseif a == "--verify-all"; opts["verify-all"] = true
         elseif a == "--solution-report"; opts["solution-report"] = true
         elseif startswith(a, "--results-dir="); opts["results-dir"] = a[15:end]
         elseif isfile(a); push!(cases, abspath(a))
@@ -321,7 +322,7 @@ function solve_case(path, scaling, opts, outdir)
             rec["dispatch"] = Dict("pv" => dispatch_total(res, "ibr", "pv_"),
                                    "ev" => dispatch_total(res, "generator", "ev_"),
                                    "source" => dispatch_total(res, "voltage_source", ""))
-            if opts["verify"] && scaling == "classic"
+            if opts["verify"] && (scaling == "classic" || get(opts, "verify-all", false))
                 rec["verify_pinned_pf"] = verify_dispatch(net, res)
             end
             if get(opts, "solution-report", false) && scaling == "classic"
