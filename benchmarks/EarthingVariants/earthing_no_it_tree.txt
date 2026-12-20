@@ -1,0 +1,157 @@
+# Network graph  (80 buses)
+
+src (SRC)
+└── hv
+    └── [tx: Dyn1 11.0kV/244V (hv→lv000)]── lv000
+        └── lv001 (L42 G27)
+            └── lv002
+                ├── lv003
+                │   └── lv006
+                │       ├── lv009 (L12 G8)
+                │       │   └── lv015
+                │       │       ├── lv021
+                │       │       │   └── lv029
+                │       │       └── lv022
+                │       │           └── lv030
+                │       │               └── lv038
+                │       │                   └── lv046
+                │       └── lv010 (L21,L22 G16)
+                │           ├── lv016
+                │           └── lv017 (L15,L34 G10)
+                ├── lv004
+                │   └── lv007 (L17,L36 G12)
+                │       ├── lv011 (L23)
+                │       ├── lv012 (L26 G18)
+                │       └── lv013
+                │           ├── lv018 (L39 G26)
+                │           │   ├── lv023
+                │           │   ├── lv024 (L16,L4,L7 G11,G4)
+                │           │   └── lv025
+                │           │       ├── lv031 (L43 G28)
+                │           │       │   └── lv039
+                │           │       ├── lv032
+                │           │       │   └── lv040
+                │           │       │       ├── lv047
+                │           │       │       │   └── lv053
+                │           │       │       │       ├── lv059 (L31,L9 G7)
+                │           │       │       │       └── lv060
+                │           │       │       └── lv048
+                │           │       │           ├── lv054
+                │           │       │           ├── lv055 (L11)
+                │           │       │           └── lv056 (L29)
+                │           │       │               ├── lv061 (L27 G19)
+                │           │       │               │   └── lv070
+                │           │       │               │       ├── lv072 (L19 G14)
+                │           │       │               │       └── lv073 (L28,L32 G20,G22)
+                │           │       │               │           ├── lv076
+                │           │       │               │           └── lv077
+                │           │       │               └── lv062 (L2,L33,L35 G2,G23,G24)
+                │           │       ├── lv033 (L14 G9)
+                │           │       │   └── lv041 (L6 G5)
+                │           │       └── lv034
+                │           │           └── lv042
+                │           └── lv019
+                │               └── lv026 (L37)
+                │                   ├── lv035 (L25 G17)
+                │                   │   ├── lv043
+                │                   │   │   └── lv049 (L18 G13)
+                │                   │   │       ├── lv057
+                │                   │   │       │   ├── lv063
+                │                   │   │       │   ├── lv064 (L8 G6)
+                │                   │   │       │   ├── lv065 (L20,L3 G15,G3)
+                │                   │   │       │   ├── lv066 (L13,L5)
+                │                   │   │       │   └── lv067 (L24)
+                │                   │   │       │       └── lv071 (L30 G21)
+                │                   │   │       │           ├── lv074
+                │                   │   │       │           └── lv075
+                │                   │   │       └── lv058
+                │                   │   │           ├── lv068 (L40)
+                │                   │   │           └── lv069 (L10)
+                │                   │   ├── lv044 (L1 G1)
+                │                   │   │   └── lv050
+                │                   │   └── lv045
+                │                   │       ├── lv051
+                │                   │       └── lv052
+                │                   └── lv036
+                └── lv005
+                    └── lv008 (L41)
+                        └── lv014
+                            └── lv020
+                                ├── lv027
+                                └── lv028 (L38 G25)
+                                    └── lv037
+
+Loads (43 total):
+  L1 = cust_7d387b520af69caac1b3_1   2.67 kW  SINGLE_PHASE  terminals: 1,2
+  L2 = cust_7d387b520af69caac1b3_10   3.38 kW  SINGLE_PHASE  terminals: 3,1
+  L3 = cust_7d387b520af69caac1b3_11    0.6 kW  SINGLE_PHASE  terminals: 2,3
+  L4 = cust_7d387b520af69caac1b3_12    0.8 kW  SINGLE_PHASE  terminals: 1,2
+  L5 = cust_7d387b520af69caac1b3_13   0.83 kW  SINGLE_PHASE  terminals: 2,3
+  L6 = cust_7d387b520af69caac1b3_14   1.87 kW  SINGLE_PHASE  terminals: 1,2
+  L7 = cust_7d387b520af69caac1b3_15   1.13 kW  SINGLE_PHASE  terminals: 2,3
+  L8 = cust_7d387b520af69caac1b3_16   2.45 kW  SINGLE_PHASE  terminals: 2,3
+  L9 = cust_7d387b520af69caac1b3_17   2.68 kW  SINGLE_PHASE  terminals: 3,1
+  L10 = cust_7d387b520af69caac1b3_18   1.51 kW  SINGLE_PHASE  terminals: 1,2
+  L11 = cust_7d387b520af69caac1b3_19   0.99 kW  SINGLE_PHASE  terminals: 1,2
+  L12 = cust_7d387b520af69caac1b3_2   2.35 kW  SINGLE_PHASE  terminals: 2,3
+  L13 = cust_7d387b520af69caac1b3_20   0.71 kW  SINGLE_PHASE  terminals: 2,3
+  L14 = cust_7d387b520af69caac1b3_21   0.74 kW  SINGLE_PHASE  terminals: 3,1
+  L15 = cust_7d387b520af69caac1b3_22   2.27 kW  SINGLE_PHASE  terminals: 1,2
+  L16 = cust_7d387b520af69caac1b3_23   0.94 kW  SINGLE_PHASE  terminals: 2,3
+  L17 = cust_7d387b520af69caac1b3_24   1.13 kW  SINGLE_PHASE  terminals: 3,1
+  L18 = cust_7d387b520af69caac1b3_25   1.87 kW  SINGLE_PHASE  terminals: 2,3
+  L19 = cust_7d387b520af69caac1b3_26   4.77 kW  SINGLE_PHASE  terminals: 3,1
+  L20 = cust_7d387b520af69caac1b3_27   1.31 kW  SINGLE_PHASE  terminals: 1,2
+  L21 = cust_7d387b520af69caac1b3_28   2.43 kW  SINGLE_PHASE  terminals: 2,3
+  L22 = cust_7d387b520af69caac1b3_29   1.11 kW  SINGLE_PHASE  terminals: 1,2
+  L23 = cust_7d387b520af69caac1b3_3   2.73 kW  SINGLE_PHASE  terminals: 3,1
+  L24 = cust_7d387b520af69caac1b3_30   0.93 kW  SINGLE_PHASE  terminals: 1,2
+  L25 = cust_7d387b520af69caac1b3_31   0.64 kW  SINGLE_PHASE  terminals: 2,3
+  L26 = cust_7d387b520af69caac1b3_32   1.72 kW  SINGLE_PHASE  terminals: 1,2
+  L27 = cust_7d387b520af69caac1b3_33   1.49 kW  SINGLE_PHASE  terminals: 2,3
+  L28 = cust_7d387b520af69caac1b3_34   1.93 kW  SINGLE_PHASE  terminals: 3,1
+  L29 = cust_7d387b520af69caac1b3_35    2.0 kW  SINGLE_PHASE  terminals: 1,2
+  L30 = cust_7d387b520af69caac1b3_36   1.18 kW  SINGLE_PHASE  terminals: 2,3
+  L31 = cust_7d387b520af69caac1b3_37   0.53 kW  SINGLE_PHASE  terminals: 3,1
+  L32 = cust_7d387b520af69caac1b3_38   0.49 kW  SINGLE_PHASE  terminals: 2,3
+  L33 = cust_7d387b520af69caac1b3_39   3.85 kW  SINGLE_PHASE  terminals: 3,1
+  L34 = cust_7d387b520af69caac1b3_4   0.72 kW  SINGLE_PHASE  terminals: 2,3
+  L35 = cust_7d387b520af69caac1b3_40   2.37 kW  SINGLE_PHASE  terminals: 2,3
+  L36 = cust_7d387b520af69caac1b3_41   1.08 kW  SINGLE_PHASE  terminals: 1,2
+  L37 = cust_7d387b520af69caac1b3_42   2.87 kW  SINGLE_PHASE  terminals: 1,2
+  L38 = cust_7d387b520af69caac1b3_43   1.26 kW  SINGLE_PHASE  terminals: 2,3
+  L39 = cust_7d387b520af69caac1b3_5   1.14 kW  SINGLE_PHASE  terminals: 1,2
+  L40 = cust_7d387b520af69caac1b3_6   1.22 kW  SINGLE_PHASE  terminals: 3,1
+  L41 = cust_7d387b520af69caac1b3_7   0.78 kW  SINGLE_PHASE  terminals: 2,3
+  L42 = cust_7d387b520af69caac1b3_8    1.2 kW  SINGLE_PHASE  terminals: 1,2
+  L43 = cust_7d387b520af69caac1b3_9   0.89 kW  SINGLE_PHASE  terminals: 2,3
+
+Generators (28 total):
+  G1 = ev_cust_7d387b520af69caac1b3_1 max    0.0 kW  terminals: 1,2
+  G2 = ev_cust_7d387b520af69caac1b3_10 max    0.0 kW  terminals: 1,2
+  G3 = ev_cust_7d387b520af69caac1b3_11 max    0.0 kW  terminals: 1,2
+  G4 = ev_cust_7d387b520af69caac1b3_12 max    0.0 kW  terminals: 1,2
+  G5 = ev_cust_7d387b520af69caac1b3_14 max    0.0 kW  terminals: 1,2
+  G6 = ev_cust_7d387b520af69caac1b3_16 max    0.0 kW  terminals: 1,2
+  G7 = ev_cust_7d387b520af69caac1b3_17 max    0.0 kW  terminals: 1,2
+  G8 = ev_cust_7d387b520af69caac1b3_2 max    0.0 kW  terminals: 1,2
+  G9 = ev_cust_7d387b520af69caac1b3_21 max    0.0 kW  terminals: 1,2
+  G10 = ev_cust_7d387b520af69caac1b3_22 max    0.0 kW  terminals: 1,2
+  G11 = ev_cust_7d387b520af69caac1b3_23 max    0.0 kW  terminals: 1,2
+  G12 = ev_cust_7d387b520af69caac1b3_24 max    0.0 kW  terminals: 1,2
+  G13 = ev_cust_7d387b520af69caac1b3_25 max    0.0 kW  terminals: 1,2
+  G14 = ev_cust_7d387b520af69caac1b3_26 max    0.0 kW  terminals: 1,2
+  G15 = ev_cust_7d387b520af69caac1b3_27 max    0.0 kW  terminals: 1,2
+  G16 = ev_cust_7d387b520af69caac1b3_28 max    0.0 kW  terminals: 1,2
+  G17 = ev_cust_7d387b520af69caac1b3_31 max    0.0 kW  terminals: 2,3
+  G18 = ev_cust_7d387b520af69caac1b3_32 max    0.0 kW  terminals: 1,2
+  G19 = ev_cust_7d387b520af69caac1b3_33 max    0.0 kW  terminals: 2,3
+  G20 = ev_cust_7d387b520af69caac1b3_34 max    0.0 kW  terminals: 3,1
+  G21 = ev_cust_7d387b520af69caac1b3_36 max    0.0 kW  terminals: 2,3
+  G22 = ev_cust_7d387b520af69caac1b3_38 max    0.0 kW  terminals: 2,3
+  G23 = ev_cust_7d387b520af69caac1b3_39 max    0.0 kW  terminals: 3,1
+  G24 = ev_cust_7d387b520af69caac1b3_40 max    0.0 kW  terminals: 2,3
+  G25 = ev_cust_7d387b520af69caac1b3_43 max    0.0 kW  terminals: 2,3
+  G26 = ev_cust_7d387b520af69caac1b3_5 max    0.0 kW  terminals: 1,2
+  G27 = ev_cust_7d387b520af69caac1b3_8 max    0.0 kW  terminals: 1,2
+  G28 = ev_cust_7d387b520af69caac1b3_9 max    0.0 kW  terminals: 2,3

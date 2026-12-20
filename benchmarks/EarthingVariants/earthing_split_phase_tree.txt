@@ -1,0 +1,54 @@
+# Network graph  (24 buses)
+
+src (SRC)
+└── hv
+    └── [tx: Ii? 11.0kV/230V (hv→lv000)]── lv000
+        ├── lv001
+        │   ├── lv004
+        │   │   ├── lv007 (L12 G10)
+        │   │   ├── lv008 (L13 G11)
+        │   │   │   ├── lv010 (L11)
+        │   │   │   ├── lv011
+        │   │   │   │   ├── lv013
+        │   │   │   │   │   ├── lv016
+        │   │   │   │   │   ├── lv017
+        │   │   │   │   │   └── lv018
+        │   │   │   │   │       └── lv019 (L1 G1)
+        │   │   │   │   │           ├── lv020 (L10,L8 G8)
+        │   │   │   │   │           └── lv021
+        │   │   │   │   ├── lv014 (L9 G9)
+        │   │   │   │   └── lv015 (L3,L5,L6,L7 G3,G5,G6,G7)
+        │   │   │   └── lv012 (L2 G2)
+        │   │   └── lv009 (L4 G4)
+        │   ├── lv005
+        │   └── lv006
+        ├── lv002
+        └── lv003
+
+Loads (13 total):
+  L1 = cust_9b8a653e6b08554899e6_1   3.34 kW  SINGLE_PHASE  terminals: 1,4
+  L2 = cust_9b8a653e6b08554899e6_10   4.23 kW  SINGLE_PHASE  terminals: 2,4
+  L3 = cust_9b8a653e6b08554899e6_11   1.19 kW  SINGLE_PHASE  terminals: 1,4
+  L4 = cust_9b8a653e6b08554899e6_12   2.06 kW  SINGLE_PHASE  terminals: 1,2
+  L5 = cust_9b8a653e6b08554899e6_13   3.15 kW  SINGLE_PHASE  terminals: 1,4
+  L6 = cust_9b8a653e6b08554899e6_2    1.6 kW  SINGLE_PHASE  terminals: 2,4
+  L7 = cust_9b8a653e6b08554899e6_3   4.67 kW  SINGLE_PHASE  terminals: 1,2
+  L8 = cust_9b8a653e6b08554899e6_4   1.31 kW  SINGLE_PHASE  terminals: 2,4
+  L9 = cust_9b8a653e6b08554899e6_5   1.82 kW  SINGLE_PHASE  terminals: 2,4
+  L10 = cust_9b8a653e6b08554899e6_6   2.27 kW  SINGLE_PHASE  terminals: 1,4
+  L11 = cust_9b8a653e6b08554899e6_7    3.4 kW  SINGLE_PHASE  terminals: 1,2
+  L12 = cust_9b8a653e6b08554899e6_8   1.12 kW  SINGLE_PHASE  terminals: 2,4
+  L13 = cust_9b8a653e6b08554899e6_9   1.91 kW  SINGLE_PHASE  terminals: 1,4
+
+Generators (11 total):
+  G1 = ev_cust_9b8a653e6b08554899e6_1 max    0.0 kW  terminals: 1,4
+  G2 = ev_cust_9b8a653e6b08554899e6_10 max    0.0 kW  terminals: 2,4
+  G3 = ev_cust_9b8a653e6b08554899e6_11 max    0.0 kW  terminals: 1,4
+  G4 = ev_cust_9b8a653e6b08554899e6_12 max    0.0 kW  terminals: 1,4
+  G5 = ev_cust_9b8a653e6b08554899e6_13 max    0.0 kW  terminals: 1,4
+  G6 = ev_cust_9b8a653e6b08554899e6_2 max    0.0 kW  terminals: 2,4
+  G7 = ev_cust_9b8a653e6b08554899e6_3 max    0.0 kW  terminals: 1,4
+  G8 = ev_cust_9b8a653e6b08554899e6_4 max    0.0 kW  terminals: 2,4
+  G9 = ev_cust_9b8a653e6b08554899e6_5 max    0.0 kW  terminals: 2,4
+  G10 = ev_cust_9b8a653e6b08554899e6_8 max    0.0 kW  terminals: 2,4
+  G11 = ev_cust_9b8a653e6b08554899e6_9 max    0.0 kW  terminals: 1,4

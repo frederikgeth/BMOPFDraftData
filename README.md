@@ -107,6 +107,11 @@ bounds, objectives and — where available — **reference solutions**.
   (27 of the 128 reduced ENWL cases hit the iteration limit in SI, and 26 of
   the SI "successes" stop at non-optimal points; all solve to the optimum in
   per-unit). See [`docs/si_objective_scaling/`](docs/si_objective_scaling/README.md).
+- **`benchmarks/EarthingVariants/`** — nine small **synthetic** cases, one per system-earthing
+  arrangement (AU MEN and lost neutral, UK PME, TN-S/SNE, impedance-earthed TT, Norwegian IT,
+  rural split-phase, SWER, US multigrounded primary with 120/240 V). They are built on SAPN
+  routes and demand, with the earthing and conversions as documented study assumptions; see
+  [its README](benchmarks/EarthingVariants/README.md).
 - **`benchmarks/ENWLsnapshots/`** — time-series *snapshots* of selected
   networks (e.g. `30bus`, `99bus`, `538bus` at line-to-ground / line-to-neutral
   variants) with per-timestep BMOPF cases, solved results (`*_result_si.json`,
