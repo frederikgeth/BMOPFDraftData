@@ -1,0 +1,73 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 900
+    },
+    "barrier": "default",
+    "objective_term_values": {
+        "losses": 9086.231243708811
+    },
+    "objective": 9086.231243708811,
+    "threads": 1,
+    "status": "LOCALLY_SOLVED",
+    "bmopftools_commit": "c6f59a585",
+    "buses": 2015,
+    "solver": "Ipopt (MUMPS, AMD ordering)",
+    "wall_s": 5.642678458,
+    "started_at": "2026-12-20T16:53:01.581",
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 2.08e-7,
+    "at_optimum": {
+        "max_transformer_loading": 0.39427257739035015,
+        "vpn_max_V": 253.00000116548972,
+        "n_customer_phases": 972,
+        "vpp_mv_min_pu": 0.9997634720471077,
+        "max_line_loading": 0.36052113684195214,
+        "vpn_min_V": 237.00538584377603,
+        "vpp_mv_max_pu": 1.001784365814478
+    },
+    "case": "sapn_williamstown__loss_min",
+    "solver_time_s": 3.676163911819458,
+    "objective_terms": [
+        {
+            "kind": "losses",
+            "weight": 1
+        }
+    ],
+    "mu_strategy": "default",
+    "allocated_GB": 3.778344050049782,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 109,
+        "n_ineq_constraints": 67860,
+        "degrees_of_freedom": 565,
+        "solve_time_s": 3.676163911819458,
+        "barrier_iterations": 23,
+        "n_weakly_active": 103,
+        "n_eq_constraints": 35291,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 35856
+    },
+    "Sys.maxrss_GB": 2.47882080078125,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 0.765497752,
+    "dispatch": {
+        "pv": {
+            "total_p_w": 1.648344836067413e6,
+            "n": 565
+        },
+        "source": {
+            "total_p_w": -174906.80349089528,
+            "n": 1
+        },
+        "ev": {
+            "total_p_w": 0,
+            "n": 0
+        }
+    }
+}
