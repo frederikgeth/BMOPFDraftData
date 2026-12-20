@@ -1,0 +1,258 @@
+# Network graph  (180 buses)
+
+src (SRC)
+└── mv000
+    ├── mv001
+    │   └── mv003
+    │       ├── mv005
+    │       │   ├── mv008
+    │       │   │   ├── mv011
+    │       │   │   │   └── mv014
+    │       │   │   │       ├── mv016
+    │       │   │   │       │   └── mv018
+    │       │   │   │       │       └── sec_mv018_0
+    │       │   │   │       │           ├── svc_mv018_0_0 (L12 G9)
+    │       │   │   │       │           ├── svc_mv018_0_1 (L10 G7)
+    │       │   │   │       │           ├── svc_mv018_0_2 (L11 G8)
+    │       │   │   │       │           └── svc_mv018_0_3 (L13)
+    │       │   │   │       └── mv017
+    │       │   │   │           ├── mv019
+    │       │   │   │           │   ├── mv021
+    │       │   │   │           │   │   ├── mv023
+    │       │   │   │           │   │   │   └── mv025
+    │       │   │   │           │   │   └── mv024
+    │       │   │   │           │   │       ├── mv026
+    │       │   │   │           │   │       │   └── mv028
+    │       │   │   │           │   │       │       └── mv031
+    │       │   │   │           │   │       │           └── sec_mv031_0
+    │       │   │   │           │   │       │               └── svc_mv031_0_0 (L5 G4)
+    │       │   │   │           │   │       └── mv027
+    │       │   │   │           │   │           ├── mv029
+    │       │   │   │           │   │           │   ├── mv032
+    │       │   │   │           │   │           │   │   └── mv034
+    │       │   │   │           │   │           │   │       ├── mv035
+    │       │   │   │           │   │           │   │       │   ├── mv037
+    │       │   │   │           │   │           │   │       │   │   ├── mv040
+    │       │   │   │           │   │           │   │       │   │   │   └── mv044
+    │       │   │   │           │   │           │   │       │   │   │       └── mv049
+    │       │   │   │           │   │           │   │       │   │   └── mv041
+    │       │   │   │           │   │           │   │       │   │       └── mv045
+    │       │   │   │           │   │           │   │       │   └── sec_mv035_0
+    │       │   │   │           │   │           │   │       │       ├── svc_mv035_0_0 (L2 G1)
+    │       │   │   │           │   │           │   │       │       ├── svc_mv035_0_1 (L4 G3)
+    │       │   │   │           │   │           │   │       │       ├── svc_mv035_0_2 (L3 G2)
+    │       │   │   │           │   │           │   │       │       └── svc_mv035_0_3 (L1)
+    │       │   │   │           │   │           │   │       └── mv036
+    │       │   │   │           │   │           │   │           ├── mv038
+    │       │   │   │           │   │           │   │           │   ├── mv042
+    │       │   │   │           │   │           │   │           │   │   ├── mv046
+    │       │   │   │           │   │           │   │           │   │   │   └── mv050
+    │       │   │   │           │   │           │   │           │   │   └── mv047
+    │       │   │   │           │   │           │   │           │   │       ├── mv051
+    │       │   │   │           │   │           │   │           │   │       │   ├── mv054
+    │       │   │   │           │   │           │   │           │   │       │   │   └── mv056
+    │       │   │   │           │   │           │   │           │   │       │   │       ├── mv057
+    │       │   │   │           │   │           │   │           │   │       │   │       │   └── mv060
+    │       │   │   │           │   │           │   │           │   │       │   │       │       └── sec_mv060_0
+    │       │   │   │           │   │           │   │           │   │       │   │       │           └── svc_mv060_0_0 (L14 G10)
+    │       │   │   │           │   │           │   │           │   │       │   │       ├── mv058
+    │       │   │   │           │   │           │   │           │   │       │   │       │   ├── mv061
+    │       │   │   │           │   │           │   │           │   │       │   │       │   │   └── mv064
+    │       │   │   │           │   │           │   │           │   │       │   │       │   │       └── mv069
+    │       │   │   │           │   │           │   │           │   │       │   │       │   │           └── sec_mv069_0
+    │       │   │   │           │   │           │   │           │   │       │   │       │   │               ├── svc_mv069_0_0 (L37)
+    │       │   │   │           │   │           │   │           │   │       │   │       │   │               ├── svc_mv069_0_1 (L36)
+    │       │   │   │           │   │           │   │           │   │       │   │       │   │               ├── svc_mv069_0_2 (L38 G25)
+    │       │   │   │           │   │           │   │           │   │       │   │       │   │               └── svc_mv069_0_3 (L39)
+    │       │   │   │           │   │           │   │           │   │       │   │       │   └── mv062
+    │       │   │   │           │   │           │   │           │   │       │   │       │       ├── mv065
+    │       │   │   │           │   │           │   │           │   │       │   │       │       │   └── mv070
+    │       │   │   │           │   │           │   │           │   │       │   │       │       │       └── sec_mv070_0
+    │       │   │   │           │   │           │   │           │   │       │   │       │       │           ├── svc_mv070_0_0 (L15)
+    │       │   │   │           │   │           │   │           │   │       │   │       │       │           └── svc_mv070_0_1 (L16 G11)
+    │       │   │   │           │   │           │   │           │   │       │   │       │       └── mv066
+    │       │   │   │           │   │           │   │           │   │       │   │       │           └── mv071
+    │       │   │   │           │   │           │   │           │   │       │   │       │               ├── mv075
+    │       │   │   │           │   │           │   │           │   │       │   │       │               │   └── mv079
+    │       │   │   │           │   │           │   │           │   │       │   │       │               └── mv076
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   ├── mv080
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │   └── mv084
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │       ├── mv089
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │       │   └── mv095
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │       │       └── mv102
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │       └── mv090
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │           ├── mv096
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │           │   └── mv103
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │           │       └── mv111
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │           └── mv097
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │               └── mv104
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │                   └── mv112
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │                       └── sec_mv112_0
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │                           ├── svc_mv112_0_0 (L34 G23)
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │                           ├── svc_mv112_0_1 (L32)
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │                           ├── svc_mv112_0_2 (L35 G24)
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   │                           └── svc_mv112_0_3 (L33)
+    │       │   │   │           │   │           │   │           │   │       │   │       │                   └── mv081
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       ├── mv085
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │   └── mv091
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │       └── mv098
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │           ├── mv105
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │           │   └── mv113
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │           └── mv106
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │               └── mv114
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │                   └── mv117
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │                       └── mv119
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       │                           └── mv120
+    │       │   │   │           │   │           │   │           │   │       │   │       │                       └── mv086
+    │       │   │   │           │   │           │   │           │   │       │   │       │                           └── mv092
+    │       │   │   │           │   │           │   │           │   │       │   │       │                               ├── mv099
+    │       │   │   │           │   │           │   │           │   │       │   │       │                               │   └── mv107
+    │       │   │   │           │   │           │   │           │   │       │   │       │                               └── mv100
+    │       │   │   │           │   │           │   │           │   │       │   │       │                                   └── mv108
+    │       │   │   │           │   │           │   │           │   │       │   │       └── mv059
+    │       │   │   │           │   │           │   │           │   │       │   │           └── mv063
+    │       │   │   │           │   │           │   │           │   │       │   │               ├── mv067
+    │       │   │   │           │   │           │   │           │   │       │   │               │   └── mv072
+    │       │   │   │           │   │           │   │           │   │       │   │               └── mv068
+    │       │   │   │           │   │           │   │           │   │       │   │                   ├── mv073
+    │       │   │   │           │   │           │   │           │   │       │   │                   │   └── mv077
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       ├── mv082
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │   └── mv087
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       ├── mv093
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │   └── mv101
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       ├── mv109
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       │   ├── mv115
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       │   │   └── mv118
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       │   └── sec_mv109_0
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       │       ├── svc_mv109_0_0 (L41 G27)
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       │       ├── svc_mv109_0_1 (L40 G26)
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       │       ├── svc_mv109_0_2 (L43 G29)
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       │       └── svc_mv109_0_3 (L42 G28)
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │       └── mv110
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │           └── mv116
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │               └── sec_mv116_0
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │                   ├── svc_mv116_0_0 (L25 G17)
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │                   ├── svc_mv116_0_1 (L27 G19)
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │                   ├── svc_mv116_0_2 (L24 G16)
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       │                   └── svc_mv116_0_3 (L26 G18)
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       │       └── mv094
+    │       │   │   │           │   │           │   │           │   │       │   │                   │       └── mv083
+    │       │   │   │           │   │           │   │           │   │       │   │                   │           └── mv088
+    │       │   │   │           │   │           │   │           │   │       │   │                   └── mv074
+    │       │   │   │           │   │           │   │           │   │       │   │                       └── mv078
+    │       │   │   │           │   │           │   │           │   │       │   └── sec_mv051_0
+    │       │   │   │           │   │           │   │           │   │       │       ├── svc_mv051_0_0 (L21)
+    │       │   │   │           │   │           │   │           │   │       │       ├── svc_mv051_0_1 (L19 G12)
+    │       │   │   │           │   │           │   │           │   │       │       ├── svc_mv051_0_2 (L18)
+    │       │   │   │           │   │           │   │           │   │       │       └── svc_mv051_0_3 (L20 G13)
+    │       │   │   │           │   │           │   │           │   │       └── mv052
+    │       │   │   │           │   │           │   │           │   │           └── mv055
+    │       │   │   │           │   │           │   │           │   └── sec_mv038_0
+    │       │   │   │           │   │           │   │           │       └── svc_mv038_0_0 (L23 G15)
+    │       │   │   │           │   │           │   │           └── mv039
+    │       │   │   │           │   │           │   │               └── mv043
+    │       │   │   │           │   │           │   │                   └── mv048
+    │       │   │   │           │   │           │   │                       └── mv053
+    │       │   │   │           │   │           │   └── sec_mv029_0
+    │       │   │   │           │   │           │       └── svc_mv029_0_0 (L22 G14)
+    │       │   │   │           │   │           └── mv030
+    │       │   │   │           │   │               └── mv033
+    │       │   │   │           │   └── sec_mv019_0
+    │       │   │   │           │       └── svc_mv019_0_0 (L17)
+    │       │   │   │           └── mv020
+    │       │   │   │               └── mv022
+    │       │   │   │                   └── sec_mv022_0
+    │       │   │   │                       ├── svc_mv022_0_0 (L7 G5)
+    │       │   │   │                       ├── svc_mv022_0_1 (L9)
+    │       │   │   │                       ├── svc_mv022_0_2 (L6)
+    │       │   │   │                       └── svc_mv022_0_3 (L8 G6)
+    │       │   │   └── mv012
+    │       │   │       └── mv015
+    │       │   │           └── sec_mv015_0
+    │       │   │               ├── svc_mv015_0_0 (L31 G22)
+    │       │   │               ├── svc_mv015_0_1 (L29)
+    │       │   │               ├── svc_mv015_0_2 (L30 G21)
+    │       │   │               └── svc_mv015_0_3 (L28 G20)
+    │       │   └── mv009
+    │       │       └── mv013
+    │       └── mv006
+    │           └── mv010
+    └── mv002
+        └── mv004
+            └── mv007
+
+Loads (43 total):
+  L1 = cust_0952bd5dcb4160acbf14_1   4.56 kW  SINGLE_PHASE  terminals: 2,4
+  L2 = cust_0952bd5dcb4160acbf14_4   3.31 kW  SINGLE_PHASE  terminals: 1,4
+  L3 = cust_0952bd5dcb4160acbf14_6   4.77 kW  SINGLE_PHASE  terminals: 1,4
+  L4 = cust_0952bd5dcb4160acbf14_7   1.59 kW  SINGLE_PHASE  terminals: 2,4
+  L5 = cust_283c98658dc706add237_1   3.58 kW  SINGLE_PHASE  terminals: 1,4
+  L6 = cust_2d0b482254269b2c47f6_1   3.37 kW  SINGLE_PHASE  terminals: 1,4
+  L7 = cust_2d0b482254269b2c47f6_2   3.38 kW  SINGLE_PHASE  terminals: 1,4
+  L8 = cust_2d0b482254269b2c47f6_3   2.02 kW  SINGLE_PHASE  terminals: 2,4
+  L9 = cust_2d0b482254269b2c47f6_4    2.2 kW  SINGLE_PHASE  terminals: 2,4
+  L10 = cust_3927ee9cdf9bf9b0ba1b_5   1.87 kW  SINGLE_PHASE  terminals: 2,4
+  L11 = cust_3927ee9cdf9bf9b0ba1b_6   2.45 kW  SINGLE_PHASE  terminals: 1,4
+  L12 = cust_3927ee9cdf9bf9b0ba1b_8   4.71 kW  SINGLE_PHASE  terminals: 1,4
+  L13 = cust_3927ee9cdf9bf9b0ba1b_9   2.65 kW  SINGLE_PHASE  terminals: 2,4
+  L14 = cust_40e59d149437dd2b3b15_1   2.79 kW  SINGLE_PHASE  terminals: 1,4
+  L15 = cust_43365e9b8c128eb2b9cf_1   3.63 kW  SINGLE_PHASE  terminals: 1,4
+  L16 = cust_43365e9b8c128eb2b9cf_2   2.65 kW  SINGLE_PHASE  terminals: 2,4
+  L17 = cust_764f2a598781ec5ff6b3_1   1.28 kW  SINGLE_PHASE  terminals: 1,4
+  L18 = cust_8238fcff879e836a15dd_1   4.78 kW  SINGLE_PHASE  terminals: 1,4
+  L19 = cust_8238fcff879e836a15dd_3   1.64 kW  SINGLE_PHASE  terminals: 2,4
+  L20 = cust_8238fcff879e836a15dd_4   3.36 kW  SINGLE_PHASE  terminals: 2,4
+  L21 = cust_8238fcff879e836a15dd_6   1.84 kW  SINGLE_PHASE  terminals: 1,4
+  L22 = cust_8b5a2410dc8b1637771d_1   1.92 kW  SINGLE_PHASE  terminals: 1,4
+  L23 = cust_977741e41f79259e71db_1   6.87 kW  SINGLE_PHASE  terminals: 1,4
+  L24 = cust_a01a49cd3d688df59fe3_1    3.0 kW  SINGLE_PHASE  terminals: 1,4
+  L25 = cust_a01a49cd3d688df59fe3_2   3.21 kW  SINGLE_PHASE  terminals: 1,4
+  L26 = cust_a01a49cd3d688df59fe3_3   2.33 kW  SINGLE_PHASE  terminals: 2,4
+  L27 = cust_a01a49cd3d688df59fe3_5    3.3 kW  SINGLE_PHASE  terminals: 2,4
+  L28 = cust_c06917a8286573e17252_1   1.15 kW  SINGLE_PHASE  terminals: 2,4
+  L29 = cust_c06917a8286573e17252_16   1.25 kW  SINGLE_PHASE  terminals: 2,4
+  L30 = cust_c06917a8286573e17252_34   2.15 kW  SINGLE_PHASE  terminals: 1,4
+  L31 = cust_c06917a8286573e17252_6   1.06 kW  SINGLE_PHASE  terminals: 1,4
+  L32 = cust_dc1d4c2269d8a277487a_1   0.99 kW  SINGLE_PHASE  terminals: 2,4
+  L33 = cust_dc1d4c2269d8a277487a_12   1.85 kW  SINGLE_PHASE  terminals: 2,4
+  L34 = cust_dc1d4c2269d8a277487a_13   2.32 kW  SINGLE_PHASE  terminals: 1,4
+  L35 = cust_dc1d4c2269d8a277487a_19   0.91 kW  SINGLE_PHASE  terminals: 1,4
+  L36 = cust_e19bec462267aa83c688_1   2.58 kW  SINGLE_PHASE  terminals: 2,4
+  L37 = cust_e19bec462267aa83c688_2   2.32 kW  SINGLE_PHASE  terminals: 1,4
+  L38 = cust_e19bec462267aa83c688_3   3.27 kW  SINGLE_PHASE  terminals: 1,4
+  L39 = cust_e19bec462267aa83c688_5    1.9 kW  SINGLE_PHASE  terminals: 2,4
+  L40 = cust_fd1d84a2b3eb889f70a0_15   0.77 kW  SINGLE_PHASE  terminals: 2,4
+  L41 = cust_fd1d84a2b3eb889f70a0_35   0.69 kW  SINGLE_PHASE  terminals: 1,4
+  L42 = cust_fd1d84a2b3eb889f70a0_43   0.99 kW  SINGLE_PHASE  terminals: 2,4
+  L43 = cust_fd1d84a2b3eb889f70a0_80   0.85 kW  SINGLE_PHASE  terminals: 1,4
+
+Generators (29 total):
+  G1 = ev_cust_0952bd5dcb4160acbf14_4 max    0.0 kW  terminals: 1,2
+  G2 = ev_cust_0952bd5dcb4160acbf14_6 max    0.0 kW  terminals: 1,2
+  G3 = ev_cust_0952bd5dcb4160acbf14_7 max    0.0 kW  terminals: 1,2
+  G4 = ev_cust_283c98658dc706add237_1 max    0.0 kW  terminals: 1,2
+  G5 = ev_cust_2d0b482254269b2c47f6_2 max    0.0 kW  terminals: 1,2
+  G6 = ev_cust_2d0b482254269b2c47f6_3 max    0.0 kW  terminals: 1,2
+  G7 = ev_cust_3927ee9cdf9bf9b0ba1b_5 max    0.0 kW  terminals: 1,2
+  G8 = ev_cust_3927ee9cdf9bf9b0ba1b_6 max    0.0 kW  terminals: 1,2
+  G9 = ev_cust_3927ee9cdf9bf9b0ba1b_8 max    0.0 kW  terminals: 1,2
+  G10 = ev_cust_40e59d149437dd2b3b15_1 max    0.0 kW  terminals: 1,2
+  G11 = ev_cust_43365e9b8c128eb2b9cf_2 max    0.0 kW  terminals: 1,2
+  G12 = ev_cust_8238fcff879e836a15dd_3 max    0.0 kW  terminals: 1,2
+  G13 = ev_cust_8238fcff879e836a15dd_4 max    0.0 kW  terminals: 1,2
+  G14 = ev_cust_8b5a2410dc8b1637771d_1 max    0.0 kW  terminals: 1,2
+  G15 = ev_cust_977741e41f79259e71db_1 max    0.0 kW  terminals: 1,2
+  G16 = ev_cust_a01a49cd3d688df59fe3_1 max    0.0 kW  terminals: 1,2
+  G17 = ev_cust_a01a49cd3d688df59fe3_2 max    0.0 kW  terminals: 1,2
+  G18 = ev_cust_a01a49cd3d688df59fe3_3 max    0.0 kW  terminals: 1,2
+  G19 = ev_cust_a01a49cd3d688df59fe3_5 max    0.0 kW  terminals: 1,2
+  G20 = ev_cust_c06917a8286573e17252_1 max    0.0 kW  terminals: 1,2
+  G21 = ev_cust_c06917a8286573e17252_34 max    0.0 kW  terminals: 1,2
+  G22 = ev_cust_c06917a8286573e17252_6 max    0.0 kW  terminals: 1,2
+  G23 = ev_cust_dc1d4c2269d8a277487a_13 max    0.0 kW  terminals: 1,2
+  G24 = ev_cust_dc1d4c2269d8a277487a_19 max    0.0 kW  terminals: 1,2
+  G25 = ev_cust_e19bec462267aa83c688_3 max    0.0 kW  terminals: 1,2
+  G26 = ev_cust_fd1d84a2b3eb889f70a0_15 max    0.0 kW  terminals: 1,2
+  G27 = ev_cust_fd1d84a2b3eb889f70a0_35 max    0.0 kW  terminals: 1,2
+  G28 = ev_cust_fd1d84a2b3eb889f70a0_43 max    0.0 kW  terminals: 1,2
+  G29 = ev_cust_fd1d84a2b3eb889f70a0_80 max    0.0 kW  terminals: 1,2

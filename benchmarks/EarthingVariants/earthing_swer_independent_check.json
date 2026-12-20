@@ -1,0 +1,367 @@
+{
+ "case": "earthing_swer.json",
+ "notes": [],
+ "kcl_max_residual_A": 8.199218708560085e-09,
+ "kcl_worst_terminal": "sw028.1",
+ "perfect_ground_max_V": 0.0,
+ "source_v_err_max_V": 4.547473508864641e-13,
+ "delta_wye_pairing_shift": [],
+ "recomputed_vs_solution_current": {
+  "line_A": 8.193155256481938e-09,
+  "load_A": 2.1442657918459332e-13,
+  "transformer_A": 1.701226877601823e-12
+ },
+ "bounds_checked": 528,
+ "violations_rel_gt_1e-6": [],
+ "n_violations": 0,
+ "worst_relative_margin": [
+  "p_min",
+  "ev_cust_fd1d84a2b3eb889f70a0_35",
+  -7200.000071152803,
+  -7200.0,
+  -7.115280277503189e-05
+ ],
+ "binding_rel_1e-3": {
+  "p_min": [
+   15,
+   [
+    "ev_cust_0952bd5dcb4160acbf14_4",
+    "ev_cust_0952bd5dcb4160acbf14_7",
+    "ev_cust_283c98658dc706add237_1",
+    "ev_cust_2d0b482254269b2c47f6_2",
+    "ev_cust_3927ee9cdf9bf9b0ba1b_5",
+    "ev_cust_3927ee9cdf9bf9b0ba1b_8"
+   ]
+  ],
+  "q_max": [
+   17,
+   [
+    "ev_cust_0952bd5dcb4160acbf14_4",
+    "ev_cust_0952bd5dcb4160acbf14_7",
+    "ev_cust_283c98658dc706add237_1",
+    "ev_cust_2d0b482254269b2c47f6_2",
+    "ev_cust_3927ee9cdf9bf9b0ba1b_5",
+    "ev_cust_3927ee9cdf9bf9b0ba1b_8"
+   ]
+  ],
+  "q_min": [
+   17,
+   [
+    "ev_cust_0952bd5dcb4160acbf14_4",
+    "ev_cust_0952bd5dcb4160acbf14_7",
+    "ev_cust_283c98658dc706add237_1",
+    "ev_cust_2d0b482254269b2c47f6_2",
+    "ev_cust_3927ee9cdf9bf9b0ba1b_5",
+    "ev_cust_3927ee9cdf9bf9b0ba1b_8"
+   ]
+  ],
+  "s_rating": [
+   1,
+   [
+    "dt_sw038_0.leg1"
+   ]
+  ],
+  "vn_max": [
+   1,
+   [
+    "sw000.4"
+   ]
+  ]
+ },
+ "transformer_power": {
+  "dt_sw015_0": {
+   "s_winding": [
+    9561.4
+   ],
+   "s_winding_legs": [
+    8302.0,
+    1270.4
+   ],
+   "s_terminal_legs": [
+    8265.6,
+    1269.5
+   ],
+   "s_terminal_from": [
+    9587.8
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw018_0": {
+   "s_winding": [
+    21164.0
+   ],
+   "s_winding_legs": [
+    12038.0,
+    9128.7
+   ],
+   "s_terminal_legs": [
+    11958.1,
+    9083.4
+   ],
+   "s_terminal_from": [
+    21305.0
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw019_0": {
+   "s_winding": [
+    1308.9
+   ],
+   "s_winding_legs": [
+    1308.9,
+    0.0
+   ],
+   "s_terminal_legs": [
+    1307.9,
+    0.0
+   ],
+   "s_terminal_from": [
+    1309.5
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw022_0": {
+   "s_winding": [
+    12922.3
+   ],
+   "s_winding_legs": [
+    10685.9,
+    2242.5
+   ],
+   "s_terminal_legs": [
+    10623.1,
+    2239.7
+   ],
+   "s_terminal_from": [
+    12977.0
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw029_0": {
+   "s_winding": [
+    9169.5
+   ],
+   "s_winding_legs": [
+    9169.5,
+    0.0
+   ],
+   "s_terminal_legs": [
+    9124.6,
+    0.0
+   ],
+   "s_terminal_from": [
+    9193.6
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw031_0": {
+   "s_winding": [
+    10870.5
+   ],
+   "s_winding_legs": [
+    10870.5,
+    0.0
+   ],
+   "s_terminal_legs": [
+    10806.4,
+    0.0
+   ],
+   "s_terminal_from": [
+    10906.4
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw035_0": {
+   "s_winding": [
+    19430.8
+   ],
+   "s_winding_legs": [
+    10593.9,
+    8839.1
+   ],
+   "s_terminal_legs": [
+    10532.5,
+    8797.0
+   ],
+   "s_terminal_from": [
+    19544.5
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw038_0": {
+   "s_winding": [
+    12588.2
+   ],
+   "s_winding_legs": [
+    12588.2,
+    0.0
+   ],
+   "s_terminal_legs": [
+    12500.0,
+    0.0
+   ],
+   "s_terminal_from": [
+    12640.7
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw051_0": {
+   "s_winding": [
+    10749.3
+   ],
+   "s_winding_legs": [
+    1861.4,
+    8894.4
+   ],
+   "s_terminal_legs": [
+    1859.5,
+    8851.6
+   ],
+   "s_terminal_from": [
+    10784.6
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw060_0": {
+   "s_winding": [
+    10072.8
+   ],
+   "s_winding_legs": [
+    10072.8,
+    0.0
+   ],
+   "s_terminal_legs": [
+    10017.2,
+    0.0
+   ],
+   "s_terminal_from": [
+    10104.2
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw069_0": {
+   "s_winding": [
+    4991.2
+   ],
+   "s_winding_legs": [
+    2378.6,
+    2615.5
+   ],
+   "s_terminal_legs": [
+    2375.3,
+    2611.6
+   ],
+   "s_terminal_from": [
+    5000.4
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw070_0": {
+   "s_winding": [
+    13644.3
+   ],
+   "s_winding_legs": [
+    3823.4,
+    9914.4
+   ],
+   "s_terminal_legs": [
+    3814.7,
+    9860.9
+   ],
+   "s_terminal_from": [
+    13707.7
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw109_0": {
+   "s_winding": [
+    15931.5
+   ],
+   "s_winding_legs": [
+    7923.4,
+    8008.0
+   ],
+   "s_terminal_legs": [
+    7889.7,
+    7973.6
+   ],
+   "s_terminal_from": [
+    16003.1
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw112_0": {
+   "s_winding": [
+    10596.8
+   ],
+   "s_winding_legs": [
+    9596.1,
+    1003.7
+   ],
+   "s_terminal_legs": [
+    9545.6,
+    1003.1
+   ],
+   "s_terminal_from": [
+    10631.8
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "dt_sw116_0": {
+   "s_winding": [
+    18973.6
+   ],
+   "s_winding_legs": [
+    10524.1,
+    8449.6
+   ],
+   "s_terminal_legs": [
+    10462.2,
+    8409.6
+   ],
+   "s_terminal_from": [
+    19092.0
+   ],
+   "cap_per_winding": 25000.0
+  },
+  "iso": {
+   "s_winding": [
+    187255.4
+   ],
+   "s_terminal_from": [
+    187255.4
+   ],
+   "s_terminal_to": [
+    184664.2
+   ],
+   "cap_per_winding": 200000.0
+  }
+ },
+ "vpn_range_V": [
+  217.14365142085393,
+  221.0664328096724
+ ],
+ "vpp_range_V": [
+  434.53721782214393,
+  441.76015447962544
+ ],
+ "vn_max_V": [
+  20.00000009991743,
+  "sw000.4"
+ ],
+ "neutral_to_ground_max_V": [
+  20.00000009991743,
+  "sw000"
+ ],
+ "ev_charging_kW": 118.61658175476495,
+ "source_import_kW": 188.03256843151308,
+ "objective_recomputed": 1.150143073335478,
+ "objective_reported": 1.1501430733354407,
+ "fixed_load_kW": 61.749456556607846,
+ "losses_kW": 7.666530120140294,
+ "earth_current_max_A": [
+  10.000000049958714,
+  "sw000"
+ ],
+ "earth_current_sum_abs_A": 20.005983479730727
+}
