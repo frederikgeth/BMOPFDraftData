@@ -12,7 +12,7 @@
         ],
         "vuf_max": 0.02
     },
-    "generated_at": "2026-12-12T22:43:24.076",
+    "generated_at": "2026-12-20T08:23:18.646",
     "counts": {
         "line": 9532,
         "ibr": 0,
@@ -60,11 +60,21 @@
     "network": "sapn_harrow",
     "log": {
         "lines": 9532,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 117
+            },
+            "replaced": 117,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 0.9,
             "steps": [
                 {
-                    "violation": "power flow LOCALLY_INFEASIBLE",
+                    "violation": "transformer loading 1.008",
                     "factor": 1
                 }
             ],
@@ -93,14 +103,16 @@
         },
         "buses": 9373,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.9072848289214005,
-            "vpn_max_V": 245.6427983067671,
+            "max_transformer_loading": 0.9072848325637193,
+            "vpn_max_V": 245.62905325047814,
             "n_customer_phases": 8538,
-            "max_line_loading": 0.6237759991358098,
+            "vpp_mv_min_pu": 0.98394811863897,
+            "max_line_loading": 0.6237727560966732,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 219.90733168482265,
+            "vpn_min_V": 220.12196495855096,
             "violation": null,
-            "wall_s": 8.625625917
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 9.303628708
         },
         "thermal": {
             "unrated_by_pattern": 2,
@@ -143,7 +155,7 @@
         },
         "source": "output/SAPN/harrow.bmopf.json",
         "augmentation": {
-            "created_at": "2026-12-12T22:43:03.034",
+            "created_at": "2026-12-20T08:22:59.797",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 9373,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 8480,

@@ -26,7 +26,7 @@
             15000
         ]
     },
-    "generated_at": "2026-12-18T09:59:13.926",
+    "generated_at": "2026-12-20T09:44:22.209",
     "counts": {
         "line": 3413,
         "ibr": 1926,
@@ -85,11 +85,21 @@
             "region": "Aus_A",
             "ibrs": 1926
         },
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 34
+            },
+            "replaced": 34,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
             ],
-            "total_p_w": 1.6968102159049015e6,
+            "total_p_w": 1.6968217980216201e6,
             "feasible": true
         },
         "zone_demand_cap": {
@@ -97,7 +107,7 @@
             "lv_zones": 34,
             "worst": [
             ],
-            "total_p_w": 1.6968102159049015e6,
+            "total_p_w": 1.6968217980216201e6,
             "cap": 0.9
         },
         "boundary_rounds": 4,
@@ -117,16 +127,16 @@
         },
         "buses": 3370,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.34799168724507457,
-            "vpn_max_V": 245.87016917742963,
+            "max_transformer_loading": 0.3479910442875855,
+            "vpn_max_V": 245.86825618590876,
             "n_customer_phases": 1944,
-            "vpp_mv_min_pu": 0.9976081646471805,
-            "max_line_loading": 0.3115302545034077,
+            "vpp_mv_min_pu": 0.9976080733588472,
+            "max_line_loading": 0.3115264849932371,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 236.7528232240999,
+            "vpn_min_V": 236.78949028911322,
             "violation": null,
-            "vpp_mv_max_pu": 0.9998119163486927,
-            "wall_s": 5.605670584
+            "vpp_mv_max_pu": 0.9998118499076172,
+            "wall_s": 1.886496041
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -163,31 +173,31 @@
             },
             "legacy_pv_expected_w": 0,
             "target_q_var": 467300,
-            "source_q_var": 488016.85456955887,
+            "source_q_var": 488015.5559143096,
             "target_p_w": 5250400,
-            "customer_p_w": 5.063969260091447e6,
-            "p_error": -0.002751555680738285,
+            "customer_p_w": 5.064005828752055e6,
+            "p_error": -0.0027517763771690456,
             "clear_sky_factor": 0,
             "trace": [
                 {
-                    "source_p_w": 5.235953232053852e6,
-                    "source_q_var": 488016.85456955887,
+                    "source_p_w": 5.235952073309312e6,
+                    "source_q_var": 488015.5559143096,
                     "status": "LOCALLY_SOLVED"
                 }
             ],
             "zone_capacitor_bus": "sapn:woodville:bus:804d66d5f60d98a5bcaa",
             "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
-            "source_p_w": 5.235953232053852e6,
-            "q_error_var": 20716.85456955887,
+            "source_p_w": 5.235952073309312e6,
+            "q_error_var": 20715.555914309574,
             "frozen_loads": 1926,
-            "zone_capacitor_var": 302724.2686282937
+            "zone_capacitor_var": 302683.34767376195
         },
         "zone_demand_repair": {
             "zones_cut": 0,
             "factor_min": 1,
             "still_violating": 0,
             "factor_median_of_cut": 1,
-            "total_p_w": 5.063969260091447e6,
+            "total_p_w": 5.064005828752055e6,
             "power_flows": 2,
             "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
             "reasons": {
@@ -196,11 +206,11 @@
         "legacy_pv": {
             "still_violating": 0,
             "mode": "share",
-            "midday_net_w": 457445.82145524235,
+            "midday_net_w": 457457.70626993966,
             "count": 786,
             "zones_limited": 13,
             "rounds": 20,
-            "midday_demand_w": 1.6457900095297205e6,
+            "midday_demand_w": 1.6458018943444178e6,
             "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
             "midday_output_w": 1.1883441880744782e6,
             "total_s_va": 1.3980519859699744e6,
@@ -919,7 +929,7 @@
                 0.2,
                 0.45
             ],
-            "total_p_w": 1.6968102159049015e6
+            "total_p_w": 1.6968217980216201e6
         },
         "loads_in": 34,
         "customers": {
@@ -970,15 +980,15 @@
                         "p_w": 153213.9065143496,
                         "q_var": 10771.837140013686
                     },
+                    "sapn:woodville:inferred-transformer:1da6ae71036dbd6a7c8d": {
+                        "p_w": 153213.9065143496,
+                        "q_var": 10771.837140013686
+                    },
                     "sapn:woodville:inferred-transformer:94d7e477671c167886f6": {
                         "p_w": 153213.9065143496,
                         "q_var": 10771.837140013686
                     },
                     "sapn:woodville:inferred-transformer:4a95ee073a6cf7900500": {
-                        "p_w": 153213.9065143496,
-                        "q_var": 10771.837140013686
-                    },
-                    "sapn:woodville:inferred-transformer:1da6ae71036dbd6a7c8d": {
                         "p_w": 153213.9065143496,
                         "q_var": 10771.837140013686
                     },
@@ -1082,7 +1092,7 @@
             }
         },
         "source": {
-            "z_ohm": 0.484,
+            "r_ohm": 0.06003281154117689,
             "x_r": 8,
             "lead_line": "source_thevenin",
             "vm_pu": 1,
@@ -1090,40 +1100,40 @@
             "fault_mva": 250,
             "lead_length_m": 1,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 0.48026249232941515,
-            "r_ohm": 0.06003281154117689
+            "z_ohm": 0.484,
+            "x_ohm": 0.48026249232941515
         },
         "boundary_final": {
-            "source_p_w": 5.235953232053852e6,
-            "source_q_var": 488016.85456955887,
-            "q_error_var": 20716.85456955887,
+            "source_p_w": 5.235952073309312e6,
+            "source_q_var": 488015.5559143096,
+            "q_error_var": 20715.555914309574,
             "frozen_loads": 1926,
-            "p_error": -0.002751555680738285
+            "p_error": -0.0027517763771690456
         },
         "augmentation": {
-            "created_at": "2026-12-18T09:59:07.923",
+            "created_at": "2026-12-20T09:44:20.134",
             "entries_by_rule": {
                 "control_profile.volt_var.q_unit [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
                 "ibr.p_max [ibr_p_bound, standard]": 1926,
                 "control_profile.volt_watt.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 3447,
+                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 3447,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 1926,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "control_profile.volt_watt.p_ref [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 3448,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 2948,
                 "control_profile.volt_var.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 1926,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 1926,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 2948,
+                "bus.v_max [solver_regularisation, heuristic]": 3448,
                 "control_profile.volt_var.q_limits [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
                 "control_profile.volt_var.q_ref [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
-                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 3447,
-                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 3447,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
-                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "bus.v_max [solver_regularisation, heuristic]": 3448
+                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1
             },
             "findings_after": [
                 "I.BENCH.AUGMENTATION"

@@ -26,7 +26,7 @@
             15000
         ]
     },
-    "generated_at": "2026-12-18T10:06:46.410",
+    "generated_at": "2026-12-20T10:01:58.866",
     "counts": {
         "line": 7083,
         "ibr": 3588,
@@ -85,11 +85,21 @@
             "region": "Aus_A",
             "ibrs": 3588
         },
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 97
+            },
+            "replaced": 97,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
             ],
-            "total_p_w": 2.3252227805656386e6,
+            "total_p_w": 2.3252255854808954e6,
             "feasible": true
         },
         "zone_demand_cap": {
@@ -97,7 +107,7 @@
             "lv_zones": 97,
             "worst": [
             ],
-            "total_p_w": 2.3252227805656386e6,
+            "total_p_w": 2.3252255854808954e6,
             "cap": 0.9
         },
         "boundary_rounds": 2,
@@ -117,16 +127,16 @@
         },
         "buses": 7047,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.16965424108199756,
-            "vpn_max_V": 245.37769431208497,
+            "max_transformer_loading": 0.16965224882441454,
+            "vpn_max_V": 245.3686957354747,
             "n_customer_phases": 3675,
-            "vpp_mv_min_pu": 0.9961231721870276,
-            "max_line_loading": 0.2915988311266986,
+            "vpp_mv_min_pu": 0.996123092297876,
+            "max_line_loading": 0.29159541592601335,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 237.31115875350127,
+            "vpn_min_V": 237.32275301995443,
             "violation": null,
-            "vpp_mv_max_pu": 1.0005288471657188,
-            "wall_s": 18.0352945
+            "vpp_mv_max_pu": 1.000528788888735,
+            "wall_s": 4.10133825
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -163,31 +173,31 @@
             },
             "legacy_pv_expected_w": 0,
             "target_q_var": 840000,
-            "source_q_var": 876081.6833244384,
+            "source_q_var": 876076.4279005302,
             "target_p_w": 7510000,
-            "customer_p_w": 7.341187292455249e6,
-            "p_error": 0.0011748436621730072,
+            "customer_p_w": 7.341196148126351e6,
+            "p_error": 0.001174414972948796,
             "clear_sky_factor": 0,
             "trace": [
                 {
-                    "source_p_w": 7.518823075902919e6,
-                    "source_q_var": 876081.6833244384,
+                    "source_p_w": 7.518819856446845e6,
+                    "source_q_var": 876076.4279005302,
                     "status": "LOCALLY_SOLVED"
                 }
             ],
             "zone_capacitor_bus": "sapn:kilburn-south:bus:015b3c2a0ea5b93623b4",
             "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
-            "source_p_w": 7.518823075902919e6,
-            "q_error_var": 36081.6833244384,
+            "source_p_w": 7.518819856446845e6,
+            "q_error_var": 36076.427900530165,
             "frozen_loads": 141,
-            "zone_capacitor_var": 665716.234117047
+            "zone_capacitor_var": 665695.6819500095
         },
         "zone_demand_repair": {
             "zones_cut": 0,
             "factor_min": 1,
             "still_violating": 0,
             "factor_median_of_cut": 1,
-            "total_p_w": 7.341187292455249e6,
+            "total_p_w": 7.341196148126351e6,
             "power_flows": 2,
             "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
             "reasons": {
@@ -196,14 +206,14 @@
         "legacy_pv": {
             "still_violating": 0,
             "mode": "share",
-            "midday_net_w": -7559.536930215545,
+            "midday_net_w": -21420.50103597669,
             "count": 1469,
             "zones_limited": 28,
             "rounds": 18,
-            "midday_demand_w": 2.385885870047956e6,
+            "midday_demand_w": 2.385888748141064e6,
             "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
-            "midday_output_w": 2.3934454069781713e6,
-            "total_s_va": 2.8158181258566724e6,
+            "midday_output_w": 2.4073092491770405e6,
+            "total_s_va": 2.8321285284435772e6,
             "share_of_customers": 0.40942028985507245,
             "source_net_w": 7.432140232914963e6
         },
@@ -662,6 +672,14 @@
                         "linecode": "primitive_OH_1234",
                         "level": "LV"
                     },
+                    "sapn:kilburn-south:lv-line:d6aa6cb5fc73c9521bbe": {
+                        "length_m": 0.8574190439715526,
+                        "end_bus": "sapn:kilburn-south:bus:6d4354731a758063f554",
+                        "switch": "nop_d6aa6cb5fc73c9521bbe",
+                        "stub_bus": "sapn:kilburn-south:bus:6d4354731a758063f554~nop~d6aa6cb5fc73c9521bbe",
+                        "linecode": "primitive_OH_1234",
+                        "level": "LV"
+                    },
                     "sapn:kilburn-south:lv-line:5bcfded1bc112f2390ee": {
                         "length_m": 21.886222274923504,
                         "end_bus": "sapn:kilburn-south:bus:7bfbf8cdd461eea17427",
@@ -675,14 +693,6 @@
                         "end_bus": "sapn:kilburn-south:bus:881cb7cfd8f34e7c4b41",
                         "switch": "nop_cc37eccaa74f689bf06e",
                         "stub_bus": "sapn:kilburn-south:bus:881cb7cfd8f34e7c4b41~nop~cc37eccaa74f689bf06e",
-                        "linecode": "primitive_OH_1234",
-                        "level": "LV"
-                    },
-                    "sapn:kilburn-south:lv-line:d6aa6cb5fc73c9521bbe": {
-                        "length_m": 0.8574190439715526,
-                        "end_bus": "sapn:kilburn-south:bus:6d4354731a758063f554",
-                        "switch": "nop_d6aa6cb5fc73c9521bbe",
-                        "stub_bus": "sapn:kilburn-south:bus:6d4354731a758063f554~nop~d6aa6cb5fc73c9521bbe",
                         "linecode": "primitive_OH_1234",
                         "level": "LV"
                     },
@@ -1492,49 +1502,49 @@
                 "max_m": 25,
                 "recoded": 49,
                 "to": {
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:1b0392e6d6a0748d93d2": "MV_OH_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:32383ef30bbef2f21cc0": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:bb306beebb6a3621ac44": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:22f7b9f091cea199ea30": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:59b0907a3c11339a401f": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:63ce901bbc3198cf750f": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:72ba6ce2f68f1a96f717": "MV_UG_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:29bc19eb2cdf697c3265": "MV_UG_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:87dc6d68c95ba0ba35a4": "MV_UG_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:240c9d4988c22e281396": "MV_UG_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:cc41f6679429234aab92": "MV_UG_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:b86c3aa587fdef787520": "MV_OH_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:bf191dcd8b0d6e6ccf9b": "MV_OH_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:2ee7ec303d91bae8f24a": "MV_UG_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:ce9a3d20f62077b8cd7a": "MV_OH_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:43cc1112d8be4625b40a": "MV_OH_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:ed46ea3f3bb3f7e4f5c7": "MV_UG_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:6eda29ec455bd3b83ded": "MV_UG_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:e8889257d3add8b00dac": "MV_OH_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:1b0392e6d6a0748d93d2": "MV_OH_123",
-                    "sapn:kilburn-south:inferred-transformer-primary-lead:32383ef30bbef2f21cc0": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:38ecc7315757007d69f7": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:03ea15e5219984eb940b": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:0c05a202e2f6c13cbb2b": "MV_OH_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:29bc19eb2cdf697c3265": "MV_UG_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:87dc6d68c95ba0ba35a4": "MV_UG_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:240c9d4988c22e281396": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:2bb3dc690c3b57e79b10": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:6adcfd00f5aa5ff4281d": "MV_UG_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:cc41f6679429234aab92": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:66a427356e3712136cfd": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:ac6e3549b49dbe53a9c6": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:2ae13a063c5c76f7537c": "MV_UG_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:b86c3aa587fdef787520": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:169e9fea26b6d759bcdb": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:4686439a140fe3f17e5b": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:473d43c5b9c825efe5f5": "MV_OH_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:bf191dcd8b0d6e6ccf9b": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:c5e3f209d6fc7974b125": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:d5514493a5c9a8be3361": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:e84ab87badc68007c873": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:199662d8e605d6bd9e1f": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:c8f3e421b8ca04569629": "MV_UG_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:2ee7ec303d91bae8f24a": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:421f37fbc65d2648489c": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:5bed156555daa2a80d89": "MV_UG_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:ce9a3d20f62077b8cd7a": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:60eb225bc19118b21189": "MV_OH_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:43cc1112d8be4625b40a": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:272954085c8b153cceb2": "MV_OH_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:ed46ea3f3bb3f7e4f5c7": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:e9f5039cb6c6ef3d1a95": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:4fb1dabf31b6677117a9": "MV_UG_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:6eda29ec455bd3b83ded": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:87d01c93b873d5431c8a": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:c05101eafd219911a00a": "MV_UG_123",
+                    "sapn:kilburn-south:inferred-transformer-primary-lead:e8889257d3add8b00dac": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:d5967ea3db83b1ef4767": "MV_UG_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:3ee563dab1ff1aff7214": "MV_OH_123",
                     "sapn:kilburn-south:inferred-transformer-primary-lead:bd81a5f5fb9bb6608dad": "MV_OH_123",
@@ -1551,7 +1561,7 @@
                 0.2,
                 0.45
             ],
-            "total_p_w": 2.3252227805656386e6
+            "total_p_w": 2.3252255854808954e6
         },
         "loads_in": 97,
         "customers": {
@@ -1966,7 +1976,7 @@
             }
         },
         "source": {
-            "z_ohm": 0.484,
+            "r_ohm": 0.06003281154117689,
             "x_r": 8,
             "lead_line": "source_thevenin",
             "vm_pu": 1,
@@ -1974,40 +1984,40 @@
             "fault_mva": 250,
             "lead_length_m": 1,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 0.48026249232941515,
-            "r_ohm": 0.06003281154117689
+            "z_ohm": 0.484,
+            "x_ohm": 0.48026249232941515
         },
         "boundary_final": {
-            "source_p_w": 7.518823075902919e6,
-            "source_q_var": 876081.6833244384,
-            "q_error_var": 36081.6833244384,
+            "source_p_w": 7.518819856446845e6,
+            "source_q_var": 876076.4279005302,
+            "q_error_var": 36076.427900530165,
             "frozen_loads": 141,
-            "p_error": 0.0011748436621730072
+            "p_error": 0.001174414972948796
         },
         "augmentation": {
-            "created_at": "2026-12-18T10:06:27.589",
+            "created_at": "2026-12-20T10:01:54.216",
             "entries_by_rule": {
                 "control_profile.volt_var.q_unit [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
                 "ibr.p_max [ibr_p_bound, standard]": 3588,
                 "control_profile.volt_watt.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 7180,
+                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 7180,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 3588,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "control_profile.volt_watt.p_ref [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 7181,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 6555,
                 "control_profile.volt_var.voltage_reference [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
+                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 3588,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 3588,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 6555,
+                "bus.v_max [solver_regularisation, heuristic]": 7181,
                 "control_profile.volt_var.q_limits [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
                 "control_profile.volt_var.q_ref [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
-                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 7180,
-                "control_profile.volt_var.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_var_default, standard]": 1,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 7180,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
-                "control_profile.volt_watt.p_unit [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "control_profile.volt_watt.breakpoints [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1,
-                "bus.v_max [solver_regularisation, heuristic]": 7181
+                "control_profile.volt_watt.p_limits [AS_NZS_4777.2:2020_Aus_A_volt_watt_default, standard]": 1
             },
             "findings_after": [
                 "I.BENCH.AUGMENTATION"

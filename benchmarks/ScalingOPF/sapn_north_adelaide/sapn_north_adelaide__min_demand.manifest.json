@@ -42,7 +42,7 @@
             15000
         ]
     },
-    "generated_at": "2026-12-18T10:04:06.173",
+    "generated_at": "2026-12-20T09:53:05.448",
     "counts": {
         "line": 6053,
         "ibr": 2749,
@@ -96,11 +96,21 @@
             "i_max_A": 400
         },
         "lines": 6130,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 120
+            },
+            "replaced": 120,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
             ],
-            "total_p_w": 2.466369928844476e6,
+            "total_p_w": 2.466253723545253e6,
             "feasible": true
         },
         "zone_demand_cap": {
@@ -108,7 +118,7 @@
             "lv_zones": 120,
             "worst": [
             ],
-            "total_p_w": 2.466369928844476e6,
+            "total_p_w": 2.466253723545253e6,
             "cap": 0.9
         },
         "boundary_rounds": 3,
@@ -128,16 +138,16 @@
         },
         "buses": 6026,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.26302796970655395,
-            "vpn_max_V": 251.74214484181618,
+            "max_transformer_loading": 0.26306912202629085,
+            "vpn_max_V": 251.70021758627814,
             "n_customer_phases": 2905,
-            "vpp_mv_min_pu": 0.9978559923372496,
-            "max_line_loading": 0.3253229677474275,
+            "vpp_mv_min_pu": 0.9978595535530209,
+            "max_line_loading": 0.3253627364821603,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 240.64395522761166,
+            "vpn_min_V": 240.6915806493117,
             "violation": null,
-            "vpp_mv_max_pu": 0.9995275289721743,
-            "wall_s": 9.363453041
+            "vpp_mv_max_pu": 0.9995429175893217,
+            "wall_s": 3.637774042
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -174,27 +184,27 @@
             },
             "legacy_pv_expected_w": 3.557278575859132e6,
             "target_q_var": 2940000,
-            "source_q_var": 2.9610383197976938e6,
+            "source_q_var": 2.9599329265828254e6,
             "target_p_w": 1.4777278575859133e7,
-            "customer_p_w": 1.4333091689725447e7,
-            "p_error": 0.0004553163471583329,
+            "customer_p_w": 1.433233613595425e7,
+            "p_error": 0.0004306751666619027,
             "clear_sky_factor": 0.6629233610767424,
             "trace": [
                 {
-                    "source_p_w": 1.4641342694847735e7,
-                    "source_q_var": 3.0022303904083e6,
+                    "source_p_w": 1.4647290743227728e7,
+                    "source_q_var": 3.0041921775434716e6,
                     "status": "LOCALLY_SOLVED"
                 },
                 {
-                    "source_p_w": 1.4784006912361234e7,
-                    "source_q_var": 2.9610383197976938e6,
+                    "source_p_w": 1.47836427827726e7,
+                    "source_q_var": 2.9599329265828254e6,
                     "status": "LOCALLY_SOLVED"
                 }
             ],
             "zone_capacitor_bus": "sapn:north-adelaide:bus:43389c96bce4048cc012",
             "rule": "full PF; customer P scaled so source P = observed net P + expected legacy PV at the interval; customer Q scaled (aggregate pf in q_pf_range) so source Q = observed Q; a remaining capacitive gap above cap_min_var becomes a shunt capacitor at the 11 kV busbar",
-            "source_p_w": 1.4784006912361234e7,
-            "q_error_var": 21038.31979769375,
+            "source_p_w": 1.47836427827726e7,
+            "q_error_var": 19932.92658282537,
             "frozen_loads": 1684,
             "zone_capacitor_var": 0
         },
@@ -203,7 +213,7 @@
             "factor_min": 1,
             "still_violating": 0,
             "factor_median_of_cut": 1,
-            "total_p_w": 1.4333091689725447e7,
+            "total_p_w": 1.433233613595425e7,
             "power_flows": 2,
             "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
             "reasons": {
@@ -212,14 +222,14 @@
         "legacy_pv": {
             "still_violating": 0,
             "mode": "share",
-            "midday_net_w": 2.7133188442310155e6,
+            "midday_net_w": 2.7041898398082964e6,
             "count": 1087,
             "zones_limited": 23,
-            "rounds": 22,
-            "midday_demand_w": 4.65825479916077e6,
+            "rounds": 21,
+            "midday_demand_w": 4.658009244185131e6,
             "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
-            "midday_output_w": 1.9449359549297546e6,
-            "total_s_va": 2.288159946976182e6,
+            "midday_output_w": 1.9538194043768344e6,
+            "total_s_va": 2.2986110639727465e6,
             "share_of_customers": 0.3954165150963987,
             "source_net_w": 1.1132089719127757e7
         },
@@ -246,84 +256,84 @@
                     "same linecode": 66
                 },
                 "dropped_to_kept": {
+                    "sapn:north-adelaide:lv-line:56c9ab19ba4507506df0": "sapn:north-adelaide:lv-line:055d36d4cf99c32bc67d",
                     "sapn:north-adelaide:lv-line:aace79573cad9c4bed5c": "sapn:north-adelaide:lv-line:27dc055129f03d4dbd3a",
                     "sapn:north-adelaide:lv-line:bdb519d84342db4f7f68": "sapn:north-adelaide:lv-line:301fc1eb8609f5691cbb",
                     "sapn:north-adelaide:lv-line:eb82f3bcea2e1db01d26": "sapn:north-adelaide:lv-line:815e101e11b03ec6c55b",
                     "sapn:north-adelaide:lv-line:c8909290c83d12034feb": "sapn:north-adelaide:lv-line:49b38be14eaecd6f33b4",
+                    "sapn:north-adelaide:hv-line:d34d37e686abc866e245": "sapn:north-adelaide:hv-line:843b2168a26c7ea53ee7",
                     "sapn:north-adelaide:lv-line:911620842a0de1399921": "sapn:north-adelaide:lv-line:8f080011401566f08812",
                     "sapn:north-adelaide:lv-line:997bf6193b0759bf5221": "sapn:north-adelaide:lv-line:4b99c3515349b4672eac",
                     "sapn:north-adelaide:lv-line:1fef19508962c5d368f4": "sapn:north-adelaide:lv-line:184544e700880bd20031",
                     "sapn:north-adelaide:lv-line:e482e1d55d9b673798fd": "sapn:north-adelaide:lv-line:c257877630d339e120f1",
+                    "sapn:north-adelaide:lv-line:c8e5251acbd11b8c4cab": "sapn:north-adelaide:lv-line:13535a64232672402041",
+                    "sapn:north-adelaide:lv-line:e76aa8879038b6013b9d": "sapn:north-adelaide:lv-line:3a222032815d268bd3e6",
+                    "sapn:north-adelaide:lv-line:bb439f0e67d48bd720e7": "sapn:north-adelaide:lv-line:33ccbe0a6da7ed398d10",
                     "sapn:north-adelaide:lv-line:670e6449eea89eb7a92e": "sapn:north-adelaide:lv-line:0f55ac30650cb3609333",
                     "sapn:north-adelaide:lv-line:f67444b32fe06ad9b798": "sapn:north-adelaide:lv-line:636a5605c69a1ae411dd",
+                    "sapn:north-adelaide:hv-line:e0300740afc69e643a75": "sapn:north-adelaide:hv-line:c200faafed05c25a3d6f",
+                    "sapn:north-adelaide:lv-line:ac349b3214f9b663b2da": "sapn:north-adelaide:lv-line:7e7b2fc749d7c2e746bc",
                     "sapn:north-adelaide:lv-line:470223ebe615b81ba8f7": "sapn:north-adelaide:lv-line:37439bb7879130868611",
                     "sapn:north-adelaide:lv-line:698dfeb9646df210e4ee": "sapn:north-adelaide:lv-line:8e7559b51070460cec54",
+                    "sapn:north-adelaide:lv-line:257b5f2e6105fe7ad5a5": "sapn:north-adelaide:lv-line:16661e032f3316136a80",
                     "sapn:north-adelaide:lv-line:8d1f9ba5ea0902850cb5": "sapn:north-adelaide:lv-line:0b81a59c864fde4a5e51",
+                    "sapn:north-adelaide:hv-line:7da137a351a70cf35cca": "sapn:north-adelaide:hv-line:5ee8903ee43aa805e39f",
                     "sapn:north-adelaide:lv-line:9ce9a8e5f5fa867d7656": "sapn:north-adelaide:lv-line:7f634bc0c8c0d8e22ff1",
                     "sapn:north-adelaide:hv-line:da1a97e9a0daffd9c975": "sapn:north-adelaide:hv-line:a86f4d42f3abd43331d8",
+                    "sapn:north-adelaide:hv-line:72abcb298a95c225e255": "sapn:north-adelaide:hv-line:00298ad6fc0b44432049",
+                    "sapn:north-adelaide:lv-line:cd36720196e930af1574": "sapn:north-adelaide:lv-line:50edfccdde3d7b3e88af",
                     "sapn:north-adelaide:lv-line:89eb068bba2a8fd11d71": "sapn:north-adelaide:lv-line:3d350dc7f36f71144f09",
+                    "sapn:north-adelaide:lv-line:7a5b831cebca4146dfeb": "sapn:north-adelaide:lv-line:4c30596c6c87a4ed558f",
+                    "sapn:north-adelaide:lv-line:69578311fc7f1583753d": "sapn:north-adelaide:lv-line:292b587a3a00a417c310",
                     "sapn:north-adelaide:lv-line:7942607521eda90f4058": "sapn:north-adelaide:lv-line:6b4e22506add02638648",
                     "sapn:north-adelaide:lv-line:b6726b3ecc0cd2a93d03": "sapn:north-adelaide:lv-line:14e1fe7e2cbc2783aa4e",
                     "sapn:north-adelaide:lv-line:e5490387359ce9a54ff1": "sapn:north-adelaide:lv-line:c3168d058fec81644491",
                     "sapn:north-adelaide:lv-line:cff4bf0b8e005c3b7afb": "sapn:north-adelaide:lv-line:8269b0ce63414bf9df32",
+                    "sapn:north-adelaide:hv-line:ad335d063eb93cde18c3": "sapn:north-adelaide:hv-line:843b2168a26c7ea53ee7",
                     "sapn:north-adelaide:lv-line:407f396ca5bde1f50a7c": "sapn:north-adelaide:lv-line:1865ffc4ab9eb9169992",
                     "sapn:north-adelaide:lv-line:ce3c5b0ba578d7bf3c34": "sapn:north-adelaide:lv-line:68765ffd962e1d713001",
+                    "sapn:north-adelaide:lv-line:f49ffc847b8ecde9fcc6": "sapn:north-adelaide:lv-line:4c30596c6c87a4ed558f",
                     "sapn:north-adelaide:lv-line:a3467d8abdb2d5e3071e": "sapn:north-adelaide:lv-line:1b3f4e0a4b987ad46321",
+                    "sapn:north-adelaide:lv-line:9ea774f2c29dd66f28b2": "sapn:north-adelaide:lv-line:8a3e4baebea720c3cf1e",
+                    "sapn:north-adelaide:lv-line:9bca26b5ddb74e440870": "sapn:north-adelaide:lv-line:0c117dd68c16d88854a0",
                     "sapn:north-adelaide:lv-line:e64b12633936e6b88194": "sapn:north-adelaide:lv-line:d42945226065913b31fa",
+                    "sapn:north-adelaide:lv-line:346cef731569dd001af2": "sapn:north-adelaide:lv-line:1f9637a7cd3a340e62b6",
+                    "sapn:north-adelaide:lv-line:e979321cc07deacfdedd": "sapn:north-adelaide:lv-line:13d0ac2ac083d8b847ea",
                     "sapn:north-adelaide:lv-line:e878ab37d003ab32c46a": "sapn:north-adelaide:lv-line:95aeaa6b0fcc5949df18",
                     "sapn:north-adelaide:lv-line:e967bb9f216d7804a133": "sapn:north-adelaide:lv-line:8c9508237fc8afc613a3",
+                    "sapn:north-adelaide:lv-line:4d7bedcafc537f853766": "sapn:north-adelaide:lv-line:409a5d0dbeee478bc943",
+                    "sapn:north-adelaide:lv-line:b1e109863ac0f23dff3c": "sapn:north-adelaide:lv-line:042973a2be29b964b2c2",
                     "sapn:north-adelaide:lv-line:3775597959e51771ee40": "sapn:north-adelaide:lv-line:15c21dbabd2fceab0ca4",
                     "sapn:north-adelaide:lv-line:e02603cd9d3a1d5b1be4": "sapn:north-adelaide:lv-line:71c830b390f3a94ab1c0",
                     "sapn:north-adelaide:lv-line:14f7f155b0579526e6b0": "sapn:north-adelaide:lv-line:f8fa81d90eef38eee162",
+                    "sapn:north-adelaide:lv-line:ccc3a6593f98e85404f4": "sapn:north-adelaide:lv-line:7f634bc0c8c0d8e22ff1",
+                    "sapn:north-adelaide:lv-line:ee416bd09c1f04203b71": "sapn:north-adelaide:lv-line:bf678d43f700e6648577",
                     "sapn:north-adelaide:lv-line:e3089a13c240b8f77d58": "sapn:north-adelaide:lv-line:4c5731bde2e164e1d595",
+                    "sapn:north-adelaide:lv-line:9e6d74e7c6f99965727e": "sapn:north-adelaide:lv-line:247d3493ecf4b2f8b30c",
                     "sapn:north-adelaide:hv-line:dc5236b9dd6d0932c15c": "sapn:north-adelaide:hv-line:5d299afa6686a2ec9976",
+                    "sapn:north-adelaide:lv-line:1b6188b1baaec7490566": "sapn:north-adelaide:lv-line:04b1f7e4f91fb917ae74",
+                    "sapn:north-adelaide:lv-line:d9bc5b19d73aed4feabc": "sapn:north-adelaide:lv-line:04939bc4b23ba3dbb6eb",
+                    "sapn:north-adelaide:lv-line:d3b3e3a421e567ff85c2": "sapn:north-adelaide:lv-line:6921f9061d29cc9d4398",
                     "sapn:north-adelaide:lv-line:a24403aafa62fecc6210": "sapn:north-adelaide:lv-line:11810295a6e560ef2137",
+                    "sapn:north-adelaide:lv-line:0fb5fabe62aa258786f8": "sapn:north-adelaide:lv-line:07b15c7b22eeacdfc0ed",
+                    "sapn:north-adelaide:lv-line:ec9659361cf585e49783": "sapn:north-adelaide:lv-line:721443d8a1780129b42a",
                     "sapn:north-adelaide:lv-line:ff428cae8df27b081991": "sapn:north-adelaide:lv-line:4c992a22018aa885e7c2",
                     "sapn:north-adelaide:lv-line:6174005dbc176e136cd7": "sapn:north-adelaide:lv-line:5ddd4dae28b2ecca768e",
+                    "sapn:north-adelaide:lv-line:433418c95248fe33c2f5": "sapn:north-adelaide:lv-line:0c117dd68c16d88854a0",
                     "sapn:north-adelaide:lv-line:6b92be593ead0484196b": "sapn:north-adelaide:lv-line:40a2da9fce79b8661587",
                     "sapn:north-adelaide:lv-line:9ae1fafadc2f9a6269aa": "sapn:north-adelaide:lv-line:63ba87510a2fedff0cf1",
                     "sapn:north-adelaide:hv-line:8c8da72fac17526ea4f0": "sapn:north-adelaide:hv-line:4a5c55505f570bdd0fda",
                     "sapn:north-adelaide:lv-line:03b1d0a8da04a2eff6d5": "sapn:north-adelaide:lv-line:dd6d45b2bb14d77a1e66",
                     "sapn:north-adelaide:lv-line:d8d882fd35aab8fdc738": "sapn:north-adelaide:lv-line:cfa7bb061f8b59873656",
-                    "sapn:north-adelaide:lv-line:3cd5ebba19841688618d": "sapn:north-adelaide:lv-line:129b353ee199b41629cd",
-                    "sapn:north-adelaide:lv-line:b9beea8b37341bf64cab": "sapn:north-adelaide:lv-line:4bebb0ce8c39ba2fdf3f",
-                    "sapn:north-adelaide:lv-line:f31b5dd94bda6b99e38e": "sapn:north-adelaide:lv-line:ace0e681f6a4f6d17a64",
-                    "sapn:north-adelaide:lv-line:56c9ab19ba4507506df0": "sapn:north-adelaide:lv-line:055d36d4cf99c32bc67d",
-                    "sapn:north-adelaide:hv-line:d34d37e686abc866e245": "sapn:north-adelaide:hv-line:843b2168a26c7ea53ee7",
-                    "sapn:north-adelaide:lv-line:c8e5251acbd11b8c4cab": "sapn:north-adelaide:lv-line:13535a64232672402041",
-                    "sapn:north-adelaide:lv-line:e76aa8879038b6013b9d": "sapn:north-adelaide:lv-line:3a222032815d268bd3e6",
-                    "sapn:north-adelaide:lv-line:bb439f0e67d48bd720e7": "sapn:north-adelaide:lv-line:33ccbe0a6da7ed398d10",
-                    "sapn:north-adelaide:hv-line:e0300740afc69e643a75": "sapn:north-adelaide:hv-line:c200faafed05c25a3d6f",
-                    "sapn:north-adelaide:lv-line:ac349b3214f9b663b2da": "sapn:north-adelaide:lv-line:7e7b2fc749d7c2e746bc",
-                    "sapn:north-adelaide:lv-line:257b5f2e6105fe7ad5a5": "sapn:north-adelaide:lv-line:16661e032f3316136a80",
-                    "sapn:north-adelaide:hv-line:7da137a351a70cf35cca": "sapn:north-adelaide:hv-line:5ee8903ee43aa805e39f",
-                    "sapn:north-adelaide:hv-line:72abcb298a95c225e255": "sapn:north-adelaide:hv-line:00298ad6fc0b44432049",
-                    "sapn:north-adelaide:lv-line:cd36720196e930af1574": "sapn:north-adelaide:lv-line:50edfccdde3d7b3e88af",
-                    "sapn:north-adelaide:lv-line:7a5b831cebca4146dfeb": "sapn:north-adelaide:lv-line:4c30596c6c87a4ed558f",
-                    "sapn:north-adelaide:lv-line:69578311fc7f1583753d": "sapn:north-adelaide:lv-line:292b587a3a00a417c310",
-                    "sapn:north-adelaide:hv-line:ad335d063eb93cde18c3": "sapn:north-adelaide:hv-line:843b2168a26c7ea53ee7",
-                    "sapn:north-adelaide:lv-line:f49ffc847b8ecde9fcc6": "sapn:north-adelaide:lv-line:4c30596c6c87a4ed558f",
-                    "sapn:north-adelaide:lv-line:9ea774f2c29dd66f28b2": "sapn:north-adelaide:lv-line:8a3e4baebea720c3cf1e",
-                    "sapn:north-adelaide:lv-line:9bca26b5ddb74e440870": "sapn:north-adelaide:lv-line:0c117dd68c16d88854a0",
-                    "sapn:north-adelaide:lv-line:346cef731569dd001af2": "sapn:north-adelaide:lv-line:1f9637a7cd3a340e62b6",
-                    "sapn:north-adelaide:lv-line:e979321cc07deacfdedd": "sapn:north-adelaide:lv-line:13d0ac2ac083d8b847ea",
-                    "sapn:north-adelaide:lv-line:4d7bedcafc537f853766": "sapn:north-adelaide:lv-line:409a5d0dbeee478bc943",
-                    "sapn:north-adelaide:lv-line:b1e109863ac0f23dff3c": "sapn:north-adelaide:lv-line:042973a2be29b964b2c2",
-                    "sapn:north-adelaide:lv-line:ccc3a6593f98e85404f4": "sapn:north-adelaide:lv-line:7f634bc0c8c0d8e22ff1",
-                    "sapn:north-adelaide:lv-line:ee416bd09c1f04203b71": "sapn:north-adelaide:lv-line:bf678d43f700e6648577",
-                    "sapn:north-adelaide:lv-line:9e6d74e7c6f99965727e": "sapn:north-adelaide:lv-line:247d3493ecf4b2f8b30c",
-                    "sapn:north-adelaide:lv-line:1b6188b1baaec7490566": "sapn:north-adelaide:lv-line:04b1f7e4f91fb917ae74",
-                    "sapn:north-adelaide:lv-line:d9bc5b19d73aed4feabc": "sapn:north-adelaide:lv-line:04939bc4b23ba3dbb6eb",
-                    "sapn:north-adelaide:lv-line:d3b3e3a421e567ff85c2": "sapn:north-adelaide:lv-line:6921f9061d29cc9d4398",
-                    "sapn:north-adelaide:lv-line:0fb5fabe62aa258786f8": "sapn:north-adelaide:lv-line:07b15c7b22eeacdfc0ed",
-                    "sapn:north-adelaide:lv-line:ec9659361cf585e49783": "sapn:north-adelaide:lv-line:721443d8a1780129b42a",
-                    "sapn:north-adelaide:lv-line:433418c95248fe33c2f5": "sapn:north-adelaide:lv-line:0c117dd68c16d88854a0",
                     "sapn:north-adelaide:hv-line:18fa529ef167dc2fb0b4": "sapn:north-adelaide:hv-line:109ac2b6c4f4e0e670de",
                     "sapn:north-adelaide:lv-line:2e41dde79c26950c98f9": "sapn:north-adelaide:lv-line:0c4dfb9a8fc260afc8fd",
+                    "sapn:north-adelaide:lv-line:3cd5ebba19841688618d": "sapn:north-adelaide:lv-line:129b353ee199b41629cd",
+                    "sapn:north-adelaide:lv-line:b9beea8b37341bf64cab": "sapn:north-adelaide:lv-line:4bebb0ce8c39ba2fdf3f",
                     "sapn:north-adelaide:lv-line:ae5b82524db96818ee42": "sapn:north-adelaide:lv-line:3a10d787c8dd3278756f",
                     "sapn:north-adelaide:lv-line:b8873cc1d371ace2a20b": "sapn:north-adelaide:lv-line:85e3ad417a4e825f9fd7",
                     "sapn:north-adelaide:lv-line:74c227bf9dd79608023b": "sapn:north-adelaide:lv-line:46dc42753d3df597d6fc",
-                    "sapn:north-adelaide:lv-line:d066dccba361c7112f27": "sapn:north-adelaide:lv-line:c4b2344cb9281426cc19"
+                    "sapn:north-adelaide:lv-line:d066dccba361c7112f27": "sapn:north-adelaide:lv-line:c4b2344cb9281426cc19",
+                    "sapn:north-adelaide:lv-line:f31b5dd94bda6b99e38e": "sapn:north-adelaide:lv-line:ace0e681f6a4f6d17a64"
                 },
                 "rule": "same end buses and terminal maps, lengths within dup_len_ratio: one conductor drawn twice; same linecode keeps the first id, OH + UG keeps the UG line",
                 "kept_parallel_groups": [
@@ -818,19 +828,19 @@
                         "linecode": "primitive_UG_1234",
                         "level": "LV"
                     },
-                    "sapn:north-adelaide:lv-line:efff3743b6090e87451e": {
-                        "length_m": 0.8647476221321185,
-                        "end_bus": "sapn:north-adelaide:bus:2a2beae82cea7d0991a9",
-                        "switch": "nop_efff3743b6090e87451e",
-                        "stub_bus": "sapn:north-adelaide:bus:2a2beae82cea7d0991a9~nop~efff3743b6090e87451e",
-                        "linecode": "primitive_UG_1234",
-                        "level": "LV"
-                    },
                     "sapn:north-adelaide:lv-line:5146022c43be180cb948": {
                         "length_m": 0.7399460660731639,
                         "end_bus": "sapn:north-adelaide:bus:3e45ff88be4e0d8d0083",
                         "switch": "nop_5146022c43be180cb948",
                         "stub_bus": "sapn:north-adelaide:bus:3e45ff88be4e0d8d0083~nop~5146022c43be180cb948",
+                        "linecode": "primitive_UG_1234",
+                        "level": "LV"
+                    },
+                    "sapn:north-adelaide:lv-line:efff3743b6090e87451e": {
+                        "length_m": 0.8647476221321185,
+                        "end_bus": "sapn:north-adelaide:bus:2a2beae82cea7d0991a9",
+                        "switch": "nop_efff3743b6090e87451e",
+                        "stub_bus": "sapn:north-adelaide:bus:2a2beae82cea7d0991a9~nop~efff3743b6090e87451e",
                         "linecode": "primitive_UG_1234",
                         "level": "LV"
                     },
@@ -1752,14 +1762,14 @@
         "legacy_pv_devices": {
             "irradiance_scale": 1,
             "count": 1087,
-            "output_w": 1.9449359549297404e6
+            "output_w": 1.9538194043768211e6
         },
         "load_factor": {
             "range": [
                 0.1,
                 0.25
             ],
-            "total_p_w": 2.466369928844476e6
+            "total_p_w": 2.466253723545253e6
         },
         "loads_in": 120,
         "customers": {
@@ -2266,7 +2276,7 @@
             }
         },
         "source": {
-            "z_ohm": 0.484,
+            "r_ohm": 0.06003281154117689,
             "x_r": 8,
             "lead_line": "source_thevenin",
             "vm_pu": 1,
@@ -2274,29 +2284,29 @@
             "fault_mva": 250,
             "lead_length_m": 1,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 0.48026249232941515,
-            "r_ohm": 0.06003281154117689
+            "z_ohm": 0.484,
+            "x_ohm": 0.48026249232941515
         },
         "boundary_final": {
-            "source_p_w": 1.4784006912361234e7,
-            "source_q_var": 2.9610383197976938e6,
-            "q_error_var": 21038.31979769375,
+            "source_p_w": 1.47836427827726e7,
+            "source_q_var": 2.9599329265828254e6,
+            "q_error_var": 19932.92658282537,
             "frozen_loads": 1684,
-            "p_error": 0.0004553163471583329
+            "p_error": 0.0004306751666619027
         },
         "augmentation": {
-            "created_at": "2026-12-18T10:03:19.643",
+            "created_at": "2026-12-20T09:52:46.837",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 1662,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 6173,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 6173,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 1662,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 6174,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 5231,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 1662,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 1662,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 5231,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 6173,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 6173,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_max [solver_regularisation, heuristic]": 6174
             },
             "findings_after": [
@@ -2306,11 +2316,11 @@
         "legacy_pv_calibration": {
             "steps": [
                 {
-                    "violation": "Vpn max 255.3 V",
+                    "violation": "Vpn max 255.2 V",
                     "factor": 1
                 },
                 {
-                    "violation": "Vpn max 254.0 V",
+                    "violation": "Vpn max 253.9 V",
                     "factor": 0.9
                 },
                 {
@@ -2319,7 +2329,7 @@
                 }
             ],
             "factor": 0.7290000000000001,
-            "output_w": 1.4178583111437778e6
+            "output_w": 1.424334345790699e6
         }
     }
 }

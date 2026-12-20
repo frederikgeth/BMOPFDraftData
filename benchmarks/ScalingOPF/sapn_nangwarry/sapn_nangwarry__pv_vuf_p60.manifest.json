@@ -24,7 +24,7 @@
             10000
         ]
     },
-    "generated_at": "2026-12-18T08:31:16.508",
+    "generated_at": "2026-12-20T09:34:22.743",
     "counts": {
         "line": 552,
         "ibr": 155,
@@ -72,6 +72,16 @@
     "network": "sapn_nangwarry",
     "log": {
         "lines": 552,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 8
+            },
+            "replaced": 8,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
@@ -88,6 +98,7 @@
             "cap": 0.9
         },
         "pv": {
+            "p_fixed": false,
             "total_s_va": 1029200,
             "count": 155,
             "share": 0.6,
@@ -95,14 +106,16 @@
         },
         "buses": 545,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.15576117383615248,
-            "vpn_max_V": 244.83696666684912,
+            "max_transformer_loading": 0.155761828931065,
+            "vpn_max_V": 244.836966575188,
             "n_customer_phases": 254,
-            "max_line_loading": 0.26803382295625083,
+            "vpp_mv_min_pu": 0.9973994446159806,
+            "max_line_loading": 0.26803498329378866,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 237.62522145444024,
+            "vpn_min_V": 237.63124007382905,
             "violation": null,
-            "wall_s": 0.232960084
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 0.229086125
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -219,30 +232,31 @@
             }
         },
         "source": {
-            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477,
             "x_r": 3,
             "lead_line": "sapn:nangwarry-mg23:source-lead:e5ca4151c3c6c31a513d",
             "vm_pu": 1,
+            "busbar": "sapn:nangwarry-mg23:bus:71e9d96e0d6b10557cd7",
             "fault_mva": 50,
             "lead_length_m": 2.796616213298573,
             "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
-            "x_ohm": 2.295813581282243,
-            "r_ohm": 0.7652711937607477
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
         },
         "augmentation": {
-            "created_at": "2026-12-18T08:31:16.248",
+            "created_at": "2026-12-20T09:34:22.484",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 155,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 544,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 544,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 155,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 545,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 456,
+                "bus.vuf_max [instantaneous_voltage_unbalance_ratio, heuristic]": 544,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 155,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 155,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 456,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 544,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 544,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
-                "bus.vuf_max [instantaneous_voltage_unbalance_ratio, heuristic]": 544,
                 "bus.v_max [solver_regularisation, heuristic]": 545
             },
             "findings_after": [

@@ -16,7 +16,7 @@
             1.1
         ]
     },
-    "generated_at": "2026-12-13T01:55:35.400",
+    "generated_at": "2026-12-20T09:33:08.390",
     "counts": {
         "line": 27888,
         "ibr": 0,
@@ -71,6 +71,17 @@
             ],
             "transformers": 826
         },
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "10.0 ohm": 271,
+                "4.29 ohm": 555
+            },
+            "replaced": 826,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 1,
             "steps": [
@@ -88,14 +99,16 @@
         },
         "buses": 28116,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.6290787547374407,
-            "vpn_max_V": 245.3354424109847,
+            "max_transformer_loading": 0.6290787496395559,
+            "vpn_max_V": 245.3354423626656,
             "n_customer_phases": 23914,
-            "max_line_loading": 0.6871048044394437,
+            "vpp_mv_min_pu": 0.9409902519674354,
+            "max_line_loading": 0.6871032833323852,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 226.37937928189163,
+            "vpn_min_V": 226.38597743914278,
             "violation": null,
-            "wall_s": 49.429116625
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 38.069546042
         },
         "thermal": {
             "unrated_by_pattern": 1,
@@ -138,7 +151,7 @@
         },
         "source": "output/SAPN/campbelltown.bmopf.json",
         "augmentation": {
-            "created_at": "2026-12-13T01:54:43.497",
+            "created_at": "2026-12-20T09:32:27.473",
             "entries_by_rule": {
                 "bus.v_min [solver_regularisation, heuristic]": 28116,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 24321,

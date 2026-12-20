@@ -32,6 +32,8 @@ function prepare_network(recipe, nw)
     end
     haskey(nw, "topology") && clean_topology!(net, nw["topology"], log)        # zones: de-duplicate, radialise
     haskey(nw, "mv_ug_uf_per_km") && add_cable_capacitance!(net, nw["mv_ug_uf_per_km"], log)
+    e = get(recipe, "earthing", nothing)                                       # before any calibration power flow
+    e !== nothing && startswith(nid, e["networks_prefix"]) && set_star_point_earths!(net, e["star_point_ohm"], log)
     mode = nw["load_mode"]
     rec = haskey(nw, "lv_spread") ? merge(recipe, Dict("lv_spread" => merge(recipe["lv_spread"], nw["lv_spread"]))) : recipe
     mode == "disaggregate_balanced" ? disaggregate_balanced!(net, recipe, nid, log) :

@@ -22,7 +22,7 @@
             10000
         ]
     },
-    "generated_at": "2026-12-12T20:20:27.790",
+    "generated_at": "2026-12-20T08:30:35.605",
     "counts": {
         "line": 25679,
         "ibr": 3427,
@@ -70,11 +70,21 @@
     "network": "sapn_norwood",
     "log": {
         "lines": 25679,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 288
+            },
+            "replaced": 288,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
         "calibration": {
             "demand_factor": 0.9,
             "steps": [
                 {
-                    "violation": "power flow LOCALLY_INFEASIBLE",
+                    "violation": "transformer loading 1.049",
                     "factor": 1
                 }
             ],
@@ -96,6 +106,7 @@
             "cap": 0.9
         },
         "pv": {
+            "p_fixed": false,
             "total_s_va": 23146200,
             "count": 3427,
             "share": 0.3,
@@ -103,14 +114,16 @@
         },
         "buses": 25456,
         "base_pf_devices_off": {
-            "max_transformer_loading": 0.9441098944927558,
-            "vpn_max_V": 245.75035010442852,
+            "max_transformer_loading": 0.9441098944927975,
+            "vpn_max_V": 245.7379219943211,
             "n_customer_phases": 11507,
-            "max_line_loading": 0.5403976237762889,
+            "vpp_mv_min_pu": 0.993175447507651,
+            "max_line_loading": 0.5403664031715633,
             "status": "LOCALLY_SOLVED",
-            "vpn_min_V": 235.43945061002975,
+            "vpn_min_V": 235.45589889855714,
             "violation": null,
-            "wall_s": 16.937861
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 33.853668334
         },
         "thermal": {
             "unrated_by_pattern": 2,
@@ -153,18 +166,18 @@
         },
         "source": "output/SAPN/norwood.bmopf.json",
         "augmentation": {
-            "created_at": "2026-12-12T20:19:42.448",
+            "created_at": "2026-12-20T08:29:21.102",
             "entries_by_rule": {
                 "ibr.p_max [ibr_p_bound, standard]": 3427,
+                "bus.vpp_min [EN50160:2010§3.5, standard]": 25455,
+                "bus.vpp_max [EN50160:2010§3.5, standard]": 25455,
                 "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 3427,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_min [solver_regularisation, heuristic]": 25456,
                 "bus.vpn_min [EN50160:2010§3.5, standard]": 22940,
                 "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 3427,
                 "ibr.p_min [PV_prime_mover_unidirectional, standard]": 3427,
                 "bus.vpn_max [EN50160:2010§3.5, standard]": 22940,
-                "bus.vpp_min [EN50160:2010§3.5, standard]": 25455,
-                "bus.vpp_max [EN50160:2010§3.5, standard]": 25455,
-                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
                 "bus.v_max [solver_regularisation, heuristic]": 25456
             },
             "findings_after": [
