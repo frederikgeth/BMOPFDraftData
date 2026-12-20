@@ -1,0 +1,41 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 300
+    },
+    "barrier": "quality",
+    "objective": -551.0197586821293,
+    "threads": 1,
+    "status": "LOCALLY_INFEASIBLE",
+    "bmopftools_commit": "c6f59a585",
+    "buses": 2005,
+    "solver": "MadNLP 0.10.3 (MUMPS)",
+    "wall_s": 84.448440459,
+    "started_at": "2026-12-20T18:36:11.837",
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 1.25e-7,
+    "case": "sapn_edithburgh__stress_legacy_l105",
+    "solver_time_s": 82.9152479171753,
+    "mu_strategy": "default",
+    "allocated_GB": 12.686656385660172,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 1064,
+        "n_ineq_constraints": 64057,
+        "degrees_of_freedom": 1028,
+        "solve_time_s": 82.9152479171753,
+        "barrier_iterations": 944,
+        "n_weakly_active": 21,
+        "n_eq_constraints": 36232,
+        "objective_scale": 1,
+        "strict_complementarity": false,
+        "n_variables": 37260
+    },
+    "Sys.maxrss_GB": 2.6594390869140625,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 0.959354956
+}
