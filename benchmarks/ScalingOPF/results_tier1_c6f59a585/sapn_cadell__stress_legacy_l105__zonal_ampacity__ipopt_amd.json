@@ -1,0 +1,41 @@
+{
+    "ipopt_options": {
+        "max_iter": 3000,
+        "max_wall_time": 900
+    },
+    "barrier": "default",
+    "objective": -403.2217342593151,
+    "threads": 1,
+    "status": "LOCALLY_INFEASIBLE",
+    "bmopftools_commit": "c6f59a585",
+    "buses": 1119,
+    "solver": "Ipopt (MUMPS, AMD ordering)",
+    "wall_s": 7.296353834,
+    "started_at": "2026-12-20T16:48:07.603",
+    "scaling": "zonal_ampacity",
+    "policy_setup_s": 2.5e-7,
+    "case": "sapn_cadell__stress_legacy_l105",
+    "solver_time_s": 6.465476036071777,
+    "mu_strategy": "default",
+    "allocated_GB": 0.8439357280731201,
+    "bmopftools_version": "0.1.0",
+    "julia": "1.12.6",
+    "profile": {
+        "objective_scale_mode": "auto",
+        "n_active": 419,
+        "n_ineq_constraints": 32702,
+        "degrees_of_freedom": 418,
+        "solve_time_s": 6.465476036071777,
+        "barrier_iterations": 96,
+        "n_weakly_active": 0,
+        "n_eq_constraints": 20412,
+        "objective_scale": 1,
+        "strict_complementarity": true,
+        "n_variables": 20830
+    },
+    "Sys.maxrss_GB": 1.99969482421875,
+    "tag": null,
+    "extra_options": {
+    },
+    "gc_s": 0.285317458
+}
