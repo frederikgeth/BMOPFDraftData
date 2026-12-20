@@ -209,11 +209,13 @@ Dyn1. Rebuilding from the repaired source changed objectives by at most
   `results_zone9.csv` (`scripts/opf_benchmarks/zone_acceptance.jl`); the
   preparation checks (Z2–Z4) in [`ZONE9_PREPARATION.md`](ZONE9_PREPARATION.md)
   (`zone_report.jl`). Findings: [`docs/SAPN_ZONE9_OPF_PLAN.md`](../../docs/SAPN_ZONE9_OPF_PLAN.md) §5c.
-- `results_tier1_c6f59a585/`, `results_followup_c6f59a585/` — runs on the PR #18
+- `results_tier1_c6f59a585/`, `results_followup_c6f59a585/`,
+  `results_older5_c6f59a585/` — runs on the PR #18
   builds with BMOPFTools `c6f59a585`: all Tier 1 cases under Ipopt AMD
   (`zonal_ampacity`, classic) and MadNLP; the zone subset under classic with
-  pinned power flows; MadNLP barrier rules on the Tier 1 `stress_*_l105` cases.
-  Each folder has a README; what they show together is in
+  pinned power flows; MadNLP barrier rules on the Tier 1 `stress_*_l105` cases;
+  the older five feeders under Ipopt AMD (with pinned power flows) and MadNLP,
+  `zonal_ampacity`. Each folder has a README; what they show together is in
   [`RESULTS_C6F59A585.md`](RESULTS_C6F59A585.md).
 
 ## Solving
