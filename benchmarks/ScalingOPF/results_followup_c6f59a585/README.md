@@ -77,6 +77,6 @@ legacy PV over its limit) are the hard ones for every rule. Morgan
 ## Machine load
 
 Load bursts above 4: 17:56–17:57 (up to 20.9, during Cheltenham 11 kV), 18:20
-and 18:22 (up to 6.7), and 18:39–18:56 (up to 13.0, during the LOQO runs).
+and 18:22 (up to 6.7), and 18:39–18:56 (up to 13.0, the end of the quality runs and most of the LOQO runs, which started at 18:43).
 Iteration counts and statuses do not depend on load; the times in those windows
 are approximate.
