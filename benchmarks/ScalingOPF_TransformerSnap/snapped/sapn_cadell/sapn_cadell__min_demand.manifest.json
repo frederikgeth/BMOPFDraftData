@@ -1,0 +1,1311 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "legacy_pv": true,
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.15,
+            0.1
+        ],
+        "networks": [
+            "sapn_nangwarry",
+            "sapn_morgan",
+            "sapn_eudunda",
+            "sapn_cadell",
+            "sapn_edithburgh",
+            "sapn_williamstown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
+        ],
+        "irradiance": 0.85,
+        "id": "min_demand",
+        "load_factor": [
+            0.1,
+            0.25
+        ],
+        "pv_share": 1,
+        "pv_sizes_va": [
+            6600,
+            8000,
+            10000,
+            13000,
+            15000
+        ]
+    },
+    "bmopftools_commit": "c408c2b2a545017c548af8f256aa91b1f90bb0ef",
+    "generated_at": "2026-12-25T09:30:47.808",
+    "counts": {
+        "line": 1056,
+        "ibr": 606,
+        "load": 606,
+        "generator": 0,
+        "bus": 1119
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_cadell__min_demand",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_cadell",
+    "log": {
+        "lines": 1056,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 68
+            },
+            "replaced": 68,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 244215.55225395327,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 68,
+            "worst": [
+            ],
+            "total_p_w": 244215.55225395327,
+            "cap": 0.9
+        },
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 1996200,
+            "count": 208,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "buses": 1119,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.3601257673973382,
+            "vpn_max_V": 251.7347303642517,
+            "n_customer_phases": 606,
+            "vpp_mv_min_pu": 0.9994562989724585,
+            "max_line_loading": 0.16284896590023543,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 241.93661406045774,
+            "violation": null,
+            "vpp_mv_max_pu": 1.0046707859331847,
+            "wall_s": 0.584025958
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 10,
+            "factor_min": 0.28242953648100017,
+            "still_violating": 0,
+            "factor_median_of_cut": 0.6302205000000001,
+            "total_p_w": 1.4032241170285582e6,
+            "power_flows": 14,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+                "undervoltage": 10
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "matched to net-export telemetry",
+            "midday_net_w": -707783.5335581227,
+            "count": 398,
+            "zones_limited": 19,
+            "rounds": 13,
+            "midday_demand_w": 456047.8380342814,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 1.163831371592404e6,
+            "total_s_va": 1.3692133783440047e6,
+            "share_of_customers": 0.6567656765676567,
+            "source_net_w": -840094.0340466417
+        },
+        "legacy_pv_devices": {
+            "irradiance_scale": 1,
+            "count": 398,
+            "output_w": 1.1638313715924046e6
+        },
+        "load_factor": {
+            "range": [
+                0.1,
+                0.25
+            ],
+            "total_p_w": 244215.55225395327
+        },
+        "loads_in": 68,
+        "customers": {
+            "lv_zones": 68,
+            "total_rating_va": 7875000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1.4590511278083385,
+            "total_p_w": 1.9094838305821768e6,
+            "customers_per_zone": {
+                "median": 4,
+                "max": 85,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 606,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 158375.17066291504,
+                "total_p_w": -840094.0340466417,
+                "per_transformer": {
+                    "sapn:cadell-wk11:inferred-transformer:0952bd5dcb4160acbf14": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:6540a7de496153010243": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:f688d5808d8f1b2c14b8": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:07761c30398f2fb3b6bf": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:d3517c558c52975a05cb": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:02f966641c8324f904ff": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:8238fcff879e836a15dd": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:764f2a598781ec5ff6b3": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:e19bec462267aa83c688": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:4d2394a22b52c66cd510": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:4b17af84647b2e2b16e9": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:74e9ac2844dded071657": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3927ee9cdf9bf9b0ba1b": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:45e398f2cf755e2c3cc4": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:dc1d4c2269d8a277487a": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:d4a0d92a578b596902fa": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:a01a49cd3d688df59fe3": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:8b5a2410dc8b1637771d": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:92899a308fdc37d55474": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:00a0f701ff2a4b261a27": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:37695c4470fc2e35d144": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3cbe4bb194dafba5ae1e": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:93a6a7aac43deb57627c": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:f8986ad0ebdbd34246e7": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:49e67f12fe27142ebf5d": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:8f1263106487da559401": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:84960e121b333da891d3": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:cc22b1b66110fd5d9c4f": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:283c98658dc706add237": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:be5775020fce0b19de80": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:fdb76522a40f4b305902": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:d4c2fcee20c5ccee2d6b": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:5bc06904267fc254a59c": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:fd1d84a2b3eb889f70a0": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:705e2a6f57ce05619059": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:9a593145ee8c5d5fb230": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:c06917a8286573e17252": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:6f52d3ec891d5e19437b": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3e772f531e4a5eb30559": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:6b4e4a4c2bd9ad5a2593": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:62d98bb8f6ef6ee17bc2": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:de8834088bfb446145ce": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3d4809f889a498f1bebf": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:c93a21b87a47444b57f0": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:977741e41f79259e71db": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:2d0b482254269b2c47f6": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:78c8fd1aa9dfd2058c28": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:ece2e3cb487c467a08ce": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:54dab0fb4ed3d6229788": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3dca01f35d69e6e65a39": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:40e59d149437dd2b3b15": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:3d58d8420de5f8cf9665": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:dca5d1c76133360e8688": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:8df8fa94a1fc8af489ba": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:c9805a6a57b13c967b79": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:c0e97dbd80c9a54e10b8": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:ca020ea683b073b022e9": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:35a10daa42b256d832b7": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:62c41c8e7685aeaf93e8": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:984e68a0c2d1edebb2a9": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:21637d346bef10b7a46e": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:0e4edd6b157a63b9a3c2": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:05fd16b931e461a9e91a": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:63b449cb105c6cd465e0": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:72a723dbd1e1c9b85d28": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:4afe42c1a7d8f9de25f3": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:43365e9b8c128eb2b9cf": {
+                        "p_w": -12354.324030096883,
+                        "q_var": 2329.0466273955994
+                    },
+                    "sapn:cadell-wk11:inferred-transformer:68614806c5cf4ea9f657": {
+                        "p_w": -12354.324030097672,
+                        "q_var": 2329.0466273958095
+                    }
+                }
+            }
+        },
+        "source": {
+            "x_ohm": 2.295813581282243,
+            "x_r": 3,
+            "lead_line": "sapn:cadell-wk11:source-lead:064a20400f97a29f9757",
+            "vm_pu": 1,
+            "busbar": "sapn:cadell-wk11:bus:ce30b6960e8e2a8e7db5",
+            "fault_mva": 50,
+            "lead_length_m": 5.384851960002627,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477
+        },
+        "augmentation": {
+            "created_at": "2026-12-25T09:30:43.633",
+            "entries_by_rule": {
+                "ibr.p_max [ibr_p_bound, standard]": 208,
+                "bus.vpn_min [EN50160:2010§4.2.2, standard]": 728,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 208,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "bus.vpp_min [planning_practice, heuristic]": 390,
+                "bus.vpn_max [EN50160:2010§4.2.2, standard]": 728,
+                "bus.v_min [solver_regularisation, heuristic]": 1119,
+                "bus.vpp_min [EN50160:2010§4.2.2, standard]": 728,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 208,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 208,
+                "bus.v_max [solver_regularisation, heuristic]": 1119,
+                "bus.vpp_max [EN50160:2010§4.2.2, standard]": 728,
+                "bus.vpp_max [planning_practice, heuristic]": 390
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "legacy_pv_calibration": {
+            "steps": [
+                {
+                    "violation": "Vpn max 255.0 V",
+                    "factor": 1
+                },
+                {
+                    "violation": "Vpn max 253.8 V",
+                    "factor": 0.9
+                },
+                {
+                    "violation": "Vpn max 252.8 V",
+                    "factor": 0.81
+                }
+            ],
+            "factor": 0.7290000000000001,
+            "output_w": 848433.0698908627
+        },
+        "transformer_snap": {
+            "units": {
+                "AU-QLD-3P-Dyn11-433V-100kVA": 63,
+                "AU-QLD-3P-Dyn11-433V-315kVA": 5
+            },
+            "uk_percent_hold": {
+                "315": 3.6
+            },
+            "region": "AU-QLD",
+            "rule": "leakage and core branch of the matching reference unit on the transformer's own bases; rating, rated voltages, vector group and tap unchanged; plausible unit, not the installed one",
+            "transformers": {
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:2d0b482254269b2c47f6": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:92899a308fdc37d55474": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:37695c4470fc2e35d144": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:4d2394a22b52c66cd510": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:cc22b1b66110fd5d9c4f": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:283c98658dc706add237": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:45e398f2cf755e2c3cc4": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:c0e97dbd80c9a54e10b8": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:0e4edd6b157a63b9a3c2": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:84960e121b333da891d3": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:54dab0fb4ed3d6229788": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:63b449cb105c6cd465e0": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:00a0f701ff2a4b261a27": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:fd1d84a2b3eb889f70a0": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:6f52d3ec891d5e19437b": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:4b17af84647b2e2b16e9": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:be5775020fce0b19de80": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:40e59d149437dd2b3b15": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:02f966641c8324f904ff": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:3d4809f889a498f1bebf": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:49e67f12fe27142ebf5d": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:de8834088bfb446145ce": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:8f1263106487da559401": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:93a6a7aac43deb57627c": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:984e68a0c2d1edebb2a9": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:c9805a6a57b13c967b79": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:78c8fd1aa9dfd2058c28": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:68614806c5cf4ea9f657": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:d4c2fcee20c5ccee2d6b": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:4afe42c1a7d8f9de25f3": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:c93a21b87a47444b57f0": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:fdb76522a40f4b305902": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:c06917a8286573e17252": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:72a723dbd1e1c9b85d28": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:62c41c8e7685aeaf93e8": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:f8986ad0ebdbd34246e7": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:0952bd5dcb4160acbf14": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:6b4e4a4c2bd9ad5a2593": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:3cbe4bb194dafba5ae1e": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:977741e41f79259e71db": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:f688d5808d8f1b2c14b8": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:a01a49cd3d688df59fe3": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:d4a0d92a578b596902fa": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:ece2e3cb487c467a08ce": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:3927ee9cdf9bf9b0ba1b": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:3d58d8420de5f8cf9665": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:8b5a2410dc8b1637771d": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:6540a7de496153010243": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:35a10daa42b256d832b7": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:8238fcff879e836a15dd": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:5bc06904267fc254a59c": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:74e9ac2844dded071657": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:43365e9b8c128eb2b9cf": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:764f2a598781ec5ff6b3": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:705e2a6f57ce05619059": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:3dca01f35d69e6e65a39": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:dca5d1c76133360e8688": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:62d98bb8f6ef6ee17bc2": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:21637d346bef10b7a46e": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:3e772f531e4a5eb30559": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:9a593145ee8c5d5fb230": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:e19bec462267aa83c688": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:8df8fa94a1fc8af489ba": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:dc1d4c2269d8a277487a": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:05fd16b931e461a9e91a": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:d3517c558c52975a05cb": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:ca020ea683b073b022e9": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:cadell-wk11:inferred-transformer:07761c30398f2fb3b6bf": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                }
+            }
+        }
+    }
+}

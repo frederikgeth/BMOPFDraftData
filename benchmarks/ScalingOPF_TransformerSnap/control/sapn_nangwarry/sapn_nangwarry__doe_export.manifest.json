@@ -1,0 +1,294 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.3,
+            0.4,
+            0.2,
+            0.1
+        ],
+        "networks": [
+            "sapn_nangwarry",
+            "sapn_morgan",
+            "sapn_eudunda",
+            "sapn_cadell",
+            "sapn_edithburgh",
+            "sapn_williamstown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
+        ],
+        "irradiance": 1,
+        "id": "doe_export",
+        "objective": {
+            "terms": [
+                {
+                    "eps": 0.1,
+                    "kind": "export_fairness",
+                    "weight": 1,
+                    "prefix": "pv_"
+                }
+            ]
+        },
+        "load_factor": [
+            0.2,
+            0.45
+        ],
+        "pv_share": 1,
+        "pv_sizes_va": [
+            5000,
+            6600,
+            8000,
+            10000
+        ]
+    },
+    "bmopftools_commit": "c408c2b2a545017c548af8f256aa91b1f90bb0ef",
+    "generated_at": "2026-12-25T09:23:22.616",
+    "counts": {
+        "line": 552,
+        "ibr": 254,
+        "load": 254,
+        "generator": 0,
+        "bus": 545
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_nangwarry__doe_export",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_nangwarry",
+    "log": {
+        "lines": 552,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 8
+            },
+            "replaced": 8,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 173384.76322318584,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 8,
+            "worst": [
+            ],
+            "total_p_w": 173384.76322318584,
+            "cap": 0.9
+        },
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 1749800,
+            "count": 254,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "buses": 545,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.15406359826210406,
+            "vpn_max_V": 244.79771200482145,
+            "n_customer_phases": 254,
+            "vpp_mv_min_pu": 0.9974408340834457,
+            "max_line_loading": 0.2650485384894474,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 236.74483391189156,
+            "violation": null,
+            "vpp_mv_max_pu": 1.0000000000000002,
+            "wall_s": 0.219592
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 1,
+            "factor_min": 0.7290000000000001,
+            "still_violating": 0,
+            "factor_median_of_cut": 0.7290000000000001,
+            "total_p_w": 529724.2548003697,
+            "power_flows": 5,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+                "undervoltage": 1
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "share",
+            "midday_net_w": -22696.93810369051,
+            "count": 108,
+            "zones_limited": 6,
+            "rounds": 13,
+            "midday_demand_w": 172160.38281012018,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 194857.3209138107,
+            "total_s_va": 229243.90695742436,
+            "share_of_customers": 0.4251968503937008,
+            "source_net_w": 35279.88306785752
+        },
+        "load_factor": {
+            "range": [
+                0.2,
+                0.45
+            ],
+            "total_p_w": 173384.76322318584
+        },
+        "loads_in": 8,
+        "customers": {
+            "lv_zones": 8,
+            "total_rating_va": 2090000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1,
+            "total_p_w": 555589.0534297836,
+            "customers_per_zone": {
+                "median": 37.5,
+                "max": 66,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 254,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 305705.3975656448,
+                "total_p_w": 35279.88306785752,
+                "per_transformer": {
+                    "sapn:nangwarry-mg23:inferred-transformer:40264a392637176d933a": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:6528c113301e220d4483": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:9b8a653e6b08554899e6": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:7d387b520af69caac1b3": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:c69f2b754b8e1d2d60ee": {
+                        "p_w": 4409.985383482182,
+                        "q_var": 38213.17469570566
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:9d35a0f6da0603d1bb7b": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:74c1b2ddaa333e5be14b": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    },
+                    "sapn:nangwarry-mg23:inferred-transformer:b554fa8ef4a2369a11c8": {
+                        "p_w": 4409.98538348219,
+                        "q_var": 38213.1746957056
+                    }
+                }
+            }
+        },
+        "source": {
+            "r_ohm": 0.7652711937607477,
+            "x_r": 3,
+            "lead_line": "sapn:nangwarry-mg23:source-lead:e5ca4151c3c6c31a513d",
+            "vm_pu": 1,
+            "busbar": "sapn:nangwarry-mg23:bus:71e9d96e0d6b10557cd7",
+            "fault_mva": 50,
+            "lead_length_m": 2.796616213298573,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "z_ohm": 2.42,
+            "x_ohm": 2.295813581282243
+        },
+        "augmentation": {
+            "created_at": "2026-12-25T09:23:22.366",
+            "entries_by_rule": {
+                "ibr.p_max [ibr_p_bound, standard]": 254,
+                "bus.vpn_min [EN50160:2010§4.2.2, standard]": 456,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 254,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "bus.vpp_min [planning_practice, heuristic]": 88,
+                "bus.vpn_max [EN50160:2010§4.2.2, standard]": 456,
+                "bus.v_min [solver_regularisation, heuristic]": 545,
+                "bus.vpp_min [EN50160:2010§4.2.2, standard]": 456,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 254,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 254,
+                "bus.v_max [solver_regularisation, heuristic]": 545,
+                "bus.vpp_max [EN50160:2010§4.2.2, standard]": 456,
+                "bus.vpp_max [planning_practice, heuristic]": 88
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        }
+    }
+}
