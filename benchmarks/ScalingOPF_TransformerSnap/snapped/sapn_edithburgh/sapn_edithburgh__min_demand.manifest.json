@@ -1,0 +1,1041 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "legacy_pv": true,
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.15,
+            0.1
+        ],
+        "networks": [
+            "sapn_nangwarry",
+            "sapn_morgan",
+            "sapn_eudunda",
+            "sapn_cadell",
+            "sapn_edithburgh",
+            "sapn_williamstown",
+            "sapn_woodville",
+            "sapn_port_lincoln_marina",
+            "sapn_north_adelaide",
+            "sapn_cheltenham_11kv",
+            "sapn_kilburn_south",
+            "sapn_cavan",
+            "sapn_glanville",
+            "sapn_queenstown",
+            "sapn_blackpool"
+        ],
+        "irradiance": 0.85,
+        "id": "min_demand",
+        "load_factor": [
+            0.1,
+            0.25
+        ],
+        "pv_share": 1,
+        "pv_sizes_va": [
+            6600,
+            8000,
+            10000,
+            13000,
+            15000
+        ]
+    },
+    "bmopftools_commit": "c408c2b2a545017c548af8f256aa91b1f90bb0ef",
+    "generated_at": "2026-12-25T09:39:20.835",
+    "counts": {
+        "line": 1976,
+        "ibr": 951,
+        "load": 951,
+        "generator": 0,
+        "bus": 2005
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_edithburgh__min_demand",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_edithburgh",
+    "log": {
+        "lines": 1976,
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 50
+            },
+            "replaced": 50,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
+        "calibration": {
+            "demand_factor": 1,
+            "steps": [
+            ],
+            "total_p_w": 281051.60582714924,
+            "feasible": true
+        },
+        "zone_demand_cap": {
+            "zones_capped": 0,
+            "lv_zones": 50,
+            "worst": [
+            ],
+            "total_p_w": 281051.60582714924,
+            "cap": 0.9
+        },
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 4952600,
+            "count": 514,
+            "share": 1,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "buses": 2005,
+        "base_pf_devices_off": {
+            "max_transformer_loading": 0.28451564723784734,
+            "vpn_max_V": 251.2050043238397,
+            "n_customer_phases": 951,
+            "vpp_mv_min_pu": 0.999102776934318,
+            "max_line_loading": 0.31332946445199883,
+            "status": "LOCALLY_SOLVED",
+            "vpn_min_V": 242.419637685221,
+            "violation": null,
+            "vpp_mv_max_pu": 1.0045420661638627,
+            "wall_s": 0.92444
+        },
+        "thermal": {
+            "unrated_by_pattern": 1,
+            "unrated_other": {
+                "SOURCE_THEVENIN_123": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "MV_OH_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 300
+                },
+                "MV_UG_123": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 350
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 14,
+            "factor_min": 0.16677181699666577,
+            "still_violating": 0,
+            "factor_median_of_cut": 0.5609655000000002,
+            "total_p_w": 1.5931245101082893e6,
+            "power_flows": 19,
+            "rule": "full-demand PF; LV zones violating a limit (margins of [calibration]) have their demand x step, repeated",
+            "reasons": {
+                "undervoltage": 14
+            }
+        },
+        "legacy_pv": {
+            "still_violating": 0,
+            "mode": "matched to net-export telemetry",
+            "midday_net_w": -607528.5948711332,
+            "count": 437,
+            "zones_limited": 19,
+            "rounds": 17,
+            "midday_demand_w": 517765.4657851941,
+            "rule": "fixed-output legacy PV (unity pf, not curtailable); net-export feeders: added in seeded order until midday net = source aggregate net; others: Bernoulli(share); zones whose midday PF violates a limit have their systems x step and take no more, repeated",
+            "midday_output_w": 1.1252940606563273e6,
+            "total_s_va": 1.323875365478032e6,
+            "share_of_customers": 0.45951629863301785,
+            "source_net_w": -867727.6523867951
+        },
+        "legacy_pv_devices": {
+            "irradiance_scale": 1,
+            "count": 437,
+            "output_w": 1.1252940606563257e6
+        },
+        "load_factor": {
+            "range": [
+                0.1,
+                0.25
+            ],
+            "total_p_w": 281051.60582714924
+        },
+        "loads_in": 50,
+        "customers": {
+            "lv_zones": 50,
+            "total_rating_va": 12095000,
+            "mode": "spread_lv",
+            "three_phase_single_bus_zones": 0,
+            "address_file": null,
+            "peak_util_scale": 1.3720378217269844,
+            "total_p_w": 2.93156074778628e6,
+            "customers_per_zone": {
+                "median": 6.5,
+                "max": 141,
+                "min": 1
+            },
+            "rule": "aggregate load per transformer -> customers on the transformer's LV buses (count from address proxies, else LV route length / m_per_customer, clipped by rating); single-phase on the least-loaded phase of the zone; lognormal demand, seeded lagging pf; single-bus zones -> one three-phase customer at single_bus_zone_util x rating; feeder |S| scaled into peak_util_range x total rating",
+            "single_phase": 951,
+            "zones_from_address_proxies": 0,
+            "source_aggregate": {
+                "total_q_var": 276489.848280889,
+                "total_p_w": -867727.6523867951,
+                "per_transformer": {
+                    "sapn:edithburgh-yk03:inferred-transformer:87d5038009fc320eb772": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:1542498f3bc29fadbd10": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:f46391b1c0de844f3293": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:a2d498aaeb421e62ea23": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:e3d1a1d24bf7f7c069be": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:3601f9d447a8456a1462": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:302d2c145fd74802f187": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:bbef71b11d1bddc84472": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:2c94deced97b951fd5cf": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:9a74c5891382eb74dae8": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:06b66103a4af49a58c1f": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:55105e125397d11470b0": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:e3dc46ee3b9d8efa5a01": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:3f0b0e394c718725bf8b": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:25a18c623ca5102546d3": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:62f83e4d6efbdba49d39": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:1d5da46018d34fc4b224": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:23d777c015fd69cefa04": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:de7c3005465cc65eeed9": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:8acc1c6e2735eaf421bc": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:5b97de98823e55e6a77b": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:dea317f8ba1bfbc9c2ac": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:6d3652ebe913b472ca1b": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:212a1259f614133a72b1": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:4aa53e8cb5249c5cf10b": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:75d17c0d8207162a39f8": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:c6ab1aa950eb6ef40cdb": {
+                        "p_w": -17354.55304773537,
+                        "q_var": 5529.7969656179275
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:ec238d53e858713f67c4": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:264829cba4d197b13863": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:341a7749175a8ba5808d": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:042592964ca0e9786fb4": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:a659cad30146e2a2576f": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:4c51c0433300c69c79e9": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:bb255c9a670a06f89adb": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:b8c70e227c6335133011": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:bb78bd8c5dbd293a9255": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:e4ceb8ad0453d2f42042": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:16dd5df48ad588e44af8": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:c1b5396d086f9d73b5ff": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:8056102e6548a7ee5287": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:a659c01cbbadc6f77604": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:a70a2ec1bcc45be02877": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:7450013dfe7da5ea71d7": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:7cfa56cf60d5bd50f77a": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:c6f10f72ee13158b2aae": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:c25459d5f329e49269bb": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:2938aa01a4dddeec1c28": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:d14464abaf6aa06f55c6": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:d8a9fd0ca2f0fedd8870": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    },
+                    "sapn:edithburgh-yk03:inferred-transformer:127b0267b4c56fc2bfdc": {
+                        "p_w": -17354.553047735903,
+                        "q_var": 5529.79696561778
+                    }
+                }
+            }
+        },
+        "source": {
+            "x_ohm": 2.295813581282243,
+            "x_r": 3,
+            "lead_line": "sapn:edithburgh-yk03:source-lead:88338d2ddf07395d884c",
+            "vm_pu": 1,
+            "busbar": "sapn:edithburgh-yk03:bus:7a7d6cc4297020d61435",
+            "fault_mva": 50,
+            "lead_length_m": 2.5919974260413983,
+            "rule": "Thevenin impedance of the zone substation (fault level at the 11 kV bus) on the source lead line",
+            "z_ohm": 2.42,
+            "r_ohm": 0.7652711937607477
+        },
+        "augmentation": {
+            "created_at": "2026-12-25T09:39:14.125",
+            "entries_by_rule": {
+                "ibr.p_max [ibr_p_bound, standard]": 514,
+                "bus.vpn_min [EN50160:2010§4.2.2, standard]": 1680,
+                "ibr.q_min [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 514,
+                "voltage_source.cost [TFspec_Eq135_slack_generation, standard]": 1,
+                "bus.vpp_min [planning_practice, heuristic]": 324,
+                "bus.vpn_max [EN50160:2010§4.2.2, standard]": 1680,
+                "bus.v_min [solver_regularisation, heuristic]": 2005,
+                "bus.vpp_min [EN50160:2010§4.2.2, standard]": 1680,
+                "ibr.q_max [EN50549-1:2019_cos_phi_0.9_ibr_default, standard]": 514,
+                "ibr.p_min [PV_prime_mover_unidirectional, standard]": 514,
+                "bus.v_max [solver_regularisation, heuristic]": 2005,
+                "bus.vpp_max [EN50160:2010§4.2.2, standard]": 1680,
+                "bus.vpp_max [planning_practice, heuristic]": 324
+            },
+            "findings_after": [
+                "I.BENCH.AUGMENTATION"
+            ]
+        },
+        "legacy_pv_calibration": {
+            "steps": [
+                {
+                    "violation": "Vpn max 255.5 V",
+                    "factor": 1
+                },
+                {
+                    "violation": "Vpn max 254.1 V",
+                    "factor": 0.9
+                },
+                {
+                    "violation": "Vpn max 252.9 V",
+                    "factor": 0.81
+                }
+            ],
+            "factor": 0.7290000000000001,
+            "output_w": 820339.3702184604
+        },
+        "transformer_snap": {
+            "units": {
+                "AU-QLD-3P-Dyn11-433V-100kVA": 17,
+                "AU-QLD-3P-Dyn11-433V-315kVA": 33
+            },
+            "uk_percent_hold": {
+                "315": 3.6
+            },
+            "region": "AU-QLD",
+            "rule": "leakage and core branch of the matching reference unit on the transformer's own bases; rating, rated voltages, vector group and tap unchanged; plausible unit, not the installed one",
+            "transformers": {
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:3f0b0e394c718725bf8b": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:6d3652ebe913b472ca1b": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:8056102e6548a7ee5287": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:2938aa01a4dddeec1c28": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:1d5da46018d34fc4b224": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:5b97de98823e55e6a77b": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:55105e125397d11470b0": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:62f83e4d6efbdba49d39": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:7cfa56cf60d5bd50f77a": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:7450013dfe7da5ea71d7": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:b8c70e227c6335133011": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:de7c3005465cc65eeed9": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:16dd5df48ad588e44af8": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:302d2c145fd74802f187": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:f46391b1c0de844f3293": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:212a1259f614133a72b1": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:2c94deced97b951fd5cf": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:75d17c0d8207162a39f8": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:264829cba4d197b13863": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:ec238d53e858713f67c4": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:a70a2ec1bcc45be02877": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:e4ceb8ad0453d2f42042": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:c1b5396d086f9d73b5ff": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:87d5038009fc320eb772": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:c6f10f72ee13158b2aae": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:127b0267b4c56fc2bfdc": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:a659cad30146e2a2576f": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:e3dc46ee3b9d8efa5a01": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:a659c01cbbadc6f77604": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:1542498f3bc29fadbd10": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:25a18c623ca5102546d3": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:d8a9fd0ca2f0fedd8870": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:4c51c0433300c69c79e9": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:042592964ca0e9786fb4": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:bb255c9a670a06f89adb": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:8acc1c6e2735eaf421bc": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:3601f9d447a8456a1462": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:06b66103a4af49a58c1f": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:d14464abaf6aa06f55c6": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:23d777c015fd69cefa04": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:a2d498aaeb421e62ea23": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:dea317f8ba1bfbc9c2ac": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:341a7749175a8ba5808d": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:c6ab1aa950eb6ef40cdb": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:bbef71b11d1bddc84472": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:c25459d5f329e49269bb": {
+                    "uk_basis": "reference unit",
+                    "uk_percent": 4,
+                    "unit": "AU-QLD-3P-Dyn11-433V-100kVA",
+                    "replaced": {
+                        "x_series_to": 0.06995576169087146,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.0180625
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:bb78bd8c5dbd293a9255": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:9a74c5891382eb74dae8": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:e3d1a1d24bf7f7c069be": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                },
+                "delta_wye/sapn:edithburgh-yk03:inferred-transformer:4aa53e8cb5249c5cf10b": {
+                    "uk_basis": "held from the source case",
+                    "uk_percent": 3.6000000000000005,
+                    "unit": "AU-QLD-3P-Dyn11-433V-315kVA",
+                    "replaced": {
+                        "x_series_to": 0.01983046491513285,
+                        "x_series_from": 0,
+                        "r_series_from": 0,
+                        "r_series_to": 0.005734126984126984
+                    }
+                }
+            }
+        }
+    }
+}

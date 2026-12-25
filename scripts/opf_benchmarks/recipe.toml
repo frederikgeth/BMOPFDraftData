@@ -138,7 +138,10 @@ midday_factor = 0.325         # mean of the pv_export load_factor range [0.2, 0.
 # recorded, not repaired. Needs BMOPFTools with `match_transformer_unit` and
 # the MEPS-calibrated Australian losses (#842).
 output_dir = "benchmarks/ScalingOPF_TransformerSnap"
-networks = ["sapn_nangwarry", "sapn_cadell", "sapn_eudunda", "sapn_morgan"]
+networks = ["sapn_nangwarry", "sapn_cadell", "sapn_eudunda", "sapn_morgan", "sapn_williamstown", "sapn_edithburgh",
+            "sapn_woodville", "sapn_harrow", "sapn_hackham", "sapn_golden_grove", "sapn_north_adelaide", "sapn_kilburn_south",
+            "sapn_campbelltown", "sapn_glanville", "sapn_blackpool", "sapn_queenstown", "sapn_cheltenham_11kv",
+            "sapn_port_lincoln_marina", "sapn_cavan", "sapn_norwood"]
 exclude_scenarios = ["loss_min"]
 region = "AU-QLD"             # closest rated LV voltage (433 V against 425 V); AU-WA has the same values at 100 and 315 kVA
 voltage_rtol = 0.03

@@ -92,6 +92,7 @@ total(res, group, key) = sum((ph[key] for d in values(get(res, group, Dict())) f
 function check_network(nid; recal=false)
     recipe = load_recipe(); cfg = recipe["transformer_snap"]; full = joinpath(REPO, cfg["output_dir"])
     root = recal ? joinpath(full, "recalibrated") : full
+    mv = any(nw -> nw["id"] == nid && haskey(nw, "boundary"), recipe["network"])   # zones: the 11 kV band too
     rows = String[]; failures = String[]
     for f in sort(filter(endswith(".json.gz"), readdir(joinpath(root, "snapped", nid))))
         name = replace(f, ".json.gz" => "")
@@ -120,7 +121,7 @@ function check_network(nid; recal=false)
             s["status"] = string(res["termination_status"])
             s["status"] in ("LOCALLY_SOLVED", "OPTIMAL") || fail("power flow $(s["status"])")
             isapprox(h.core + h.copper, h.reported; atol=1.0, rtol=1e-3) || fail("hand losses $(h.core + h.copper) W, reported $(h.reported) W")
-            s["violation"] = base_violation(s, recipe)
+            s["violation"] = base_violation(s, recipe; check_mv=mv)
             recal && s["violation"] !== nothing && fail(s["violation"])
             gap = total(res, "voltage_source", "ps") + total(res, "ibr", "pg") - total(res, "load", "pd") - h.core - h.copper - other_losses(base, res)
             abs(gap) <= 5.0 || fail("power balance open by $gap W")

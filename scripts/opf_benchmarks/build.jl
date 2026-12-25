@@ -23,7 +23,8 @@ Usage (from the repository root):
 into that table's own `output_dir` and leaves benchmarks/ScalingOPF alone. With
 `--recalibrated` too, it writes only the evening pairs whose snapped base power
 flow violates a limit, to `recalibrated/`, with demand cut in the violating LV
-zones (found on the snapped case, the same loads in both).
+zones (found on the snapped case, the same loads in both). `--with-recalibrated`
+writes both sets in one run.
 """
 
 include(joinpath(@__DIR__, "common.jl"))
@@ -304,7 +305,8 @@ function main(args)
     end
     snap = "--transformer-snap" in args ? recipe["transformer_snap"] : nothing
     recal = "--recalibrated" in args
-    recal && snap === nothing && error("--recalibrated needs --transformer-snap")
+    also_recal = "--with-recalibrated" in args
+    (recal || also_recal) && snap === nothing && error("--recalibrated and --with-recalibrated need --transformer-snap")
     args = filter(!startswith("--"), args)
     snap !== nothing && isempty(args) && (args = snap["networks"])
     nets = filter(nw -> isempty(args) || nw["id"] in args, recipe["network"])
@@ -330,19 +332,19 @@ function main(args)
                 t2 = time()
                 snapped, slog = deepcopy(net), deepcopy(log)
                 snap_transformers!(snapped, snap, slog)
-                if recal
-                    if recalibrate_pair!(net, log, snapped, slog, recipe; check_mv=haskey(nw, "boundary"))
-                        emit_case(net, log, recipe, nw, sc, joinpath(outdir, "recalibrated", "control", nw["id"]), name, time() - t1)
-                        emit_case(snapped, slog, recipe, nw, sc, joinpath(outdir, "recalibrated", "snapped", nw["id"]), name, time() - t2)
-                    else
-                        println("  $(sc["id"]): snapped case within limits, no recalibrated pair")
-                    end
-                    continue
-                end
                 s = base_check(snapped)              # recorded, not repaired: demand stays the control's
                 s["violation"] = base_violation(s, recipe; check_mv=haskey(nw, "boundary"))
                 slog["base_pf_devices_off"] = s
-                emit_case(snapped, slog, recipe, nw, sc, joinpath(outdir, "snapped", nw["id"]), name, time() - t2)
+                recal || emit_case(snapped, slog, recipe, nw, sc, joinpath(outdir, "snapped", nw["id"]), name, time() - t2)
+                (recal || also_recal) && sc["kind"] == "evening_peak" || continue
+                t3 = time()
+                if recalibrate_pair!(net, log, snapped, slog, recipe; check_mv=haskey(nw, "boundary"))
+                    print("  recalibrated:\n")
+                    emit_case(net, log, recipe, nw, sc, joinpath(outdir, "recalibrated", "control", nw["id"]), name, time() - t3)
+                    emit_case(snapped, slog, recipe, nw, sc, joinpath(outdir, "recalibrated", "snapped", nw["id"]), name, time() - t3)
+                else
+                    println("  $(sc["id"]): snapped case within limits, no recalibrated pair")
+                end
             end
         end
     end
