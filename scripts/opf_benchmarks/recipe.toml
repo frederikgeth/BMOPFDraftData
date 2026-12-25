@@ -129,6 +129,29 @@ size_weights = [0.3, 0.4, 0.3]
 irradiance = 0.85
 midday_factor = 0.325         # mean of the pv_export load_factor range [0.2, 0.45]
 
+[transformer_snap]
+# Pilot (build.jl --transformer-snap): each case is built twice with the same
+# BMOPFTools, as `control` (the source's generic units: R 1 %, no core branch)
+# and as `snapped` (leakage and core values of the BMOPFTools reference unit
+# that matches). The snap runs on the finished control case, so demand, devices
+# and prices are identical; limits the snapped base power flow violates are
+# recorded, not repaired. Needs BMOPFTools with `match_transformer_unit` and
+# the MEPS-calibrated Australian losses (#842).
+output_dir = "benchmarks/ScalingOPF_TransformerSnap"
+networks = ["sapn_nangwarry", "sapn_cadell", "sapn_eudunda", "sapn_morgan", "sapn_williamstown", "sapn_edithburgh",
+            "sapn_woodville", "sapn_harrow", "sapn_hackham", "sapn_golden_grove", "sapn_north_adelaide", "sapn_kilburn_south",
+            "sapn_campbelltown", "sapn_glanville", "sapn_blackpool", "sapn_queenstown", "sapn_cheltenham_11kv",
+            "sapn_port_lincoln_marina", "sapn_cavan", "sapn_norwood"]
+exclude_scenarios = ["loss_min"]
+region = "AU-QLD"             # closest rated LV voltage (433 V against 425 V); AU-WA has the same values at 100 and 315 kVA
+voltage_rtol = 0.03
+free_taps = [0.95, 1.10]      # the unit's off-circuit range, only where the scenario already frees the taps
+# Impedance kept from the source instead of the unit's, by rating in kVA. The
+# upstream builder attributes 3.6 % at 315 kVA to SAPN TS100 (document not read
+# here); the library's 4 % is a Queensland value. The unit's load loss is kept
+# and X = sqrt(uk^2 - R^2).
+uk_percent_hold = { 315 = 3.6 }
+
 # ── Networks ────────────────────────────────────────────────────────────────
 [[network]]
 id = "mvlvmeshed"

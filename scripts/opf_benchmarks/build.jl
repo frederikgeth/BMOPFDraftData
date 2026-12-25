@@ -17,6 +17,14 @@ Usage (from the repository root):
     julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/build.jl
     julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/build.jl mvlvmeshed
     julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/build.jl --scenario=pv_vuf_p60 sapn_harrow
+    julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/build.jl --transformer-snap
+
+`--transformer-snap` builds the control/snapped pairs of `[transformer_snap]`
+into that table's own `output_dir` and leaves benchmarks/ScalingOPF alone. With
+`--recalibrated` too, it writes only the evening pairs whose snapped base power
+flow violates a limit, to `recalibrated/`, with demand cut in the violating LV
+zones (found on the snapped case, the same loads in both). `--with-recalibrated`
+writes both sets in one run.
 """
 
 include(joinpath(@__DIR__, "common.jl"))
@@ -237,16 +245,73 @@ function repair_fixed_pv!(net, recipe, log)
         "rule" => "PF with pinned PV at Q = 0; LV zones with overvoltage or thermal violation have their PV P x step, repeated")
 end
 
+"""Commit of the BMOPFTools checkout in use (its version number does not change between commits)."""
+bmopftools_commit() = try readchomp(pipeline(`git -C $(pkgdir(BMOPFTools)) rev-parse HEAD`, stderr=devnull)) catch; nothing end
+
+"""Write one case and its manifest into `dir`, and print its base power flow."""
+function emit_case(net, log, recipe, nw, sc, dir, name, wall)
+    meta = Dict("title" => "$(recipe["family"]) $(name)",
+                "license" => nw["license"],
+                "case_study_generator" => "BMOPFDraftData scripts/opf_benchmarks/build.jl (recipe v$(recipe["recipe_version"]))",
+                "data_sources" => [Dict("name" => nw["source"], "format" => "BMOPF JSON")])
+    haskey(sc, "objective") && (meta["opf_objective"] = sc["objective"])   # applied by solve.jl
+    haskey(log, "transformer_snap") && (meta["description"] =
+        "Transformer leakage and core data snapped to BMOPFTools reference units ($(log["transformer_snap"]["region"])): plausible units, not the installed ones; see the manifest.")
+    write_case(net, joinpath(dir, name * ".json.gz"); meta=meta)
+    write_json(joinpath(dir, name * ".manifest.json"), Dict(
+        "case" => name, "network" => nw["id"], "scenario" => sc, "family" => recipe["family"],
+        "recipe_version" => recipe["recipe_version"], "seed_salt" => recipe["seed_salt"],
+        "prices" => recipe["prices"], "voltage" => recipe["voltage"],
+        "customers" => recipe["customers"], "generated_at" => string(now()),
+        "bmopftools_version" => string(pkgversion(BMOPFTools)),
+        "bmopftools_commit" => bmopftools_commit(),
+        "counts" => Dict("bus" => length(net["bus"]), "line" => length(net["line"]),
+                         "load" => length(net["load"]), "ibr" => length(get(net, "ibr", Dict())),
+                         "generator" => length(get(net, "generator", Dict()))),
+        "log" => log))
+    b = log["base_pf_devices_off"]
+    @printf("  %-20s %6.1f s  zones capped %d  demand×%.3f  base PF %s  Vpn %.1f–%.1f V  xfmr %.2f  line %.2f  %s\n", sc["id"],
+            wall, log["zone_demand_cap"]["zones_capped"], log["calibration"]["demand_factor"], b["status"], b["vpn_min_V"], b["vpn_max_V"],
+            b["max_transformer_loading"], b["max_line_loading"],
+            b["violation"] === nothing ? "ok" : "STILL INFEASIBLE: " * b["violation"])
+end
+
+"""
+Recalibrated pair of an evening scenario: `repair_zone_demand!` on the snapped case,
+then the same loads in the control. Returns `false` when nothing needs repair.
+"""
+function recalibrate_pair!(control, clog, snapped, slog, recipe; check_mv=false)
+    violation(net) = (s = base_check(net); s["violation"] = base_violation(s, recipe; check_mv=check_mv); s)
+    violation(snapped)["violation"] === nothing && return false
+    before = Dict(id => sum(Float64.(l["p_nom"])) for (id, l) in snapped["load"])
+    rlog = Dict{String,Any}(); repair_zone_demand!(snapped, recipe, rlog)
+    rec = rlog["zone_demand_repair"]
+    rec["total_p_w_before"] = sum(values(before))
+    rec["customers_cut"] = count(((id, l),) -> sum(Float64.(l["p_nom"])) < before[id], snapped["load"])
+    rec["rule"] *= "; found on the snapped case, the same loads used in control and snapped"
+    control["load"] = deepcopy(snapped["load"])
+    for (net, log) in ((control, clog), (snapped, slog))
+        log["evening_recalibration"] = rec
+        log["base_pf_devices_off"] = violation(net)
+    end
+    true
+end
+
 function main(args)
     recipe = load_recipe()
     only_sc = String[]
     for a in filter(startswith("--scenario="), args)
         append!(only_sc, split(a[12:end], ","))
     end
+    snap = "--transformer-snap" in args ? recipe["transformer_snap"] : nothing
+    recal = "--recalibrated" in args
+    also_recal = "--with-recalibrated" in args
+    (recal || also_recal) && snap === nothing && error("--recalibrated and --with-recalibrated need --transformer-snap")
     args = filter(!startswith("--"), args)
+    snap !== nothing && isempty(args) && (args = snap["networks"])
     nets = filter(nw -> isempty(args) || nw["id"] in args, recipe["network"])
     isempty(nets) && error("no network matches $(args)")
-    outdir = joinpath(REPO, recipe["output_dir"])
+    outdir = joinpath(REPO, snap === nothing ? recipe["output_dir"] : snap["output_dir"])
     for nw in nets
         t0 = time()
         prepared, prep_log = prepare_network(recipe, nw)
@@ -254,31 +319,33 @@ function main(args)
                 length(prepared["bus"]), length(prepared["load"]))
         for sc in recipe["scenario"]
             isempty(only_sc) || sc["id"] in only_sc || continue
+            snap !== nothing && sc["id"] in snap["exclude_scenarios"] && continue
+            recal && sc["kind"] != "evening_peak" && continue
             haskey(sc, "networks") && !(nw["id"] in sc["networks"]) && continue
             t1 = time()
             name = "$(nw["id"])__$(sc["id"])"
             net, log = build_scenario(recipe, nw, sc, prepared, prep_log)
-            meta = Dict("title" => "$(recipe["family"]) $(name)",
-                        "license" => nw["license"],
-                        "case_study_generator" => "BMOPFDraftData scripts/opf_benchmarks/build.jl (recipe v$(recipe["recipe_version"]))",
-                        "data_sources" => [Dict("name" => nw["source"], "format" => "BMOPF JSON")])
-            haskey(sc, "objective") && (meta["opf_objective"] = sc["objective"])   # applied by solve.jl
-            write_case(net, joinpath(outdir, nw["id"], name * ".json.gz"); meta=meta)
-            write_json(joinpath(outdir, nw["id"], name * ".manifest.json"), Dict(
-                "case" => name, "network" => nw["id"], "scenario" => sc, "family" => recipe["family"],
-                "recipe_version" => recipe["recipe_version"], "seed_salt" => recipe["seed_salt"],
-                "prices" => recipe["prices"], "voltage" => recipe["voltage"],
-                "customers" => recipe["customers"], "generated_at" => string(now()),
-                "bmopftools_version" => string(pkgversion(BMOPFTools)),
-                "counts" => Dict("bus" => length(net["bus"]), "line" => length(net["line"]),
-                                 "load" => length(net["load"]), "ibr" => length(get(net, "ibr", Dict())),
-                                 "generator" => length(get(net, "generator", Dict()))),
-                "log" => log))
-            b = log["base_pf_devices_off"]
-            @printf("  %-20s %6.1f s  zones capped %d  demand×%.3f  base PF %s  Vpn %.1f–%.1f V  xfmr %.2f  line %.2f  %s\n", sc["id"],
-                    time() - t1, log["zone_demand_cap"]["zones_capped"], log["calibration"]["demand_factor"], b["status"], b["vpn_min_V"], b["vpn_max_V"],
-                    b["max_transformer_loading"], b["max_line_loading"],
-                    b["violation"] === nothing ? "ok" : "STILL INFEASIBLE: " * b["violation"])
+            if snap === nothing
+                emit_case(net, log, recipe, nw, sc, joinpath(outdir, nw["id"]), name, time() - t1)
+            else
+                recal || emit_case(net, log, recipe, nw, sc, joinpath(outdir, "control", nw["id"]), name, time() - t1)
+                t2 = time()
+                snapped, slog = deepcopy(net), deepcopy(log)
+                snap_transformers!(snapped, snap, slog)
+                s = base_check(snapped)              # recorded, not repaired: demand stays the control's
+                s["violation"] = base_violation(s, recipe; check_mv=haskey(nw, "boundary"))
+                slog["base_pf_devices_off"] = s
+                recal || emit_case(snapped, slog, recipe, nw, sc, joinpath(outdir, "snapped", nw["id"]), name, time() - t2)
+                (recal || also_recal) && sc["kind"] == "evening_peak" || continue
+                t3 = time()
+                if recalibrate_pair!(net, log, snapped, slog, recipe; check_mv=haskey(nw, "boundary"))
+                    print("  recalibrated:\n")
+                    emit_case(net, log, recipe, nw, sc, joinpath(outdir, "recalibrated", "control", nw["id"]), name, time() - t3)
+                    emit_case(snapped, slog, recipe, nw, sc, joinpath(outdir, "recalibrated", "snapped", nw["id"]), name, time() - t3)
+                else
+                    println("  $(sc["id"]): snapped case within limits, no recalibrated pair")
+                end
+            end
         end
     end
 end

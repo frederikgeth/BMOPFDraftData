@@ -706,6 +706,47 @@ function free_taps!(net, lo, hi, log)
     log["free_taps"] = Dict("transformers" => n, "range" => [lo, hi])
 end
 
+"""
+Replace the leakage and core data of every transformer by those of its matching
+BMOPFTools reference unit (`[transformer_snap]` in recipe.toml). Rating, rated
+voltages, vector group and tap are left alone. A transformer without exactly one
+unit at its own rating is an error. `uk_percent_hold` keeps a stated impedance
+with the unit's load loss. Values are plausible units, not the installed ones.
+"""
+function snap_transformers!(net, cfg, log)
+    hold = get(cfg, "uk_percent_hold", Dict{String,Any}())
+    records = Dict{String,Any}(); units = Dict{String,Int}()
+    for (subtype, group) in net["transformer"], id in sort!(collect(keys(group)))
+        t = group[id]
+        m = BMOPFTools.match_transformer_unit(net, subtype, id; region=cfg["region"], voltage_rtol=cfg["voltage_rtol"])
+        m.status === :matched || error("transformer $id not matched ($(m.status)): $(m.reason)")
+        u = BMOPFTools.transformer_unit(m.unit)
+        held = get(hold, string(round(Int, u.s_rating_VA / 1e3)), nothing)
+        if held !== nothing
+            uk = held / 100
+            uk > u.r_pu || error("held impedance $held % is below the resistance of $(u.id)")
+            u = merge(u, (uk_pu=uk, x_pu=sqrt(uk^2 - u.r_pu^2)))
+        end
+        f = BMOPFTools.transformer_unit_parameters(u, t, subtype; net=net).fields
+        names = ("r_series_from", "r_series_to", "x_series_from", "x_series_to", "g_no_load", "b_no_load")
+        all(haskey(f, k) for k in names) || error("unit $(u.id) lacks leakage or core data")
+        old = Dict(k => t[k] for k in (names..., "r_series", "x_series") if haskey(t, k))
+        delete!(t, "r_series"); delete!(t, "x_series")
+        for k in names; t[k] = f[k]; end
+        if haskey(t, "tap_min")
+            old["tap_min"], old["tap_max"] = t["tap_min"], t["tap_max"]
+            t["tap_min"], t["tap_max"] = cfg["free_taps"]
+        end
+        records["$subtype/$id"] = Dict("unit" => u.id, "uk_percent" => 100u.uk_pu,
+            "uk_basis" => held === nothing ? "reference unit" : "held from the source case", "replaced" => old)
+        units[u.id] = get(units, u.id, 0) + 1
+    end
+    log["transformer_snap"] = Dict("region" => cfg["region"], "units" => units, "uk_percent_hold" => hold,
+        "transformers" => records,
+        "rule" => "leakage and core branch of the matching reference unit on the transformer's own bases; " *
+                  "rating, rated voltages, vector group and tap unchanged; plausible unit, not the installed one")
+end
+
 """Scale down the loads of every LV zone whose connected |S| exceeds cap × its transformer rating."""
 function cap_zone_demand!(net, cap, log)
     zone = galvanic_zones(net)
