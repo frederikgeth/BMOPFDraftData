@@ -1,0 +1,806 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "evening_peak",
+        "ev_share": 0.3,
+        "id": "evening_peak_ev30",
+        "ev_max_w": 7200,
+        "load_factor": [
+            1,
+            1
+        ]
+    },
+    "terminals": 374526,
+    "bmopftools_commit": "18b9637ea20370c18c5088bed8cf6f8a8acbffa9",
+    "recipe_integrated": {
+        "output_dir": "benchmarks/ScalingOPF",
+        "distribution_transformer": {
+            "basis": "Project convention for peak load: overloaded only above 150 % of nameplate. TasNetworks R527890 asks 150 % for 4 hours.",
+            "short_term_pu": 1.5,
+            "origin": "assumed"
+        },
+        "id": "sapn_metro_east",
+        "published_limits": {
+            "linecode_suffix": "-published-limit",
+            "basis": "SAPN DAPR 2026/27-2030/31 p. 29: Norwood-East Terrace 100 MVA N-1 rating, 874.8 A at 66 kV"
+        },
+        "supply": {
+            "basis": "ElectraNet Connection-Point-Data-2025; energex-network-model docs/reviews/2026-12-25/metro-east-supply-evidence.json",
+            "origin": "sourced"
+        },
+        "zone_transformer": {
+            "x_over_r": 25,
+            "tap_deadband_steps": 0.8,
+            "unit_mva": [
+                12.5,
+                25.0,
+                32.0
+            ],
+            "station_maximum_mva": {
+                "hindley-street-66-33kv": 4.972,
+                "burnside-66-11kv": 18.121,
+                "clearview-66-11kv": 25.505,
+                "coromandel-place-66-11kv": 48.841,
+                "hope-valley-66-11kv": 19.227,
+                "east-terrace-66-11kv": 31.383,
+                "prospect-66-11kv": 31.909,
+                "tea-tree-gully-66-11kv": 31.827,
+                "woodforde-66-11kv": 36.567,
+                "linden-park-66-11kv": 40.123,
+                "kilburn-south-66-11kv": 15.321,
+                "northfield-66-11kv": 22.6,
+                "hillcrest-66-11kv": 37.419,
+                "north-adelaide-66-11kv": 20.502,
+                "east-terrace-66-33kv": 6.582,
+                "whitmore-square-66-11kv": 34.901,
+                "ingle-farm-66-11kv": 36.555,
+                "golden-grove-66-11kv": 42.891,
+                "kent-town-66-11kv": 25.749,
+                "holden-hill-66-11kv": 37.355,
+                "campbelltown-66-11kv": 58.783,
+                "harrow-66-11kv": 23.502,
+                "norwood-66-11kv": 59.15,
+                "hindley-street-66-11kv": 43.18
+            },
+            "free_taps": true,
+            "published": {
+                "hindley-street-66-33kv": [
+                    25
+                ],
+                "hindley-street-66-11kv": [
+                    25,
+                    25,
+                    21
+                ]
+            },
+            "z_percent_below_20mva": 10,
+            "max_units": 4,
+            "z_percent_20mva_up": 11,
+            "origin": "assumed",
+            "emergency_pu": 1.348,
+            "busbar_target_pu": 1,
+            "basis": "Fewest identical units (then the smallest size) that carry the 2024-25 station maximum within nameplate, and with\none unit out within emergency_pu: SAPN's stated planning rule. TasNetworks R527890 has 12.8 % on its 25 MVA 110/11 kV\nunit and Power and Water 16 % on 20 MVA, so 11 % is at the low end.",
+            "tap_range": [
+                0.85,
+                1.05
+            ],
+            "min_units": 2,
+            "tap_step": 0.0125
+        },
+        "scenarios": [
+            "evening_peak_ev30",
+            "pv_export_p30",
+            "pv_export_p60"
+        ],
+        "demand": {
+            "repair_max_steps": 40,
+            "keep_fitted_q": true,
+            "fixed_load_patterns": [
+                ":core-loss"
+            ]
+        },
+        "supply_mva": {
+            "northfield": 650,
+            "city-west": 600,
+            "magill": 630,
+            "east-terrace": 250
+        },
+        "size": [
+            {
+                "zones": [
+                    "harrow",
+                    "kent-town",
+                    "prospect",
+                    "northfield"
+                ],
+                "id": "sapn_metro_east_4z"
+            },
+            {
+                "zones": [
+                    "harrow",
+                    "kent-town",
+                    "prospect",
+                    "northfield",
+                    "burnside",
+                    "clearview",
+                    "hope-valley",
+                    "kilburn-south",
+                    "north-adelaide",
+                    "whitmore-square"
+                ],
+                "id": "sapn_metro_east_10z"
+            },
+            {
+                "zones": [
+                ],
+                "id": "sapn_metro_east_22z"
+            }
+        ],
+        "voltage": {
+            "vpp_hv_pu": [
+                0.9,
+                1.1
+            ],
+            "origin": "sourced"
+        },
+        "overhead_66kv": {
+            "rating_table": "prysmian_au_bohc_2022",
+            "conductor": "AU-AAC1350-TRITON",
+            "basis": "The impedance in the source model is already this conductor (0.0863 against 0.087 ohm/km at 75 C), so only\nthe rating is added. The one published SAPN rating in this network, Norwood-East Terrace at 100 MVA (875 A), is 3 % higher.",
+            "rating_column": "rural_summer_noon_1ms",
+            "origin": "representative"
+        },
+        "source": "output/SAPN/metro-east-66kv-22-zones.bmopf.json.gz",
+        "license": "SAPN-composite (see output/SAPN/LICENSING.md)",
+        "cable_66kv": {
+            "c_uf_per_km": 0.33,
+            "x1_ohm_per_km": 0.118,
+            "r1_ohm_per_km": 0.027,
+            "x0_ohm_per_km": 0.0594,
+            "size": "1000 mm2 stranded Cu, XLPE, corrugated aluminium sheath, trefoil",
+            "r0_ohm_per_km": 0.0926,
+            "i_max_a": 915,
+            "basis": "CBi-electric 66 kV copper stranded water-blocked data sheet (trefoil columns); capacitance from the LS Cable\n66-500 kV catalogue, table 4.01, which rates the same size at 1119 A in 1.0 K.m/W soil. SAPN's\ncable sizes are not public. The Magill-Whitmore Square cable (SD1663) is oil-filled, and gets the same values.",
+            "origin": "representative"
+        }
+    },
+    "generated_at": "2026-12-28T15:32:12.619",
+    "counts": {
+        "line": 95733,
+        "ibr": 0,
+        "transformer": 3049,
+        "shunt": 48140,
+        "load": 85125,
+        "generator": 24439,
+        "bus": 96769,
+        "switch": 2431
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_metro_east_10z__evening_peak_ev30",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_metro_east_10z",
+    "opf_run": false,
+    "log": {
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "10.0 ohm": 261,
+                "5.0 ohm": 7434,
+                "4.29 ohm": 1662
+            },
+            "replaced": 9357,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
+        "base_pf_devices_off": {
+            "customer_v": [
+                217.2344483541162,
+                249.605000152879
+            ],
+            "supply_amps": {
+                "northfield": 2221.1617429206444,
+                "city-west": 792.9747892575583,
+                "east-terrace": 1195.8032706143117,
+                "magill": 1211.47629562175
+            },
+            "max_distribution_transformer": 0.942291198461641,
+            "violations": [
+            ],
+            "stations": {
+                "hindley-street-66-33kv": {
+                    "loading": 0.08693419597704209,
+                    "q_mvar": 0.3583999988184785,
+                    "tap": 0.9875,
+                    "p_mw": 2.14359999992956
+                },
+                "burnside-66-11kv": {
+                    "loading": 0.31410104481924744,
+                    "q_mvar": 2.3277089250098255,
+                    "tap": 0.975,
+                    "p_mw": 15.490425808162753
+                },
+                "clearview-66-11kv": {
+                    "loading": 0.5120649351232235,
+                    "q_mvar": 2.37037578289734,
+                    "tap": 0.975,
+                    "p_mw": 25.471493150517233
+                },
+                "coromandel-place-66-11kv": {
+                    "loading": 0.3998735827618833,
+                    "q_mvar": 3.5810893955956766,
+                    "tap": 0.975,
+                    "p_mw": 29.775946854179413
+                },
+                "hope-valley-66-11kv": {
+                    "loading": 0.3791142340140595,
+                    "q_mvar": 2.484173164393352,
+                    "tap": 0.9625,
+                    "p_mw": 18.746264168200923
+                },
+                "east-terrace-66-11kv": {
+                    "loading": 0.4178780201301805,
+                    "q_mvar": 2.1508755136840585,
+                    "tap": 0.975,
+                    "p_mw": 20.782897627468852
+                },
+                "prospect-66-11kv": {
+                    "loading": 0.6440532064328817,
+                    "q_mvar": 6.562367224527979,
+                    "tap": 0.9625,
+                    "p_mw": 31.338302868287442
+                },
+                "tea-tree-gully-66-11kv": {
+                    "loading": 0.6388599749729111,
+                    "q_mvar": 3.200745962088044,
+                    "tap": 0.95,
+                    "p_mw": 31.782233941945368
+                },
+                "woodforde-66-11kv": {
+                    "loading": 0.5698652997417872,
+                    "q_mvar": 6.010210150185468,
+                    "tap": 0.975,
+                    "p_mw": 35.972751819862516
+                },
+                "linden-park-66-11kv": {
+                    "loading": 0.6291876266055719,
+                    "q_mvar": 7.013735358571852,
+                    "tap": 0.9625,
+                    "p_mw": 39.652490374265994
+                },
+                "kilburn-south-66-11kv": {
+                    "loading": 0.616741051406188,
+                    "q_mvar": 2.4545457975951392,
+                    "tap": 0.975,
+                    "p_mw": 15.180063328625213
+                },
+                "northfield-66-11kv": {
+                    "loading": 0.4513735619500105,
+                    "q_mvar": 4.699674913420323,
+                    "tap": 0.975,
+                    "p_mw": 22.070154090922035
+                },
+                "hillcrest-66-11kv": {
+                    "loading": 0.5870243437297515,
+                    "q_mvar": 5.554642249202732,
+                    "tap": 0.9625,
+                    "p_mw": 37.15666343602447
+                },
+                "north-adelaide-66-11kv": {
+                    "loading": 0.40538654476921626,
+                    "q_mvar": 4.706567349351214,
+                    "tap": 0.975,
+                    "p_mw": 19.66739493291852
+                },
+                "east-terrace-66-33kv": {
+                    "loading": 0.12143673248668906,
+                    "q_mvar": -0.5800000014738743,
+                    "tap": 0.9875,
+                    "p_mw": 2.979999999400658
+                },
+                "whitmore-square-66-11kv": {
+                    "loading": 0.39925043199990173,
+                    "q_mvar": 2.634271088847326,
+                    "tap": 0.975,
+                    "p_mw": 25.36464591101505
+                },
+                "ingle-farm-66-11kv": {
+                    "loading": 0.5696789153630583,
+                    "q_mvar": 4.871760362445264,
+                    "tap": 0.975,
+                    "p_mw": 36.13249905277812
+                },
+                "golden-grove-66-11kv": {
+                    "loading": 0.6610294056209569,
+                    "q_mvar": 5.5081693369030855,
+                    "tap": 0.95,
+                    "p_mw": 41.945771168786244
+                },
+                "kent-town-66-11kv": {
+                    "loading": 0.46967366249598647,
+                    "q_mvar": 3.8253980587852188,
+                    "tap": 0.975,
+                    "p_mw": 23.039777013791895
+                },
+                "holden-hill-66-11kv": {
+                    "loading": 0.5858720976809498,
+                    "q_mvar": 5.060895363600877,
+                    "tap": 0.9625,
+                    "p_mw": 37.1527041344884
+                },
+                "campbelltown-66-11kv": {
+                    "loading": 0.7581435393582187,
+                    "q_mvar": 9.654895237992179,
+                    "tap": 0.95,
+                    "p_mw": 56.03507513789846
+                },
+                "harrow-66-11kv": {
+                    "loading": 0.47343146108472967,
+                    "q_mvar": 3.5621962700168512,
+                    "tap": 0.975,
+                    "p_mw": 23.350397566503954
+                },
+                "norwood-66-11kv": {
+                    "loading": 0.7909613467303155,
+                    "q_mvar": 3.1419358054499678,
+                    "tap": 0.975,
+                    "p_mw": 59.23883782629866
+                },
+                "hindley-street-66-11kv": {
+                    "loading": 0.43600189436322156,
+                    "q_mvar": 2.2330416235604584,
+                    "tap": 0.975,
+                    "p_mw": 30.875488470226728
+                }
+            },
+            "status": "converged",
+            "max_line": {
+                "lv": {
+                    "line": "sapn:clearview:lv-line:5d6e03e81b5e6ddc2751",
+                    "loading": 0.9356973292784782,
+                    "amps": 233.92433231961954
+                },
+                "66kv": {
+                    "line": "sapn:metro-east:sd1539:line:0",
+                    "loading": 0.749637405045041,
+                    "amps": 637.9414316933298
+                },
+                "11kv": {
+                    "line": "sapn:clearview:hv-line:5a26cdfd324d8c9457b8",
+                    "loading": 0.9865891271848585,
+                    "amps": 380.82340309335535
+                }
+            },
+            "source_mvar": 177.04078294737977,
+            "iterations": 11,
+            "source_mw": 686.7604304673625,
+            "vpp_pu": {
+                "66kv": [
+                    0.9644459993990642,
+                    1.0
+                ],
+                "11kv": [
+                    0.9435028864966607,
+                    1.004337156128988
+                ],
+                "33kv": [
+                    0.9958294105717741,
+                    1.000838900253849
+                ]
+            }
+        },
+        "thermal": {
+            "unrated_by_pattern": 0,
+            "unrated_other": {
+                "supply-dry-creek": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 236,
+            "rounds": 9,
+            "factor_min": 0.38742048900000015,
+            "lv_zones": 9355,
+            "factor_median_of_cut": 0.81,
+            "total_p_w": 6.610557937078519e8,
+            "total_p_w_before": 6.651385360570635e8,
+            "reasons": {
+                "line": 12,
+                "11 kV undervoltage": 200,
+                "undervoltage": 24
+            }
+        },
+        "devices_in_case": 24439,
+        "lines_66kv": {
+            "overhead-sd1545-published-limit": {
+                "km": 2.2664438137170917,
+                "lines": 1,
+                "i_max_a": 874.7731351357967
+            },
+            "supply-east-terrace": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 2186.9328378394916
+            },
+            "supply-dry-creek": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": null
+            },
+            "supply-city-west": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 5248.63881081478
+            },
+            "underground-sd1545-published-limit": {
+                "km": 1.174701133252337,
+                "lines": 2,
+                "i_max_a": 874.7731351357967
+            },
+            "overhead": {
+                "km": 93.26940862204874,
+                "lines": 28,
+                "i_max_a": 851
+            },
+            "supply-northfield": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 5686.025378382678
+            },
+            "supply-magill": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 5511.070751355519
+            },
+            "underground": {
+                "km": 22.277080953445907,
+                "lines": 21,
+                "i_max_a": 915
+            }
+        },
+        "short_term_transformers": {
+            "nameplate_va": {
+                "sapn:tea-tree-gully:inferred-transformer:860683969b92e6e80a5d": 100000,
+                "sapn:woodforde:inferred-transformer:45477f69fd3b910df98c": 100000,
+                "hh121e::sapn:inferred-transformer:hh121e:46": 100000,
+                "sapn:campbelltown:inferred-transformer:1dbf8e1414ade588a983": 100000,
+                "hh121f::sapn:inferred-transformer:hh121f:4": 100000,
+                "sapn:norwood:inferred-transformer:27857b22398e48833240": 100000,
+                "sapn:clearview:inferred-transformer:d84427d5b13e08ff6737": 100000,
+                "sapn:hillcrest:inferred-transformer:fe1245eb1c2af1464846": 100000,
+                "sapn:campbelltown:inferred-transformer:fb2c57f0d38728b221c3": 100000,
+                "sapn:northfield:inferred-transformer:d4c0b3ad1fffa2799ad0": 100000,
+                "sapn:harrow:inferred-transformer:ecbdf5d2d32391348376": 100000
+            },
+            "count": 11,
+            "limit_pu": 1.5
+        },
+        "load_factor": {
+            "range": [
+                1,
+                1
+            ],
+            "total_p_w": 6.651385360570635e8
+        },
+        "customers": {
+            "single_phase": 259993,
+            "three_phase_unbalanced": 1346,
+            "fixed": 9359,
+            "total_p_w": 6.651385360570635e8,
+            "rule": "balanced load -> one single-phase customer on the least-loaded phase of its LV zone, in seeded order; above single_phase_max_w three-phase with seeded unbalanced shares; fitted P and Q kept; core losses and city 33 kV loads left as they are"
+        },
+        "source": "output/SAPN/metro-east-66kv-22-zones.bmopf.json.gz",
+        "zone_transformers": {
+            "hindley-street-66-33kv": {
+                "station_maximum_mva": 4.972,
+                "basis": "published",
+                "source_model_mva": 25,
+                "units_mva": [
+                    25
+                ],
+                "x_ohm_at_low_side": 4.787771313811326
+            },
+            "burnside-66-11kv": {
+                "station_maximum_mva": 18.121,
+                "basis": "planning rule",
+                "source_model_mva": 23,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "clearview-66-11kv": {
+                "station_maximum_mva": 25.505,
+                "basis": "planning rule",
+                "source_model_mva": 32,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "coromandel-place-66-11kv": {
+                "station_maximum_mva": 48.841,
+                "basis": "planning rule",
+                "source_model_mva": 62,
+                "units_mva": [
+                    25,
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.17732486347449358
+            },
+            "hope-valley-66-11kv": {
+                "station_maximum_mva": 19.227,
+                "basis": "planning rule",
+                "source_model_mva": 25,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "east-terrace-66-11kv": {
+                "station_maximum_mva": 31.383,
+                "basis": "planning rule",
+                "source_model_mva": 40,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "prospect-66-11kv": {
+                "station_maximum_mva": 31.909,
+                "basis": "planning rule",
+                "source_model_mva": 40,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "tea-tree-gully-66-11kv": {
+                "station_maximum_mva": 31.827,
+                "basis": "planning rule",
+                "source_model_mva": 40,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "woodforde-66-11kv": {
+                "station_maximum_mva": 36.567,
+                "basis": "planning rule",
+                "source_model_mva": 46,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "linden-park-66-11kv": {
+                "station_maximum_mva": 40.123,
+                "basis": "planning rule",
+                "source_model_mva": 51,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "kilburn-south-66-11kv": {
+                "station_maximum_mva": 15.321,
+                "basis": "planning rule",
+                "source_model_mva": 20,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "northfield-66-11kv": {
+                "station_maximum_mva": 22.6,
+                "basis": "planning rule",
+                "source_model_mva": 29,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "hillcrest-66-11kv": {
+                "station_maximum_mva": 37.419,
+                "basis": "planning rule",
+                "source_model_mva": 47,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "north-adelaide-66-11kv": {
+                "station_maximum_mva": 20.502,
+                "basis": "planning rule",
+                "source_model_mva": 26,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "east-terrace-66-33kv": {
+                "station_maximum_mva": 6.582,
+                "basis": "planning rule",
+                "source_model_mva": 9,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 4.352519376192115
+            },
+            "whitmore-square-66-11kv": {
+                "station_maximum_mva": 34.901,
+                "basis": "planning rule",
+                "source_model_mva": 44,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "ingle-farm-66-11kv": {
+                "station_maximum_mva": 36.555,
+                "basis": "planning rule",
+                "source_model_mva": 46,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "golden-grove-66-11kv": {
+                "station_maximum_mva": 42.891,
+                "basis": "planning rule",
+                "source_model_mva": 54,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "kent-town-66-11kv": {
+                "station_maximum_mva": 25.749,
+                "basis": "planning rule",
+                "source_model_mva": 33,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "holden-hill-66-11kv": {
+                "station_maximum_mva": 37.355,
+                "basis": "planning rule",
+                "source_model_mva": 47,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "campbelltown-66-11kv": {
+                "station_maximum_mva": 58.783,
+                "basis": "planning rule",
+                "source_model_mva": 74,
+                "units_mva": [
+                    25,
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.17732486347449358
+            },
+            "harrow-66-11kv": {
+                "station_maximum_mva": 23.502,
+                "basis": "planning rule",
+                "source_model_mva": 30,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "norwood-66-11kv": {
+                "station_maximum_mva": 59.15,
+                "basis": "planning rule",
+                "source_model_mva": 74,
+                "units_mva": [
+                    25,
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.17732486347449358
+            },
+            "hindley-street-66-11kv": {
+                "station_maximum_mva": 43.18,
+                "basis": "published",
+                "source_model_mva": 71,
+                "units_mva": [
+                    25,
+                    25,
+                    21
+                ],
+                "x_ohm_at_low_side": 0.18731499662798615
+            }
+        },
+        "lumped_zones": [
+            "campbelltown-66-11kv",
+            "coromandel-place-66-11kv",
+            "east-terrace-66-11kv",
+            "golden-grove-66-11kv",
+            "hillcrest-66-11kv",
+            "hindley-street-66-11kv",
+            "holden-hill-66-11kv",
+            "ingle-farm-66-11kv",
+            "linden-park-66-11kv",
+            "norwood-66-11kv",
+            "tea-tree-gully-66-11kv",
+            "woodforde-66-11kv"
+        ],
+        "augmentation": {
+            "created_at": "2026-12-28T15:32:07.479"
+        },
+        "ev": {
+            "count": 78112,
+            "share": 0.3,
+            "max_w": 7200,
+            "rule": "seeded Bernoulli(ev_share) per single-phase customer; flexible charger as a generator with P in [-ev_max_w, 0], unity power factor; cost = ev_value * U(1±spread) (positive cost on negative P = value of charging)"
+        }
+    }
+}

@@ -1,0 +1,636 @@
+{
+ "taps": {
+  "hindley-street-66-33kv": 0.9437165216231879,
+  "burnside-66-11kv": 1.001527501716851,
+  "clearview-66-11kv": 1.0263483332423264,
+  "coromandel-place-66-11kv": 1.0193741306351725,
+  "hope-valley-66-11kv": 1.032648930655636,
+  "east-terrace-66-11kv": 1.0345397786044166,
+  "prospect-66-11kv": 1.0002654573046397,
+  "tea-tree-gully-66-11kv": 1.03299232090517,
+  "woodforde-66-11kv": 1.0147452945435602,
+  "linden-park-66-11kv": 1.003900440221593,
+  "kilburn-south-66-11kv": 1.0053747038294305,
+  "northfield-66-11kv": 1.020299858963398,
+  "hillcrest-66-11kv": 1.017114359439827,
+  "north-adelaide-66-11kv": 1.0243901199873722,
+  "east-terrace-66-33kv": 0.9446365542242716,
+  "whitmore-square-66-11kv": 1.050000000743826,
+  "ingle-farm-66-11kv": 1.0291134103671553,
+  "golden-grove-66-11kv": 1.0438662718524063,
+  "kent-town-66-11kv": 0.9941363490631434,
+  "holden-hill-66-11kv": 1.0231287461080376,
+  "harrow-66-11kv": 1.004870582756446,
+  "campbelltown-66-11kv": 1.0182721440850695,
+  "norwood-66-11kv": 1.008224626534532,
+  "hindley-street-66-11kv": 1.0500000005216679
+ },
+ "binding_buses_by_level": {
+  "lv upper": 1646,
+  "lv lower": 17,
+  "33kv upper": 2
+ },
+ "device_by_zone_mw": {
+  "whitmore-square": [
+   8.249595675159341,
+   8.67731
+  ],
+  "kent-town": [
+   8.943701406337663,
+   8.9437
+  ],
+  "northfield": [
+   13.688446722114348,
+   13.69146
+  ],
+  "woodforde": [
+   25.518274658113356,
+   25.54845
+  ],
+  "harrow": [
+   13.86149896183323,
+   13.8703
+  ],
+  "burnside": [
+   8.345811301072878,
+   8.34581
+  ],
+  "coromandel-place": [
+   1.8455202902893728,
+   1.84552
+  ],
+  "east-terrace": [
+   5.160047001072189,
+   5.41756
+  ],
+  "hillcrest": [
+   24.608649025149752,
+   24.61566
+  ],
+  "linden-park": [
+   22.718973491163123,
+   22.71897
+  ],
+  "norwood": [
+   38.20781223411608,
+   38.21396
+  ],
+  "prospect": [
+   17.721024879000474,
+   17.7276
+  ],
+  "hindley-street": [
+   2.769356534822806,
+   2.81078
+  ],
+  "clearview": [
+   23.989793677237827,
+   24.0941
+  ],
+  "ingle-farm": [
+   35.543489767437855,
+   35.81424
+  ],
+  "hope-valley": [
+   15.05603974061112,
+   15.09192
+  ],
+  "other": [
+   101.3660474506143,
+   101.67955
+  ],
+  "north-adelaide": [
+   8.302523441848804,
+   8.30586
+  ],
+  "holden-hill": [
+   28.862091191785687,
+   28.95593
+  ],
+  "tea-tree-gully": [
+   29.80572852172402,
+   29.96369
+  ],
+  "kilburn-south": [
+   10.160907865739674,
+   10.17042
+  ]
+ },
+ "objective_opf": -45606.223414646294,
+ "device_mw_available": 446.50279,
+ "objective_from_power_flow": -45606.22225938614,
+ "binding_transformer_ids": [
+  "hh496b::sapn:inferred-transformer:hh496b:5",
+  "hh496b::sapn:inferred-transformer:hh496b:7",
+  "hh496c::sapn:inferred-transformer:hh496c:12",
+  "hh496c::sapn:inferred-transformer:hh496c:81",
+  "hh496d::sapn:inferred-transformer:hh496d:29",
+  "hh496d::sapn:inferred-transformer:hh496d:30",
+  "hh496d::sapn:inferred-transformer:hh496d:38",
+  "hh496d::sapn:inferred-transformer:hh496d:84",
+  "hh496d::sapn:inferred-transformer:hh496d:85",
+  "hh496e::sapn:inferred-transformer:hh496e:4",
+  "hh496f::sapn:inferred-transformer:hh496f:60",
+  "hh496g::sapn:inferred-transformer:hh496g:1",
+  "hh496g::sapn:inferred-transformer:hh496g:102",
+  "hh496g::sapn:inferred-transformer:hh496g:19",
+  "hh496g::sapn:inferred-transformer:hh496g:50",
+  "hh496h::sapn:inferred-transformer:hh496h:16",
+  "hh496h::sapn:inferred-transformer:hh496h:28",
+  "hh496h::sapn:inferred-transformer:hh496h:9",
+  "sapn:campbelltown:inferred-transformer:00fe95197a3475d37411",
+  "sapn:clearview:inferred-transformer:0409a181f019801b6e0e",
+  "sapn:clearview:inferred-transformer:204c82473cb23b52464c",
+  "sapn:clearview:inferred-transformer:2c89f57e1df220c4e97b",
+  "sapn:clearview:inferred-transformer:484e52d03264701357d1",
+  "sapn:clearview:inferred-transformer:5156306e3a781c8f6951",
+  "sapn:clearview:inferred-transformer:526a9d0aa2d56e2b0a2f",
+  "sapn:clearview:inferred-transformer:5dcfb313321e9e70ba20",
+  "sapn:clearview:inferred-transformer:61862621813d8a9b827d",
+  "sapn:clearview:inferred-transformer:631c7af0d43a40490058",
+  "sapn:clearview:inferred-transformer:7976d45eb0c5016a6f01",
+  "sapn:clearview:inferred-transformer:8a298a26b5d0bf775960",
+  "sapn:clearview:inferred-transformer:b27bafcf14ea9ece69b9",
+  "sapn:clearview:inferred-transformer:cb51e2a38da3a484d85e",
+  "sapn:clearview:inferred-transformer:e29a7ab924e47abf3a68",
+  "sapn:clearview:inferred-transformer:f73024645d909ad5b9a9",
+  "sapn:clearview:inferred-transformer:fc1762bb2fea816750b0",
+  "sapn:golden-grove:inferred-transformer:14561c3401d1a33605d6",
+  "sapn:golden-grove:inferred-transformer:3228a2db316e479df35f",
+  "sapn:golden-grove:inferred-transformer:351648144fe5e87ed1ca",
+  "sapn:golden-grove:inferred-transformer:3b31fbb75276d159bf88",
+  "sapn:golden-grove:inferred-transformer:56197cd94e4cd1263422",
+  "sapn:golden-grove:inferred-transformer:5f5d11c3defd09f02b1a",
+  "sapn:golden-grove:inferred-transformer:5fb9115b566d4932c496",
+  "sapn:golden-grove:inferred-transformer:77a26dbc4b384ad0c2d6",
+  "sapn:golden-grove:inferred-transformer:79746ef0ea103d589a77",
+  "sapn:golden-grove:inferred-transformer:7c797cc6d839defbf161",
+  "sapn:golden-grove:inferred-transformer:7e85eeb1886f6a17aaf2",
+  "sapn:golden-grove:inferred-transformer:93d8d9a30d499eb6280f",
+  "sapn:golden-grove:inferred-transformer:983f5851d1c1a86a10aa",
+  "sapn:golden-grove:inferred-transformer:9d922c921fcb54b27894",
+  "sapn:golden-grove:inferred-transformer:b39d34d308fad3f29dbf",
+  "sapn:golden-grove:inferred-transformer:bd43f6017677680812ba",
+  "sapn:golden-grove:inferred-transformer:d492588c6751b01176c1",
+  "sapn:golden-grove:inferred-transformer:f34ae5539b803063bedd",
+  "sapn:golden-grove:inferred-transformer:fba018353d8af4ba276a",
+  "sapn:harrow:inferred-transformer:1d5ee7cdaea4ba7f11b3",
+  "sapn:harrow:inferred-transformer:e7f2e191d93c33094812",
+  "sapn:hh121d-structural-sensitivity:transformer:d1a3e2887cb108e80903",
+  "sapn:hh121d-structural-sensitivity:transformer:f942595b80015459ea6d",
+  "sapn:hillcrest:inferred-transformer:98f60575ba4cee3881cf",
+  "sapn:hillcrest:inferred-transformer:9973905f759f634eeb56",
+  "sapn:holden-hill:inferred-transformer:16482d04c164be6d06c5",
+  "sapn:holden-hill:inferred-transformer:47971ba63173f2714c19",
+  "sapn:holden-hill:inferred-transformer:4a90f5920a1fa1507910",
+  "sapn:holden-hill:inferred-transformer:4b2025cd3f448dd4f2e3",
+  "sapn:holden-hill:inferred-transformer:53a24a858f63f5634730",
+  "sapn:holden-hill:inferred-transformer:6f709adb7c9755142023",
+  "sapn:holden-hill:inferred-transformer:78ff666a2a78cf154ff3",
+  "sapn:holden-hill:inferred-transformer:7f8e3835f900b9088f17",
+  "sapn:holden-hill:inferred-transformer:83b0e99739911140fc98",
+  "sapn:holden-hill:inferred-transformer:8dc0c7c1501b405ebf5e",
+  "sapn:holden-hill:inferred-transformer:8f9ad6b7a1c97b0f5c23",
+  "sapn:holden-hill:inferred-transformer:93d0c11919ada21fa91b",
+  "sapn:holden-hill:inferred-transformer:9ac17fd54b5fa78a822e",
+  "sapn:holden-hill:inferred-transformer:a4e6c6bb699e808d994d",
+  "sapn:holden-hill:inferred-transformer:a9aeaa9a20f26f82cd5a",
+  "sapn:holden-hill:inferred-transformer:d8cb1c5b6d2ea23559ef",
+  "sapn:holden-hill:inferred-transformer:ec53189d146d6225f6f5",
+  "sapn:holden-hill:inferred-transformer:fbd2c05d2f0768be6819",
+  "sapn:hope-valley:inferred-transformer:0e5c94905dc32489d8e2",
+  "sapn:hope-valley:inferred-transformer:156d2ad4527f3a55da22",
+  "sapn:hope-valley:inferred-transformer:45ab2a453f72da9fd019",
+  "sapn:hope-valley:inferred-transformer:5764e2c5a21e84d01522",
+  "sapn:hope-valley:inferred-transformer:9844c333f3bd6fe561ab",
+  "sapn:hope-valley:inferred-transformer:d04beefdd86c80c3e4ea",
+  "sapn:hope-valley:inferred-transformer:efcfc4947bd4915fd31a",
+  "sapn:ingle-farm:inferred-transformer:06f1b5f23243840dc5d7",
+  "sapn:ingle-farm:inferred-transformer:2f6e17ef6f10f8bc666f",
+  "sapn:ingle-farm:inferred-transformer:30228eec2009ba9327cf",
+  "sapn:ingle-farm:inferred-transformer:36ca3cd909fd628a9452",
+  "sapn:ingle-farm:inferred-transformer:480f6df15cb7ec0651d6",
+  "sapn:ingle-farm:inferred-transformer:482b2f0659c76da4d605",
+  "sapn:ingle-farm:inferred-transformer:4ba24701311b2a961ad0",
+  "sapn:ingle-farm:inferred-transformer:50b07d7b6fbb75b7e843",
+  "sapn:ingle-farm:inferred-transformer:5361c628c0ec0d6b6098",
+  "sapn:ingle-farm:inferred-transformer:614d02fc17275c2ac109",
+  "sapn:ingle-farm:inferred-transformer:639944c2ca51b5ed1899",
+  "sapn:ingle-farm:inferred-transformer:6dfc288b9c61843f089f",
+  "sapn:ingle-farm:inferred-transformer:7b1f6f2e1ddead52bcfd",
+  "sapn:ingle-farm:inferred-transformer:850d14af403f30c36df1",
+  "sapn:ingle-farm:inferred-transformer:8d6c4ad5fadbb5d8d2e0",
+  "sapn:ingle-farm:inferred-transformer:91217c33698b21a066fe",
+  "sapn:ingle-farm:inferred-transformer:965dfdf7e174a51e2783",
+  "sapn:ingle-farm:inferred-transformer:9a25c3cb15c30a15287f",
+  "sapn:ingle-farm:inferred-transformer:9a5f4d03007b978031da",
+  "sapn:ingle-farm:inferred-transformer:9e1ad21e0a3c8941ccd7",
+  "sapn:ingle-farm:inferred-transformer:9e2ac9a73ec4e906306e",
+  "sapn:ingle-farm:inferred-transformer:a19b615f8eacc074434c",
+  "sapn:ingle-farm:inferred-transformer:a6ee5809eaf2602f18fc",
+  "sapn:ingle-farm:inferred-transformer:ad1855c5dc413efbf82a",
+  "sapn:ingle-farm:inferred-transformer:b460c466dc1ffe62b04d",
+  "sapn:ingle-farm:inferred-transformer:c4344820477bdbeb58c8",
+  "sapn:ingle-farm:inferred-transformer:c5946e5dd441dc299639",
+  "sapn:ingle-farm:inferred-transformer:c8f20637823480f9778c",
+  "sapn:ingle-farm:inferred-transformer:cae08d74f675a45f8c8c",
+  "sapn:ingle-farm:inferred-transformer:d5dded1922d7ebfa5e44",
+  "sapn:ingle-farm:inferred-transformer:db668f7374bebd52f9ec",
+  "sapn:ingle-farm:inferred-transformer:e0a10f0c625692ccc23f",
+  "sapn:ingle-farm:inferred-transformer:e4779b4a05914549f62a",
+  "sapn:ingle-farm:inferred-transformer:efd79558e2b73975ab42",
+  "sapn:ingle-farm:inferred-transformer:f50c5fc9970aaf157e7c",
+  "sapn:ingle-farm:inferred-transformer:fa8cd03f5c61ad5dee01",
+  "sapn:ingle-farm:inferred-transformer:fc6449830e63c9c33049",
+  "sapn:kilburn-south:inferred-transformer:d5a16af33556be5346ec",
+  "sapn:linden-park:inferred-transformer:0312c963c06a8e9df240",
+  "sapn:north-adelaide:inferred-transformer:969b543aadbb7fae1bb5",
+  "sapn:northfield:inferred-transformer:844783e8f05869a2b9fa",
+  "sapn:northfield:inferred-transformer:efef8df362784fdbe277",
+  "sapn:norwood:inferred-transformer:b060982dd6b1a3509574",
+  "sapn:norwood:inferred-transformer:c3c27170a9113a270b58",
+  "sapn:norwood:inferred-transformer:e8b965744f4fbdaa92d6",
+  "sapn:norwood:inferred-transformer:f3edb24d4b9f86bbc687",
+  "sapn:prospect:inferred-transformer:2f62078b4055b5a88b2e",
+  "sapn:prospect:inferred-transformer:95a5fef5139cae48fabd",
+  "sapn:prospect:inferred-transformer:a5e24a7bf1e420e3c747",
+  "sapn:tea-tree-gully:inferred-transformer:114b26d63e577817a76d",
+  "sapn:tea-tree-gully:inferred-transformer:186522f28e9201a9bab7",
+  "sapn:tea-tree-gully:inferred-transformer:23b477860475818d53cb",
+  "sapn:tea-tree-gully:inferred-transformer:289810694a295ad2e3b9",
+  "sapn:tea-tree-gully:inferred-transformer:310d9ce5789aa71bd83b",
+  "sapn:tea-tree-gully:inferred-transformer:33797723a74277b46632",
+  "sapn:tea-tree-gully:inferred-transformer:34fe50b79b2265b3a7e5",
+  "sapn:tea-tree-gully:inferred-transformer:3904fadef0d5a733ae48",
+  "sapn:tea-tree-gully:inferred-transformer:3e53c623ca4f3fef7eb0",
+  "sapn:tea-tree-gully:inferred-transformer:4d554501e50c8d635be2",
+  "sapn:tea-tree-gully:inferred-transformer:565e151ab7d31c0648bc",
+  "sapn:tea-tree-gully:inferred-transformer:74607304fadb58cb16ac",
+  "sapn:tea-tree-gully:inferred-transformer:774c8e29a178c9a7c5e9",
+  "sapn:tea-tree-gully:inferred-transformer:78a421540383a05e84c2",
+  "sapn:tea-tree-gully:inferred-transformer:7a64dfe86ad99915376f",
+  "sapn:tea-tree-gully:inferred-transformer:7ad8fcea5f7655b279fb",
+  "sapn:tea-tree-gully:inferred-transformer:8bd4ed7760c8a7734eb9",
+  "sapn:tea-tree-gully:inferred-transformer:9272c0a77b8aada20712",
+  "sapn:tea-tree-gully:inferred-transformer:b5f0d3420bd35945ef14",
+  "sapn:tea-tree-gully:inferred-transformer:bddcc1c398cc2ff807fc",
+  "sapn:tea-tree-gully:inferred-transformer:bf08b6d024c91a0a1741",
+  "sapn:tea-tree-gully:inferred-transformer:c0b182ec52a1de013309",
+  "sapn:tea-tree-gully:inferred-transformer:c14ee8f00f6a90ba3b61",
+  "sapn:tea-tree-gully:inferred-transformer:cec298e8c42816eb6540",
+  "sapn:tea-tree-gully:inferred-transformer:d2b7128e64882b3ad3e3",
+  "sapn:tea-tree-gully:inferred-transformer:d8c97c5b39c5b7620de9",
+  "sapn:tea-tree-gully:inferred-transformer:deab681576eeae655153",
+  "sapn:tea-tree-gully:inferred-transformer:f20f2dcec54973c81639",
+  "sapn:tea-tree-gully:inferred-transformer:fb01a8387e1f9a5725c9",
+  "sapn:woodforde:inferred-transformer:032f2539ad997792b888",
+  "sapn:woodforde:inferred-transformer:14f068a005fcfc38811a",
+  "sapn:woodforde:inferred-transformer:402470ae441212f6faca",
+  "sapn:woodforde:inferred-transformer:432fab88d2d2b5912799",
+  "sapn:woodforde:inferred-transformer:45477f69fd3b910df98c",
+  "sapn:woodforde:inferred-transformer:cbf8aa4773e4642de429",
+  "sapn:woodforde:inferred-transformer:e77c5e7186f832b93661"
+ ],
+ "tolerance_binding": 0.0001,
+ "limits": [
+  {
+   "violated_1e-5": 0,
+   "kind": "device_p_max",
+   "worst_relative_excess": 2.1973945695208385e-07,
+   "worst": "pv_demand_along_low_voltage_line:sapn:whitmore-square:bus:aa4747b35750951fe860",
+   "count": 77895,
+   "level": "lv",
+   "binding": 77407
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_p_min",
+   "worst_relative_excess": -3.041296036803212e-07,
+   "worst": "pv_demand_along_low_voltage_line:sapn:east-terrace:bus:ea56313eb713708a05ff",
+   "count": 77895,
+   "level": "lv",
+   "binding": 164
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_q_max",
+   "worst_relative_excess": 1.8565181562735232e-07,
+   "worst": "pv_demand_along_low_voltage_line:sapn:whitmore-square:bus:aa4747b35750951fe860",
+   "count": 77895,
+   "level": "lv",
+   "binding": 7665
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_q_min",
+   "worst_relative_excess": 1.9273365219038063e-07,
+   "worst": "pv_demand_along_low_voltage_line:hh496c::lv_1dcfe5dafeec524e1ef5",
+   "count": 77895,
+   "level": "lv",
+   "binding": 5265
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_s_max",
+   "worst_relative_excess": -0.0555553186696814,
+   "worst": "pv_demand_along_low_voltage_line:sapn:whitmore-square:bus:aa4747b35750951fe860",
+   "count": 77895,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": -0.3194430414308479,
+   "worst": "sapn:clearview:hv-line:5a26cdfd324d8c9457b8",
+   "count": 116442,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": -0.6644216155870841,
+   "worst": "sapn:metro-east:sd1661:line:0",
+   "count": 168,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": 3.9861913325722753e-07,
+   "worst": "sapn:whitmore-square:lv-line:1b7953ab2f08ac1276aa__men_2",
+   "count": 1052724,
+   "level": "lv",
+   "binding": 35
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "tap_max",
+   "worst_relative_excess": 7.438258897707328e-10,
+   "worst": "sapn:metro-east:whitmore-square-66-11kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 2
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "tap_min",
+   "worst_relative_excess": -0.09371652162318789,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "transformer",
+   "worst_relative_excess": 4.983549084514038e-07,
+   "worst": "sapn:norwood:inferred-transformer:e8b965744f4fbdaa92d6",
+   "count": 9357,
+   "level": "distribution",
+   "binding": 170
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "transformer",
+   "worst_relative_excess": -0.5817834318586679,
+   "worst": "sapn:metro-east:tea-tree-gully-66-11kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.13907680804516,
+   "worst": "sapn:kent-town:inferred-transformer-primary:fb45c4cac95795952fea",
+   "count": 116508,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.09000035240128225,
+   "worst": "sapn:metro-east:east-terrace-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.1440047393804739,
+   "worst": "sapn:metro-east:tea-tree-gully:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.04467438760846947,
+   "worst": "sapn:whitmore-square:bus:0238b866d1507b9f713d",
+   "count": 801219,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.10039834137262411,
+   "worst": "sapn:hindley-street:bus:126307052bb80a987f23",
+   "count": 116508,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.20956140873903195,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.14900194786829593,
+   "worst": "sapn:metro-east:dry-creek:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.11711081888955717,
+   "worst": "sapn:whitmore-square:bus:6d44a5be7a2751b2e9e0",
+   "count": 801219,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": -0.05262093511149229,
+   "worst": "sapn:kent-town:bus:b621ea72e9a8cbede36b",
+   "count": 66,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": -3.524012824332348e-07,
+   "worst": "sapn:metro-east:east-terrace-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 2
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": 3.4292461262684035e-10,
+   "worst": "sapn:clearview:bus:c83914bdfea8626c95a5",
+   "count": 801219,
+   "level": "lv",
+   "binding": 1612
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -0.011569105794224389,
+   "worst": "sapn:hindley-street:bus:dcff004c7610de25f3c2",
+   "count": 66,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -0.11956140873903204,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -1.4136590346944e-09,
+   "worst": "sapn:whitmore-square:bus:aa0e8d96f5f876b9e8c8",
+   "count": 801219,
+   "level": "lv",
+   "binding": 17
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -0.04917831617812259,
+   "worst": "sapn:kent-town:inferred-transformer-primary:6aad869921e5401ee7fb",
+   "count": 116508,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -3.2763383503841013e-05,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 2
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -0.09392895266603944,
+   "worst": "sapn:metro-east:golden-grove:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -2.7564297511162297e-10,
+   "worst": "sapn:clearview:bus:ba7ac89075c16f94e8db",
+   "count": 801219,
+   "level": "lv",
+   "binding": 110
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.010391449750955375,
+   "worst": "sapn:hindley-street:bus:126307052bb80a987f23",
+   "count": 116508,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.11951782408328313,
+   "worst": "sapn:metro-east:east-terrace-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.09897102657807255,
+   "worst": "sapn:metro-east:dry-creek:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.10314417202026363,
+   "worst": "sapn:whitmore-square:bus:27411af43231050ddcaa",
+   "count": 801219,
+   "level": "lv",
+   "binding": 0
+  }
+ ],
+ "device_mw": 444.7253338372466,
+ "devices": {
+  "kind": "PV",
+  "phases": 77895,
+  "at_zero": 168,
+  "partial": 306,
+  "at_full_power": 77421
+ },
+ "binding_lines_by_level": {
+  "lv": 31
+ },
+ "source_mva_opf": [
+  -217.99995086372476,
+  3.933748048455978
+ ],
+ "case": "sapn_metro_east_22z__pv_export_p30.json.gz",
+ "max_voltage_difference_v": {
+  "lv": 8.594959758090146e-07,
+  "66kv": 3.2249574898646696e-05,
+  "11kv": 1.3615194835421045e-05,
+  "33kv": 6.58715827353337e-06
+ },
+ "terminals_not_matched": 24,
+ "load_mw": 218.6090569022874,
+ "pf_iterations": 12,
+ "largest_voltage_of_unmatched_v": 0,
+ "source_mva_pf": [
+  -217.9999462426832,
+  3.933747368306593
+ ],
+ "power_flow": "BMOPFTools 18b9637ea, line_z_ohm cutoff 0",
+ "max_line_current_difference_a": 1.7437872476766655e-05,
+ "max_transformer_power_difference_share_of_rating": 1.0252763106385239e-08
+}

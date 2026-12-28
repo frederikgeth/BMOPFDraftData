@@ -1,0 +1,459 @@
+{
+ "taps": {
+  "hindley-street-66-33kv": 0.9431339707599439,
+  "burnside-66-11kv": 0.9998345488198729,
+  "clearview-66-11kv": 1.0248274970723732,
+  "coromandel-place-66-11kv": 0.9424681695546778,
+  "hope-valley-66-11kv": 1.0250192071304487,
+  "east-terrace-66-11kv": 0.9429280817211259,
+  "prospect-66-11kv": 1.0010766788070107,
+  "tea-tree-gully-66-11kv": 0.9385330493313334,
+  "woodforde-66-11kv": 0.9399587548836741,
+  "linden-park-66-11kv": 0.9387800668140275,
+  "kilburn-south-66-11kv": 1.0061524736677063,
+  "northfield-66-11kv": 1.0188349744415057,
+  "hillcrest-66-11kv": 0.9391718004239702,
+  "north-adelaide-66-11kv": 1.0240744403677005,
+  "east-terrace-66-33kv": 0.9440884123592723,
+  "whitmore-square-66-11kv": 1.050000000719716,
+  "ingle-farm-66-11kv": 0.9398906215283397,
+  "golden-grove-66-11kv": 0.9396322535505497,
+  "kent-town-66-11kv": 0.993100843243246,
+  "holden-hill-66-11kv": 0.9389067812759803,
+  "harrow-66-11kv": 1.0032919353153338,
+  "campbelltown-66-11kv": 0.9365870860296541,
+  "norwood-66-11kv": 0.9413306965532338,
+  "hindley-street-66-11kv": 0.942913256801388
+ },
+ "binding_buses_by_level": {
+  "lv upper": 495,
+  "lv lower": 16,
+  "33kv upper": 2,
+  "11kv upper": 12
+ },
+ "device_by_zone_mw": {
+  "whitmore-square": [
+   8.249769485130077,
+   8.67731
+  ],
+  "kent-town": [
+   8.943701406611659,
+   8.9437
+  ],
+  "northfield": [
+   13.688427088590462,
+   13.69146
+  ],
+  "harrow": [
+   13.861495726159594,
+   13.8703
+  ],
+  "burnside": [
+   8.34581130148795,
+   8.34581
+  ],
+  "prospect": [
+   17.721028536719444,
+   17.7276
+  ],
+  "clearview": [
+   23.989976145831474,
+   24.0941
+  ],
+  "hope-valley": [
+   15.055986985372988,
+   15.09192
+  ],
+  "other": [
+   11.419803962686963,
+   11.4325
+  ],
+  "north-adelaide": [
+   8.302523406603088,
+   8.30586
+  ],
+  "kilburn-south": [
+   10.160910157397302,
+   10.17042
+  ]
+ },
+ "objective_opf": 23453.474783998085,
+ "device_mw_available": 140.35098,
+ "objective_from_power_flow": 23453.47519627373,
+ "binding_transformer_ids": [
+  "sapn:clearview:inferred-transformer:0409a181f019801b6e0e",
+  "sapn:clearview:inferred-transformer:204c82473cb23b52464c",
+  "sapn:clearview:inferred-transformer:2c89f57e1df220c4e97b",
+  "sapn:clearview:inferred-transformer:484e52d03264701357d1",
+  "sapn:clearview:inferred-transformer:5156306e3a781c8f6951",
+  "sapn:clearview:inferred-transformer:526a9d0aa2d56e2b0a2f",
+  "sapn:clearview:inferred-transformer:5dcfb313321e9e70ba20",
+  "sapn:clearview:inferred-transformer:61862621813d8a9b827d",
+  "sapn:clearview:inferred-transformer:631c7af0d43a40490058",
+  "sapn:clearview:inferred-transformer:7976d45eb0c5016a6f01",
+  "sapn:clearview:inferred-transformer:8a298a26b5d0bf775960",
+  "sapn:clearview:inferred-transformer:b27bafcf14ea9ece69b9",
+  "sapn:clearview:inferred-transformer:cb51e2a38da3a484d85e",
+  "sapn:clearview:inferred-transformer:e29a7ab924e47abf3a68",
+  "sapn:clearview:inferred-transformer:f73024645d909ad5b9a9",
+  "sapn:clearview:inferred-transformer:fc1762bb2fea816750b0",
+  "sapn:harrow:inferred-transformer:1d5ee7cdaea4ba7f11b3",
+  "sapn:harrow:inferred-transformer:e7f2e191d93c33094812",
+  "sapn:hope-valley:inferred-transformer:0e5c94905dc32489d8e2",
+  "sapn:hope-valley:inferred-transformer:156d2ad4527f3a55da22",
+  "sapn:hope-valley:inferred-transformer:45ab2a453f72da9fd019",
+  "sapn:hope-valley:inferred-transformer:5764e2c5a21e84d01522",
+  "sapn:hope-valley:inferred-transformer:9844c333f3bd6fe561ab",
+  "sapn:hope-valley:inferred-transformer:d04beefdd86c80c3e4ea",
+  "sapn:hope-valley:inferred-transformer:efcfc4947bd4915fd31a",
+  "sapn:kilburn-south:inferred-transformer:d5a16af33556be5346ec",
+  "sapn:north-adelaide:inferred-transformer:969b543aadbb7fae1bb5",
+  "sapn:northfield:inferred-transformer:844783e8f05869a2b9fa",
+  "sapn:northfield:inferred-transformer:efef8df362784fdbe277",
+  "sapn:prospect:inferred-transformer:2f62078b4055b5a88b2e",
+  "sapn:prospect:inferred-transformer:95a5fef5139cae48fabd",
+  "sapn:prospect:inferred-transformer:a5e24a7bf1e420e3c747"
+ ],
+ "tolerance_binding": 0.0001,
+ "limits": [
+  {
+   "violated_1e-5": 0,
+   "kind": "device_p_max",
+   "worst_relative_excess": 2.197523580809288e-07,
+   "worst": "pv_demand_along_low_voltage_line:sapn:whitmore-square:bus:aa4747b35750951fe860",
+   "count": 24490,
+   "level": "lv",
+   "binding": 24333
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_p_min",
+   "worst_relative_excess": -1.2673586018487833e-06,
+   "worst": "pv_demand_along_low_voltage_line:sapn:whitmore-square:bus:22253db18328bbb2b89b",
+   "count": 24490,
+   "level": "lv",
+   "binding": 71
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_q_max",
+   "worst_relative_excess": 1.8580558817655616e-07,
+   "worst": "pv_demand_along_low_voltage_line:sapn:whitmore-square:bus:aa4747b35750951fe860",
+   "count": 24490,
+   "level": "lv",
+   "binding": 2423
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_q_min",
+   "worst_relative_excess": 1.9181800802043118e-07,
+   "worst": "pv_demand_along_low_voltage_line:sapn:whitmore-square:bus:c6bea30eddff531ee032",
+   "count": 24490,
+   "level": "lv",
+   "binding": 1518
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_s_max",
+   "worst_relative_excess": -0.05555531860283827,
+   "worst": "pv_demand_along_low_voltage_line:sapn:whitmore-square:bus:aa4747b35750951fe860",
+   "count": 24490,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": -0.31906849288785877,
+   "worst": "sapn:clearview:hv-line:5a26cdfd324d8c9457b8",
+   "count": 37512,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": -0.7952614633527184,
+   "worst": "sapn:metro-east:sd1539:line:0",
+   "count": 168,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": 3.985765990588419e-07,
+   "worst": "sapn:whitmore-square:lv-line:1b7953ab2f08ac1276aa__men_2",
+   "count": 332688,
+   "level": "lv",
+   "binding": 14
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "tap_max",
+   "worst_relative_excess": 7.19716064523368e-10,
+   "worst": "sapn:metro-east:whitmore-square-66-11kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 1
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "tap_min",
+   "worst_relative_excess": -0.08658708602965415,
+   "worst": "sapn:metro-east:campbelltown-66-11kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "transformer",
+   "worst_relative_excess": 4.990043491748253e-07,
+   "worst": "sapn:prospect:inferred-transformer:95a5fef5139cae48fabd",
+   "count": 3025,
+   "level": "distribution",
+   "binding": 32
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "transformer",
+   "worst_relative_excess": -0.6675750453305884,
+   "worst": "sapn:metro-east:clearview-66-11kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.0900000025878272,
+   "worst": "sapn:norwood:bus:0f7a1207e79d759cf362",
+   "count": 37578,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.09000035664475006,
+   "worst": "sapn:metro-east:east-terrace-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.1490593893198569,
+   "worst": "sapn:metro-east:prospect:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.04477518480549529,
+   "worst": "sapn:whitmore-square:bus:0238b866d1507b9f713d",
+   "count": 252585,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.10089678985003481,
+   "worst": "sapn:whitmore-square:bus:76279aa689c2923b96d6",
+   "count": 37578,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.20981149108107444,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.1461236396883619,
+   "worst": "sapn:metro-east:golden-grove:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.11687493257119187,
+   "worst": "sapn:whitmore-square:bus:6d44a5be7a2751b2e9e0",
+   "count": 252585,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": -2.036362821833834e-09,
+   "worst": "sapn:norwood:bus:0f7a1207e79d759cf362",
+   "count": 66,
+   "level": "11kv",
+   "binding": 12
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": -3.5664475024399226e-07,
+   "worst": "sapn:metro-east:east-terrace-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 2
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": 3.2398395321181294e-10,
+   "worst": "sapn:clearview:bus:c83914bdfea8626c95a5",
+   "count": 252585,
+   "level": "lv",
+   "binding": 489
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -0.011674191369593202,
+   "worst": "sapn:whitmore-square:bus:fd3a6fdfbcddbdc322a0",
+   "count": 66,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -0.11981149108107451,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -1.2824221541094377e-09,
+   "worst": "sapn:whitmore-square:bus:aa0e8d96f5f876b9e8c8",
+   "count": 252585,
+   "level": "lv",
+   "binding": 16
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -3.608951374189928e-09,
+   "worst": "golden_grove_11kv_bus",
+   "count": 37578,
+   "level": "11kv",
+   "binding": 19
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -2.7286746576657716e-05,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 4
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -0.09903173207996918,
+   "worst": "sapn:metro-east:prospect:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -3.451197017056984e-10,
+   "worst": "sapn:clearview:bus:9da397fbed337d014b64",
+   "count": 252585,
+   "level": "lv",
+   "binding": 24
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.010744456321723357,
+   "worst": "sapn:whitmore-square:bus:dc77dbf6832fcc0757d0",
+   "count": 37578,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.1197850771084109,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.09609457189232909,
+   "worst": "sapn:metro-east:golden-grove:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.1028482561824012,
+   "worst": "sapn:whitmore-square:bus:27411af43231050ddcaa",
+   "count": 252585,
+   "level": "lv",
+   "binding": 0
+  }
+ ],
+ "device_mw": 139.739434202591,
+ "devices": {
+  "kind": "PV",
+  "phases": 24490,
+  "at_zero": 72,
+  "partial": 81,
+  "at_full_power": 24337
+ },
+ "binding_lines_by_level": {
+  "lv": 13
+ },
+ "source_mva_opf": [
+  82.63634586844927,
+  3.4912616878300495
+ ],
+ "case": "sapn_metro_east_10z__pv_export_p30.json.gz",
+ "max_voltage_difference_v": {
+  "lv": 8.304668361773572e-07,
+  "66kv": 9.934516929782748e-06,
+  "11kv": 8.293740194782595e-06,
+  "33kv": 2.115791981710096e-06
+ },
+ "terminals_not_matched": 24,
+ "load_mw": 220.0685480629156,
+ "pf_iterations": 12,
+ "largest_voltage_of_unmatched_v": 0,
+ "source_mva_pf": [
+  82.63634751755191,
+  3.4912615970749576
+ ],
+ "power_flow": "BMOPFTools 18b9637ea, line_z_ohm cutoff 0",
+ "max_line_current_difference_a": 6.36365420425039e-06,
+ "max_transformer_power_difference_share_of_rating": 1.076660206066392e-08
+}

@@ -38,6 +38,7 @@ cases by hand; change the recipe and rebuild. Plan and literature:
 | `sapn_glanville` | `output/SAPN/glanville` | 8,910 | whole zone, 6,044 customers |
 | `sapn_queenstown` | `output/SAPN/queenstown` | 9,058 | whole zone, 5,589 customers |
 | `sapn_blackpool` | `output/SAPN/blackpool` | 9,947 | whole zone, 7,189 customers |
+| `sapn_metro_east_4z` / `_10z` / `_22z` | `output/SAPN/metro-east-66kv-22-zones.bmopf.json.gz` | 40,890 / 96,769 / 305,957 | 66 kV network with 4, 10 or 22 zones in detail; own builder and recipe: [handover](METRO_EAST_HANDOVER.md), [results](../ScalingOPF_MetroEast_results/README.md) |
 
 ### SAPN Tier 1 feeders
 
