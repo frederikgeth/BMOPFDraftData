@@ -1,7 +1,7 @@
 # Metro East 66 kV OPF cases: handover
 
-Prepared 2026-12-28. **No OPF has been run on any of these cases.** They are ready to be solved; whether each
-one is feasible with its devices, how long it takes and what the optimum looks like are open.
+Prepared 2026-12-28, before any OPF was run. **All nine cases have since been solved:** see the
+[results](../ScalingOPF_MetroEast_results/README.md). The text below is the state before those solves.
 
 The network is the 66 kV system of eastern Adelaide with up to 22 zone substations modelled down to LV customers,
 from `output/SAPN/metro-east-66kv-22-zones.bmopf.json.gz`. It is a trial network, not a validated SAPN model.
@@ -32,6 +32,7 @@ julia --project=scripts/opf_benchmarks scripts/opf_benchmarks/solve.jl --no-veri
 - `--no-verify` skips the Ipopt power flow after the solve, which is itself heavy at these sizes.
 - Ipopt would need roughly 12-15 GB for four zones and 90-110 GB for 22. These are extrapolated from Campbelltown
   alone (8-10 GB), not measured.
+- Use a power base of about 1 MVA in a per-unit model; 10 kVA can prevent convergence (see the [results](../ScalingOPF_MetroEast_results/README.md#choosing-the-power-base)).
 - Voltages run from 66 kV to 230 V, so scaling matters. `zonalamplv` was the best rule on the earlier networks (README).
 - Cases were built with BMOPFTools `18b9637ea` (origin/main). Rebuilding needs that version or later, for its conductor
   library; the local `BMOPFTools.jl` checkout was at `c6f59a585`, which does not contain it.
@@ -114,7 +115,7 @@ needs OpenDSSDirect added to the environment.
   so the binding feeders are properties of the model, not findings about SAPN's network.
 - **Licence:** see [`output/SAPN/LICENSING.md`](../../output/SAPN/LICENSING.md). No open licence was found for the
   ElectraNet and SAPN reports behind some values, and the recipe also lists 24 station maxima from SAPN's published
-  data. Settle this before publishing these files.
+  data.
 
 ## Sources
 

@@ -1,0 +1,407 @@
+{
+ "taps": {
+  "hindley-street-66-33kv": 0.9425973981604618,
+  "burnside-66-11kv": 0.9403336334994653,
+  "clearview-66-11kv": 0.9401805751642501,
+  "coromandel-place-66-11kv": 0.9420384161591141,
+  "hope-valley-66-11kv": 0.9378050265695967,
+  "east-terrace-66-11kv": 0.942519593978439,
+  "prospect-66-11kv": 1.0004149199160064,
+  "tea-tree-gully-66-11kv": 0.9368768868883778,
+  "woodforde-66-11kv": 0.9395300451287243,
+  "linden-park-66-11kv": 0.9383500639339835,
+  "kilburn-south-66-11kv": 0.9407256056040528,
+  "northfield-66-11kv": 1.0184191861575098,
+  "hillcrest-66-11kv": 0.9385227119361786,
+  "north-adelaide-66-11kv": 0.9402512892219572,
+  "east-terrace-66-33kv": 0.9436794468294231,
+  "whitmore-square-66-11kv": 0.9425116373490438,
+  "ingle-farm-66-11kv": 0.9392927152318031,
+  "golden-grove-66-11kv": 0.9383387264110273,
+  "kent-town-66-11kv": 0.9928398974674675,
+  "holden-hill-66-11kv": 0.9379744761792985,
+  "harrow-66-11kv": 1.0028542814956207,
+  "campbelltown-66-11kv": 0.9358942304478817,
+  "norwood-66-11kv": 0.9409000706218239,
+  "hindley-street-66-11kv": 0.9423766562826864
+ },
+ "binding_buses_by_level": {
+  "lv upper": 218,
+  "33kv upper": 2,
+  "11kv upper": 18
+ },
+ "device_by_zone_mw": {
+  "other": [
+   5.738690883028053,
+   5.73869
+  ],
+  "kent-town": [
+   8.943701406651444,
+   8.9437
+  ],
+  "northfield": [
+   13.68841114211388,
+   13.69146
+  ],
+  "harrow": [
+   13.861494938174923,
+   13.8703
+  ],
+  "prospect": [
+   17.721034575686325,
+   17.7276
+  ]
+ },
+ "objective_opf": 41579.79625239648,
+ "device_mw_available": 59.97175,
+ "objective_from_power_flow": 41579.796425517554,
+ "binding_transformer_ids": [
+  "sapn:harrow:inferred-transformer:1d5ee7cdaea4ba7f11b3",
+  "sapn:harrow:inferred-transformer:e7f2e191d93c33094812",
+  "sapn:northfield:inferred-transformer:844783e8f05869a2b9fa",
+  "sapn:northfield:inferred-transformer:efef8df362784fdbe277",
+  "sapn:prospect:inferred-transformer:2f62078b4055b5a88b2e",
+  "sapn:prospect:inferred-transformer:95a5fef5139cae48fabd",
+  "sapn:prospect:inferred-transformer:a5e24a7bf1e420e3c747"
+ ],
+ "tolerance_binding": 0.0001,
+ "limits": [
+  {
+   "violated_1e-5": 0,
+   "kind": "device_p_max",
+   "worst_relative_excess": 2.1513082923347075e-07,
+   "worst": "pv_demand_along_low_voltage_line:men_route_728748a81fd193fbfb51",
+   "count": 10471,
+   "level": "lv",
+   "binding": 10461
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_p_min",
+   "worst_relative_excess": -1.0598308586964618e-05,
+   "worst": "pv_demand_along_low_voltage_line:sapn:harrow:bus:fa241cc44333a9e320fb",
+   "count": 10471,
+   "level": "lv",
+   "binding": 1
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_q_max",
+   "worst_relative_excess": 1.5260549908442258e-07,
+   "worst": "pv_demand_along_low_voltage_line:men_route_728748a81fd193fbfb51",
+   "count": 10471,
+   "level": "lv",
+   "binding": 1016
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_q_min",
+   "worst_relative_excess": 1.1674385742106311e-07,
+   "worst": "pv_demand_along_low_voltage_line:sapn:northfield:bus:0aaa69697a694cb6ff0e",
+   "count": 10471,
+   "level": "lv",
+   "binding": 493
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "device_s_max",
+   "worst_relative_excess": -0.05555533443915483,
+   "worst": "pv_demand_along_low_voltage_line:men_route_728748a81fd193fbfb51",
+   "count": 10471,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": -0.6850906757027335,
+   "worst": "sapn:northfield:hv-line:67d219d6b2db11a198c3",
+   "count": 15375,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": -0.7423060242312444,
+   "worst": "sapn:metro-east:sd1539:line:0",
+   "count": 168,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "line_current",
+   "worst_relative_excess": -0.2361071139970048,
+   "worst": "sapn:prospect:lv-line:9fcef2235ffb99aff549",
+   "count": 140520,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "tap_max",
+   "worst_relative_excess": -0.03158081384249023,
+   "worst": "sapn:metro-east:northfield-66-11kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "tap_min",
+   "worst_relative_excess": -0.08589423044788169,
+   "worst": "sapn:metro-east:campbelltown-66-11kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "transformer",
+   "worst_relative_excess": 4.984509205385734e-07,
+   "worst": "sapn:prospect:inferred-transformer:2f62078b4055b5a88b2e",
+   "count": 1337,
+   "level": "distribution",
+   "binding": 7
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "transformer",
+   "worst_relative_excess": -0.7468264868727785,
+   "worst": "sapn:metro-east:norwood-66-11kv:transformer",
+   "count": 24,
+   "level": "zone 66/11-33",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.09000000258256301,
+   "worst": "sapn:norwood:bus:0f7a1207e79d759cf362",
+   "count": 15441,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.09000038457442618,
+   "worst": "sapn:metro-east:east-terrace-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.14988276552656507,
+   "worst": "sapn:metro-east:prospect:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_max",
+   "worst_relative_excess": -0.04964854448625427,
+   "worst": "sapn:prospect:bus:b5ddb8c92706b79b613b",
+   "count": 107085,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.13041063106842574,
+   "worst": "sapn:northfield:bus:a96b97cab43576fb43c9",
+   "count": 15441,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.20995493211611116,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.1445786915608879,
+   "worst": "sapn:metro-east:tea-tree-gully:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "v_min",
+   "worst_relative_excess": -0.17948079556257476,
+   "worst": "sapn:northfield:bus:94d410fb1793e660cf9d",
+   "count": 107085,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": -2.0310986288274264e-09,
+   "worst": "sapn:norwood:bus:0f7a1207e79d759cf362",
+   "count": 66,
+   "level": "11kv",
+   "binding": 47
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": -3.8457442634665434e-07,
+   "worst": "sapn:metro-east:east-terrace-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 6
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_max",
+   "worst_relative_excess": -1.1166918149715895e-10,
+   "worst": "sapn:northfield:bus:03d43926d94a338fcdcf",
+   "count": 107085,
+   "level": "lv",
+   "binding": 214
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -0.04041063051696122,
+   "worst": "sapn:northfield:bus:a96b97cab43576fb43c9",
+   "count": 66,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -0.11995493211611123,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpn_min",
+   "worst_relative_excess": -0.07251390202786202,
+   "worst": "sapn:northfield:bus:17d560b8382cc61efe99",
+   "count": 107085,
+   "level": "lv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -1.814173964786195e-07,
+   "worst": "sapn:clearview:bus:f7293720ea2f7b494d76",
+   "count": 15441,
+   "level": "11kv",
+   "binding": 46
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -7.771871537305274e-06,
+   "worst": "sapn:metro-east:east-terrace-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 6
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -0.09986996572827378,
+   "worst": "sapn:metro-east:prospect:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_max",
+   "worst_relative_excess": -7.217868898123925e-09,
+   "worst": "sapn:prospect:bus:a08fbe274279512c9cce",
+   "count": 107085,
+   "level": "lv",
+   "binding": 11
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.040444405158838806,
+   "worst": "sapn:northfield:bus:a96b97cab43576fb43c9",
+   "count": 15441,
+   "level": "11kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.11994678874382203,
+   "worst": "sapn:metro-east:hindley-street-66-33kv:low",
+   "count": 6,
+   "level": "33kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.09458042601533684,
+   "worst": "sapn:metro-east:tea-tree-gully:66kv",
+   "count": 135,
+   "level": "66kv",
+   "binding": 0
+  },
+  {
+   "violated_1e-5": 0,
+   "kind": "vpp_min",
+   "worst_relative_excess": -0.13041509794951353,
+   "worst": "sapn:northfield:bus:d0cc9ebbc250284a9247",
+   "count": 107085,
+   "level": "lv",
+   "binding": 0
+  }
+ ],
+ "device_mw": 59.95333294565465,
+ "devices": {
+  "kind": "PV",
+  "phases": 10471,
+  "at_zero": 1,
+  "partial": 8,
+  "at_full_power": 10462
+ },
+ "binding_lines_by_level": {},
+ "source_mva_opf": [
+  161.520194555361,
+  6.927298856376769
+ ],
+ "case": "sapn_metro_east_4z__pv_export_p30.json.gz",
+ "max_voltage_difference_v": {
+  "lv": 5.246941623049444e-07,
+  "66kv": 5.844147736398511e-06,
+  "11kv": 5.611090854367478e-06,
+  "33kv": 6.927320350988323e-07
+ },
+ "terminals_not_matched": 24,
+ "load_mw": 220.39874609312682,
+ "pf_iterations": 9,
+ "largest_voltage_of_unmatched_v": 0,
+ "source_mva_pf": [
+  161.5201952478453,
+  6.9272988294969995
+ ],
+ "power_flow": "BMOPFTools 18b9637ea, line_z_ohm cutoff 0",
+ "max_line_current_difference_a": 3.908554286837662e-06,
+ "max_transformer_power_difference_share_of_rating": 7.157711428324444e-09
+}
