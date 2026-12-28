@@ -1,0 +1,1009 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.3,
+            0.4,
+            0.2,
+            0.1
+        ],
+        "irradiance": 0.85,
+        "id": "pv_export_p30",
+        "load_factor": [
+            0.2,
+            0.45
+        ],
+        "pv_share": 0.3,
+        "pv_sizes_va": [
+            5000,
+            6600,
+            8000,
+            10000
+        ]
+    },
+    "terminals": 1301350,
+    "bmopftools_commit": "18b9637ea20370c18c5088bed8cf6f8a8acbffa9",
+    "recipe_integrated": {
+        "output_dir": "benchmarks/ScalingOPF",
+        "distribution_transformer": {
+            "basis": "Project convention for peak load: overloaded only above 150 % of nameplate. TasNetworks R527890 asks 150 % for 4 hours.",
+            "short_term_pu": 1.5,
+            "origin": "assumed"
+        },
+        "power_flow": {
+            "line_z_cutoff_ohm": 0
+        },
+        "id": "sapn_metro_south",
+        "published_limits": {
+            "linecode_suffix": "-published-limit",
+            "basis": "SAPN DAPR 2026/27-2030/31, table 1, N-1 ratings at 66 kV: Seaford-Aldinga and Aldinga-Willunga 93 MVA (813.5 A),\nMcLaren Flat-Willunga and Noarlunga Centre-Port Noarlunga 92 MVA (804.8 A)."
+        },
+        "supply": {
+            "basis": "ElectraNet Connection-Point-Data-2025; energex-network-model docs/reviews/2026-12-28/metro-south-supply-evidence-v2.json",
+            "origin": "sourced"
+        },
+        "zone_transformer": {
+            "x_over_r": 25,
+            "tap_deadband_steps": 0.8,
+            "unit_mva": [
+                2.5,
+                12.5,
+                25.0,
+                32.0
+            ],
+            "station_maximum_mva": {
+                "ascot-park-66-11kv": 20.887,
+                "morphett-vale-east-66-11kv": 35.397,
+                "cape-jervis-66-33kv": 28.553,
+                "north-unley-66-11kv": 15.682,
+                "panorama-66-11kv": 27.842,
+                "seaford-66-11kv": 9.165,
+                "tonsley-park-66-11kv": 18.222,
+                "morphettville-66-11kv": 25.124,
+                "clarendon-66-11kv": 3.508,
+                "willunga-66-33kv": 1.794,
+                "square-water-hole-66-11kv": 4.373,
+                "sheidow-park-66-11kv": 28.544,
+                "seacombe-66-11kv": 42.305,
+                "port-stanvac-66-11kv": 30.744,
+                "port-noarlunga-66-11kv": 33.611,
+                "mclaren-flat-66-11kv": 12.743,
+                "yankalilla-66-33kv": 8.784,
+                "clarence-gardens-66-11kv": 18.224,
+                "happy-valley-66-11kv": 34.726,
+                "yankalilla-66-11kv": 5.906,
+                "glenelg-north-66-11kv": 20.556,
+                "willunga-66-11kv": 4.592,
+                "noarlunga-centre-66-11kv": 16.153,
+                "blackwood-66-11kv": 28.619,
+                "victor-harbor-66-11kv": 22.701,
+                "lower-mitcham-66-11kv": 20.97,
+                "aldinga-66-11kv": 19.685,
+                "goolwa-66-11kv": 12.991,
+                "myponga-66-11kv": 6.737,
+                "keswick-66-11kv": 28.04,
+                "cudmore-park-66-11kv": 17.331,
+                "hackham-66-11kv": 15.788,
+                "oaklands-66-11kv": 40.873,
+                "kingswood-66-11kv": 46.398,
+                "plympton-66-11kv": 22.773
+            },
+            "free_taps": true,
+            "z_percent_below_20mva": 10,
+            "max_units": 4,
+            "z_percent_20mva_up": 11,
+            "origin": "assumed",
+            "emergency_pu": 1.348,
+            "busbar_target_pu": 1,
+            "basis": "Fewest identical units (then the smallest size) that carry the 2024-25 station maximum within nameplate, and with\none unit out within emergency_pu: SAPN's stated planning rule. TasNetworks R527890 has 12.8 % on its 25 MVA 110/11 kV\nunit and Power and Water 16 % on 20 MVA, so 11 % is at the low end.",
+            "assumed_units": {
+                "customer:adelaide-desalination-plant": [
+                    60
+                ],
+                "customer:port-stanvac-generators": [
+                    75
+                ],
+                "customer:lonsdale-generators": [
+                    30
+                ]
+            },
+            "tap_range": [
+                0.85,
+                1.05
+            ],
+            "min_units": 2,
+            "tap_step": 0.0125
+        },
+        "scenarios": [
+            "evening_peak_ev30",
+            "pv_export_p30",
+            "pv_export_p60"
+        ],
+        "demand": {
+            "repair_max_steps": 40,
+            "keep_fitted_q": true,
+            "midday_off_patterns": [
+                ":customer:"
+            ],
+            "fixed_load_patterns": [
+                ":core-loss"
+            ]
+        },
+        "supply_mva": {
+            "morphett-vale-east": 517.6,
+            "happy-valley-distribution": 540,
+            "city-west": 600,
+            "magill": 630
+        },
+        "size": [
+            {
+                "zones": [
+                ],
+                "id": "sapn_metro_south_27z"
+            }
+        ],
+        "voltage": {
+            "vpp_hv_pu": [
+                0.9,
+                1.1
+            ],
+            "origin": "sourced"
+        },
+        "element_prefix": "sapn:metro-south:",
+        "overhead_66kv": {
+            "rating_table": "prysmian_au_bohc_2022",
+            "conductor": "AU-AAC1350-TRITON",
+            "basis": "The impedance in the source model is already this conductor (0.0863 against 0.087 ohm/km at 75 C), so only\nthe rating is added. The four published SAPN ratings in this network are 805-814 A, 4-5 % lower.",
+            "rating_column": "rural_summer_noon_1ms",
+            "origin": "representative"
+        },
+        "source": "output/SAPN/metro-south-66kv-27-zones.bmopf.json.gz",
+        "license": "SAPN-composite (see output/SAPN/LICENSING.md)",
+        "cable_66kv": {
+            "c_uf_per_km": 0.33,
+            "x1_ohm_per_km": 0.118,
+            "r1_ohm_per_km": 0.027,
+            "x0_ohm_per_km": 0.0594,
+            "size": "1000 mm2 stranded Cu, XLPE, corrugated aluminium sheath, trefoil",
+            "r0_ohm_per_km": 0.0926,
+            "i_max_a": 915,
+            "basis": "CBi-electric 66 kV copper stranded water-blocked data sheet (trefoil columns); capacitance from the LS Cable\n66-500 kV catalogue, table 4.01, which rates the same size at 1119 A in 1.0 K.m/W soil. SAPN's\ncable sizes are not public. ",
+            "origin": "representative"
+        }
+    },
+    "generated_at": "2026-12-29T06:26:29.057",
+    "counts": {
+        "line": 333089,
+        "ibr": 85712,
+        "transformer": 10443,
+        "shunt": 178391,
+        "load": 296738,
+        "generator": 0,
+        "bus": 335907,
+        "switch": 8078
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_metro_south_27z__pv_export_p30",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_metro_south_27z",
+    "opf_run": false,
+    "log": {
+        "source_sha256": "30a6488e162adba91698eb53d7008edf20e7d275def43108a6d8d97916960466",
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 10405
+            },
+            "replaced": 10405,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 577721400,
+            "count": 85712,
+            "share": 0.3,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "base_pf_devices_off": {
+            "customer_v": [
+                231.517487113857,
+                246.87517281773728
+            ],
+            "supply_amps": {
+                "morphett-vale-east": 598.644987078559,
+                "happy-valley-distribution": 676.9322742971699,
+                "city-west": 431.07933772361935,
+                "magill": 116.45696683206069
+            },
+            "max_distribution_transformer": 0.5894604776871082,
+            "violations": [
+            ],
+            "stations": {
+                "ascot-park-66-11kv": {
+                    "loading": 0.1357848128654037,
+                    "q_mvar": 0.5269807345757587,
+                    "tap": 1,
+                    "p_mw": 6.741615178817459
+                },
+                "morphett-vale-east-66-11kv": {
+                    "loading": 0.17820196971845353,
+                    "q_mvar": -0.308662195316336,
+                    "tap": 1,
+                    "p_mw": 11.385074773884806
+                },
+                "cape-jervis-66-33kv": {
+                    "loading": 0.0621386143799614,
+                    "q_mvar": -2.9190199998693593,
+                    "tap": 1.0125,
+                    "p_mw": 1.0641149999012598
+                },
+                "customer:adelaide-desalination-plant": {
+                    "loading": 1.3000795038319002e-15,
+                    "q_mvar": 3.064005795422425e-14,
+                    "tap": 1,
+                    "p_mw": -2.2177266114664965e-14
+                },
+                "north-unley-66-11kv": {
+                    "loading": 0.19105068608783438,
+                    "q_mvar": 0.3970343988036811,
+                    "tap": 1,
+                    "p_mw": 4.728977882504799
+                },
+                "panorama-66-11kv": {
+                    "loading": 0.17534244901031207,
+                    "q_mvar": 0.4819553859875888,
+                    "tap": 1,
+                    "p_mw": 8.733964560227077
+                },
+                "seaford-66-11kv": {
+                    "loading": 0.11962291754481749,
+                    "q_mvar": -0.0891112740841428,
+                    "tap": 1,
+                    "p_mw": 2.976731854297144
+                },
+                "morphettville-66-11kv": {
+                    "loading": 0.16077791435565755,
+                    "q_mvar": 0.7512590639475013,
+                    "tap": 1,
+                    "p_mw": 7.992664419705117
+                },
+                "clarendon-66-11kv": {
+                    "loading": 0.045701332225443626,
+                    "q_mvar": -0.027880973184946527,
+                    "tap": 1,
+                    "p_mw": 1.1326514767672893
+                },
+                "tonsley-park-66-11kv": {
+                    "loading": 0.11540862145347383,
+                    "q_mvar": 0.18069085174340138,
+                    "tap": 1,
+                    "p_mw": 5.7353269213805245
+                },
+                "square-water-hole-66-11kv": {
+                    "loading": 0.056416105852934745,
+                    "q_mvar": 0.36724999997547303,
+                    "tap": 0.9875,
+                    "p_mw": 1.3617499999168945
+                },
+                "willunga-66-33kv": {
+                    "loading": 0.01283473679069089,
+                    "q_mvar": 0.018687499999088534,
+                    "tap": 1,
+                    "p_mw": 0.06139249999748515
+                },
+                "customer:lonsdale-generators": {
+                    "loading": 1.3000795038319002e-15,
+                    "q_mvar": 1.5320028977112125e-14,
+                    "tap": 1,
+                    "p_mw": -1.1088633057332483e-14
+                },
+                "sheidow-park-66-11kv": {
+                    "loading": 0.1835568740947023,
+                    "q_mvar": -0.09125317121887841,
+                    "tap": 1,
+                    "p_mw": 9.137122121890545
+                },
+                "seacombe-66-11kv": {
+                    "loading": 0.21050351206580073,
+                    "q_mvar": 0.7979175241960196,
+                    "tap": 1,
+                    "p_mw": 13.442766203366526
+                },
+                "port-stanvac-66-11kv": {
+                    "loading": 0.08404906283851162,
+                    "q_mvar": -2.2803613979189974,
+                    "tap": 1,
+                    "p_mw": 3.5090736457978107
+                },
+                "port-noarlunga-66-11kv": {
+                    "loading": 0.21573051751736536,
+                    "q_mvar": -0.5320624205752394,
+                    "tap": 1,
+                    "p_mw": 10.75687011094617
+                },
+                "mclaren-flat-66-11kv": {
+                    "loading": 0.16051832533130056,
+                    "q_mvar": 0.40786684935347567,
+                    "tap": 1,
+                    "p_mw": 3.9475884668056933
+                },
+                "yankalilla-66-33kv": {
+                    "loading": 0.009103899999570933,
+                    "q_mvar": -1.6334115571225993e-12,
+                    "tap": 1,
+                    "p_mw": 0.2275974999892606
+                },
+                "clarence-gardens-66-11kv": {
+                    "loading": 0.11773856149870571,
+                    "q_mvar": 0.22599961788134984,
+                    "tap": 1,
+                    "p_mw": 5.875028927783476
+                },
+                "customer:port-stanvac-generators": {
+                    "loading": 2.6025662312389446e-15,
+                    "q_mvar": -1.3741938660450427e-13,
+                    "tap": 1,
+                    "p_mw": -7.483129514386776e-15
+                },
+                "happy-valley-66-11kv": {
+                    "loading": 0.1738730328595008,
+                    "q_mvar": 0.021906934107074193,
+                    "tap": 1,
+                    "p_mw": 11.10404906633634
+                },
+                "yankalilla-66-11kv": {
+                    "loading": 2.876031060238301e-15,
+                    "q_mvar": 4.3109729891208354e-14,
+                    "tap": 1,
+                    "p_mw": 4.171980259790239e-15
+                },
+                "glenelg-north-66-11kv": {
+                    "loading": 0.13231879529713203,
+                    "q_mvar": 0.8427337394978568,
+                    "tap": 1,
+                    "p_mw": 6.549218624880073
+                },
+                "willunga-66-11kv": {
+                    "loading": 0.057650315832842455,
+                    "q_mvar": 0.09473699615160551,
+                    "tap": 1,
+                    "p_mw": 1.4208476606970177
+                },
+                "noarlunga-centre-66-11kv": {
+                    "loading": 0.19907195707545824,
+                    "q_mvar": 0.34629212984448626,
+                    "tap": 1,
+                    "p_mw": 4.94247289224546
+                },
+                "blackwood-66-11kv": {
+                    "loading": 0.18358626230447583,
+                    "q_mvar": 0.47302353993489943,
+                    "tap": 1,
+                    "p_mw": 9.151833180877082
+                },
+                "victor-harbor-66-11kv": {
+                    "loading": 0.12401231762381144,
+                    "q_mvar": 0.188499999954551,
+                    "tap": 0.9875,
+                    "p_mw": 6.197749999482185
+                },
+                "lower-mitcham-66-11kv": {
+                    "loading": 0.1283538510006401,
+                    "q_mvar": 0.5805179737935268,
+                    "tap": 1,
+                    "p_mw": 6.379634033082371
+                },
+                "aldinga-66-11kv": {
+                    "loading": 0.1191363380091393,
+                    "q_mvar": 0.22452234306365682,
+                    "tap": 1,
+                    "p_mw": 5.949176196708705
+                },
+                "goolwa-66-11kv": {
+                    "loading": 0.1361690817767641,
+                    "q_mvar": 0.2750474999659296,
+                    "tap": 0.9875,
+                    "p_mw": 3.393097499735956
+                },
+                "myponga-66-11kv": {
+                    "loading": 0.08589664867093613,
+                    "q_mvar": 0.5869824999617502,
+                    "tap": 1,
+                    "p_mw": 2.065634999896943
+                },
+                "keswick-66-11kv": {
+                    "loading": 0.1692247423541647,
+                    "q_mvar": 1.1533385310219963,
+                    "tap": 1,
+                    "p_mw": 8.321209913839844
+                },
+                "cudmore-park-66-11kv": {
+                    "loading": 0.05942287278511895,
+                    "q_mvar": 0.18275371336613358,
+                    "tap": 1,
+                    "p_mw": 2.956497044389634
+                },
+                "hackham-66-11kv": {
+                    "loading": 0.20455482643447526,
+                    "q_mvar": -0.11595783683367193,
+                    "tap": 1,
+                    "p_mw": 5.085526616040867
+                },
+                "oaklands-66-11kv": {
+                    "loading": 0.20295751673896342,
+                    "q_mvar": 1.2240951064951173,
+                    "tap": 1,
+                    "p_mw": 12.913597308082746
+                },
+                "kingswood-66-11kv": {
+                    "loading": 0.1990910060865242,
+                    "q_mvar": 1.8097477354399023,
+                    "tap": 1,
+                    "p_mw": 14.765606485642985
+                },
+                "plympton-66-11kv": {
+                    "loading": 0.1470019943364861,
+                    "q_mvar": 0.6816923983307428,
+                    "tap": 1,
+                    "p_mw": 7.2939297776780005
+                }
+            },
+            "status": "converged",
+            "max_line": {
+                "lv": {
+                    "line": "sapn:tonsley-park:lv-line:ef4c6e3723f998bb157a",
+                    "loading": 0.3590216391314476,
+                    "amps": 89.75540978286189
+                },
+                "66kv": {
+                    "line": "sapn:metro-south:sd2013:line:1",
+                    "loading": 0.23568298213059005,
+                    "amps": 215.6499286494899
+                },
+                "11kv": {
+                    "line": "sapn:kingswood:hv-line:3d906efc3b2e77a1f009",
+                    "loading": 0.3016311554835843,
+                    "amps": 123.97040490375315
+                }
+            },
+            "source_mvar": 1.9659784469580028,
+            "iterations": 1,
+            "source_mw": 208.12951257927355,
+            "vpp_pu": {
+                "66kv": [
+                    0.9899417875453218,
+                    1.0090237366320685
+                ],
+                "11kv": [
+                    0.9752291034206768,
+                    1.0038374698498407
+                ],
+                "33kv": [
+                    0.9959529450384392,
+                    1.0036372341367135
+                ]
+            }
+        },
+        "thermal": {
+            "unrated_by_pattern": 0,
+            "unrated_other": {
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "rounds": 0,
+            "factor_min": 1,
+            "lv_zones": 10405,
+            "factor_median_of_cut": 1,
+            "total_p_w": 2.0525969988103196e8,
+            "total_p_w_before": 2.0525969988103196e8,
+            "reasons": {
+            }
+        },
+        "devices_in_case": 85712,
+        "lines_66kv": {
+            "supply-city-west": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 5248.63881081478
+            },
+            "overhead-mclaren-flat-willunga-published-limit": {
+                "km": 5.886712033369208,
+                "lines": 2,
+                "i_max_a": 804.7912843249329
+            },
+            "supply-happy-valley-distribution": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 4723.774929733302
+            },
+            "overhead-noarlunga-centre-port-noarlunga-published-limit": {
+                "km": 4.088463119793806,
+                "lines": 1,
+                "i_max_a": 804.7912843249329
+            },
+            "overhead-seaford-aldinga-published-limit": {
+                "km": 8.247075622147488,
+                "lines": 2,
+                "i_max_a": 813.5390156762909
+            },
+            "supply-morphett-vale-east": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 4527.825747462884
+            },
+            "supply-magill": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 5511.070751355519
+            },
+            "overhead": {
+                "km": 284.3649507624821,
+                "lines": 52,
+                "i_max_a": 851
+            },
+            "overhead-aldinga-willunga-published-limit": {
+                "km": 10.433738177647244,
+                "lines": 1,
+                "i_max_a": 813.5390156762909
+            },
+            "underground": {
+                "km": 23.242987957566445,
+                "lines": 24,
+                "i_max_a": 915
+            }
+        },
+        "short_term_transformers": {
+            "nameplate_va": {
+            },
+            "count": 0,
+            "limit_pu": 1.5
+        },
+        "load_factor": {
+            "range": [
+                0.2,
+                0.45
+            ],
+            "total_p_w": 2.0525969988103196e8
+        },
+        "customers": {
+            "single_phase": 285830,
+            "three_phase_unbalanced": 492,
+            "fixed": 10416,
+            "total_p_w": 6.09681462794593e8,
+            "rule": "balanced load -> one single-phase customer on the least-loaded phase of its LV zone, in seeded order; above single_phase_max_w three-phase with seeded unbalanced shares; fitted P and Q kept; core losses and city 33 kV loads left as they are"
+        },
+        "source": "output/SAPN/metro-south-66kv-27-zones.bmopf.json.gz",
+        "zone_transformers": {
+            "ascot-park-66-11kv": {
+                "station_maximum_mva": 20.887,
+                "basis": "planning rule",
+                "source_model_mva": 27,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "morphett-vale-east-66-11kv": {
+                "station_maximum_mva": 35.397,
+                "basis": "planning rule",
+                "source_model_mva": 45,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "cape-jervis-66-33kv": {
+                "station_maximum_mva": 28.553,
+                "basis": "planning rule",
+                "source_model_mva": 36,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 2.393885656905663
+            },
+            "customer:adelaide-desalination-plant": {
+                "station_maximum_mva": null,
+                "basis": "assumed units",
+                "source_model_mva": 60,
+                "units_mva": [
+                    60
+                ],
+                "x_ohm_at_low_side": 0.22165607934311696
+            },
+            "north-unley-66-11kv": {
+                "station_maximum_mva": 15.682,
+                "basis": "planning rule",
+                "source_model_mva": 20,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "panorama-66-11kv": {
+                "station_maximum_mva": 27.842,
+                "basis": "planning rule",
+                "source_model_mva": 35,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "seaford-66-11kv": {
+                "station_maximum_mva": 9.165,
+                "basis": "planning rule",
+                "source_model_mva": 12,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "morphettville-66-11kv": {
+                "station_maximum_mva": 25.124,
+                "basis": "planning rule",
+                "source_model_mva": 32,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "clarendon-66-11kv": {
+                "station_maximum_mva": 3.508,
+                "basis": "planning rule",
+                "source_model_mva": 5,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "tonsley-park-66-11kv": {
+                "station_maximum_mva": 18.222,
+                "basis": "planning rule",
+                "source_model_mva": 23,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "square-water-hole-66-11kv": {
+                "station_maximum_mva": 4.373,
+                "basis": "planning rule",
+                "source_model_mva": 6,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "willunga-66-33kv": {
+                "station_maximum_mva": 1.794,
+                "basis": "planning rule",
+                "source_model_mva": 3,
+                "units_mva": [
+                    2.5,
+                    2.5
+                ],
+                "x_ohm_at_low_side": 21.762596880960576
+            },
+            "customer:lonsdale-generators": {
+                "station_maximum_mva": null,
+                "basis": "assumed units",
+                "source_model_mva": 30,
+                "units_mva": [
+                    30
+                ],
+                "x_ohm_at_low_side": 0.4433121586862339
+            },
+            "sheidow-park-66-11kv": {
+                "station_maximum_mva": 28.544,
+                "basis": "planning rule",
+                "source_model_mva": 36,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "seacombe-66-11kv": {
+                "station_maximum_mva": 42.305,
+                "basis": "planning rule",
+                "source_model_mva": 53,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "port-stanvac-66-11kv": {
+                "station_maximum_mva": 30.744,
+                "basis": "planning rule",
+                "source_model_mva": 39,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "port-noarlunga-66-11kv": {
+                "station_maximum_mva": 33.611,
+                "basis": "planning rule",
+                "source_model_mva": 43,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "mclaren-flat-66-11kv": {
+                "station_maximum_mva": 12.743,
+                "basis": "planning rule",
+                "source_model_mva": 16,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "yankalilla-66-33kv": {
+                "station_maximum_mva": 8.784,
+                "basis": "planning rule",
+                "source_model_mva": 11,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 4.352519376192115
+            },
+            "clarence-gardens-66-11kv": {
+                "station_maximum_mva": 18.224,
+                "basis": "planning rule",
+                "source_model_mva": 23,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "customer:port-stanvac-generators": {
+                "station_maximum_mva": null,
+                "basis": "assumed units",
+                "source_model_mva": 75,
+                "units_mva": [
+                    75
+                ],
+                "x_ohm_at_low_side": 0.17732486347449355
+            },
+            "happy-valley-66-11kv": {
+                "station_maximum_mva": 34.726,
+                "basis": "planning rule",
+                "source_model_mva": 44,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "yankalilla-66-11kv": {
+                "station_maximum_mva": 5.906,
+                "basis": "planning rule",
+                "source_model_mva": 8,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "glenelg-north-66-11kv": {
+                "station_maximum_mva": 20.556,
+                "basis": "planning rule",
+                "source_model_mva": 26,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "willunga-66-11kv": {
+                "station_maximum_mva": 4.592,
+                "basis": "planning rule",
+                "source_model_mva": 6,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "noarlunga-centre-66-11kv": {
+                "station_maximum_mva": 16.153,
+                "basis": "planning rule",
+                "source_model_mva": 21,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "blackwood-66-11kv": {
+                "station_maximum_mva": 28.619,
+                "basis": "planning rule",
+                "source_model_mva": 36,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "victor-harbor-66-11kv": {
+                "station_maximum_mva": 22.701,
+                "basis": "planning rule",
+                "source_model_mva": 29,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "lower-mitcham-66-11kv": {
+                "station_maximum_mva": 20.97,
+                "basis": "planning rule",
+                "source_model_mva": 27,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "aldinga-66-11kv": {
+                "station_maximum_mva": 19.685,
+                "basis": "planning rule",
+                "source_model_mva": 25,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "goolwa-66-11kv": {
+                "station_maximum_mva": 12.991,
+                "basis": "planning rule",
+                "source_model_mva": 17,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "myponga-66-11kv": {
+                "station_maximum_mva": 6.737,
+                "basis": "planning rule",
+                "source_model_mva": 9,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "keswick-66-11kv": {
+                "station_maximum_mva": 28.04,
+                "basis": "planning rule",
+                "source_model_mva": 36,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "cudmore-park-66-11kv": {
+                "station_maximum_mva": 17.331,
+                "basis": "planning rule",
+                "source_model_mva": 22,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "hackham-66-11kv": {
+                "station_maximum_mva": 15.788,
+                "basis": "planning rule",
+                "source_model_mva": 20,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "oaklands-66-11kv": {
+                "station_maximum_mva": 40.873,
+                "basis": "planning rule",
+                "source_model_mva": 52,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "kingswood-66-11kv": {
+                "station_maximum_mva": 46.398,
+                "basis": "planning rule",
+                "source_model_mva": 58,
+                "units_mva": [
+                    25,
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.17732486347449358
+            },
+            "plympton-66-11kv": {
+                "station_maximum_mva": 22.773,
+                "basis": "planning rule",
+                "source_model_mva": 29,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            }
+        },
+        "augmentation": {
+            "created_at": "2026-12-29T06:26:10.562"
+        }
+    }
+}

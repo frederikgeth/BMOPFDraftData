@@ -1,8 +1,10 @@
 """
     build_integrated.jl [--scenario=a,b] [--size=id,id]
 
-Build the integrated Metro East 66 kV OPF cases of `recipe_integrated.toml`: the
-66 kV network with its zone substations modelled down to LV customers. Writes
+Build the integrated 66 kV OPF cases of `recipe_integrated.toml` (Metro East), or of the
+recipe named in the environment variable INTEGRATED_RECIPE: the 66 kV network with its zone
+substations modelled down to LV customers. INTEGRATED_SOURCE replaces the location of the
+source network. Writes
 
     benchmarks/ScalingOPF/<size>/<size>__<scenario>.json.gz + .manifest.json
 
@@ -13,13 +15,23 @@ a few back substitutions per state. check_integrated.jl compares it with OpenDSS
 """
 
 include(joinpath(@__DIR__, "common.jl"))
-using LinearAlgebra, SparseArrays
+using LinearAlgebra, SparseArrays, SHA
 
-const MT = "sapn:metro-east:"
+const RECIPE_FILE = get(ENV, "INTEGRATED_RECIPE", "recipe_integrated.toml")
+const RI = load_recipe(joinpath(@__DIR__, RECIPE_FILE))
+const MT = get(RI, "element_prefix", "sapn:metro-east:")
+const LINE_Z_CUTOFF = get(get(RI, "power_flow", Dict()), "line_z_cutoff_ohm", nothing)   # nothing: BMOPFTools default
+source_path(ri) = get(ENV, "INTEGRATED_SOURCE", joinpath(REPO, ri["source"]))
 station(tid) = replace(tid, MT => "", ":transformer" => "")          # "harrow-66-11kv"
 zone_name(tid) = replace(station(tid), r"-66-\d+kv$" => "")
 is_station(tid) = startswith(tid, MT)
 stations(net) = sort!([id for (id, _) in net["transformer"]["delta_wye"] if is_station(id)])
+
+"""Voltage level of a bus: "66kv", "33kv", "11kv" or "lv"."""
+function bus_levels(net)
+    low = Dict(String(net["transformer"]["delta_wye"][i]["bus_to"]) => (Float64(net["transformer"]["delta_wye"][i]["v_nom_to"]) > 20e3 ? "33kv" : "11kv") for i in stations(net))
+    b -> haskey(low, b) ? low[b] : startswith(b, MT) ? "66kv" : four_wire(net, b) ? "lv" : "11kv"
+end
 
 # ── Fixed-point power flow ──────────────────────────────────────────────────
 mutable struct PowerFlow
@@ -40,7 +52,8 @@ function factorise!(pf)
 end
 
 function PowerFlow(net)
-    r = BMOPFTools.ybus_passive(net)
+    r = LINE_Z_CUTOFF === nothing ? BMOPFTools.ybus_passive(net) :
+        BMOPFTools.ybus_passive(net; cutoffs=BMOPFTools.YbusCutoffs(line_z_ohm=LINE_Z_CUTOFF))
     vs = only(values(net["voltage_source"]))
     src = [r.index[(String(vs["bus"]), string(t))] for t in vs["terminal_map"]]
     vsrc = [Float64(m) * cis(Float64(a)) for (m, a) in zip(vs["v_magnitude"], vs["v_angle"])]
@@ -161,7 +174,9 @@ end
 
 """Units of one station: published, else the fewest units (then the smallest) meeting both planning tests."""
 function choose_units(name, z)
-    haskey(z["published"], name) && return Float64.(z["published"][name]), "published"
+    for how in ("published", "assumed_units")
+        haskey(get(z, how, Dict()), name) && return Float64.(z[how][name]), replace(how, "_" => " ")
+    end
     m = z["station_maximum_mva"][name]
     ok = [(n, n * u, u) for n in z["min_units"]:z["max_units"] for u in z["unit_mva"]
           if n * u >= m && (n - 1) * u * z["emergency_pu"] >= m]
@@ -182,7 +197,7 @@ function set_zone_transformers!(net, ri, log)
         t["r_series_from"] = t["x_series_from"] = 0.0; t["r_series_to"] = r; t["x_series_to"] = r * z["x_over_r"]
         t["s_rating"] = sum(units) * 1e6
         rec[station(id)] = Dict("units_mva" => units, "basis" => how, "source_model_mva" => old / 1e6,
-            "station_maximum_mva" => z["station_maximum_mva"][station(id)], "x_ohm_at_low_side" => t["x_series_to"])
+            "station_maximum_mva" => get(z["station_maximum_mva"], station(id), nothing), "x_ohm_at_low_side" => t["x_series_to"])
     end
     log["zone_transformers"] = rec
 end
@@ -253,7 +268,8 @@ function scale_demand!(net, recipe, ri, sc, log)
     lo, hi = sc["load_factor"]; rng = case_rng(recipe, ri["id"], seed_id(sc), "load_factor")
     for id in sort!(collect(keys(net["load"])))
         is_fixed(id, ri) && continue
-        f = is_bulk(id) || lo == hi ? (lo + hi) / 2 : lo + (hi - lo) * rand(rng)
+        off = sc["kind"] == "pv_export" && any(p -> occursin(p, id), get(ri["demand"], "midday_off_patterns", String[]))
+        f = off ? 0.0 : is_bulk(id) || lo == hi ? (lo + hi) / 2 : lo + (hi - lo) * rand(rng)
         l = net["load"][id]; l["p_nom"] = Float64.(l["p_nom"]) .* f; l["q_nom"] = Float64.(l["q_nom"]) .* f
     end
     log["load_factor"] = Dict("range" => [lo, hi], "total_p_w" => total_load(net))
@@ -315,8 +331,7 @@ end
 
 function summary(pf, ri)
     net = pf.net; tab = load_table(pf); it = solve!(pf, tab); cv = last.(customer_voltages(pf, tab, ri)); ll = line_loading(pf)
-    level(b) = startswith(b, MT) ? (endswith(b, ":low") ? "33kv" : "66kv") : four_wire(net, b) && !(b in busbars) ? "lv" : "11kv"
-    busbars = Set(String(net["transformer"]["delta_wye"][i]["bus_to"]) for i in stations(net))
+    level = bus_levels(net)
     kv = Dict("66kv" => 66e3, "33kv" => 33e3, "11kv" => 11e3); vr = Dict{String,Vector{Float64}}()
     for b in keys(net["bus"])
         k = level(b); k == "lv" && continue
@@ -393,7 +408,8 @@ end
 
 # ── Main ────────────────────────────────────────────────────────────────────
 function add_limits(net, recipe, ri, sc, log)
-    for (b, x) in net["bus"]; startswith(b, MT) && endswith(b, ":low") && (x["v_declared"] = 33e3 / sqrt(3)); end
+    level = bus_levels(net)
+    for (b, x) in net["bus"]; level(b) == "33kv" && (x["v_declared"] = 33e3 / sqrt(3)); end
     base = augmentation_recipe(recipe, sc)
     r = typeof(base)(; (f => getfield(base, f) for f in fieldnames(typeof(base)))..., vpp_hv_pu=Tuple(ri["voltage"]["vpp_hv_pu"]))
     out, m = BMOPFTools.augment_case(net; recipe=r, config=augmentation_config(sc))
@@ -410,7 +426,7 @@ function emit(net, log, recipe, ri, sc, size)
     gen = "BMOPFDraftData scripts/opf_benchmarks/build_integrated.jl (recipe v$(recipe["recipe_version"]))"
     write_case(net, joinpath(dir, name * ".json.gz"); meta=Dict("title" => "ScalingOPF $name", "license" => ri["license"],
         "case_study_generator" => gen, "data_sources" => [Dict("name" => ri["source"], "format" => "BMOPF JSON")],
-        "description" => "Provisional: inferred network, representative 66 kV equipment (recipe_integrated.toml), qualified=false. No OPF has been run on this case when it was written."))
+        "description" => "Provisional: inferred network, representative 66 kV equipment ($RECIPE_FILE), qualified=false. No OPF has been run on this case when it was written."))
     write_json(joinpath(dir, name * ".manifest.json"), Dict("case" => name, "network" => size["id"], "family" => recipe["family"],
         "scenario" => sc, "recipe_version" => recipe["recipe_version"], "seed_salt" => recipe["seed_salt"], "recipe_integrated" => ri,
         "prices" => recipe["prices"], "voltage" => recipe["voltage"], "customers" => recipe["customers"], "generated_at" => string(now()),
@@ -421,7 +437,7 @@ function emit(net, log, recipe, ri, sc, size)
 end
 
 function prepare(recipe, ri)
-    net = read_case(joinpath(REPO, ri["source"])); log = Dict{String,Any}("source" => ri["source"])
+    net = read_case(source_path(ri)); log = Dict{String,Any}("source" => ri["source"], "source_sha256" => bytes2hex(open(sha256, source_path(ri))))
     set_66kv_lines!(net, ri, log); set_zone_transformers!(net, ri, log)
     e = recipe["earthing"]; set_star_point_earths!(net, e["star_point_ohm"], log)
     add_linecode_ratings!(net, recipe, log)
@@ -431,7 +447,7 @@ end
 
 function main(args)
     pick(flag) = (a = filter(startswith("--$flag="), args); isempty(a) ? nothing : split(split(a[1], "="; limit=2)[2], ","))
-    recipe = load_recipe(); ri = load_recipe(joinpath(@__DIR__, "recipe_integrated.toml"))
+    recipe = load_recipe(); ri = RI
     t0 = time(); say(x) = (@printf("[%6.1f s] %s\n", time() - t0, x); flush(stdout))
     wanted = something(pick("scenario"), ri["scenarios"]); sizes = something(pick("size"), [s["id"] for s in ri["size"]])
     prepared, plog = prepare(recipe, ri); say("prepared $(length(prepared["bus"])) buses, $(length(prepared["load"])) loads")
