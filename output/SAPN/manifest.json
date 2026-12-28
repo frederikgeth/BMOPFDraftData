@@ -1,12 +1,12 @@
 {
   "schema": "energex-network-model/sapn-bmopfdraft-release/v1",
-  "date": "2026-12-18",
+  "date": "2026-12-28",
   "generator": {
     "repository": "energex-network-model",
     "commit": "claude/sapn-network-models-assessment-133223",
     "script": "scripts/validation/prepare_sapn_bmopfdraft_release.py"
   },
-  "claim": "Provisional, unqualified SAPN models. Electrical content of the five 2026-11-04 cases is unchanged; only a meta licence/source block was added. Tier 1 (single-feeder) and zone-batch (whole-zone) cases are 425 V fixed-%Z conversions of accepted 400 V loaded models, freshly checked at fixed demand. zone_boundary_observation gives the signed telemetry interval each batch case was fitted to; direction=export means midday reverse flow, not peak demand.",
+  "claim": "Provisional, unqualified SAPN models. Electrical content of the five 2026-11-04 cases is unchanged; only a meta licence/source block was added. Tier 1 (single-feeder) and zone-batch (whole-zone) cases are 425 V fixed-%Z conversions of accepted 400 V loaded models, freshly checked at fixed demand. zone_boundary_observation gives the signed telemetry interval each batch case was fitted to; direction=export means midday reverse flow, not peak demand. The 2026-12-28 integrated case joins 22 zone models to an assumed-equipment 66 kV network and is stored gzipped; its generator is scripts/validation/prepare_sapn_integrated_release.py in the same repository (uncommitted at release).",
   "removed_by_field_reduction": "component/profile/provenance/route meta; bus grounding-description text; whitespace; long historical title",
   "added_meta": [
     "license",
@@ -960,6 +960,301 @@
         "shunt": 2056
       },
       "transformers": 106,
+      "qualified": false
+    },
+    {
+      "file": "metro-east-66kv-22-zones.bmopf.json.gz",
+      "network": "Metro East 66 kV + 22 zones",
+      "group": "2026-12-28 integrated network",
+      "title": "Metro East · 66 kV + 22 zones · 425 V · regional peak",
+      "sha256": "3e9d4ec9b2ab2f77264aee24ed0ee0b7e8490977829d9b0cc0f0c16e0e23a7f2",
+      "bytes": 41688561,
+      "uncompressed": {
+        "file": "metro-east-66kv-22-zones.bmopf.json",
+        "sha256": "8f7c9ff92b486fbb2125a8bec3bc1ae6ec2be7e3402d3c25491f42a6b84fcfde",
+        "bytes": 260247879
+      },
+      "source_chain": {
+        "plan": {
+          "path": "config/validation/sapn-metro-east-linked-all-zones-v1.json",
+          "sha256": "1626a4007458cc0fb8cd277ccc6e6fbd988d3571c6b384be07d7a9d4613bb9ce"
+        },
+        "zone_models": {
+          "burnside": {
+            "path": "artifacts/inspection-exports/sapn-burnside-spread-radial-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "b3130c9e9df02b5d79b1dfb005e628a1e6172da816f2a805c397ca6630f96d4d"
+          },
+          "campbelltown": {
+            "path": "artifacts/inspection-exports/sapn-campbelltown-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "f004ec518bb46c6ee615182c3ad43c72f85bf4e5a022d1e8d2abe0f34960b15e"
+          },
+          "clearview": {
+            "path": "artifacts/inspection-exports/sapn-clearview-spread-radial-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "35cf4eac0c2132f82869b1737e0e419fe02c27ee9f9840a994d367da44207ed7"
+          },
+          "coromandel-place": {
+            "path": "artifacts/inspection-exports/sapn-coromandel-place-city-radial-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "f6deba0237d2189887097869fa6733f5efe97f61bd58612bc43edb7fba44467b"
+          },
+          "east-terrace": {
+            "path": "artifacts/inspection-exports/sapn-east-terrace-city-radial-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "e8d67c425da25eba6b897c7c04265d19aa3337760616cf2b02680ad3f910c0c9"
+          },
+          "golden-grove": {
+            "path": "artifacts/inspection-exports/sapn-golden-grove-spread-radial-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "f873770e4803077cc84ea08f357cc2dfbe8fd90c0c18d3a50bf4fae0c51e1a23"
+          },
+          "harrow": {
+            "path": "artifacts/inspection-exports/sapn-harrow-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "701613a3ddc4138d0a2c89de2be6eec554503ff38cfadabb2d30b113d187e20d"
+          },
+          "hillcrest": {
+            "path": "artifacts/inspection-exports/sapn-hillcrest-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "cc34fadb25940b567c324cde5ab4e1710c71cb242f0439e84d33795c3aed6647"
+          },
+          "hindley-street": {
+            "path": "artifacts/inspection-exports/sapn-hindley-street-city-radial-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "a72bcf13cc67b116fd00e1316be8c29f290519bca8f9b1530e9ee0f268591bab"
+          },
+          "holden-hill": {
+            "path": "artifacts/inspection-exports/sapn-holden-hill-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "adf2b5d68fce57ed2cd4931d849eb378115f6fd73906958fa05a83796146790f"
+          },
+          "hope-valley": {
+            "path": "artifacts/inspection-exports/sapn-hope-valley-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "d991de34b2338da7a535a23e8b9a002b101d8b6a86161f8cb89693d179244b24"
+          },
+          "ingle-farm": {
+            "path": "artifacts/inspection-exports/sapn-ingle-farm-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "a3ec546f8b9b19cd468a133a9bf3ba3468cf0d1d4ea5a241fb1f57159773bb23"
+          },
+          "kent-town": {
+            "path": "artifacts/inspection-exports/sapn-kent-town-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "099540c17bf3ad6b247b478f43cd2d37b16e1f3e6453028c03ba7238b90c74c8"
+          },
+          "kilburn-south": {
+            "path": "artifacts/inspection-exports/sapn-kilburn-south-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "223f85af440b11fb363c844d2adcc04682bc8eab22f34a74d2215b10d4abc56c"
+          },
+          "linden-park": {
+            "path": "artifacts/inspection-exports/sapn-linden-park-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "50d35eefef46a3babfb40607d6911bc9afc8eba97085f95a96bc5d02fc0b91c9"
+          },
+          "north-adelaide": {
+            "path": "artifacts/inspection-exports/sapn-north-adelaide-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "3476678b1fae1ed3a0e68791bec0396a90f1420d2c157d82218a746e0b1e1f86"
+          },
+          "northfield": {
+            "path": "artifacts/inspection-exports/sapn-northfield-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "d1ef4bacc1c93d510ef132bf4175ecd34623683dadebcdd67a27375976cd4d7c"
+          },
+          "norwood": {
+            "path": "artifacts/inspection-exports/sapn-norwood-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "0f5d420f9f3af4f4a39b44ca5e2adc974eae41d368dcac0b073092de03b261cd"
+          },
+          "prospect": {
+            "path": "artifacts/inspection-exports/sapn-prospect-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "75c34e304e41f398492febc599e591b011e8ae50198590a060954c939a6427fb"
+          },
+          "tea-tree-gully": {
+            "path": "artifacts/inspection-exports/sapn-tea-tree-gully-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "f8a5e4edd89ac359ad5d6ad0b64ada367d5f288abc505fa135f2fd477a2a4a14"
+          },
+          "whitmore-square": {
+            "path": "artifacts/inspection-exports/sapn-whitmore-square-city-radial-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "4b2966832e55b5d404f9512674cdfc0c3e874d6cc9fdc666a2479195437e940d"
+          },
+          "woodforde": {
+            "path": "artifacts/inspection-exports/sapn-woodforde-restored-trunks-2026-12-28/cases/length--annual-maximum-mva/input.json",
+            "sha256": "ae045074f4e6bf64a1e32c6d4639a7249b4007d29a5426c529ca8552c4ea4ff0"
+          }
+        },
+        "backbone_plan": {
+          "path": "config/validation/sapn-metro-east-backbone-v2.json",
+          "sha256": "cf7460e751717d268ca247dd861d2deebb877423d58bc8a008d38e466588edff"
+        }
+      },
+      "scenario": "regional peak, demand along low-voltage lines",
+      "zones": [
+        "Burnside 66/11kV",
+        "Campbelltown 66/11kV",
+        "Clearview 66/11kV",
+        "Coromandel Place 66/11kV",
+        "East Terrace 66/11kV",
+        "Golden Grove 66/11kV",
+        "Harrow 66/11kV",
+        "Hillcrest 66/11kV",
+        "Hindley Street 66/11kV",
+        "Holden Hill 66/11kV",
+        "Hope Valley 66/11kV",
+        "Ingle Farm 66/11kV",
+        "Kent Town 66/11kV",
+        "Kilburn South 66/11kV",
+        "Linden Park 66/11kV",
+        "North Adelaide 66/11kV",
+        "Northfield 66/11kV",
+        "Norwood 66/11kV",
+        "Prospect 66/11kV",
+        "Tea Tree Gully 66/11kV",
+        "Whitmore Square 66/11kV",
+        "Woodforde 66/11kV"
+      ],
+      "zone_boundary_observation": {
+        "p_w": 678537095.3265978,
+        "q_var": 92930787.14521556,
+        "direction": "import",
+        "note": "Sum delivered to the 22 detailed zones at their 11 kV heads"
+      },
+      "source_equivalent_ohm_at_66kv": {
+        "r0_ohm": 0.05444519533418808,
+        "r1_ohm": 0.05444519533418808,
+        "reason": "One common 275 kV equivalent at the mean published maximum level of the four sites; equal voltage and angle at every supply point is assumed. No 275 kV level is published for Dry Creek.",
+        "role": "study_equivalent",
+        "x0_ohm": 0.5444519533418808,
+        "x1_ohm": 0.5444519533418808
+      },
+      "native_check": "Fresh OpenDSS check of the joined network: 208.08-248.42 V low voltage, max transformer 80.8%; single-load 66 kV solution matched within 1.7e-08 pu",
+      "removed_annotation_objects": 1018833,
+      "geometry_acquired_utc": [
+        "2026-09-22T13:59:59Z",
+        "2026-09-22T14:02:48Z",
+        "2026-09-22T14:03:19Z",
+        "2026-09-22T14:04:33Z",
+        "2026-09-22T14:04:43Z",
+        "2026-09-24T06:06:57Z",
+        "2026-09-24T06:07:18Z",
+        "2026-09-24T06:07:27Z",
+        "2026-09-24T06:12:16Z",
+        "2026-09-24T06:12:41Z",
+        "2026-09-24T06:12:45Z",
+        "2026-09-24T06:12:49Z",
+        "2026-09-24T06:12:52Z",
+        "2026-09-25T06:18:53Z",
+        "2026-09-25T06:22:04Z",
+        "2026-09-25T06:22:31Z",
+        "2026-09-25T06:22:59Z",
+        "2026-09-25T06:23:08Z",
+        "2026-09-25T06:23:12Z",
+        "2026-09-25T06:23:17Z",
+        "2026-09-25T06:23:21Z",
+        "2026-09-25T06:23:25Z",
+        "2026-09-25T15:13:03Z",
+        "2026-09-25T15:15:35Z",
+        "2026-09-25T15:15:50Z",
+        "2026-09-25T15:16:35Z",
+        "2026-09-25T15:16:42Z",
+        "2026-09-27T10:11:01Z",
+        "2026-09-27T10:13:10Z",
+        "2026-09-27T10:13:29Z",
+        "2026-09-27T10:14:22Z",
+        "2026-09-27T10:14:29Z",
+        "2026-09-27T12:05:46Z",
+        "2026-09-27T12:07:52Z",
+        "2026-09-27T12:08:11Z",
+        "2026-09-27T12:08:42Z",
+        "2026-09-27T12:08:48Z",
+        "2026-09-28T04:48:15Z",
+        "2026-09-28T04:50:11Z",
+        "2026-09-28T04:50:26Z",
+        "2026-09-28T04:50:52Z",
+        "2026-09-28T04:50:58Z",
+        "2026-09-30T22:46:06Z",
+        "2026-09-30T22:47:57Z",
+        "2026-09-30T22:48:08Z",
+        "2026-09-30T22:48:33Z",
+        "2026-09-30T22:48:37Z",
+        "2026-10-01T00:15:32Z",
+        "2026-10-01T00:16:52Z",
+        "2026-10-01T00:17:06Z",
+        "2026-10-01T00:18:10Z",
+        "2026-10-01T00:18:20Z",
+        "2026-10-01T05:39:57Z",
+        "2026-10-01T05:41:55Z",
+        "2026-10-01T05:42:12Z",
+        "2026-10-01T05:42:29Z",
+        "2026-10-01T05:42:36Z",
+        "2026-10-01T20:46:57Z",
+        "2026-10-01T20:48:27Z",
+        "2026-10-01T20:48:37Z",
+        "2026-10-01T20:48:51Z",
+        "2026-10-01T20:48:58Z",
+        "2026-10-05T03:08:58Z",
+        "2026-10-05T03:09:05Z",
+        "2026-10-05T03:09:06Z",
+        "2026-10-05T03:10:15Z",
+        "2026-10-05T04:50:47Z",
+        "2026-10-05T04:50:51Z",
+        "2026-10-05T04:50:52Z",
+        "2026-10-05T04:50:54Z",
+        "2026-10-05T05:24:05Z",
+        "2026-10-05T05:24:10Z",
+        "2026-10-05T05:24:11Z",
+        "2026-10-05T05:24:12Z",
+        "2026-10-05T06:11:36Z",
+        "2026-10-05T06:11:39Z",
+        "2026-10-05T06:11:42Z",
+        "2026-10-05T06:11:43Z",
+        "2026-10-05T08:04:43Z",
+        "2026-10-05T08:04:47Z",
+        "2026-10-05T08:04:48Z",
+        "2026-10-05T08:04:52Z",
+        "2026-10-05T08:59:45Z",
+        "2026-10-05T08:59:49Z",
+        "2026-10-05T08:59:50Z",
+        "2026-10-05T08:59:51Z",
+        "2026-10-05T08:59:52Z",
+        "2026-10-05T09:45:00Z",
+        "2026-10-05T09:45:02Z",
+        "2026-10-05T09:45:06Z",
+        "2026-10-05T09:45:07Z",
+        "2026-10-05T10:39:43Z",
+        "2026-10-05T10:39:44Z",
+        "2026-10-05T10:39:45Z",
+        "2026-10-05T10:39:46Z",
+        "2026-10-05T12:43:54Z",
+        "2026-10-05T12:43:55Z",
+        "2026-10-05T12:43:56Z",
+        "2026-10-05T12:43:58Z",
+        "2026-10-05T12:43:59Z",
+        "2026-10-05T12:44:01Z",
+        "2026-10-05T12:44:02Z",
+        "2026-10-05T19:37:24Z",
+        "2026-10-05T19:40:04Z",
+        "2026-10-05T19:40:56Z",
+        "2026-10-05T19:42:17Z",
+        "2026-10-05T19:42:27Z"
+      ],
+      "address_proxy_source": true,
+      "address_proxy_zones": [
+        "burnside",
+        "campbelltown",
+        "clearview",
+        "east-terrace",
+        "golden-grove",
+        "harrow",
+        "hillcrest",
+        "holden-hill",
+        "hope-valley",
+        "ingle-farm",
+        "kent-town",
+        "kilburn-south",
+        "linden-park",
+        "northfield",
+        "norwood",
+        "prospect",
+        "tea-tree-gully",
+        "woodforde"
+      ],
+      "counts": {
+        "bus": 305957,
+        "line": 302052,
+        "linecode": 19,
+        "load": 270698,
+        "shunt": 157281,
+        "switch": 6831,
+        "terminals": 1184968
+      },
+      "transformers": 9381,
       "qualified": false
     }
   ]

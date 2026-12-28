@@ -30,6 +30,7 @@ The `SAPN/` subfolder is not derived from a `test/data/` source and does not car
 combine project-authored contributions (CC BY-SA 4.0, to the extent the contributors hold the rights), SA Power Networks
 geometry supplied through Location SA (CC BY), SA Power Networks zone-substation telemetry under SAPN's own disclaimer and
 conditions of use (no sale without prior written consent; the disclaimer and conditions must accompany copies), and, for
-Golden Grove and Norwood, National Address Points/G-NAF-derived proxies. Each model's `meta.license` is
+Golden Grove, Norwood and the integrated Metro East network, National Address Points/G-NAF-derived proxies. The
+integrated network also uses a few planning-report values for which no open licence was found. Each model's `meta.license` is
 `LicenseRef-SAPN-composite`. See [SAPN/LICENSING.md](SAPN/LICENSING.md) for the complete terms and keep its notices with
 any copy.
