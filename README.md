@@ -235,7 +235,7 @@ documented in a `License.md`/`license.md` in the data directory.
 | `SWER`, `pf_comparison`, small fixtures | CC BY 4.0 | yes | authored for BMOPFTools |
 | `FrenchPowerGrids` | Etalab Open Licence 2.0 (`etalab-2.0`) | yes | Seddik Yassine Abdelouadoud / [original dataset](https://www.data.gouv.fr/fr/datasets/departs-hta-representatifs-pour-lanalyse-des-reseaux-de-distribution-francais/) |
 | `Texas7k` | CC BY 3.0 US (`CC-BY-3.0-US`) | yes | [Texas7k source](https://electricgrids.engr.tamu.edu/texas7k-td/); license follows the [OEDI registry](https://registry.opendata.aws/oedi-data-lake/) |
-| `output/SAPN/` (no `test/data/` source) | Composite, `meta.license = "LicenseRef-SAPN-composite"`: project contributions CC BY-SA 4.0; SAPN geometry via Location SA CC BY; SAPN zone-substation telemetry under SAPN conditions; G-NAF terms for two models | **restricted**: SAPN data may not be sold without SAPN's written consent, and its disclaimer must travel with copies | SA Power Networks public GIS and telemetry; see [`output/SAPN/LICENSING.md`](output/SAPN/LICENSING.md) |
+| `output/SAPN/` (no `test/data/` source) | Composite, `meta.license = "LicenseRef-SAPN-composite"`: project contributions CC BY-SA 4.0; SAPN geometry via Location SA CC BY; SAPN zone-substation telemetry under SAPN conditions; G-NAF terms for three models; planning-report values without an open licence in one | **restricted**: SAPN data may not be sold without SAPN's written consent, and its disclaimer must travel with copies | SA Power Networks public GIS and telemetry; see [`output/SAPN/LICENSING.md`](output/SAPN/LICENSING.md) |
 
 > **Note:** The SAPN models are not a permissive set: read
 > [`output/SAPN/LICENSING.md`](output/SAPN/LICENSING.md) before reuse and keep its

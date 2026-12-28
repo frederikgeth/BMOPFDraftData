@@ -1,6 +1,6 @@
-SAPN models — 2026-12-18
+SAPN models — 2026-12-28
 
-Twenty BMOPF JSON models of SA Power Networks (South Australia) distribution
+Twenty-one BMOPF JSON models of SA Power Networks (South Australia) distribution
 networks, one representative scenario per network. All are provisional,
 qualified=false, and are not as-operated asset registers.
 
@@ -35,11 +35,30 @@ Nine whole-zone models (added 2026-12-18):
   Same scenario and load placement as Tier 1 (aggregate load per transformer;
   the LV conductors carry no load current).
 
+One integrated network (added 2026-12-28):
+  metro-east-66kv-22-zones
+  The Metro East 66 kV network around Adelaide with 22 zone substations modelled
+  down to low voltage: 305,957 buses, 1,184,968 terminals,
+  9,381 transformers, 270,698 loads. A trial for scale and joining, not an
+  engineering model. 66 kV conductors, 66/11 kV transformers, taps and switching
+  are assumed. Scenario: a measured half-hour of the 2024-25 regional peak,
+  679 MW into the 22 zones, spread along low-voltage lines. Two 66/33 kV city
+  supplies stay as single loads. OpenDSS check: 208.1-248.4 V, transformers at or
+  below 81%. Two low-voltage areas (Burnside, Campbelltown) drop more than the
+  10 V design aim. The check used a 275 kV supply impedance that the file does
+  not carry (see its meta.description). Its zones are newer versions than the
+  separate campbelltown, golden-grove, harrow, norwood, north-adelaide and
+  kilburn-south files, so do not combine them.
+  Stored gzipped (260 MB unpacked, above GitHub's 100 MB file limit):
+    gunzip -k metro-east-66kv-22-zones.bmopf.json.gz
+  Its spatial review is incomplete: two searches (line spans and
+  series paths) reached their limits, and it lists 5,000 of 23,952 observations.
+
 Common modelling choices: 11 kV / 425 V distribution transformers with fixed
 percentage impedance; 230 V service reference with 207–253 V limits; explicit
 neutrals with inferred MEN grounding; bus coordinates in EPSG:4326.
 
-Files: <network>.bmopf.json (compact JSON), <network>_spatial_review.md/.geojson
+Files: <network>.bmopf.json (compact JSON; .json.gz for the integrated network), <network>_spatial_review.md/.geojson
 (BMOPFTools spatial cleanup queue). manifest.json records exact SHA-256, byte
 sizes, counts, scenario, native-check summary and the full source chain in
 energex-network-model for every model. Field reduction removed per-element
