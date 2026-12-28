@@ -123,3 +123,9 @@ neutral, and an earth of this conductance is added at the neutral
 (siemens). No network in the recipe uses it any more: since #5,
 `output/MVLVmeshed` already has the bond. It is kept for other sources with
 the same defect.
+
+## Integrated Metro East cases
+
+`build_integrated.jl` and `check_integrated.jl` build and check the 66 kV + 22 zone cases from
+`recipe_integrated.toml`. They run power flows only; see
+[the handover](../../benchmarks/ScalingOPF/METRO_EAST_HANDOVER.md).
