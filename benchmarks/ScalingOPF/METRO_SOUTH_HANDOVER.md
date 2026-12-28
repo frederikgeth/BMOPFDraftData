@@ -1,7 +1,9 @@
 # Metro South 66 kV OPF cases: handover
 
-Prepared 2026-12-29. **No OPF has been run on these cases.** They follow the [Metro East cases](METRO_EAST_HANDOVER.md), all of
-which [solved](../ScalingOPF_MetroEast_results/README.md); only the differences are explained here.
+Prepared 2026-12-29, before any OPF was run. **All three cases have since been solved:** see the
+[results](../ScalingOPF_MetroSouth_results/README.md). The text below is the state before those solves. The cases follow the
+[Metro East cases](METRO_EAST_HANDOVER.md), all of which [solved](../ScalingOPF_MetroEast_results/README.md); only the differences
+are explained here.
 
 The network is the 66 kV system of southern Adelaide and the Fleurieu Peninsula with all 27 modelled zone substations in detail down
 to LV customers. It is a trial network, not a validated SAPN model. There is one size only.
