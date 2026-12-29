@@ -25,8 +25,7 @@ for g in S.gen; d=dev[g[1]]; tm=string.(d["terminal_map"]); push!(tab.p,node(pf,
 it=solve!(pf,tab;tol=1e-6); say("power flow: $it iterations")
 own=pf.vsrc .* conj.(pf.Y[pf.src,:]*pf.V)
 # ---- voltages against the OPF
-MTb=Set(String(ts[i]["bus_to"]) for i in stations(net))
-level(b)=startswith(b,MT) ? (endswith(b,":low") ? "33kv" : "66kv") : (four_wire(net,b) && !(b in MTb)) ? "lv" : "11kv"
+level=bus_levels(net)
 dv=Dict{String,Float64}(); missed=0; missv=0.0
 for ((b,t),u) in S.volt; global missed; i=node(pf,b,t); i==0 && (missed+=1; global missv=max(missv,abs(u)); continue); k=level(b); dv[k]=max(get(dv,k,0.0),abs(u-pf.V[i])); end
 # ---- limits with the power flow voltages: (kind,level) => [n limits, n binding, worst relative excess, worst id]

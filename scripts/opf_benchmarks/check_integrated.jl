@@ -3,11 +3,11 @@
     check_integrated.jl case <size>__<scenario> ...
     check_integrated.jl opendss <size>__<scenario>        (needs OpenDSSDirect in the environment)
 
-Checks for the integrated Metro East cases. No optimisation is run.
+Checks for the integrated cases of the recipe in INTEGRATED_RECIPE (default: Metro East). No optimisation is run.
 
 `source`: solves the published source model with build_integrated.jl's power flow, behind the
 275 kV equivalent of the original study, and compares it with the OpenDSS result recorded there
-(energex-network-model docs/reviews/2026-12-28/sapn-metro-east-linked-all-zones.json, case `peak`).
+(energex-network-model docs/reviews/2026-12-28/sapn-metro-{east,south}-linked-all-zones.json, case `peak`).
 
 `case`: reads written cases back from disk and checks references, limits, devices, fixed loads and the
 manifest's counts, then repeats the devices-off power flow from the file alone.
@@ -17,13 +17,15 @@ manifest's counts, then repeats the devices-off power flow from the file alone.
 
 include(joinpath(@__DIR__, "build_integrated.jl"))
 
-const OPENDSS_PEAK = (source=689747723.2800803 + 192173464.84670672im, losses=24609001.50336718 + 111777252.70919968im)
-const Z_275KV = 66.0^2 / 7961 * cis(atan(10.0))                      # ohm at 66 kV: the study's common 275 kV fault level, X/R 10
+const OPENDSS_PEAK = Dict(
+    "sapn_metro_east" => (source=689747723.2800803 + 192173464.84670672im, losses=24609001.50336718 + 111777252.70919968im, fault_mva=7961.0),
+    "sapn_metro_south" => (source=636851377.055989 + 177520918.509493im, losses=27169719.26296103 + 121938387.37174651im, fault_mva=7631.8))[RI["id"]]
+const Z_275KV = 66.0^2 / OPENDSS_PEAK.fault_mva * cis(atan(10.0))    # ohm at 66 kV: the study's common 275 kV fault level, X/R 10
 
 check(ok, what) = (println(ok ? "  ok    " : "  FAIL  ", what); ok)
 
 function check_source(ri)
-    net = read_case(joinpath(REPO, ri["source"])); vs = only(values(net["voltage_source"])); b = String(vs["bus"])
+    net = read_case(source_path(ri)); vs = only(values(net["voltage_source"])); b = String(vs["bus"])
     net["bus"]["check:275kv"] = deepcopy(net["bus"][b]); vs["bus"] = "check:275kv"
     lc = Dict{String,Any}("$(q)_$(i)_$(j)" => 0.0 for q in ("R_series", "X_series", "G_from", "B_from", "G_to", "B_to") for i in 1:3 for j in 1:3)
     for i in 1:3; lc["R_series_$(i)_$(i)"] = real(Z_275KV); lc["X_series_$(i)_$(i)"] = imag(Z_275KV); end
@@ -35,8 +37,8 @@ function check_source(ri)
     loss = s - sum(tab.s)
     println("source $(s / 1e6) MVA, losses $(loss / 1e6) MVA; difference from OpenDSS $(abs(s - OPENDSS_PEAK.source)) VA")
     cv = last.(customer_voltages(pf, tab, ri)); println("customer voltage $(extrema(cv)) V")
-    check(abs(s - OPENDSS_PEAK.source) < 5e3, "source power within 5 kVA of OpenDSS (689.7 MW)") &
-        check(abs(loss - OPENDSS_PEAK.losses) < 5e3, "losses within 5 kVA of OpenDSS (24.6 MW)")
+    check(abs(s - OPENDSS_PEAK.source) < 5e3, "source power within 5 kVA of OpenDSS ($(round(real(OPENDSS_PEAK.source) / 1e6, digits=1)) MW)") &
+        check(abs(loss - OPENDSS_PEAK.losses) < 5e3, "losses within 5 kVA of OpenDSS ($(round(real(OPENDSS_PEAK.losses) / 1e6, digits=1)) MW)")
 end
 
 paths(name) = (d = joinpath(REPO, "benchmarks", "ScalingOPF", split(name, "__")[1], name); (d * ".json.gz", d * ".manifest.json"))
@@ -58,16 +60,18 @@ function check_case(name, recipe, ri)
     ok &= check(isempty(unb), "every bus except the source has voltage limits ($(length(unb)) without)")
     pick(p) = [x for (b, x) in bus if p(b) && b != src]
     lim(x) = (minimum(Float64.(x["vpp_min"])), maximum(Float64.(x["vpp_max"])))
-    near(a, b) = all(isapprox.(a, b; rtol=1e-3))
-    ok &= check(all(x -> near(lim(x), 66e3 .* (0.9, 1.1)), pick(b -> startswith(b, MT) && !endswith(b, ":low"))), "66 kV limits are 0.90-1.10 of 66 kV")
-    ok &= check(all(x -> near(lim(x), 33e3 .* Tuple(recipe["voltage"]["vpp_mv_pu"])), pick(b -> endswith(b, "-33kv:low"))), "33 kV limits use a 33 kV base")
+    level = bus_levels(net); near(a, b) = all(isapprox.(a, b; rtol=1e-3))
+    ok &= check(all(x -> near(lim(x), 66e3 .* (0.9, 1.1)), pick(b -> level(b) == "66kv")), "66 kV limits are 0.90-1.10 of 66 kV")
+    ok &= check(all(x -> near(lim(x), 33e3 .* Tuple(recipe["voltage"]["vpp_mv_pu"])), pick(b -> level(b) == "33kv")), "33 kV limits use a 33 kV base")
+    ok &= check(all(x -> near(lim(x), 11e3 .* Tuple(recipe["voltage"]["vpp_mv_pu"])), pick(b -> level(b) == "11kv")), "11 kV limits use an 11 kV base ($(count(b -> level(b) == "11kv", keys(bus))) buses)")
     unrated = Dict{String,Int}(); for l in values(net["line"]); haskey(net["linecode"][l["linecode"]], "i_max") || (unrated[l["linecode"]] = get(unrated, l["linecode"], 0) + 1); end
-    ok &= check(Set(keys(unrated)) ⊆ Set(["supply-dry-creek"]), "every line is rated except the Dry Creek supply (unrated: $unrated)")
+    open_supply = Set(k for k in keys(net["linecode"]) if startswith(k, "supply-") && !haskey(ri["supply_mva"], replace(k, "supply-" => "")))
+    ok &= check(Set(keys(unrated)) ⊆ open_supply, "every line is rated except supplies without a published rating (unrated: $unrated)")
     ok &= check(all(i -> [ts[i]["tap_min"], ts[i]["tap_max"]] == ri["zone_transformer"]["tap_range"] &&
                     ts[i]["tap_min"] <= ts[i]["tap"] <= ts[i]["tap_max"], stations(net)) &&
-                count(t -> haskey(t, "tap_min"), values(ts)) == 24, "exactly the 24 station transformers have free taps, set inside the range")
+                count(t -> haskey(t, "tap_min"), values(ts)) == length(stations(net)), "exactly the $(length(stations(net))) station transformers have free taps, set inside the range")
     core = [l for (i, l) in net["load"] if is_fixed(i, ri)]
-    ok &= check(length(core) == length(ts) - 24 && all(l -> length(l["p_nom"]) == 3, core), "one fixed core-loss load per distribution transformer")
+    ok &= check(length(core) == length(ts) - length(stations(net)) && all(l -> length(l["p_nom"]) == 3, core), "one fixed core-loss load per distribution transformer")
     dev = vcat(collect(get(net, "ibr", Dict())), collect(get(net, "generator", Dict())))
     host(i) = replace(i, r"^(pv|ev)_" => "")
     ok &= check(!isempty(dev) && all(((i, d),) -> (l = get(net["load"], host(i), nothing); l !== nothing && l["bus"] == d["bus"] &&
@@ -114,7 +118,7 @@ function compare_opendss(D, pf, tab, own, dss)
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
-    recipe = load_recipe(); ri = load_recipe(joinpath(@__DIR__, "recipe_integrated.toml"))
+    recipe = load_recipe(); ri = RI
     ok = ARGS[1] == "source" ? check_source(ri) : ARGS[1] == "case" ? all([check_case(n, recipe, ri) for n in ARGS[2:end]]) :
          ARGS[1] == "opendss" ? check_opendss(ARGS[2], ri) : error("see the header")
     exit(ok ? 0 : 1)
