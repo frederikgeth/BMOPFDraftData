@@ -7,7 +7,7 @@ Checks for the integrated cases of the recipe in INTEGRATED_RECIPE (default: Met
 
 `source`: solves the published source model with build_integrated.jl's power flow, behind the
 275 kV equivalent of the original study, and compares it with the OpenDSS result recorded there
-(energex-network-model docs/reviews/2026-12-28/sapn-metro-{east,south}-linked-all-zones.json, case `peak`).
+(energex-network-model docs/reviews: sapn-metro-{east,south}-linked-all-zones.json, case `peak`, and sapn-metro-west-north-linked-all-zones-v1.json, `shared-peak`).
 
 `case`: reads written cases back from disk and checks references, limits, devices, fixed loads and the
 manifest's counts, then repeats the devices-off power flow from the file alone.
@@ -19,19 +19,16 @@ include(joinpath(@__DIR__, "build_integrated.jl"))
 
 const OPENDSS_PEAK = Dict(
     "sapn_metro_east" => (source=689747723.2800803 + 192173464.84670672im, losses=24609001.50336718 + 111777252.70919968im, fault_mva=7961.0),
-    "sapn_metro_south" => (source=636851377.055989 + 177520918.509493im, losses=27169719.26296103 + 121938387.37174651im, fault_mva=7631.8))[RI["id"]]
+    "sapn_metro_south" => (source=636851377.055989 + 177520918.509493im, losses=27169719.26296103 + 121938387.37174651im, fault_mva=7631.8),
+    # its file holds each region's 275 kV equivalent as a line, so nothing is added
+    "sapn_metro_west_north" => (source=664284278.5878595 + 253786857.58465672im, losses=27032009.800141294 + 124910038.27745576im, fault_mva=Inf))[RI["id"]]
 const Z_275KV = 66.0^2 / OPENDSS_PEAK.fault_mva * cis(atan(10.0))    # ohm at 66 kV: the study's common 275 kV fault level, X/R 10
 
 check(ok, what) = (println(ok ? "  ok    " : "  FAIL  ", what); ok)
 
 function check_source(ri)
     net = read_case(source_path(ri)); vs = only(values(net["voltage_source"])); b = String(vs["bus"])
-    net["bus"]["check:275kv"] = deepcopy(net["bus"][b]); vs["bus"] = "check:275kv"
-    lc = Dict{String,Any}("$(q)_$(i)_$(j)" => 0.0 for q in ("R_series", "X_series", "G_from", "B_from", "G_to", "B_to") for i in 1:3 for j in 1:3)
-    for i in 1:3; lc["R_series_$(i)_$(i)"] = real(Z_275KV); lc["X_series_$(i)_$(i)"] = imag(Z_275KV); end
-    net["linecode"]["check:275kv"] = lc
-    net["line"]["check:275kv"] = Dict{String,Any}("bus_from" => "check:275kv", "bus_to" => b, "length" => 1.0, "linecode" => "check:275kv",
-        "terminal_map_from" => copy(vs["terminal_map"]), "terminal_map_to" => copy(vs["terminal_map"]))
+    isinf(OPENDSS_PEAK.fault_mva) || add_275kv_equivalent!(net, vs, b)
     pf = PowerFlow(net); tab = load_table(pf); solve!(pf, tab; tol=1e-6)
     i = pf.Y[pf.src, :] * pf.V; s = sum(pf.vsrc .* conj.(i)) - Z_275KV * sum(abs2, i)   # OpenDSS reports power past the source impedance
     loss = s - sum(tab.s)
@@ -39,6 +36,16 @@ function check_source(ri)
     cv = last.(customer_voltages(pf, tab, ri)); println("customer voltage $(extrema(cv)) V")
     check(abs(s - OPENDSS_PEAK.source) < 5e3, "source power within 5 kVA of OpenDSS ($(round(real(OPENDSS_PEAK.source) / 1e6, digits=1)) MW)") &
         check(abs(loss - OPENDSS_PEAK.losses) < 5e3, "losses within 5 kVA of OpenDSS ($(round(real(OPENDSS_PEAK.losses) / 1e6, digits=1)) MW)")
+end
+
+function add_275kv_equivalent!(net, vs, b)
+    net["bus"]["check:275kv"] = deepcopy(net["bus"][b]); vs["bus"] = "check:275kv"
+    lc = Dict{String,Any}("$(q)_$(i)_$(j)" => 0.0 for q in ("R_series", "X_series", "G_from", "B_from", "G_to", "B_to") for i in 1:3 for j in 1:3)
+    for i in 1:3; lc["R_series_$(i)_$(i)"] = real(Z_275KV); lc["X_series_$(i)_$(i)"] = imag(Z_275KV); end
+    net["linecode"]["check:275kv"] = lc
+    net["line"]["check:275kv"] = Dict{String,Any}("bus_from" => "check:275kv", "bus_to" => b, "length" => 1.0, "linecode" => "check:275kv",
+        "terminal_map_from" => copy(vs["terminal_map"]), "terminal_map_to" => copy(vs["terminal_map"]))
+    net
 end
 
 paths(name) = (d = joinpath(REPO, "benchmarks", "ScalingOPF", split(name, "__")[1], name); (d * ".json.gz", d * ".manifest.json"))
@@ -105,7 +112,10 @@ function compare_opendss(D, pf, tab, own, dss)
     D.dss("Compile ($dss)"); D.dss("Set Tolerance=1e-8 MaxIter=200"); D.dss("BatchEdit Load..* vminpu=0.1 vmaxpu=2"); D.Solution.Solve()
     D.Solution.Converged() || error("OpenDSS did not converge")
     theirs = 0.0im                                                    # at the supply lines: the export's source has a 1 ohm helper resistor
-    for n in filter(contains(":supply:"), D.Circuit.AllElementNames()); D.Circuit.SetActiveElement(n); theirs += sum(D.CktElement.Powers()[1:3]) * 1e3; end
+    at_source = Set(lowercase("Line." * replace(id, "." => "_")) for (id, l) in pf.net["line"] if l["bus_from"] == only(values(pf.net["voltage_source"]))["bus"])
+    found = filter(n -> lowercase(n) in at_source, D.Circuit.AllElementNames())
+    length(found) == length(at_source) || error("found $(length(found)) of $(length(at_source)) source lines in the export")
+    for n in found; D.Circuit.SetActiveElement(n); theirs += sum(D.CktElement.Powers()[1:3]) * 1e3; end
     v = Dict(zip(lowercase.(D.Circuit.AllNodeNames()), D.Circuit.AllBusVolts()))
     d = Float64[]; missed = 0; solid = Set((String(t["bus_to"]), "4") for (i, t) in pf.net["transformer"]["delta_wye"] if is_station(i))
     for ((b, t), i) in pf.index

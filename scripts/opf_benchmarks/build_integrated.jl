@@ -234,18 +234,20 @@ round_to(x, step) = round(1 + round((x - 1) / step) * step; digits=6)
 # ── Customers ───────────────────────────────────────────────────────────────
 is_fixed(id, ri) = any(p -> occursin(p, id), ri["demand"]["fixed_load_patterns"])
 is_bulk(id) = startswith(id, MT)                                     # city 33 kV loads and lumped zones
+matches(id, ri, key) = any(p -> occursin(p, id), get(ri["demand"], key, String[]))
 
 """
 As `disaggregate_balanced!`, with three differences: every load keeps its fitted P and Q, fixed loads are
 left alone, and a customer goes on the least-loaded phase of its LV zone (as in `spread_lv!`), in seeded order.
 """
 function split_customers!(net, recipe, ri, log)
-    c = recipe["customers"]; rng = case_rng(recipe, ri["id"], "customers"); n1 = n3 = nf = 0
+    c = recipe["customers"]; rng = case_rng(recipe, ri["id"], "customers"); n1 = n3 = nf = nb = 0
     p0 = total_load(net); zone = canonical_zones(net); on = Dict{String,Vector{Float64}}()
     ids = sort!(collect(keys(net["load"])))
     for id in ids[sortperm(rand(rng, length(ids)))]
         l = net["load"][id]
         if is_fixed(id, ri) || is_bulk(id); nf += 1; continue; end
+        if matches(id, ri, "balanced_load_patterns"); nb += 1; continue; end
         p, q = sum(Float64.(l["p_nom"])), sum(Float64.(l["q_nom"])); ph = load_phases(l)
         used = get!(() -> zeros(length(ph)), on, zone[l["bus"]])
         if p <= c["single_phase_max_w"]
@@ -259,7 +261,7 @@ function split_customers!(net, recipe, ri, log)
         end
     end
     isapprox(total_load(net), p0; rtol=1e-9) || error("customer split changed total demand")
-    log["customers"] = Dict("single_phase" => n1, "three_phase_unbalanced" => n3, "fixed" => nf, "total_p_w" => p0,
+    log["customers"] = Dict("single_phase" => n1, "three_phase_unbalanced" => n3, "fixed" => nf, (nb > 0 ? ("large_balanced" => nb,) : ())..., "total_p_w" => p0,
         "rule" => "balanced load -> one single-phase customer on the least-loaded phase of its LV zone, in seeded order; above single_phase_max_w three-phase with " *
                   "seeded unbalanced shares; fitted P and Q kept; core losses and city 33 kV loads left as they are")
 end
@@ -268,8 +270,8 @@ function scale_demand!(net, recipe, ri, sc, log)
     lo, hi = sc["load_factor"]; rng = case_rng(recipe, ri["id"], seed_id(sc), "load_factor")
     for id in sort!(collect(keys(net["load"])))
         is_fixed(id, ri) && continue
-        off = sc["kind"] == "pv_export" && any(p -> occursin(p, id), get(ri["demand"], "midday_off_patterns", String[]))
-        f = off ? 0.0 : is_bulk(id) || lo == hi ? (lo + hi) / 2 : lo + (hi - lo) * rand(rng)
+        midday = sc["kind"] == "pv_export"
+        f = midday && matches(id, ri, "midday_off_patterns") ? 0.0 : midday && matches(id, ri, "midday_steady_patterns") ? 1.0 : is_bulk(id) || lo == hi ? (lo + hi) / 2 : lo + (hi - lo) * rand(rng)
         l = net["load"][id]; l["p_nom"] = Float64.(l["p_nom"]) .* f; l["q_nom"] = Float64.(l["q_nom"]) .* f
     end
     log["load_factor"] = Dict("range" => [lo, hi], "total_p_w" => total_load(net))
@@ -347,7 +349,7 @@ function summary(pf, ri)
         for i in stations(net))
     dt = [3maximum(abs, coil_power(pf, t)) / t["s_rating"] for (i, t) in net["transformer"]["delta_wye"] if !is_station(i)]
     inj = pf.Y[pf.src, :] * pf.V; s = sum(pf.vsrc .* conj.(inj))
-    amps = Dict(replace(id, MT * "supply:" => "") => a for (id, (_, a)) in ll if occursin(":supply:", id))
+    amps = Dict(replace(id, r"^.*:supply:" => "") => a for (id, (_, a)) in ll if occursin(":supply:", id))
     Dict{String,Any}("status" => "converged", "iterations" => it, "source_mw" => real(s) / 1e6, "source_mvar" => imag(s) / 1e6,
         "customer_v" => isempty(cv) ? nothing : collect(extrema(cv)), "vpp_pu" => Dict(k => collect(extrema(x)) for (k, x) in vr),
         "max_line" => Dict(k => Dict("loading" => x[1], "amps" => x[2], "line" => x[3]) for (k, x) in top),

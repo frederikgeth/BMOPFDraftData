@@ -1,0 +1,1110 @@
+{
+    "family": "ScalingOPF",
+    "scenario": {
+        "kind": "pv_export",
+        "pv_size_weights": [
+            0.3,
+            0.4,
+            0.2,
+            0.1
+        ],
+        "irradiance": 0.85,
+        "id": "pv_export_p30",
+        "load_factor": [
+            0.2,
+            0.45
+        ],
+        "pv_share": 0.3,
+        "pv_sizes_va": [
+            5000,
+            6600,
+            8000,
+            10000
+        ]
+    },
+    "terminals": 1478093,
+    "bmopftools_commit": "e5a8d98e83e4c0858427389501890cab5a2a78a9",
+    "recipe_integrated": {
+        "output_dir": "benchmarks/ScalingOPF",
+        "distribution_transformer": {
+            "basis": "Project convention for peak load: overloaded only above 150 % of nameplate. TasNetworks R527890 asks 150 % for 4 hours.",
+            "short_term_pu": 1.5,
+            "origin": "assumed"
+        },
+        "power_flow": {
+            "line_z_cutoff_ohm": 0
+        },
+        "id": "sapn_metro_west_north",
+        "published_limits": {
+            "linecode_suffix": "-published-limit",
+            "basis": "SAPN DAPR 2026/27-2030/31, N-1 ratings at 66 kV: New Osborne-Glanville 144 MVA, Parafield Gardens West-Parafield Gardens 142,\nGlanville-Queenstown 137, Munno Para-Elizabeth Downs and Elizabeth Downs-Smithfield West 92, Munno Para-Evanston 91, Bolivar-St Kilda 60 MVA."
+        },
+        "supply": {
+            "basis": "ElectraNet Connection-Point-Data-2025; energex-network-model docs/reviews/2026-12-30/metro-{west,north}-supply-evidence.json.\nEach region's 275 kV equivalent (supply-275kv-metro-west, supply-275kv-metro-north) is a line without a rating: it stands\nfor the transmission network, not for equipment.",
+            "origin": "sourced"
+        },
+        "zone_transformer": {
+            "x_over_r": 25,
+            "tap_deadband_steps": 0.8,
+            "unit_mva": [
+                2.5,
+                12.5,
+                25.0,
+                32.0
+            ],
+            "station_maximum_mva": {
+                "west:new-richmond-66-11kv": 29.903,
+                "west:flinders-park-66-11kv": 21.366,
+                "west:lefevre-66-11kv": 9.35,
+                "west:fulham-gardens-66-11kv": 38.352,
+                "west:queenstown-66-11kv": 14.832,
+                "west:blackpool-66-11kv": 14.763,
+                "north:direk-66-11kv": 26.451,
+                "north:paralowie-66-11kv": 18.446,
+                "north:salisbury-66-11kv": 56.001,
+                "west:henley-south-66-11kv": 34.534,
+                "north:virginia-66-11kv": 9.806,
+                "north:elizabeth-south-66-11kv": 12.951,
+                "west:croydon-66-11kv": 23.186,
+                "west:athol-park-66-11kv": 18.996,
+                "north:smithfield-west-66-11kv": 30.196,
+                "north:evanston-66-11kv": 41.775,
+                "west:cheltenham-66-11kv": 11.823,
+                "north:two-wells-66-11kv": 7.612,
+                "north:edinburgh-66-11kv": 15.169,
+                "west:croydon-park-66-11kv": 18.209,
+                "west:largs-north-66-11kv": 15.374,
+                "west:glanville-66-11kv": 16.652,
+                "west:thebarton-66-11kv": 21.23,
+                "west:cavan-66-11kv": 30.615,
+                "north:elizabeth-downs-66-11kv": 39.504,
+                "west:woodville-66-11kv": 9.563,
+                "west:findon-66-11kv": 18.841,
+                "west:kilburn-66-11kv": 42.211,
+                "north:parafield-gardens-66-11kv": 29.485,
+                "north:angle-vale-66-11kv": 22.001,
+                "west:port-adelaide-north-66-11kv": 17.344,
+                "west:kilkenny-66-11kv": 20.545,
+                "west:cheltenham-66-33kv": 3.521,
+                "west:port-adelaide-66-11kv": 13.164,
+                "north:penfield-66-11kv": 20.753,
+                "north:elizabeth-heights-66-11kv": 19.652
+            },
+            "free_taps": true,
+            "z_percent_below_20mva": 10,
+            "max_units": 4,
+            "z_percent_20mva_up": 11,
+            "origin": "assumed",
+            "emergency_pu": 1.348,
+            "busbar_target_pu": 1,
+            "basis": "Fewest identical units (then the smallest size) that carry the 2024-25 station maximum within nameplate, and with\none unit out within emergency_pu: SAPN's stated planning rule. TasNetworks R527890 has 12.8 % on its 25 MVA 110/11 kV\nunit and Power and Water 16 % on 20 MVA, so 11 % is at the low end.",
+            "assumed_units": {
+                "west:customer:adelaide-brighton-cement": [
+                    20
+                ],
+                "north:customer:bolivar": [
+                    5
+                ],
+                "west:customer:steel-recycling": [
+                    20
+                ],
+                "north:customer:raaf-edinburgh": [
+                    5
+                ],
+                "north:customer:st-kilda": [
+                    5
+                ]
+            },
+            "tap_range": [
+                0.85,
+                1.05
+            ],
+            "min_units": 2,
+            "tap_step": 0.0125
+        },
+        "scenarios": [
+            "evening_peak_ev30",
+            "pv_export_p30",
+            "pv_export_p60"
+        ],
+        "demand": {
+            "repair_max_steps": 40,
+            "keep_fitted_q": true,
+            "balanced_load_patterns": [
+                "large_customers_at_transformer:"
+            ],
+            "midday_steady_patterns": [
+                "adelaide-brighton-cement",
+                "steel-recycling",
+                "customer:bolivar",
+                "customer:raaf-edinburgh"
+            ],
+            "fixed_load_patterns": [
+                ":core-loss"
+            ]
+        },
+        "supply_mva": {
+            "torrens-a-275kv-&-66kv-switchyards": 300,
+            "kilburn-distribution": 225,
+            "parafield-gardens-west-distribution": 405,
+            "para-distribution": 288,
+            "lefevre": 360,
+            "munno-para-distribution": 292.5
+        },
+        "size": [
+            {
+                "zones": [
+                ],
+                "id": "sapn_metro_west_north_35z"
+            }
+        ],
+        "voltage": {
+            "vpp_hv_pu": [
+                0.9,
+                1.1
+            ],
+            "origin": "sourced"
+        },
+        "element_prefix": "sapn:metro-",
+        "overhead_66kv": {
+            "rating_table": "prysmian_au_bohc_2022",
+            "conductor": "AU-AAC1350-TRITON",
+            "basis": "The impedance in the source model is already this conductor (0.0863 against 0.087 ohm/km at 75 C), so only\nthe rating is added. SAPN publishes seven ratings in this network, 525 to 1260 A.",
+            "rating_column": "rural_summer_noon_1ms",
+            "origin": "representative"
+        },
+        "source": "output/SAPN/metro-west-north-66kv-35-zones-shared-peak.bmopf.json.gz",
+        "license": "SAPN-composite (see output/SAPN/LICENSING.md)",
+        "cable_66kv": {
+            "c_uf_per_km": 0.33,
+            "x1_ohm_per_km": 0.118,
+            "r1_ohm_per_km": 0.027,
+            "x0_ohm_per_km": 0.0594,
+            "size": "1000 mm2 stranded Cu, XLPE, corrugated aluminium sheath, trefoil",
+            "r0_ohm_per_km": 0.0926,
+            "i_max_a": 915,
+            "basis": "CBi-electric 66 kV copper stranded water-blocked data sheet (trefoil columns); capacitance from the LS Cable\n66-500 kV catalogue, table 4.01, which rates the same size at 1119 A in 1.0 K.m/W soil. SAPN's\ncable sizes are not public. ",
+            "origin": "representative"
+        }
+    },
+    "generated_at": "2026-12-30T17:26:24.261",
+    "counts": {
+        "line": 377293,
+        "ibr": 91269,
+        "transformer": 13177,
+        "shunt": 181597,
+        "load": 317779,
+        "generator": 0,
+        "bus": 384243,
+        "switch": 8234
+    },
+    "seed_salt": "ScalingOPF-v1",
+    "case": "sapn_metro_west_north_35z__pv_export_p30",
+    "voltage": {
+        "vpp_mv_pu": [
+            0.94,
+            1.06
+        ],
+        "vpn_lv_pu": [
+            0.9391304,
+            1.1
+        ],
+        "unbalance_bounds": false,
+        "declared_lv": 230,
+        "declared_mv": 6350.853
+    },
+    "bmopftools_version": "0.1.0",
+    "recipe_version": "1",
+    "prices": {
+        "slack_import": 0.25,
+        "pv_cost": 0.02,
+        "spread": 0.1,
+        "ev_value": 0.4
+    },
+    "customers": {
+        "single_phase_max_w": 15000,
+        "power_factor": [
+            0.95,
+            0.99
+        ],
+        "peak_clip_w": [
+            300,
+            7000
+        ],
+        "peak_median_w": 2000,
+        "three_phase_share_spread": 0.3,
+        "peak_log_sd": 0.5
+    },
+    "network": "sapn_metro_west_north_35z",
+    "opf_run": false,
+    "log": {
+        "source_sha256": "ecfd23516914cfb0368a8e05df43e6a1bde3279ce4e53bd8b6c93029a072c4f2",
+        "star_point_earth": {
+            "extra_removed": 0,
+            "added": 0,
+            "ohm": 1,
+            "source_earths": {
+                "5.0 ohm": 13136
+            },
+            "replaced": 13136,
+            "rule": "each transformer's LV star point earthed through ohm (replaces the source's neutral earth shunt at the secondary)"
+        },
+        "pv": {
+            "p_fixed": false,
+            "total_s_va": 615345000,
+            "count": 91269,
+            "share": 0.3,
+            "rule": "seeded Bernoulli(pv_share) per single-phase customer; size from pv_sizes_va; p_avail = irradiance * s_max; cost = pv_cost * U(1±spread); P/Q box by augment_case"
+        },
+        "base_pf_devices_off": {
+            "customer_v": [
+                232.09419877135616,
+                247.47406920738257
+            ],
+            "supply_amps": {
+                "torrens-a-275kv-&-66kv-switchyards": 489.17011913862206,
+                "kilburn-distribution": 319.7819713744826,
+                "parafield-gardens-west-distribution": 377.4813250716436,
+                "para-distribution": 256.52378965122097,
+                "lefevre": 413.47649072581737,
+                "munno-para-distribution": 181.85674896640822
+            },
+            "max_distribution_transformer": 0.6491757601545292,
+            "violations": [
+            ],
+            "stations": {
+                "west:fulham-gardens-66-11kv": {
+                    "loading": 0.15265167456769443,
+                    "q_mvar": 1.198195873683444,
+                    "tap": 0.9875,
+                    "p_mw": 9.666885006005648
+                },
+                "west:flinders-park-66-11kv": {
+                    "loading": 0.11004397390780192,
+                    "q_mvar": 0.7862296647953991,
+                    "tap": 0.9875,
+                    "p_mw": 5.426993853136362
+                },
+                "north:penfield-66-11kv": {
+                    "loading": 0.10252243167654028,
+                    "q_mvar": 0.9781056498909587,
+                    "tap": 0.9875,
+                    "p_mw": 5.016323632798
+                },
+                "north:elizabeth-heights-66-11kv": {
+                    "loading": 0.10991269553341282,
+                    "q_mvar": -0.10111534022327795,
+                    "tap": 1,
+                    "p_mw": 5.483370392560412
+                },
+                "west:customer:adelaide-brighton-cement": {
+                    "loading": 0.5999999997890265,
+                    "q_mvar": -5.31040655914694e-10,
+                    "tap": 0.9875,
+                    "p_mw": 11.999999995773889
+                },
+                "west:queenstown-66-11kv": {
+                    "loading": 0.15804832067672414,
+                    "q_mvar": 0.7786684665809276,
+                    "tap": 0.9875,
+                    "p_mw": 3.868811474949954
+                },
+                "north:direk-66-11kv": {
+                    "loading": 0.11965820179523744,
+                    "q_mvar": 1.7407808584362627,
+                    "tap": 0.9875,
+                    "p_mw": 5.7051784652198645
+                },
+                "west:blackpool-66-11kv": {
+                    "loading": 0.17422698252762095,
+                    "q_mvar": 0.08874102521510156,
+                    "tap": 0.9875,
+                    "p_mw": 4.3487694081021315
+                },
+                "north:paralowie-66-11kv": {
+                    "loading": 0.0981189325051454,
+                    "q_mvar": -0.5968480869466246,
+                    "tap": 1,
+                    "p_mw": 4.8631275074507005
+                },
+                "north:salisbury-66-11kv": {
+                    "loading": 0.20202222791133947,
+                    "q_mvar": 0.3173518008686564,
+                    "tap": 1,
+                    "p_mw": 15.121171075309146
+                },
+                "north:virginia-66-11kv": {
+                    "loading": 0.10131617276832136,
+                    "q_mvar": 0.3393278644906725,
+                    "tap": 1,
+                    "p_mw": 2.49196185861166
+                },
+                "west:henley-south-66-11kv": {
+                    "loading": 0.12698144163818703,
+                    "q_mvar": 1.6409003750923385,
+                    "tap": 0.975,
+                    "p_mw": 7.946713162331926
+                },
+                "north:elizabeth-south-66-11kv": {
+                    "loading": 0.10971498666623196,
+                    "q_mvar": -0.047552101728502244,
+                    "tap": 1,
+                    "p_mw": 2.7152436050572657
+                },
+                "west:croydon-66-11kv": {
+                    "loading": 0.1299561279578327,
+                    "q_mvar": 1.1393613774533393,
+                    "tap": 0.9875,
+                    "p_mw": 6.384647155996905
+                },
+                "west:athol-park-66-11kv": {
+                    "loading": 0.10637158451791051,
+                    "q_mvar": 0.8702292170420195,
+                    "tap": 0.9875,
+                    "p_mw": 5.230397569312433
+                },
+                "north:smithfield-west-66-11kv": {
+                    "loading": 0.14168835725623422,
+                    "q_mvar": -0.4082429901628514,
+                    "tap": 1,
+                    "p_mw": 7.057788355103871
+                },
+                "north:evanston-66-11kv": {
+                    "loading": 0.18096040652702183,
+                    "q_mvar": 1.0341262183478217,
+                    "tap": 0.9875,
+                    "p_mw": 11.497720092629333
+                },
+                "north:customer:bolivar": {
+                    "loading": 0.19999999999809726,
+                    "q_mvar": -1.5146997611736878e-12,
+                    "tap": 1,
+                    "p_mw": 0.9999999999904599
+                },
+                "west:customer:steel-recycling": {
+                    "loading": 0.5999999998346003,
+                    "q_mvar": -4.232955980114639e-10,
+                    "tap": 0.9875,
+                    "p_mw": 11.99999999668708
+                },
+                "west:cheltenham-66-11kv": {
+                    "loading": 0.12839190677916773,
+                    "q_mvar": 0.16542503313063905,
+                    "tap": 0.9875,
+                    "p_mw": 3.1926353220154233
+                },
+                "north:customer:st-kilda": {
+                    "loading": 0.22619999999727486,
+                    "q_mvar": -2.0589723135344683e-12,
+                    "tap": 1,
+                    "p_mw": 1.1309999999863352
+                },
+                "north:edinburgh-66-11kv": {
+                    "loading": 0.1725704809917794,
+                    "q_mvar": 0.14725608117879077,
+                    "tap": 1,
+                    "p_mw": 4.306412679499668
+                },
+                "north:two-wells-66-11kv": {
+                    "loading": 0.05779319094423757,
+                    "q_mvar": -0.21826313386016602,
+                    "tap": 1,
+                    "p_mw": 1.4263310206714237
+                },
+                "west:croydon-park-66-11kv": {
+                    "loading": 0.09670184301466624,
+                    "q_mvar": 0.7206313540940891,
+                    "tap": 0.9875,
+                    "p_mw": 4.775638252687488
+                },
+                "north:elizabeth-downs-66-11kv": {
+                    "loading": 0.1688323419774396,
+                    "q_mvar": -0.214824096957642,
+                    "tap": 1,
+                    "p_mw": 10.578062970665245
+                },
+                "west:glanville-66-11kv": {
+                    "loading": 0.17565774219338856,
+                    "q_mvar": 0.1577642153285566,
+                    "tap": 0.9875,
+                    "p_mw": 4.3798677263387855
+                },
+                "west:largs-north-66-11kv": {
+                    "loading": 0.17721702557034505,
+                    "q_mvar": 0.5337822873813786,
+                    "tap": 0.9875,
+                    "p_mw": 4.3890750567213015
+                },
+                "west:cavan-66-11kv": {
+                    "loading": 0.18374969053066925,
+                    "q_mvar": 1.0663864727900791,
+                    "tap": 0.9875,
+                    "p_mw": 9.088302697877582
+                },
+                "north:customer:raaf-edinburgh": {
+                    "loading": 0.1999999999977316,
+                    "q_mvar": -1.6138073988258838e-12,
+                    "tap": 1,
+                    "p_mw": 0.9999999999886238
+                },
+                "west:thebarton-66-11kv": {
+                    "loading": 0.11656930146765236,
+                    "q_mvar": 1.1081464661833662,
+                    "tap": 0.9875,
+                    "p_mw": 5.704662652201268
+                },
+                "west:findon-66-11kv": {
+                    "loading": 0.09962728477035969,
+                    "q_mvar": 0.3887101235007991,
+                    "tap": 0.9875,
+                    "p_mw": 4.950241169508663
+                },
+                "west:kilburn-66-11kv": {
+                    "loading": 0.11642741195193283,
+                    "q_mvar": 2.231895853389182,
+                    "tap": 0.9875,
+                    "p_mw": 7.087075003302284
+                },
+                "west:woodville-66-11kv": {
+                    "loading": 0.10301818627659745,
+                    "q_mvar": 0.5907327133015539,
+                    "tap": 0.9875,
+                    "p_mw": 2.4969328006123837
+                },
+                "north:parafield-gardens-66-11kv": {
+                    "loading": 0.14487521588662883,
+                    "q_mvar": -0.057564962239652,
+                    "tap": 1,
+                    "p_mw": 7.221478202748283
+                },
+                "north:angle-vale-66-11kv": {
+                    "loading": 0.11751772891391866,
+                    "q_mvar": 0.8633258108051415,
+                    "tap": 0.9875,
+                    "p_mw": 5.7809850442221125
+                },
+                "west:port-adelaide-north-66-11kv": {
+                    "loading": 0.06552921923740009,
+                    "q_mvar": 0.6352687768908415,
+                    "tap": 0.9875,
+                    "p_mw": 3.189331566325832
+                },
+                "west:kilkenny-66-11kv": {
+                    "loading": 0.11711046431894247,
+                    "q_mvar": 2.0741871384116464,
+                    "tap": 0.975,
+                    "p_mw": 5.4674482098821935
+                },
+                "west:cheltenham-66-33kv": {
+                    "loading": 0.020537120131637204,
+                    "q_mvar": 0.24703249997735613,
+                    "tap": 0.9875,
+                    "p_mw": 0.45009249995766976
+                },
+                "west:port-adelaide-66-11kv": {
+                    "loading": 0.15968248288135545,
+                    "q_mvar": 0.7479043279266103,
+                    "tap": 0.9875,
+                    "p_mw": 3.9058560540893144
+                },
+                "west:lefevre-66-11kv": {
+                    "loading": 0.1067685994721441,
+                    "q_mvar": 0.33813309199461294,
+                    "tap": 0.9875,
+                    "p_mw": 2.6439062906399666
+                },
+                "west:new-richmond-66-11kv": {
+                    "loading": 0.161436499080218,
+                    "q_mvar": 1.4847066186419893,
+                    "tap": 0.975,
+                    "p_mw": 7.926179741827381
+                }
+            },
+            "status": "converged",
+            "max_line": {
+                "lv": {
+                    "line": "sapn:cavan:inferred-lv-link:6060c0d9b8cbac840c5e",
+                    "loading": 0.34192699876713656,
+                    "amps": 85.48174969178415
+                },
+                "66kv": {
+                    "line": "sapn:metro-west:sd1531:line:0",
+                    "loading": 0.2860543760214856,
+                    "amps": 243.43227399428426
+                },
+                "11kv": {
+                    "line": "sapn:cavan:hv-line:1b73503b25e6f7091201",
+                    "loading": 0.2767999969763594,
+                    "amps": 170.231998140461
+                }
+            },
+            "source_mvar": 31.15060502405569,
+            "iterations": 1,
+            "source_mw": 230.16729860676668,
+            "vpp_pu": {
+                "66kv": [
+                    0.9826724894862136,
+                    1.0
+                ],
+                "11kv": [
+                    0.9755290970495288,
+                    1.0053516889030119
+                ],
+                "33kv": [
+                    0.9985049083225804,
+                    0.9985508874182719
+                ]
+            }
+        },
+        "thermal": {
+            "unrated_by_pattern": 0,
+            "unrated_other": {
+                "supply-275kv-metro-north": "no conductor information in linecode id",
+                "supply-275kv-metro-west": "no conductor information in linecode id"
+            },
+            "rule": "recipe [thermal] tables (heuristic)",
+            "rated": {
+                "primitive_UG_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                },
+                "primitive_OH_1234": {
+                    "basis": "explicit per-linecode rating",
+                    "i_max_A": 250
+                }
+            }
+        },
+        "zone_demand_repair": {
+            "zones_cut": 0,
+            "rounds": 0,
+            "factor_min": 1,
+            "lv_zones": 12752,
+            "factor_median_of_cut": 1,
+            "total_p_w": 2.27192133442095e8,
+            "total_p_w_before": 2.27192133442095e8,
+            "reasons": {
+            }
+        },
+        "devices_in_case": 91269,
+        "lines_66kv": {
+            "supply-parafield-gardens-west-distribution": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 3542.8311972999763
+            },
+            "supply-lefevre": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 3149.183286488868
+            },
+            "underground": {
+                "km": 4.468125506000054,
+                "lines": 4,
+                "i_max_a": 915
+            },
+            "overhead-sd2034-published-limit": {
+                "km": 8.515670927616794,
+                "lines": 1,
+                "i_max_a": 524.8638810814781
+            },
+            "supply-kilburn-distribution": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 1968.2395540555424
+            },
+            "supply-275kv-metro-north": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": null
+            },
+            "overhead-sd1526-published-limit": {
+                "km": 4.052138622784605,
+                "lines": 1,
+                "i_max_a": 1198.4391951360417
+            },
+            "overhead-sd2023-published-limit": {
+                "km": 5.86473057276234,
+                "lines": 1,
+                "i_max_a": 804.7912843249329
+            },
+            "overhead-sd1527-published-limit": {
+                "km": 6.702082644417585,
+                "lines": 1,
+                "i_max_a": 1259.6733145955473
+            },
+            "supply-para-distribution": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 2519.3466291910945
+            },
+            "overhead-sd1686-published-limit": {
+                "km": 3.688992456025407,
+                "lines": 1,
+                "i_max_a": 804.7912843249329
+            },
+            "overhead": {
+                "km": 204.51483032423855,
+                "lines": 53,
+                "i_max_a": 851
+            },
+            "overhead-sd1682-published-limit": {
+                "km": 1.0916475649613258,
+                "lines": 1,
+                "i_max_a": 1242.177851892831
+            },
+            "supply-munno-para-distribution": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 2558.711420272205
+            },
+            "supply-275kv-metro-west": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": null
+            },
+            "overhead-sd1652-published-limit": {
+                "km": 5.864727036041216,
+                "lines": 1,
+                "i_max_a": 796.043552973575
+            },
+            "supply-torrens-a-275kv-&-66kv-switchyards": {
+                "km": null,
+                "lines": 1,
+                "i_max_a": 2624.31940540739
+            }
+        },
+        "short_term_transformers": {
+            "nameplate_va": {
+            },
+            "count": 0,
+            "limit_pu": 1.5
+        },
+        "load_factor": {
+            "range": [
+                0.2,
+                0.45
+            ],
+            "total_p_w": 2.27192133442095e8
+        },
+        "customers": {
+            "single_phase": 303750,
+            "three_phase_unbalanced": 866,
+            "fixed": 13142,
+            "large_balanced": 21,
+            "total_p_w": 6.372521515536648e8,
+            "rule": "balanced load -> one single-phase customer on the least-loaded phase of its LV zone, in seeded order; above single_phase_max_w three-phase with seeded unbalanced shares; fitted P and Q kept; core losses and city 33 kV loads left as they are"
+        },
+        "source": "output/SAPN/metro-west-north-66kv-35-zones-shared-peak.bmopf.json.gz",
+        "zone_transformers": {
+            "west:fulham-gardens-66-11kv": {
+                "station_maximum_mva": 38.352,
+                "basis": "planning rule",
+                "source_model_mva": 48,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "west:flinders-park-66-11kv": {
+                "station_maximum_mva": 21.366,
+                "basis": "planning rule",
+                "source_model_mva": 27,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "north:penfield-66-11kv": {
+                "station_maximum_mva": 20.753,
+                "basis": "planning rule",
+                "source_model_mva": 26,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "north:elizabeth-heights-66-11kv": {
+                "station_maximum_mva": 19.652,
+                "basis": "planning rule",
+                "source_model_mva": 25,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "west:customer:adelaide-brighton-cement": {
+                "station_maximum_mva": null,
+                "basis": "assumed units",
+                "source_model_mva": 20,
+                "units_mva": [
+                    20
+                ],
+                "x_ohm_at_low_side": 0.6649682380293508
+            },
+            "west:queenstown-66-11kv": {
+                "station_maximum_mva": 14.832,
+                "basis": "planning rule",
+                "source_model_mva": 19,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "north:direk-66-11kv": {
+                "station_maximum_mva": 26.451,
+                "basis": "planning rule",
+                "source_model_mva": 34,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "west:blackpool-66-11kv": {
+                "station_maximum_mva": 14.763,
+                "basis": "planning rule",
+                "source_model_mva": 19,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "north:paralowie-66-11kv": {
+                "station_maximum_mva": 18.446,
+                "basis": "planning rule",
+                "source_model_mva": 24,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "north:salisbury-66-11kv": {
+                "station_maximum_mva": 56.001,
+                "basis": "planning rule",
+                "source_model_mva": 71,
+                "units_mva": [
+                    25,
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.17732486347449358
+            },
+            "north:virginia-66-11kv": {
+                "station_maximum_mva": 9.806,
+                "basis": "planning rule",
+                "source_model_mva": 13,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "west:henley-south-66-11kv": {
+                "station_maximum_mva": 34.534,
+                "basis": "planning rule",
+                "source_model_mva": 44,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "north:elizabeth-south-66-11kv": {
+                "station_maximum_mva": 12.951,
+                "basis": "planning rule",
+                "source_model_mva": 17,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "west:croydon-66-11kv": {
+                "station_maximum_mva": 23.186,
+                "basis": "planning rule",
+                "source_model_mva": 29,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "west:athol-park-66-11kv": {
+                "station_maximum_mva": 18.996,
+                "basis": "planning rule",
+                "source_model_mva": 24,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "north:smithfield-west-66-11kv": {
+                "station_maximum_mva": 30.196,
+                "basis": "planning rule",
+                "source_model_mva": 38,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "north:evanston-66-11kv": {
+                "station_maximum_mva": 41.775,
+                "basis": "planning rule",
+                "source_model_mva": 53,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "north:customer:bolivar": {
+                "station_maximum_mva": null,
+                "basis": "assumed units",
+                "source_model_mva": 5,
+                "units_mva": [
+                    5
+                ],
+                "x_ohm_at_low_side": 2.4180663201067305
+            },
+            "west:customer:steel-recycling": {
+                "station_maximum_mva": null,
+                "basis": "assumed units",
+                "source_model_mva": 20,
+                "units_mva": [
+                    20
+                ],
+                "x_ohm_at_low_side": 0.6649682380293508
+            },
+            "west:cheltenham-66-11kv": {
+                "station_maximum_mva": 11.823,
+                "basis": "planning rule",
+                "source_model_mva": 15,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "north:customer:st-kilda": {
+                "station_maximum_mva": null,
+                "basis": "assumed units",
+                "source_model_mva": 5,
+                "units_mva": [
+                    5
+                ],
+                "x_ohm_at_low_side": 2.4180663201067305
+            },
+            "north:edinburgh-66-11kv": {
+                "station_maximum_mva": 15.169,
+                "basis": "planning rule",
+                "source_model_mva": 19,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "north:two-wells-66-11kv": {
+                "station_maximum_mva": 7.612,
+                "basis": "planning rule",
+                "source_model_mva": 10,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "west:croydon-park-66-11kv": {
+                "station_maximum_mva": 18.209,
+                "basis": "planning rule",
+                "source_model_mva": 23,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "north:elizabeth-downs-66-11kv": {
+                "station_maximum_mva": 39.504,
+                "basis": "planning rule",
+                "source_model_mva": 50,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "west:glanville-66-11kv": {
+                "station_maximum_mva": 16.652,
+                "basis": "planning rule",
+                "source_model_mva": 21,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "west:largs-north-66-11kv": {
+                "station_maximum_mva": 15.374,
+                "basis": "planning rule",
+                "source_model_mva": 20,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "west:cavan-66-11kv": {
+                "station_maximum_mva": 30.615,
+                "basis": "planning rule",
+                "source_model_mva": 39,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "north:customer:raaf-edinburgh": {
+                "station_maximum_mva": null,
+                "basis": "assumed units",
+                "source_model_mva": 5,
+                "units_mva": [
+                    5
+                ],
+                "x_ohm_at_low_side": 2.4180663201067305
+            },
+            "west:thebarton-66-11kv": {
+                "station_maximum_mva": 21.23,
+                "basis": "planning rule",
+                "source_model_mva": 27,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "west:findon-66-11kv": {
+                "station_maximum_mva": 18.841,
+                "basis": "planning rule",
+                "source_model_mva": 24,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "west:kilburn-66-11kv": {
+                "station_maximum_mva": 42.211,
+                "basis": "planning rule",
+                "source_model_mva": 53,
+                "units_mva": [
+                    32,
+                    32
+                ],
+                "x_ohm_at_low_side": 0.20780257438417216
+            },
+            "west:woodville-66-11kv": {
+                "station_maximum_mva": 9.563,
+                "basis": "planning rule",
+                "source_model_mva": 12,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "north:parafield-gardens-66-11kv": {
+                "station_maximum_mva": 29.485,
+                "basis": "planning rule",
+                "source_model_mva": 37,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "north:angle-vale-66-11kv": {
+                "station_maximum_mva": 22.001,
+                "basis": "planning rule",
+                "source_model_mva": 28,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "west:port-adelaide-north-66-11kv": {
+                "station_maximum_mva": 17.344,
+                "basis": "planning rule",
+                "source_model_mva": 22,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "west:kilkenny-66-11kv": {
+                "station_maximum_mva": 20.545,
+                "basis": "planning rule",
+                "source_model_mva": 26,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            },
+            "west:cheltenham-66-33kv": {
+                "station_maximum_mva": 3.521,
+                "basis": "planning rule",
+                "source_model_mva": 5,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 4.352519376192115
+            },
+            "west:port-adelaide-66-11kv": {
+                "station_maximum_mva": 13.164,
+                "basis": "planning rule",
+                "source_model_mva": 17,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "west:lefevre-66-11kv": {
+                "station_maximum_mva": 9.35,
+                "basis": "planning rule",
+                "source_model_mva": 12,
+                "units_mva": [
+                    12.5,
+                    12.5
+                ],
+                "x_ohm_at_low_side": 0.483613264021346
+            },
+            "west:new-richmond-66-11kv": {
+                "station_maximum_mva": 29.903,
+                "basis": "planning rule",
+                "source_model_mva": 38,
+                "units_mva": [
+                    25,
+                    25
+                ],
+                "x_ohm_at_low_side": 0.26598729521174036
+            }
+        },
+        "augmentation": {
+            "created_at": "2026-12-30T17:26:03.043"
+        }
+    }
+}

@@ -131,3 +131,5 @@ the same defect.
 [the handover](../../benchmarks/ScalingOPF/METRO_EAST_HANDOVER.md).
 Metro South (27 zones) uses the same scripts with `INTEGRATED_RECIPE=recipe_integrated_metro_south.toml`; see
 [its handover](../../benchmarks/ScalingOPF/METRO_SOUTH_HANDOVER.md).
+Metro West and North (35 zones) use `recipe_integrated_metro_west_north.toml`; see
+[their handover](../../benchmarks/ScalingOPF/METRO_WEST_NORTH_HANDOVER.md).
