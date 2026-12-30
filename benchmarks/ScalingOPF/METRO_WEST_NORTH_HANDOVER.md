@@ -20,8 +20,8 @@ Each case has 384,243 buses, 1,478,093 terminals, 377,293 lines, 13,177 transfor
 - The 41 zone and large-customer transformers have `tap_min`/`tap_max` (0.85-1.05), treated as continuous. A lower tap raises the low side.
 - **Distribution transformers are limited to nameplate.** For the project's 150 % rule, multiply `s_rating` by 1.5 on every `delta_wye`
   transformer whose id does not start with `sapn:metro-`, except the 42 `short_term_transformers` in the evening manifest, which already have it.
-- To check a solution, set `INTEGRATED_RECIPE` (below) and run `benchmarks/ScalingOPF_MetroEast_results/check.jl`. It has not been tried on
-  this region yet.
+- To check a solution, set `INTEGRATED_RECIPE` (below) and run `benchmarks/ScalingOPF_MetroEast_results/check.jl`. It and
+  `compare_currents.jl` were tried here on the devices-off evening state: no limit exceeded, no difference.
 
 ## Differences from Metro South
 
@@ -34,7 +34,7 @@ Each case has 384,243 buses, 1,478,093 terminals, 377,293 lines, 13,177 transfor
 | Zone transformers | two units each, three at Salisbury; 12.5, 25 or 32 MVA | **Assumed** from SAPN's planning rule and 2024-25 station maxima |
 | Large 66 kV customers | cement works and steel recycling 20 MVA; Bolivar, RAAF Edinburgh and St Kilda 5 MVA | **Assumed** in the source model |
 | Their demand | 12, 12, 1 and 1 MW in every case; St Kilda 3.5 MW in the evening, scaled down with other demand in the PV cases | Only St Kilda comes from measurements; the others are **assumed** constant |
-| Large 11 kV customers | 21 loads in Kilburn, LeFevre, Direk and Edinburgh, balanced over three phases | **Assumed**, up to 2.9 MW each |
+| Large 11 kV customers | 21 loads in Kilburn, LeFevre, Direk and Edinburgh, balanced over three phases, behind their own transformers of up to 8 MVA | **Assumed**, up to 2.9 MW each. Metro East's largest customers (up to 0.8 MW) have unequal phases instead |
 
 **Demand cuts.** 368 of 12,752 LV zones were cut in the evening case, 637.3 to 636.1 MW (0.2 %), at worst to 66 % of a zone's demand:
 344 for 11 kV voltage, 12 for LV voltage, 7 for line current and 5 for transformer loading. The PV cases needed none.
@@ -73,5 +73,9 @@ INTEGRATED_RECIPE=recipe_integrated_metro_west_north.toml julia --project=script
 - N-1 security is not represented.
 - 66 kV conductors and switching, transformer units, demand positions, customer phases and 11 kV conductor sizes are assumed, so binding limits are
   properties of the model, not findings about SAPN's network.
+- **Reactive power is too high at the peak:** the source network draws about 194 Mvar at its supply points against about 52 Mvar measured (Metro
+  West's reading is from an hour later). The station readings alone add up to 128 Mvar. Metro South has the same unexplained gap, 71 Mvar. Reactive
+  demand is 0.20 of active demand here, against 0.12 in Metro East and 0.09 in Metro South, so expect lower taps and lower 66 kV voltages.
+- In Metro North the zone stations add up to 275 MW at the peak, but the supply points to 221 MW; the difference is unexplained.
 - **Licence:** composite, see [`output/SAPN/LICENSING.md`](../../output/SAPN/LICENSING.md). No open licence was found for the ElectraNet
   and SAPN report values, and the recipe lists station maxima from SAPN's published data. Settle this before publishing.
