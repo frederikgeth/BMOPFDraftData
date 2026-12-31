@@ -1,0 +1,375 @@
+# Recipe for the Adelaide 275 kV network (build_275kv.jl): the transmission network that
+# will join the Metro East, Metro South, and Metro West and North cases.
+#
+# Open data only. Every value carries an `origin`: "sourced" (read from the named
+# document), "representative" (a typical value for this kind of equipment) or "assumed".
+# Nothing here is ElectraNet's installed equipment unless it says so. ElectraNet's own
+# fault levels and line flows are used only by compare_275kv.jl, from a private folder.
+# Units: km, MVA, kV, ohm/km, uF/km, percent.
+
+id = "adelaide_275kv"
+output = "benchmarks/Adelaide275kV/adelaide_275kv.json"
+bus_prefix = "adelaide-275kv:"
+
+[license]
+text = "Line routes and lengths: Geoscience Australia, CC BY 4.0. Ratings: AEMO, used under its general permission with attribution. Assembled by BMOPFDraftData."
+
+[line_data]
+length = "Geoscience Australia, Electricity Infrastructure, Power Lines (MapServer/2), read 2026-12-31: geodesic length of the mapped route"
+rating = "AEMO PUBLIC_TER_DAILY, 2026-11-19: lowest of the three seasonal ratings, taken as summer (NORM level; LDSH where NORM is not listed)"
+
+[overhead]                     # all 275 kV overhead circuits
+r1_ohm_per_km = 0.035
+x1_ohm_per_km = 0.32
+r0_ohm_per_km = 0.22
+x0_ohm_per_km = 0.96
+c_uf_per_km = 0.0115
+origin = "representative"
+basis = "Typical twin-conductor 275 kV single circuit; no conductor type is public. X0/X1 of 3 is a common planning value. Mutual coupling between circuits is ignored."
+
+[cable]
+r1_ohm_per_km = 0.015
+x1_ohm_per_km = 0.17
+r0_ohm_per_km = 0.06
+x0_ohm_per_km = 0.07
+c_uf_per_km = 0.20
+origin = "representative"
+basis = "Typical 275 kV XLPE cable in flat formation with bonded sheaths."
+
+# ── Sites ───────────────────────────────────────────────────────────────────
+[site]                         # latitude, longitude: end points of the mapped lines
+pelican-point = [-34.766, 138.507]
+le-fevre = [-34.780, 138.509]
+torrens-island = [-34.807, 138.524]
+parafield-gardens-west = [-34.777, 138.598]
+para = [-34.736, 138.712]
+munno-para = [-34.653, 138.700]
+kilburn = [-34.848, 138.581]
+northfield = [-34.847, 138.634]
+magill = [-34.911, 138.682]
+east-terrace = [-34.925, 138.610]
+city-west = [-34.940, 138.580]
+happy-valley = [-35.052, 138.577]
+morphett-vale-east = [-35.113, 138.550]
+cherry-gardens = [-35.095, 138.646]
+mount-barker-south = [-35.085, 138.849]
+tungkillo = [-34.878, 139.060]
+templers-west = [-34.462, 138.768]
+blyth-west = [-33.847, 138.408]
+robertstown = [-33.956, 139.127]
+tailem-bend = [-35.271, 139.492]
+
+# ── Lines ───────────────────────────────────────────────────────────────────
+# One entry per circuit. `aemo` is AEMO's equipment id. No `mva`: AEMO lists no rating,
+# and the line is left without a limit.
+[[line]]
+id = "pelican-point--le-fevre"
+km = 1.73
+mva = 1143
+aemo = "PPTLEF_1"
+
+[[line]]
+id = "le-fevre--torrens-island"
+km = 3.82
+mva = 1143
+aemo = "LEFTOB_1"
+
+[[line]]
+id = "pelican-point--parafield-gardens-west"
+km = 13.24
+mva = 902
+aemo = "PPTPGW_1"
+
+[[line]]
+id = "parafield-gardens-west--para"
+km = 12.83
+mva = 714
+aemo = "PARPGW_1"
+
+[[line]]
+id = "torrens-island--para"
+km = 20.96
+mva = 857
+aemo = "PARTOA_4"
+
+[[line]]
+id = "torrens-island--kilburn"
+km = 10.20
+mva = 591
+aemo = "TOAKIL_1"
+
+[[line]]
+id = "kilburn--northfield"
+km = 9.59
+mva = 476
+aemo = "KILNOF_1"
+
+[[line]]
+id = "torrens-island--northfield"
+km = 12.40
+mva = 591
+aemo = "TOANOF_1"
+
+[[line]]
+id = "torrens-island--magill"
+km = 45.69
+mva = 595
+aemo = "TOAMAG_1"
+
+[[line]]
+id = "torrens-island--cherry-gardens"
+km = 67.29
+mva = 857
+aemo = "TOBCHG_1"
+
+[[line]]
+id = "torrens-island--city-west"
+km = 18.23
+type = "cable"
+
+[[line]]
+id = "para--magill"
+km = 23.04
+mva = 595
+aemo = "PARMAG_1"
+
+[[line]]
+id = "magill--east-terrace"
+km = 7.95
+type = "cable"
+
+[[line]]
+id = "magill--happy-valley"
+km = 27.59
+mva = 902
+aemo = "MAGHAV_1"
+
+[[line]]
+id = "happy-valley--morphett-vale-east"
+km = 9.72
+mva = 451
+aemo = "HAVMVE_1"
+
+[[line]]
+id = "cherry-gardens--happy-valley"
+km = 9.08
+mva = 591
+aemo = "HAVCHG_1"
+
+[[line]]
+id = "cherry-gardens--morphett-vale-east"
+km = 10.33
+mva = 591
+aemo = "CHGMVE_1"
+
+[[line]]
+id = "cherry-gardens--mount-barker-south"
+km = 19.80
+mva = 1182
+aemo = "CHGMTS_1"
+
+[[line]]
+id = "mount-barker-south--tungkillo"
+km = 38.26
+mva = 1182
+aemo = "TUNMTS_1"
+
+[[line]]
+id = "cherry-gardens--tungkillo"
+km = 58.00
+mva = 597
+aemo = "CHGTUN_1"
+
+[[line]]
+id = "para--tungkillo--1"
+km = 39.70
+mva = 896
+aemo = "PARTUN_1"
+
+[[line]]
+id = "para--tungkillo--2"
+km = 39.70
+mva = 451
+aemo = "PARTUN_2"
+note = "The map still shows this circuit as part of Para to Robertstown (146.5 km), which equals Para to Tungkillo plus Tungkillo to Robertstown (146.7 km)."
+
+[[line]]
+id = "tungkillo--robertstown--1"
+km = 107.03
+mva = 572
+aemo = "ROBTUN_1"
+
+[[line]]
+id = "tungkillo--robertstown--2"
+km = 107.03
+mva = 451
+aemo = "ROBTUN_2"
+note = "Length of circuit 1; see Para to Tungkillo 2."
+
+[[line]]
+id = "para--munno-para"
+km = 11.7
+mva = 451
+aemo = "MUNPAR_1"
+note = "Mapped as part of Para to Bungama (106.5 km), which passes 20 m from Munno Para 11.7 km from Para."
+
+[[line]]
+id = "munno-para--blyth-west"
+km = 94.7
+mva = 451
+aemo = "BHWMUN_1"
+note = "The rest of the mapped Para to Bungama route, which now ends at Blyth West."
+
+[[line]]
+id = "para--templers-west"
+km = 35.25
+mva = 455
+aemo = "TEWPAR_1"
+
+[[line]]
+id = "tungkillo--tailem-bend--1"
+km = 62.25
+mva = 594
+aemo = "TUNTAB_1"
+
+[[line]]
+id = "tungkillo--tailem-bend--2"
+km = 65.88
+mva = 459
+aemo = "TUNTAB_2"
+
+# ── 275/66 kV transformers ──────────────────────────────────────────────────
+[transformer]
+z_percent = 13.0               # on `mva`
+x_over_r = 50.0
+tap_range = [0.90, 1.10]
+origin = "representative"
+basis = """One delta-wye transformer per 66 kV busbar, 66 kV star point solidly earthed. Winding connections and tap ranges
+are not public. Published earth faults at 66 kV are lower than this gives, so star points or earthing transformers there probably have
+an impedance: do not use this network for earth fault studies."""
+
+# `bus` is the supply busbar in the regional case, so that joining is a merge by bus id.
+# City West and Magill each supply two regions from two busbars. The rating in the regional
+# recipes is for the whole site, so half of it goes to each.
+[[transformer.unit]]
+id = "city-west--metro-east"
+site = "city-west"
+bus = "sapn:metro-east:city-west:66kv"
+mva = 300
+rating_origin = "recipe_integrated.toml, 600 MVA for the site; equal split assumed"
+
+[[transformer.unit]]
+id = "city-west--metro-south"
+site = "city-west"
+bus = "sapn:metro-south:city-west:66kv"
+mva = 300
+rating_origin = "recipe_integrated.toml, 600 MVA for the site; equal split assumed"
+
+[[transformer.unit]]
+id = "magill--metro-east"
+site = "magill"
+bus = "sapn:metro-east:magill:66kv"
+mva = 315
+rating_origin = "recipe_integrated.toml, 630 MVA for the site; equal split assumed"
+
+[[transformer.unit]]
+id = "magill--metro-south"
+site = "magill"
+bus = "sapn:metro-south:magill:66kv"
+mva = 315
+rating_origin = "recipe_integrated.toml, 630 MVA for the site; equal split assumed"
+
+[[transformer.unit]]
+id = "east-terrace"
+site = "east-terrace"
+bus = "sapn:metro-east:east-terrace:66kv"
+mva = 250
+rating_origin = "recipe_integrated.toml"
+
+[[transformer.unit]]
+id = "northfield"
+site = "northfield"
+bus = "sapn:metro-east:northfield:66kv"
+mva = 650
+rating_origin = "recipe_integrated.toml"
+
+[[transformer.unit]]
+id = "happy-valley"
+site = "happy-valley"
+bus = "sapn:metro-south:happy-valley-distribution:66kv"
+mva = 540
+rating_origin = "recipe_integrated_metro_south.toml"
+
+[[transformer.unit]]
+id = "morphett-vale-east"
+site = "morphett-vale-east"
+bus = "sapn:metro-south:morphett-vale-east:66kv"
+mva = 517.6
+rating_origin = "recipe_integrated_metro_south.toml"
+
+[[transformer.unit]]
+id = "kilburn"
+site = "kilburn"
+bus = "sapn:metro-west:kilburn-distribution:66kv"
+mva = 225
+rating_origin = "AEMO: T_5"
+
+[[transformer.unit]]
+id = "dry-creek"
+site = "kilburn"
+bus = "sapn:metro-east:dry-creek:66kv"
+mva = 225
+rating_origin = "assumed: one unit like Kilburn's"
+note = """Where Dry Creek's eastern 66 kV busbar gets its supply is not public. It is 138 m from Kilburn, the only 275 kV site
+nearby, so the whole connection is assumed. Feeding it over the 66 kV tie to Kilburn (SD1517) instead does not fit the published fault levels."""
+
+[[transformer.unit]]
+id = "le-fevre"
+site = "le-fevre"
+bus = "sapn:metro-west:lefevre:66kv"
+mva = 360
+rating_origin = "AEMO: T_4 and T_5, 180 MVA each"
+
+[[transformer.unit]]
+id = "torrens-island"
+site = "torrens-island"
+bus = "sapn:metro-west:torrens-a-275kv-&-66kv-switchyards:66kv"
+mva = 300
+rating_origin = "AEMO: T_ET and T_WT, 150 MVA each"
+
+[[transformer.unit]]
+id = "para"
+site = "para"
+bus = "sapn:metro-north:para-distribution:66kv"
+mva = 304
+rating_origin = "AEMO: T_2 (144 MVA) and T_8 (160 MVA); that both are 275/66 kV is assumed"
+
+[[transformer.unit]]
+id = "parafield-gardens-west"
+site = "parafield-gardens-west"
+bus = "sapn:metro-north:parafield-gardens-west-distribution:66kv"
+mva = 450
+rating_origin = "assumed: two 225 MVA units, the size at Kilburn"
+
+[[transformer.unit]]
+id = "munno-para"
+site = "munno-para"
+bus = "sapn:metro-north:munno-para-distribution:66kv"
+mva = 450
+rating_origin = "assumed: two 225 MVA units, the size at Kilburn"
+
+# ── Outside grid ────────────────────────────────────────────────────────────
+# One ideal source, reached from each boundary site through its own impedance. With one source
+# the boundary sites cannot be given separate angles, so the split of imports follows the impedances.
+[outside]
+short_circuit_mva = 3000.0     # the same at every boundary site
+x_over_r = 10.0
+sites = ["robertstown", "tailem-bend", "blyth-west", "templers-west", "cherry-gardens", "mount-barker-south"]
+origin = "assumed"
+basis = """A round value, not an estimate of any site. Cherry Gardens and Mount Barker South stand for their 132 kV networks. Power
+stations are not in this file: the joined case adds them as fixed injections."""
+
+[voltage]
+vpp_pu = [0.90, 1.10]          # National Electricity Rules S5.1a.4
+source_pu = 1.0
+origin = "sourced"
