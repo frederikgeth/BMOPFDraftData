@@ -1,0 +1,103 @@
+# Recipe for the integrated Adelaide OPF case (build_adelaide.jl): Metro East, Metro South, and Metro West
+# and North, joined by the 275 kV network of recipe_275kv.toml.
+#
+# Nothing is remodelled here: demand, devices, prices and limits are those of the published regional cases.
+# This file holds only what joining adds. `origin` as in the other recipes: sourced, representative or assumed.
+
+id = "sapn_adelaide"
+element_prefix = "sapn:metro-"          # ids of the 66 kV level of all three regions
+output_dir = "output/adelaide"          # not in git: the full case is larger than GitHub accepts
+network_275kv = "benchmarks/Adelaide275kV/adelaide_275kv.json"
+license = "SAPN-composite (see output/SAPN/LICENSING.md); 275 kV network: see benchmarks/Adelaide275kV/README.md"
+regions = ["sapn_metro_east_22z", "sapn_metro_south_27z", "sapn_metro_west_north_35z"]   # in benchmarks/ScalingOPF
+scenarios = ["evening_peak_ev30", "pv_export_p30", "pv_export_p60"]
+
+# ── Sizes ───────────────────────────────────────────────────────────────────
+# Every size has the complete 66 and 275 kV networks. `zones` are modelled down to customers; each of
+# the others is one fixed load on its 11 kV busbar, equal to its power in the regional devices-off state.
+[[size]]
+id = "adelaide_0z"
+zones = []
+[[size]]
+id = "adelaide_5z"
+zones = ["east:coromandel-place", "east:hindley-street", "south:clarendon", "west:lefevre", "north:two-wells"]
+[[size]]
+id = "adelaide_16z"
+zones = ["east:coromandel-place", "east:hindley-street", "east:east-terrace", "east:burnside",
+         "south:clarendon", "south:willunga", "south:cudmore-park", "south:north-unley",
+         "west:lefevre", "west:woodville", "west:kilburn", "west:port-adelaide",
+         "north:two-wells", "north:edinburgh", "north:virginia", "north:elizabeth-south"]
+[[size]]
+id = "adelaide_84z"
+zones = "all"
+
+[power_flow]
+line_z_cutoff_ohm = 0.0                 # keep the impedance of every line
+
+# ── Power stations ──────────────────────────────────────────────────────────
+# Fixed injections, written as negative constant-power loads like the generators in the Metro South case. They are not
+# dispatched and have no cost. Port Stanvac, Lonsdale and the desalination plant are already in the Metro South case.
+[power_station]
+scenarios = ["evening_peak_ev30"]       # the PV cases are for another day (17 November 2024) and have no stations: assumed
+q_over_p = 0.0
+origin = "sourced"
+basis = """MW: mean of the six 5-minute readings of the half-hour ending 12 February 2025 18:30, AEMO UNIT_SCADA (NEMWeb; AEMO allows
+use with attribution). Location: which busbar each station feeds is from public maps and is inferred for Osborne and Quarantine. Reactive power is
+assumed zero. The regional cases are for three half-hours of the same evening: East 19:00, South 18:30, West and North 17:30."""
+
+[[power_station.unit]]
+id = "torrens-island-b"
+bus = "adelaide-275kv:torrens-island"
+mw = 511.3
+duid = ["TORRB2", "TORRB3", "TORRB4"]
+[[power_station.unit]]
+id = "torrens-island-battery"
+bus = "adelaide-275kv:torrens-island"
+mw = 205.7                              # it stopped at 18:25
+duid = ["TIB1"]
+[[power_station.unit]]
+id = "barker-inlet"
+bus = "adelaide-275kv:torrens-island"
+mw = 151.8
+duid = ["BARKIPS1"]
+[[power_station.unit]]
+id = "pelican-point"
+bus = "adelaide-275kv:pelican-point"
+mw = 381.1
+duid = ["PPCCGT"]
+[[power_station.unit]]
+id = "snapper-point"
+bus = "adelaide-275kv:pelican-point"
+mw = 99.8
+duid = ["SNAPPER1"]
+[[power_station.unit]]
+id = "osborne"
+bus = "sapn:metro-west:new-osborne:66kv"
+mw = 157.8
+duid = ["OSB-AG"]
+[[power_station.unit]]
+id = "quarantine"
+bus = "sapn:metro-west:torrens-a-275kv-&-66kv-switchyards:66kv"
+mw = 184.9
+duid = ["QPS1", "QPS2", "QPS3", "QPS4", "QPS5"]
+
+# ── Starting taps ───────────────────────────────────────────────────────────
+# The regional taps belong to an ideal 66 kV supply, so they are set again for the joined network. All stay
+# free within tap_min/tap_max in the OPF.
+[zone_transformer]
+tap_range = [0.85, 1.05]
+tap_step = 0.0125
+tap_deadband_steps = 0.6                # settles on the nearest tap; the regional recipes stop within 0.8
+busbar_target_pu = 1.005                # with 1.0, the evening case starts below the voltage limits in the South and in the West and North
+[transformer_275kv]
+tap_range = [0.90, 1.10]
+tap_step = 0.0125
+tap_deadband_steps = 0.6                # settles on the nearest tap; the regional recipes stop within 0.8
+busbar_target_pu = 1.0                  # the regional cases have 1.0 at their source
+origin = "assumed"
+
+# ── As in the regional recipes, for the checks ──────────────────────────────
+[voltage]
+vpp_hv_pu = [0.90, 1.10]                # 66 and 275 kV
+[demand]
+fixed_load_patterns = [":core-loss", ":power-station:"]

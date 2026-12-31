@@ -139,3 +139,8 @@ Metro West and North (35 zones) use `recipe_integrated_metro_west_north.toml`; s
 `build_275kv.jl` builds the network that will join the regional cases, from `recipe_275kv.toml`, and `check_275kv.jl` checks it.
 `compare_275kv.jl` needs ElectraNet data that is not in this repository; see
 [the network's README](../../benchmarks/Adelaide275kV/README.md).
+
+## Integrated Adelaide case
+
+`build_adelaide.jl`, `check_adelaide.jl` and `solve_adelaide.jl` join the three regional cases with the 275 kV network, following
+`recipe_adelaide.toml`. The [run guide](../../docs/ADELAIDE_RUN_GUIDE.md) has the sizes, commands and limits. The full case has not been solved.

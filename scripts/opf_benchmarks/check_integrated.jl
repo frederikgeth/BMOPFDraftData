@@ -17,12 +17,13 @@ manifest's counts, then repeats the devices-off power flow from the file alone.
 
 include(joinpath(@__DIR__, "build_integrated.jl"))
 
-const OPENDSS_PEAK = Dict(
+const OPENDSS_PEAKS = Dict(
     "sapn_metro_east" => (source=689747723.2800803 + 192173464.84670672im, losses=24609001.50336718 + 111777252.70919968im, fault_mva=7961.0),
     "sapn_metro_south" => (source=636851377.055989 + 177520918.509493im, losses=27169719.26296103 + 121938387.37174651im, fault_mva=7631.8),
     # its file holds each region's 275 kV equivalent as a line, so nothing is added
-    "sapn_metro_west_north" => (source=664284278.5878595 + 253786857.58465672im, losses=27032009.800141294 + 124910038.27745576im, fault_mva=Inf))[RI["id"]]
-const Z_275KV = 66.0^2 / OPENDSS_PEAK.fault_mva * cis(atan(10.0))    # ohm at 66 kV: the study's common 275 kV fault level, X/R 10
+    "sapn_metro_west_north" => (source=664284278.5878595 + 253786857.58465672im, losses=27032009.800141294 + 124910038.27745576im, fault_mva=Inf))
+const OPENDSS_PEAK = get(OPENDSS_PEAKS, RI["id"], nothing)            # nothing: no study to compare with (joined Adelaide case)
+const Z_275KV = OPENDSS_PEAK === nothing ? nothing : 66.0^2 / OPENDSS_PEAK.fault_mva * cis(atan(10.0))    # ohm at 66 kV: the study's common 275 kV fault level, X/R 10
 
 check(ok, what) = (println(ok ? "  ok    " : "  FAIL  ", what); ok)
 
@@ -91,7 +92,7 @@ function check_case(name, recipe, ri)
 end
 
 function check_opendss(name, ri)
-    f, _ = paths(name); net = read_case(f)
+    f = isfile(name) ? name : paths(name)[1]; net = read_case(f)
     for s in ("ibr", "generator"); delete!(net, s); end
     for t in values(net["transformer"]["delta_wye"]); delete!(t, "tap_min"); delete!(t, "tap_max"); end
     for b in values(net["bus"]); delete!(b, "latitude"); delete!(b, "longitude"); end   # else the exporter writes two files
@@ -109,7 +110,9 @@ function check_opendss(name, ri)
 end
 
 function compare_opendss(D, pf, tab, own, dss)
-    D.dss("Compile ($dss)"); D.dss("Set Tolerance=1e-8 MaxIter=200"); D.dss("BatchEdit Load..* vminpu=0.1 vmaxpu=2"); D.Solution.Solve()
+    D.dss("Compile ($dss)"); D.dss("Set Tolerance=1e-8 MaxIter=200"); D.dss("BatchEdit Load..* vminpu=0.1 vmaxpu=2")
+    D.dss("BatchEdit Transformer..* ppm_antifloat=0")                  # else OpenDSS adds 1 ppm of every rating as a shunt: 11 kvar at 10 GVA
+    D.Solution.Solve()
     D.Solution.Converged() || error("OpenDSS did not converge")
     theirs = 0.0im                                                    # at the supply lines: the export's source has a 1 ohm helper resistor
     at_source = Set(lowercase("Line." * replace(id, "." => "_")) for (id, l) in pf.net["line"] if l["bus_from"] == only(values(pf.net["voltage_source"]))["bus"])
@@ -117,7 +120,8 @@ function compare_opendss(D, pf, tab, own, dss)
     length(found) == length(at_source) || error("found $(length(found)) of $(length(at_source)) source lines in the export")
     for n in found; D.Circuit.SetActiveElement(n); theirs += sum(D.CktElement.Powers()[1:3]) * 1e3; end
     v = Dict(zip(lowercase.(D.Circuit.AllNodeNames()), D.Circuit.AllBusVolts()))
-    d = Float64[]; missed = 0; solid = Set((String(t["bus_to"]), "4") for (i, t) in pf.net["transformer"]["delta_wye"] if is_station(i))
+    d = Float64[]; missed = 0; solid = Set((String(t["bus_to"]), "4") for t in values(pf.net["transformer"]["delta_wye"]) if Float64(t["v_nom_to"]) > 1e3)
+    union!(solid, ((String(l["bus"]), "4") for (i, l) in pf.net["load"] if occursin(":power-station:", i)))
     for ((b, t), i) in pf.index
         (b, t) in solid && continue                                    # solidly earthed station neutrals are not OpenDSS nodes
         x = get(v, lowercase(replace(b, "." => "_")) * "." * t, nothing)
