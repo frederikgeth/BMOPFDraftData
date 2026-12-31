@@ -27,10 +27,10 @@ zone_name(tid) = replace(station(tid), r"-66-\d+kv$" => "")
 is_station(tid) = startswith(tid, MT)
 stations(net) = sort!([id for (id, _) in net["transformer"]["delta_wye"] if is_station(id)])
 
-"""Voltage level of a bus: "66kv", "33kv", "11kv" or "lv"."""
+"""Voltage level of a bus: "275kv" (joined Adelaide case only), "66kv", "33kv", "11kv" or "lv"."""
 function bus_levels(net)
     low = Dict(String(net["transformer"]["delta_wye"][i]["bus_to"]) => (Float64(net["transformer"]["delta_wye"][i]["v_nom_to"]) > 20e3 ? "33kv" : "11kv") for i in stations(net))
-    b -> haskey(low, b) ? low[b] : startswith(b, MT) ? "66kv" : four_wire(net, b) ? "lv" : "11kv"
+    b -> haskey(low, b) ? low[b] : startswith(b, "adelaide-275kv:") ? "275kv" : startswith(b, MT) ? "66kv" : four_wire(net, b) ? "lv" : "11kv"
 end
 
 # ── Fixed-point power flow ──────────────────────────────────────────────────
@@ -334,7 +334,7 @@ end
 function summary(pf, ri)
     net = pf.net; tab = load_table(pf); it = solve!(pf, tab); cv = last.(customer_voltages(pf, tab, ri)); ll = line_loading(pf)
     level = bus_levels(net)
-    kv = Dict("66kv" => 66e3, "33kv" => 33e3, "11kv" => 11e3); vr = Dict{String,Vector{Float64}}()
+    kv = Dict("275kv" => 275e3, "66kv" => 66e3, "33kv" => 33e3, "11kv" => 11e3); vr = Dict{String,Vector{Float64}}()
     for b in keys(net["bus"])
         k = level(b); k == "lv" && continue
         u = [volt(pf, b, t) for t in 1:3]; any(iszero, u) && continue
@@ -358,9 +358,9 @@ end
 
 """Reasons the devices-off state breaks a limit written in the case; empty means it is a feasible OPF start."""
 function violations(s, recipe, ri)
-    v = recipe["voltage"]; out = String[]; band = Dict("66kv" => ri["voltage"]["vpp_hv_pu"], "33kv" => v["vpp_mv_pu"], "11kv" => v["vpp_mv_pu"])
+    v = recipe["voltage"]; out = String[]; band = Dict("275kv" => ri["voltage"]["vpp_hv_pu"], "66kv" => ri["voltage"]["vpp_hv_pu"], "33kv" => v["vpp_mv_pu"], "11kv" => v["vpp_mv_pu"])
     for (k, (a, b)) in s["vpp_pu"]; (a < band[k][1] || b > band[k][2]) && push!(out, "$k voltage $a-$b pu"); end
-    a, b = s["customer_v"]; (a < v["declared_lv"] * v["vpn_lv_pu"][1] || b > v["declared_lv"] * v["vpn_lv_pu"][2]) && push!(out, "customer voltage $a-$b V")
+    a, b = something(s["customer_v"], (230.0, 230.0)); (a < v["declared_lv"] * v["vpn_lv_pu"][1] || b > v["declared_lv"] * v["vpn_lv_pu"][2]) && push!(out, "customer voltage $a-$b V")
     for (k, x) in s["max_line"]; x["loading"] > 1 && push!(out, "$k line $(x["line"]) at $(round(x["loading"], digits=3))"); end
     for (k, x) in s["stations"]; x["loading"] > 1 && push!(out, "station $k at $(round(x["loading"], digits=3))"); end
     something(s["max_distribution_transformer"], 0.0) > 1 && push!(out, "distribution transformer above its limit")
