@@ -40,6 +40,7 @@ cases by hand; change the recipe and rebuild. Plan and literature:
 | `sapn_blackpool` | `output/SAPN/blackpool` | 9,947 | whole zone, 7,189 customers |
 | `sapn_metro_east_4z` / `_10z` / `_22z` | `output/SAPN/metro-east-66kv-22-zones.bmopf.json.gz` | 40,890 / 96,769 / 305,957 | 66 kV network with 4, 10 or 22 zones in detail; own builder and recipe: [handover](METRO_EAST_HANDOVER.md), [results](../ScalingOPF_MetroEast_results/README.md) |
 | `sapn_metro_south_27z` | `metro-south-66kv-27-zones-peak.bmopf.json.gz` (energex-network-model, not in `output/`) | 335,907 | 66 kV network with 27 zones in detail: [handover](METRO_SOUTH_HANDOVER.md), [results](../ScalingOPF_MetroSouth_results/README.md) |
+| `sapn_metro_west_north_35z` | `metro-west-north-66kv-35-zones-shared-peak.bmopf.json.gz` (not in this repository) | 384,243 | 66 kV network with 35 zones in detail, not solved yet: [handover](METRO_WEST_NORTH_HANDOVER.md) |
 
 ### SAPN Tier 1 feeders
 

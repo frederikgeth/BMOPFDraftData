@@ -1,0 +1,156 @@
+# Recipe for the integrated Metro West and North OPF cases (build_integrated.jl): the 66 kV
+# networks of both regions on one 275 kV source, with 35 zone substations modelled down to LV customers. Same rules as
+# recipe_integrated.toml (Metro East); select this file with INTEGRATED_RECIPE. Prices, LV and
+# 11 kV voltage bands, LV ratings, power calibration margins and device scenarios
+# come from recipe.toml; this file only holds what the 66 kV level and the size of
+# the case add. recipe.toml and its cases are untouched.
+#
+# Every value carries an `origin`: "sourced" (read from the named document),
+# "representative" (a sourced catalogue value for equipment we assume is installed)
+# or "assumed". Nothing here is SAPN's installed equipment unless it says so.
+# Units: W, V, A, ohm, m; MVA and kV where the name says so.
+
+id = "sapn_metro_west_north"
+element_prefix = "sapn:metro-"   # ids of the 66 kV level: metro-west, metro-north and metro-west-north (the source)
+source = "output/SAPN/metro-west-north-66kv-35-zones-shared-peak.bmopf.json.gz"   # INTEGRATED_SOURCE overrides the location
+license = "SAPN-composite (see output/SAPN/LICENSING.md)"
+output_dir = "benchmarks/ScalingOPF"
+scenarios = ["evening_peak_ev30", "pv_export_p30", "pv_export_p60"]   # definitions in recipe.toml
+
+# ── Size ────────────────────────────────────────────────────────────────────
+[[size]]
+id = "sapn_metro_west_north_35z"
+zones = []                      # empty: every zone in detail
+
+[power_flow]
+line_z_cutoff_ohm = 0.0         # keep the impedance of every line: the BMOPFTools default joins the ends of very
+                                # short lines, which then show 0 A (benchmarks/ScalingOPF_MetroEast_results)
+
+# ── 66 kV lines and cables ──────────────────────────────────────────────────
+[overhead_66kv]
+conductor = "AU-AAC1350-TRITON"        # BMOPFTools conductor type: AAC 37/3.75, 409 mm2
+rating_table = "prysmian_au_bohc_2022"
+rating_column = "rural_summer_noon_1ms" # 851 A: 35 C air, 75 C conductor, 1 m/s wind, full sun
+origin = "representative"
+basis = """The impedance in the source model is already this conductor (0.0863 against 0.087 ohm/km at 75 C), so only
+the rating is added. SAPN publishes seven ratings in this network, 525 to 1260 A."""
+
+[cable_66kv]
+size = "1000 mm2 stranded Cu, XLPE, corrugated aluminium sheath, trefoil"
+r1_ohm_per_km = 0.027          # AC, 90 C
+x1_ohm_per_km = 0.118
+r0_ohm_per_km = 0.0926
+x0_ohm_per_km = 0.0594
+c_uf_per_km = 0.33             # LS Cable, 11 mm insulation; CBi prints 0.377
+i_max_a = 915.0                # in ground, single circuit, soil 25 C and 1.2 K.m/W, 1.2 m deep
+origin = "representative"
+basis = """CBi-electric 66 kV copper stranded water-blocked data sheet (trefoil columns); capacitance from the LS Cable
+66-500 kV catalogue, table 4.01, which rates the same size at 1119 A in 1.0 K.m/W soil. SAPN's
+cable sizes are not public. """
+
+[published_limits]             # circuits whose rating SAPN publishes: kept from the source model
+linecode_suffix = "-published-limit"
+basis = """SAPN DAPR 2026/27-2030/31, N-1 ratings at 66 kV: New Osborne-Glanville 144 MVA, Parafield Gardens West-Parafield Gardens 142,
+Glanville-Queenstown 137, Munno Para-Elizabeth Downs and Elizabeth Downs-Smithfield West 92, Munno Para-Evanston 91, Bolivar-St Kilda 60 MVA."""
+
+# ── Supply points (275/66 kV) ───────────────────────────────────────────────
+[supply_mva]                   # published connection point ratings, applied as a current at 66 kV
+"torrens-a-275kv-&-66kv-switchyards" = 300.0   # Torrens Island A
+lefevre = 360.0
+kilburn-distribution = 225.0
+para-distribution = 288.0
+parafield-gardens-west-distribution = 405.0
+munno-para-distribution = 292.5
+[supply]
+origin = "sourced"
+basis = """ElectraNet Connection-Point-Data-2025; energex-network-model docs/reviews/2026-12-30/metro-{west,north}-supply-evidence.json.
+Each region's 275 kV equivalent (supply-275kv-metro-west, supply-275kv-metro-north) is a line without a rating: it stands
+for the transmission network, not for equipment."""
+
+# ── Zone transformers ───────────────────────────────────────────────────────
+[zone_transformer]
+# Identical units in parallel with one common tap, written as one transformer.
+unit_mva = [2.5, 12.5, 25.0, 32.0]  # 66/11 kV sizes named in SAPN's planning reports (2.5: Meadows, a small rural station)
+emergency_pu = 1.348           # 33.7 MVA emergency rating of a 25 MVA unit at Hindley Street
+min_units = 2
+max_units = 4
+# Percent on the unit's own rating
+z_percent_20mva_up = 11.0      # Horizon Power HPC-8DC-23-0001-2015, appendix B, 66/11 kV standard impedance
+z_percent_below_20mva = 10.0
+x_over_r = 25.0                # assumed: about 110 kW load loss on a 25 MVA unit
+tap_range = [0.85, 1.05]       # Horizon Power 3.5: +5 % to -15 % of the HV voltage in 16 steps of 1.25 %
+tap_step = 0.0125
+tap_deadband_steps = 0.8       # assumed: a tap changer moves when its busbar is further than this from target
+free_taps = true               # tap_min/tap_max written: the on-load tap changers are OPF decisions
+busbar_target_pu = 1.0         # SAPN DAPR 2.1: tap changers maintain nominal voltage; sets the stored `tap`
+origin = "assumed"
+basis = """Fewest identical units (then the smallest size) that carry the 2024-25 station maximum within nameplate, and with
+one unit out within emergency_pu: SAPN's stated planning rule. TasNetworks R527890 has 12.8 % on its 25 MVA 110/11 kV
+unit and Power and Water 16 % on 20 MVA, so 11 % is at the low end."""
+
+[zone_transformer.assumed_units]   # large customers, no station readings: size of the source model
+"west:customer:adelaide-brighton-cement" = [20.0]
+"west:customer:steel-recycling" = [20.0]
+"north:customer:bolivar" = [5.0]
+"north:customer:raaf-edinburgh" = [5.0]
+"north:customer:st-kilda" = [5.0]
+
+[zone_transformer.station_maximum_mva]   # SAPN 2024-25 zone substation data, annual maximum
+"west:athol-park-66-11kv" = 18.996
+"west:blackpool-66-11kv" = 14.763
+"west:cavan-66-11kv" = 30.615
+"west:cheltenham-66-11kv" = 11.823
+"west:cheltenham-66-33kv" = 3.521
+"west:croydon-66-11kv" = 23.186
+"west:croydon-park-66-11kv" = 18.209
+"west:findon-66-11kv" = 18.841
+"west:flinders-park-66-11kv" = 21.366
+"west:fulham-gardens-66-11kv" = 38.352
+"west:glanville-66-11kv" = 16.652
+"west:henley-south-66-11kv" = 34.534
+"west:kilburn-66-11kv" = 42.211
+"west:kilkenny-66-11kv" = 20.545
+"west:largs-north-66-11kv" = 15.374
+"west:lefevre-66-11kv" = 9.350
+"west:new-richmond-66-11kv" = 29.903
+"west:port-adelaide-66-11kv" = 13.164
+"west:port-adelaide-north-66-11kv" = 17.344
+"west:queenstown-66-11kv" = 14.832
+"west:thebarton-66-11kv" = 21.230
+"west:woodville-66-11kv" = 9.563
+"north:angle-vale-66-11kv" = 22.001
+"north:direk-66-11kv" = 26.451
+"north:edinburgh-66-11kv" = 15.169
+"north:elizabeth-downs-66-11kv" = 39.504
+"north:elizabeth-heights-66-11kv" = 19.652
+"north:elizabeth-south-66-11kv" = 12.951
+"north:evanston-66-11kv" = 41.775
+"north:parafield-gardens-66-11kv" = 29.485
+"north:paralowie-66-11kv" = 18.446
+"north:penfield-66-11kv" = 20.753
+"north:salisbury-66-11kv" = 56.001
+"north:smithfield-west-66-11kv" = 30.196
+"north:two-wells-66-11kv" = 7.612
+"north:virginia-66-11kv" = 9.806
+
+# ── Voltage limits above 11 kV ──────────────────────────────────────────────
+[voltage]
+vpp_hv_pu = [0.90, 1.10]       # 66 kV: National Electricity Rules S5.1a.4 (10 % either side of normal voltage)
+origin = "sourced"
+# 33 kV busbars take the 11 kV planning band of recipe.toml on their own nominal voltage.
+
+# ── Demand and distribution transformers ────────────────────────────────────
+[demand]
+keep_fitted_q = true           # customers keep the reactive power fitted to telemetry (recipe.toml redraws it)
+fixed_load_patterns = [":core-loss"]   # transformer core losses: never customers, never scaled
+midday_steady_patterns = ["adelaide-brighton-cement", "steel-recycling", "customer:bolivar", "customer:raaf-edinburgh"]
+                               # unmetered 66 kV loads that the source model holds constant: full value in the PV cases too
+balanced_load_patterns = ["large_customers_at_transformer:"]   # assumed MW-size 11 kV customers: three-phase, equal phases
+repair_max_steps = 40          # local cuts of LV zones that violate a limit, each by [calibration].step
+
+[distribution_transformer]
+# The OPF limit is nameplate. A unit that the metered peak already loads above
+# recipe [calibration].thermal_margin gets this limit instead of a demand cut.
+short_term_pu = 1.5
+origin = "assumed"
+basis = "Project convention for peak load: overloaded only above 150 % of nameplate. TasNetworks R527890 asks 150 % for 4 hours."
