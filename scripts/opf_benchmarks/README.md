@@ -131,3 +131,9 @@ the same defect.
 [the handover](../../benchmarks/ScalingOPF/METRO_EAST_HANDOVER.md).
 Metro South (27 zones) uses the same scripts with `INTEGRATED_RECIPE=recipe_integrated_metro_south.toml`; see
 [its handover](../../benchmarks/ScalingOPF/METRO_SOUTH_HANDOVER.md).
+
+## Adelaide 275 kV network
+
+`build_275kv.jl` builds the network that will join the regional cases, from `recipe_275kv.toml`, and `check_275kv.jl` checks it.
+`compare_275kv.jl` needs ElectraNet data that is not in this repository; see
+[the network's README](../../benchmarks/Adelaide275kV/README.md).
